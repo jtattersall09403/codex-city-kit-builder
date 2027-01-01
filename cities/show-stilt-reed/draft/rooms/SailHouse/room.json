@@ -1,0 +1,497 @@
+{
+ "shell": "SailHouse",
+ "slot": "lake/SailHouse",
+ "title": "The sailmaker\u2019s shop",
+ "turn": 0,
+ "about": "Sailmaker on the lake, dealing in oilskins and sail repairs.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "sailmaker"
+ },
+ "operator": "sailmaker",
+ "doors": [
+  {
+   "slot": "SailHouse/1",
+   "base": "LeafLake",
+   "kind": "entry",
+   "partner": "lake/SailHouse",
+   "position": [
+    -0.8000000000003096,
+    -2.7,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.8000000000003096,
+    -1.5200000000000002,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.0,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    2.45
+   ],
+   "floor": 20.8,
+   "headroom": 2.45
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.0,
+    -2.6,
+    2.6
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    5.3
+   ],
+   "floor": 20.8,
+   "headroom": 2.6999999999999997
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    -0.75,
+    0.55,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.95
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    0.7999999999993097,
+    -2.7,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.47,
+    0.4
+   ],
+   "size": [
+    0.94,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.7,
+    4.0
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.7,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -0.2600000000004381,
+    -2.7,
+    4.01
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.84,
+    0.53
+   ],
+   "size": [
+    1.68,
+    1.06
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    0.7999999999993097,
+    -2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    5.000015876532004e-13,
+    2.35,
+    4.0
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    5.000015876532004e-13,
+    2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    -0.2600000000004381,
+    -2.35,
+    4.01
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    0.15,
+    -2.33,
+    1.66
+   ],
+   [
+    -0.32,
+    1.27,
+    1.18
+   ],
+   14
+  ],
+  "counter": [
+   [
+    -1.4,
+    2.13,
+    1.66
+   ],
+   [
+    0.66,
+    -1.86,
+    1.02
+   ],
+   14
+  ],
+  "above": [
+   [
+    1.45,
+    -2.24,
+    4.3
+   ],
+   [
+    -1.4,
+    1.1,
+    3.42
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "sailmaker",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "oilskins and sail repairs"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  -0.8000000000003096,
+  -1.5200000000000002,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.367,
+   -2.95,
+   -0.208
+  ],
+  "hi": [
+   2.356,
+   2.953,
+   7.169
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/88892d27ef79d125",
+   "mesh": "ARGSrdInSailHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: InSailHouse"
+  },
+  {
+   "id": "stilt-reed/94a05f00a30cd165",
+   "mesh": "ARGSrdLeafLake",
+   "type": "DOOR",
+   "slot": "lake/SailHouse",
+   "position": [
+    -0.8,
+    -2.7,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: the leaf of lake/SailHouse"
+  },
+  {
+   "id": "stilt-reed/01de052f16762f36",
+   "mesh": "ARGSrdLakeTread",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.42,
+    -0.14,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: LakeTread"
+  },
+  {
+   "id": "stilt-reed/a29ae154041e1538",
+   "mesh": "ARGSrdLakeBar2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.75,
+    0.55,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: counter"
+  },
+  {
+   "id": "stilt-reed/2215b7bb468cf24d",
+   "mesh": "ARGSrdDSailHouseMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.09,
+    -0.88,
+    0.015
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: mat 1"
+  },
+  {
+   "id": "stilt-reed/c81cc763785f19c5",
+   "mesh": "ARGSrdDSailHouseChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    -0.97,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: chart 2"
+  },
+  {
+   "id": "stilt-reed/fb5c1c1934c089c1",
+   "mesh": "ARGSrdDSailHouseTools",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    1.63,
+    1.74
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: tools 3"
+  },
+  {
+   "id": "stilt-reed/85d3d1ae032e1267",
+   "mesh": "ARGSrdDSailHouseCurtain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -2.51,
+    4.78
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: curtain 4"
+  },
+  {
+   "id": "stilt-reed/041d6fd534fdd0f4",
+   "mesh": "ARGSrdDSailHouseMatTop",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.12,
+    0.16,
+    2.615
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: mattop 5"
+  },
+  {
+   "id": "stilt-reed/5a9c1e9ad3806422",
+   "mesh": "ARGSrdDSailHouseShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.97,
+    -1.21,
+    4.28
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: shelf 6"
+  },
+  {
+   "id": "stilt-reed/b89fd1b9d4bf283d",
+   "mesh": "ARGSrdDSailHouseHanks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.97,
+    -1.07,
+    1.85
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SailHouse",
+   "what": "SailHouse: hanks 7"
+  }
+ ]
+}

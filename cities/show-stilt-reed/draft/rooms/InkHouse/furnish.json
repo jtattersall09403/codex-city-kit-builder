@@ -1,0 +1,293 @@
+{
+ "room": "InkHouse",
+ "kind": "home",
+ "about": "Copyist on the lake, dealing in maps of the shallows.",
+ "whose": "copyist",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDInkHouseMat": "dressing, part of the building: mat 1, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseChart": "dressing, part of the building: chart 2, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseTools": "dressing, part of the building: tools 3, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseCurtain": "dressing, part of the building: curtain 4, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseMatTop": "dressing, part of the building: mattop 5, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseShelf": "dressing, part of the building: shelf 6, tied, sewn or pegged where it is",
+  "ARGSrdDInkHouseHanks": "dressing, part of the building: hanks 7, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "bed",
+   "piece": "saxhleel bed",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.68
+   },
+   "why": "above the stock",
+   "user": "copyist",
+   "must": true,
+   "pose": [
+    -1.252,
+    0.442,
+    2.6,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0259DB"
+  },
+  {
+   "id": "strong",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.97
+   },
+   "why": "the day's takings",
+   "contents": "valuables",
+   "lock": 3,
+   "owner": "copyist",
+   "pose": [
+    -1.522,
+    -2.361,
+    2.6,
+    3.142
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "drawers",
+   "piece": "chest of drawers",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.78
+   },
+   "why": "ceremonial clothes",
+   "contents": "clothes",
+   "owner": "copyist",
+   "pose": [
+    0.753,
+    2.344,
+    2.6,
+    0.0
+   ],
+   "form": "Skyrim.esm:0C4D4E"
+  },
+  {
+   "id": "desk",
+   "piece": "narrow table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.32
+   },
+   "why": "private workbench",
+   "pose": [
+    0.299,
+    -2.124,
+    2.6,
+    3.142
+   ],
+   "form": "Skyrim.esm:0CE783"
+  },
+  {
+   "id": "chair",
+   "piece": "saxhleel chair",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "for writing",
+   "user": "copyist",
+   "pose": [
+    0.299,
+    -1.483,
+    2.6,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0259E4"
+  },
+  {
+   "id": "lamp-b",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:B",
+    "where": [
+     0.45,
+     0.35
+    ],
+    "foot": 1.95
+   },
+   "why": "for the evening accounts",
+   "pose": [
+    -0.263,
+    -1.02,
+    4.55,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "private",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "household",
+   "owner": "copyist",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8",
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:0F26BF"
+   ],
+   "why": "a tally of the trade"
+  },
+  {
+   "id": "wash",
+   "role": "goods",
+   "put": {
+    "on": "drawers"
+   },
+   "goods": "household",
+   "owner": "copyist",
+   "amount": "some",
+   "items": [
+    "ccBGSSSE037-Curios.esl:00081E",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "washing things"
+  },
+  {
+   "id": "case",
+   "piece": "narrow tall book shelves",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "the old bills",
+   "pose": [
+    -1.724,
+    1.562,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70B2"
+  },
+  {
+   "id": "records",
+   "role": "goods",
+   "put": {
+    "on": "case"
+   },
+   "goods": "papers",
+   "owner": "copyist",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "King of the Murkmire.esp:0F26BF",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8",
+    "King of the Murkmire.esp:03611A",
+    "Skyrim.esm:01ACB9"
+   ],
+   "why": "debts and contracts"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "counter",
+    "side": "back",
+    "gap": 0.12,
+    "slide": -0.5
+   },
+   "why": "the seller's",
+   "user": "copyist",
+   "pose": [
+    -1.063,
+    1.224,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "jar",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.79
+   },
+   "why": "drinking water",
+   "pose": [
+    0.934,
+    2.135,
+    0.0,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "counter",
+    "where": [
+     0.43,
+     0.5
+    ],
+    "foot": 1.86
+   },
+   "why": "to count change by"
+  },
+  {
+   "id": "wares",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "copyist",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0F26BF",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8",
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:03611A"
+   ],
+   "why": "maps of the shallows"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stair",
+   "at": "zone:A",
+   "why": "the stair foot",
+   "wall": "e"
+  },
+  {
+   "id": "rise",
+   "at": "zone:B",
+   "why": "the stair head",
+   "wall": "e"
+  }
+ ]
+}

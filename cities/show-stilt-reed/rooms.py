@@ -608,6 +608,11 @@ def BurntRoom():
 ALL = dict(WeirHouse=WeirHouse, PostHouse=PostHouse, HutLow=HutLow, HutHigh=HutHigh, ClayCellar=ClayCellar, SkullRoom=SkullRoom, StiltHall=StiltHall, RoseHouse=RoseHouse, Vault=Vault, RoofHouse=RoofHouse, HullHouse=HullHouse, BurntRoom=BurntRoom)
 
 
+import lakefront, lakerooms
+for name in lakefront.HOUSES:
+    ALL[name] = lambda k=name: lakerooms.make(k)
+    dress.ROOMS[name] = lakerooms.dress_room
+
 def made(k):
     r = ALL[k]()
     dress.ROOMS[k](r)

@@ -1,0 +1,502 @@
+{
+ "shell": "AleHouse",
+ "slot": "lake/AleHouse",
+ "title": "The innkeeper\u2019s taproom",
+ "turn": 0,
+ "about": "Innkeeper on the lake, dealing in rice, fish stew and ale.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "innkeeper"
+ },
+ "operator": "innkeeper",
+ "doors": [
+  {
+   "slot": "AleHouse/1",
+   "base": "LeafLake",
+   "kind": "entry",
+   "partner": "lake/AleHouse",
+   "position": [
+    3.6,
+    -5.000444502911705e-13,
+    0.0,
+    1.5707963267948966
+   ],
+   "arrival": [
+    2.42,
+    -4.999721961300209e-13,
+    0.0,
+    1.5707963267948966
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.5,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    3.5,
+    2.6,
+    2.6
+   ],
+   "floor": 36.4,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "table",
+   "role": "top",
+   "position": [
+    -2.15,
+    -1.14,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.48,
+    0.76,
+    0.76
+   ],
+   "built": true
+  },
+  {
+   "id": "seat0",
+   "role": "seat",
+   "position": [
+    -2.15,
+    -1.93,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.6,
+    0.42,
+    0.45
+   ],
+   "built": true
+  },
+  {
+   "id": "seat1",
+   "role": "seat",
+   "position": [
+    -2.15,
+    -0.35,
+    0.0,
+    6.283185307179586
+   ],
+   "extent": [
+    1.6,
+    0.42,
+    0.45
+   ],
+   "built": true
+  },
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    0.86,
+    0.93,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    3.2,
+    0.62,
+    0.95
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    -1.80000000000025,
+    -2.7,
+    1.55
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    1.05,
+    0.55
+   ],
+   "size": [
+    2.1,
+    1.1
+   ]
+  },
+  {
+   "at": [
+    1.7999999999992506,
+    -2.7,
+    1.55
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    1.05,
+    0.55
+   ],
+   "size": [
+    2.1,
+    1.1
+   ]
+  },
+  {
+   "at": [
+    -3.6,
+    5.000444502911705e-13,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.7,
+    0.4
+   ],
+   "size": [
+    1.4,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.000000000000222,
+    2.7,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    -1.80000000000025,
+    -2.35,
+    1.55
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    1.7999999999992506,
+    -2.35,
+    1.55
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    -3.25,
+    5.000658816101556e-13,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    2.000000000000222,
+    2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    3.03,
+    0.06,
+    1.65
+   ],
+   [
+    -1.32,
+    0.12,
+    1.16
+   ],
+   16
+  ],
+  "snug": [
+   [
+    -3.09,
+    -1.85,
+    1.58
+   ],
+   [
+    1.05,
+    0.97,
+    1.25
+   ],
+   15
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "innkeeper",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "rice, fish stew and ale"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  2.42,
+  -4.999721961300209e-13,
+  0.0,
+  1.5707963267948966
+ ],
+ "bounds": {
+  "lo": [
+   -4.16,
+   -3.254,
+   -0.12
+  ],
+  "hi": [
+   4.151,
+   3.256,
+   4.484
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/8328c66fbb8c9e5f",
+   "mesh": "ARGSrdInAleHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: InAleHouse"
+  },
+  {
+   "id": "stilt-reed/666a9c23b42e2c55",
+   "mesh": "ARGSrdLeafLake",
+   "type": "DOOR",
+   "slot": "lake/AleHouse",
+   "position": [
+    3.6,
+    -0.0,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: the leaf of lake/AleHouse"
+  },
+  {
+   "id": "stilt-reed/43972cd79d2740ad",
+   "mesh": "ARGSrdLakeTalk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -1.14,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: table"
+  },
+  {
+   "id": "stilt-reed/12176d2e76f6c16b",
+   "mesh": "ARGSrdLakeSettle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -1.93,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: seat0"
+  },
+  {
+   "id": "stilt-reed/3d2d16a7c84ed8a6",
+   "mesh": "ARGSrdLakeSettle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -0.35,
+    0.0
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: seat1"
+  },
+  {
+   "id": "stilt-reed/db6e4aca2cb2715e",
+   "mesh": "ARGSrdLakeBar6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.86,
+    0.93,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: counter"
+  },
+  {
+   "id": "stilt-reed/3ff4e5b8b8050c3b",
+   "mesh": "ARGSrdDAleHouseMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.44,
+    -0.53,
+    0.015
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: mat 1"
+  },
+  {
+   "id": "stilt-reed/83a48657a955641a",
+   "mesh": "ARGSrdDAleHouseChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    2.57,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: chart 2"
+  },
+  {
+   "id": "stilt-reed/19d310a09f7fc444",
+   "mesh": "ARGSrdDAleHouseShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.98,
+    2.54,
+    1.77
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: shelf 3"
+  },
+  {
+   "id": "stilt-reed/467f1e3a9539a0c8",
+   "mesh": "ARGSrdDAleHouseCurtain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.43,
+    0.0,
+    2.25
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/AleHouse",
+   "what": "AleHouse: curtain 4"
+  }
+ ]
+}

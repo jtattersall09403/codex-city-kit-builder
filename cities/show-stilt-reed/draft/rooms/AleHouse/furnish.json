@@ -1,0 +1,228 @@
+{
+ "room": "AleHouse",
+ "kind": "inn",
+ "about": "Innkeeper on the lake, dealing in rice, fish stew and ale.",
+ "whose": "innkeeper",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDAleHouseMat": "dressing, part of the building: mat 1, tied, sewn or pegged where it is",
+  "ARGSrdDAleHouseChart": "dressing, part of the building: chart 2, tied, sewn or pegged where it is",
+  "ARGSrdDAleHouseShelf": "dressing, part of the building: shelf 3, tied, sewn or pegged where it is",
+  "ARGSrdDAleHouseCurtain": "dressing, part of the building: curtain 4, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "ale",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.51
+   },
+   "why": "first tapping",
+   "pose": [
+    0.057,
+    2.238,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70A7"
+  },
+  {
+   "id": "reserve",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.85
+   },
+   "why": "dark ale",
+   "pose": [
+    2.213,
+    2.163,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70A6"
+  },
+  {
+   "id": "cupboard",
+   "piece": "saxhleel low cupboard",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "why": "food for the late boats",
+   "contents": "food",
+   "owner": "innkeeper",
+   "pose": [
+    -0.314,
+    -2.179,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0259F1"
+  },
+  {
+   "id": "plates",
+   "role": "goods",
+   "put": {
+    "on": "cupboard"
+   },
+   "goods": "kitchen",
+   "owner": "innkeeper",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:034C5E"
+   ],
+   "why": "ready for supper"
+  },
+  {
+   "id": "talk",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "innkeeper",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:034C5E",
+    "Skyrim.esm:034C5E",
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "two drinks and the stake"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "counter",
+    "side": "front",
+    "gap": 0.1,
+    "slide": 0.3
+   },
+   "why": "waiting for the ferry",
+   "user": "a guest",
+   "pose": [
+    0.447,
+    0.276,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp-l",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.18,
+     0.29
+    ],
+    "foot": 1.95
+   },
+   "why": "over the private table",
+   "pose": [
+    -2.491,
+    -0.852,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "shelves",
+   "piece": "narrow shop shelves",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "spare dishes",
+   "pose": [
+    -3.318,
+    1.458,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70E4"
+  },
+  {
+   "id": "dishes",
+   "role": "goods",
+   "put": {
+    "on": "shelves"
+   },
+   "goods": "kitchen",
+   "owner": "innkeeper",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:034C5E",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:034C5E",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "cups and bowls"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "counter",
+    "where": [
+     0.43,
+     0.5
+    ],
+    "foot": 1.86
+   },
+   "why": "to count change by",
+   "pose": [
+    0.636,
+    1.17,
+    1.86,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "wares",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "kitchen",
+   "owner": "innkeeper",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:034C5E",
+    "King of the Murkmire.esp:1C1C86",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0B9BE0",
+    "ccBGSSSE001-Fish.esm:000EFE",
+    "Skyrim.esm:034C5E"
+   ],
+   "why": "rice, fish stew and ale"
+  }
+ ],
+ "left_free": []
+}

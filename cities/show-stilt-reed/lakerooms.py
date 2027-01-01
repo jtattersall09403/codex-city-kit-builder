@@ -1,0 +1,118 @@
+"""Three trades on the stairs and five merchant households on the street."""
+import math
+
+import base
+from base import inside, gear, COAST, frame
+import finery
+import hang
+import lodge
+import dress
+import lakefront as block
+from room import Room
+
+STOCK = [
+    ("salt factor", "salt and iron", ["ingot silver","bowl","certificate","hinge","nail","coin"]),
+    ("copyist","maps of the shallows",["chart","ink","pen","book","candle","certificate"]),
+    ("sailmaker","oilskins and sail repairs",["leather strips","blade","soap","hinge","coin","nail"]),
+    ("herbalist","reeds gathered at the lake bed",["mortar","bowl","beaker","claw","soap","bottle"]),
+    ("pearl buyer","pearls and shell work",["gem sapphire","beaker","coin","lockpick","gem sapphire","candle"]),
+    ("winch keeper","a ledger of unclaimed cargo",["certificate","book","ink","pen","lockpick"]),
+    ("innkeeper","rice, fish stew and ale",["ale","murkmire stew","bowl","bread","candle","crab","ale"])
+]
+
+
+def make(k):
+    from rooms import leaves,W,H,A,O
+    h = block.HOUSES[k]
+    i = list(block.HOUSES).index(k)
+    owner,wares,items = STOCK[i]
+    shop,inn = i<5,i==6
+    r = Room(k,"lake/"+k,"The "+owner+"’s "+("shop" if shop else "taproom" if inn else "crane"),owner,
+             kind="home" if shop else "inn" if inn else "works",about=owner.capitalize()+" on the lake, dealing in "+wares+".",
+             people=[dict(who=owner,at="counter",side="back",does="sells" if i!=5 else "checks bills")],
+             gives=[dict(kind="trade" if i!=5 else "treasure",what=wares)])
+    r.shell("In"+k,lambda:inside(h))
+    leaves(r,h,0,"lake/"+k,"LeafLake",block.panel,out=.9 if i==5 else 1.18)
+    w,d = h.plan[2]
+    r.zone("A",(-w+.1,-d+.1,0),(w-.1,d-.1,h.high-.15))
+    r.windows(h)
+    if shop:
+        r.shell("LakeTread",lambda:frame.stair(2.6,2.06,.9,COAST,"",seed=9),(1.42,-.14,0),math.pi/2)
+        r.zone("B",(-2.,-2.6,2.6),(2.,2.6,5.3))
+        r.held("bed","saxhleel bed","bed",W("w",.68,"B"),"above the stock",user=owner,must=True)
+        r.held("strong","small chest","container",W("s",.97,"B"),"the day's takings",contents="valuables",lock=3,owner=owner)
+        r.held("drawers","chest of drawers","container",W("n",.78,"B"),"ceremonial clothes",contents="clothes",owner=owner)
+        r.held("desk","square table","table",W("s",.32,"B"),"private workbench")
+        r.held("chair","saxhleel chair","seat",A("desk","front",.06),"for writing",user=owner)
+        r.held("lamp-b","hanging lantern","light",O(.45,.35,"B"),"for the evening accounts")
+        r.held("cloth","small hanging","dressing",H("n",.18,1.78,"B"),"the family weave")
+        r.held("sign","small hanging","dressing",H("e",.78,1.78),"a pledge from the boat guild")
+        r.goods("private",dict(on="desk"),"household",["ink","pen","book","candle",items[0]],"a tally of the trade")
+        r.goods("wash",dict(on="drawers"),"household",["soap","bowl","ewer"],"washing things")
+        r.free("stair","zone:A","the stair foot",wall="e")
+        r.free("rise","zone:B","the stair head",wall="e")
+        r.free("chart","zone:A","a fixed lake chart and the tools on their lath",wall="w")
+        r.free("shelf","zone:B","a fixed shelf above the washstand",wall="w")
+        r.held("case","narrow tall book shelves","store",W("w",.6),"the old bills")
+        r.goods("records",dict(on="case"),"papers",["book","chart","ink","pen","certificate","book"],"debts and contracts")
+        r.held("stool","stool","seat",A("counter","back",.12,slide=-.5),"the seller's",user=owner)
+        r.held("jar","painted urn","store",W("n",.79),"drinking water")
+        r.view("door",(.15,-2.33,1.66),(-.32,1.27,1.18),14)
+        r.view("counter",(-1.4,2.13,1.66),(.66,-1.86,1.02),14)
+        r.view("above",(1.45,-2.24,4.3),(-1.4,1.1,3.42),14)
+        length,pos,yaw = 1.7,(-.75,.55,0),0.
+    elif inn:
+        length,pos,yaw = 3.2,(.86,.93,0),0.
+        for side,reason in (("n","fixed chart and shelf above the kegs"),("s","two wide openings over the water")):
+            r.free(side,"zone:A",reason,wall=side)
+        r.held("poster","small hanging","dressing",H("e",.22,1.67),"colours of the ferry")
+        r.held("bills","small wall map","dressing",H("e",.82,1.66),"a route to the back landings")
+        r.held("ale","wide barrel stand","store",W("n",.51),"first tapping")
+        r.held("reserve","narrow barrel stand","store",W("n",.85),"dark ale")
+        r.held("cupboard","saxhleel low cupboard","container",W("s",.72),"food for the late boats",contents="food",owner=owner)
+        r.goods("plates",dict(on="cupboard"),"kitchen",["bowl","ewer","bread","bowl","ale"],"ready for supper")
+        r.built("table","top","LakeTalk",lambda:gear.table(1.48,.76,.76,COAST),(-2.15,-1.14,0),0,(1.48,.76,.76))
+        for j,y in enumerate((-1.93,-.35)):
+            r.built("seat"+str(j),"seat","LakeSettle",lambda:gear.seat(1.6,.42,.45,COAST,"plank"),(-2.15,y,0),j*math.pi,(1.6,.42,.45))
+        r.goods("talk",dict(on="table"),"kitchen",["ale","ale","bread","bowl","coin","candle"],"two drinks and the stake")
+        r.held("stool","stool","seat",A("counter","front",.1,slide=.3),"waiting for the ferry",user="a guest")
+        r.held("lamp-l","hanging lantern","light",O(.18,.29),"over the private table")
+        r.held("shelves","narrow shop shelves","store",W("w",.82),"spare dishes")
+        r.goods("dishes",dict(on="shelves"),"kitchen",["ale","bowl","ale","bowl","bread","candle"],"cups and bowls")
+        r.view("door",(3.03,.06,1.65),(-1.32,.12,1.16),16)
+        r.view("snug",(-3.09,-1.85,1.58),(1.05,.97,1.25),15)
+    else:
+        length,pos,yaw = 1.35,(-1.53,-.34,0),math.pi/2
+        r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.),(0,.64,2.86))
+        r.held("safe","small chest","container",W("n",.88),"uncalled pledges",contents="valuables",lock=3,owner=owner)
+        r.held("tools","rope coils on a rail","dressing",H("e",.8,1.56),"spare falls")
+        r.held("box","crate","store",W("w",.85),"the next lift")
+        r.held("rope","rope coil","store",W("e",.25),"a short line")
+        r.view("door",(.02,-1.83,1.65),(-.1,.86,1.15),13)
+        r.view("gear",(1.45,1.56,1.65),(-.68,-.62,.95),14)
+    r.built("counter","top","LakeBar"+str(i),lambda:gear.counter(length,.62,COAST,i,("mat","shell","plank")[i%3]),pos,yaw,(length,.62,.95))
+    r.held("lamp","hanging lantern","light",dict(over="counter",where=[.43,.5],foot=1.76),"to count change by")
+    r.goods("wares",dict(on="counter"),"kitchen" if inn else "for sale",items,wares,amount="full")
+    return r
+
+
+def dress_room(r):
+    i = list(block.HOUSES).index(r.id)
+    d = dress.D(r)
+    if i<5:
+        d("Mat",lambda:lodge.rug(1.36,1.96,i),(-.09,-.88,.015))
+        d("Chart",lambda:lodge.chart(1.18,seed=i),(-1.98,-.97,0),math.pi/2)
+        d("Tools",lambda:hang.tools(1.18,i),(-1.98,1.63,1.74),math.pi/2)
+        d("Curtain",lambda:finery.curtain(1.66,1.34,seed=i),(0,-2.51,4.78),math.pi)
+        d("MatTop",lambda:lodge.canemat(1.12,1.93,i),(.12,.16,2.615))
+        d("Shelf",lambda:hang.shelf(1.2,i,COAST),(-1.97,-1.21,4.28),math.pi/2)
+        d("Hanks",lambda:lodge.hanks(seed=i),(1.97,-1.07,1.85),-math.pi/2)
+    elif i==6:
+        d("Mat",lambda:lodge.rug(2.42,1.18,21),(.44,-.53,.015))
+        d("Chart",lambda:lodge.chart(1.42,seed=31),(0,2.57,0))
+        d("Shelf",lambda:hang.shelf(1.68,25,COAST),(1.98,2.54,1.77))
+        d("Curtain",lambda:finery.curtain(1.48,1.3,drawn=.72),(-3.43,0,2.25),math.pi/2)
+    else:
+        d("Tools",lambda:hang.tools(1.38,28),(-1.97,.86,1.89),math.pi/2)
+        d("Hanks",lambda:lodge.hanks(1.32,seed=9),(1.97,-.99,1.87),-math.pi/2)
+        d("Chart",lambda:lodge.chart(.78,seed=14),(-1.31,-1.97,0),math.pi)

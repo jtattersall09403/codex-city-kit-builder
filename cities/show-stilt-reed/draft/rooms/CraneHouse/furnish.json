@@ -1,0 +1,130 @@
+{
+ "room": "CraneHouse",
+ "kind": "works",
+ "about": "Winch keeper on the lake, dealing in a ledger of unclaimed cargo.",
+ "whose": "winch keeper",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDCraneHouseTools": "dressing, part of the building: tools 1, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseHanks": "dressing, part of the building: hanks 2, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 3, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "safe",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.76
+   },
+   "why": "uncalled pledges",
+   "contents": "valuables",
+   "lock": 3,
+   "owner": "winch keeper",
+   "pose": [
+    1.783,
+    -0.927,
+    0.0,
+    4.672
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "tools",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.56
+   },
+   "why": "spare falls",
+   "pose": [
+    1.891,
+    0.187,
+    1.359,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "box",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.85
+   },
+   "why": "the next lift",
+   "pose": [
+    -1.801,
+    1.159,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "why": "a short line",
+   "pose": [
+    1.823,
+    0.871,
+    0.0,
+    4.712
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "counter",
+    "where": [
+     0.43,
+     0.5
+    ],
+    "foot": 1.86
+   },
+   "why": "to count change by",
+   "pose": [
+    -1.792,
+    -0.34,
+    1.86,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "wares",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "winch keeper",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:03611A",
+    "Skyrim.esm:01ACB9",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8",
+    "Skyrim.esm:00000A"
+   ],
+   "why": "a ledger of unclaimed cargo"
+  }
+ ],
+ "left_free": []
+}

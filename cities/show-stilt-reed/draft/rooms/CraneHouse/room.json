@@ -1,0 +1,374 @@
+{
+ "shell": "CraneHouse",
+ "slot": "lake/CraneHouse",
+ "title": "The winch keeper\u2019s crane",
+ "turn": 0,
+ "about": "Winch keeper on the lake, dealing in a ledger of unclaimed cargo.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "winch keeper"
+ },
+ "operator": "winch keeper",
+ "doors": [
+  {
+   "slot": "CraneHouse/1",
+   "base": "LeafLake",
+   "kind": "entry",
+   "partner": "lake/CraneHouse",
+   "position": [
+    -5.000444502911705e-13,
+    -2.1,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -5.000444502911705e-13,
+    -1.2000000000000002,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.0,
+    -2.0,
+    0.0
+   ],
+   "hi": [
+    2.0,
+    2.0,
+    2.7
+   ],
+   "floor": 16.0,
+   "headroom": 2.7
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    -1.53,
+    -0.34,
+    0.0,
+    4.71238898038469
+   ],
+   "extent": [
+    1.35,
+    0.62,
+    0.95
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    2.1,
+    -1.1000000000002381,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.1,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.8,
+    0.4
+   ],
+   "size": [
+    1.6,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -2.1,
+    0.10000000000047637,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    1.75,
+    -1.1000000000002381,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    5.000015876532004e-13,
+    1.75,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    -1.75,
+    0.1000000000004764,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    0.02,
+    -1.83,
+    1.65
+   ],
+   [
+    -0.1,
+    0.86,
+    1.15
+   ],
+   13
+  ],
+  "gear": [
+   [
+    1.45,
+    1.56,
+    1.65
+   ],
+   [
+    -0.68,
+    -0.62,
+    0.95
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "winch keeper",
+   "at": "counter",
+   "side": "back",
+   "does": "checks bills"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "a ledger of unclaimed cargo"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  -5.000444502911705e-13,
+  -1.2000000000000002,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.596,
+   -2.591,
+   -0.2
+  ],
+  "hi": [
+   2.592,
+   2.59,
+   4.942
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/e53687a68f07c6fe",
+   "mesh": "ARGSrdInCraneHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: InCraneHouse"
+  },
+  {
+   "id": "stilt-reed/7475aa7294b6ca14",
+   "mesh": "ARGSrdLeafLake",
+   "type": "DOOR",
+   "slot": "lake/CraneHouse",
+   "position": [
+    -0.0,
+    -2.1,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: the leaf of lake/CraneHouse"
+  },
+  {
+   "id": "stilt-reed/e7cf0fe04a934b61",
+   "mesh": "ARGSrdLakeTackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.64,
+    2.86
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: LakeTackle"
+  },
+  {
+   "id": "stilt-reed/2cc3610cd8698b08",
+   "mesh": "ARGSrdLakeBar5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.34,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: counter"
+  },
+  {
+   "id": "stilt-reed/6f55b6145c917440",
+   "mesh": "ARGSrdDCraneHouseTools",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.97,
+    0.86,
+    1.89
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: tools 1"
+  },
+  {
+   "id": "stilt-reed/a80249be3c86fcbd",
+   "mesh": "ARGSrdDCraneHouseHanks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.97,
+    -0.99,
+    1.87
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: hanks 2"
+  },
+  {
+   "id": "stilt-reed/98700aaae27a1e06",
+   "mesh": "ARGSrdDCraneHouseChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.31,
+    -1.97,
+    0.0
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/CraneHouse",
+   "what": "CraneHouse: chart 3"
+  }
+ ]
+}

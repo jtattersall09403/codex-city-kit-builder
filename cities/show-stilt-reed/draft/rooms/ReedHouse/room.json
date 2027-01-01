@@ -1,0 +1,497 @@
+{
+ "shell": "ReedHouse",
+ "slot": "lake/ReedHouse",
+ "title": "The herbalist\u2019s shop",
+ "turn": 0,
+ "about": "Herbalist on the lake, dealing in reeds gathered at the lake bed.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "herbalist"
+ },
+ "operator": "herbalist",
+ "doors": [
+  {
+   "slot": "ReedHouse/1",
+   "base": "LeafLake",
+   "kind": "entry",
+   "partner": "lake/ReedHouse",
+   "position": [
+    0.7999999999993097,
+    -2.7,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.7999999999993097,
+    -1.5200000000000002,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.0,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    2.45
+   ],
+   "floor": 20.8,
+   "headroom": 2.45
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.0,
+    -2.6,
+    2.6
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    5.3
+   ],
+   "floor": 20.8,
+   "headroom": 2.6999999999999997
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    -0.75,
+    0.55,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.95
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    -0.8000000000003098,
+    -2.7,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.56,
+    0.4
+   ],
+   "size": [
+    1.12,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.7,
+    4.0
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.7,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    0.27999999999943315,
+    -2.7,
+    4.01
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.885,
+    0.53
+   ],
+   "size": [
+    1.77,
+    1.06
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    -0.8000000000003098,
+    -2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    5.000015876532004e-13,
+    2.35,
+    4.0
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    5.000015876532004e-13,
+    2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    0.27999999999943315,
+    -2.35,
+    4.01
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    0.15,
+    -2.33,
+    1.66
+   ],
+   [
+    -0.32,
+    1.27,
+    1.18
+   ],
+   14
+  ],
+  "counter": [
+   [
+    -1.4,
+    2.13,
+    1.66
+   ],
+   [
+    0.66,
+    -1.86,
+    1.02
+   ],
+   14
+  ],
+  "above": [
+   [
+    1.45,
+    -2.24,
+    4.3
+   ],
+   [
+    -1.4,
+    1.1,
+    3.42
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "herbalist",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "reeds gathered at the lake bed"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  0.7999999999993097,
+  -1.5200000000000002,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.367,
+   -2.95,
+   -0.208
+  ],
+  "hi": [
+   2.356,
+   2.953,
+   7.528
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/81ec07dedcb35a49",
+   "mesh": "ARGSrdInReedHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: InReedHouse"
+  },
+  {
+   "id": "stilt-reed/de95fd85b29d9f6e",
+   "mesh": "ARGSrdLeafLake",
+   "type": "DOOR",
+   "slot": "lake/ReedHouse",
+   "position": [
+    0.8,
+    -2.7,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: the leaf of lake/ReedHouse"
+  },
+  {
+   "id": "stilt-reed/81c3848612ce714b",
+   "mesh": "ARGSrdLakeTread",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.42,
+    -0.14,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: LakeTread"
+  },
+  {
+   "id": "stilt-reed/79b7315ae284e5f9",
+   "mesh": "ARGSrdLakeBar3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.75,
+    0.55,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: counter"
+  },
+  {
+   "id": "stilt-reed/6fe294a5a8c3aeaa",
+   "mesh": "ARGSrdDReedHouseMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.09,
+    -0.88,
+    0.015
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: mat 1"
+  },
+  {
+   "id": "stilt-reed/0e559bed870b17da",
+   "mesh": "ARGSrdDReedHouseChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    -0.97,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: chart 2"
+  },
+  {
+   "id": "stilt-reed/feabe4176b22e059",
+   "mesh": "ARGSrdDReedHouseTools",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    1.63,
+    1.74
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: tools 3"
+  },
+  {
+   "id": "stilt-reed/5061929cd6ca4dac",
+   "mesh": "ARGSrdDReedHouseCurtain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -2.51,
+    4.78
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: curtain 4"
+  },
+  {
+   "id": "stilt-reed/4f913f22b6302d86",
+   "mesh": "ARGSrdDReedHouseMatTop",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.12,
+    0.16,
+    2.615
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: mattop 5"
+  },
+  {
+   "id": "stilt-reed/773332dcb1dc8c9d",
+   "mesh": "ARGSrdDReedHouseShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.97,
+    -1.21,
+    4.28
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: shelf 6"
+  },
+  {
+   "id": "stilt-reed/b7f3dfde69fd91ee",
+   "mesh": "ARGSrdDReedHouseHanks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.97,
+    -1.07,
+    1.85
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ReedHouse",
+   "what": "ReedHouse: hanks 7"
+  }
+ ]
+}

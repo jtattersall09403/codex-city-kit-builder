@@ -10,13 +10,14 @@ from furnish import check
 
 import gallery
 import harbour
+import lakefront
 import spike
 import steps
 import weave
 import weir
 
 HERE = base.HERE
-SCENES = dict(weir=(weir, (0., 0.)), spike=(spike, (200., 0.)), steps=(steps, (0., 200.)), harbour=(harbour, (200., 200.)), gallery=(gallery, (400., 0.)))
+SCENES = dict(lake=(lakefront, (400.,200.)), weir=(weir, (0., 0.)), spike=(spike, (200., 0.)), steps=(steps, (0., 200.)), harbour=(harbour, (200., 200.)), gallery=(gallery, (400., 0.)))
 ANCHOR, U = (140000., 140000.), 70.          # no real spot: the show stands nowhere in the world
 _S = {}
 
@@ -330,6 +331,26 @@ def BurntYard():
     return r
 
 
+def LakeQuay():
+    r = Yard("LakeQuay","lake","Where the ferry ties up","the ferryman",(-4.8,-6.,0.,-3.6),.6,
+             "quay","rice and tackle wait for a porter",way=[(-2.4,-5.72),(-2.4,-3.84)],wide=1.35)
+    r.at("sack","tied sack","store",-4.01,-4.24,0,"rice for the taproom")
+    r.at("basket","net basket","store",-3.88,-5.16,0,"fresh crabs")
+    r.at("line","rope coil","store",-.81,-4.91,0,"a spare painter")
+    r.lay("meal",-1.,-4.12,"household",["bread","beaker","ale"],"the ferryman's breakfast")
+    return r
+
+
+def LakeMarket():
+    r = Yard("LakeMarket","lake","The daylight market","the quay merchant",(-11.6,4.8,11.6,7.45),6.,
+             "market","samples brought to the doors",way=[(-11.,5.76),(11.,5.76)],wide=1.38)
+    for i,(x,piece,why) in enumerate([(-9.1,"tied sack","salt"),(-4.4,"crate","writing reeds"),
+                            (.75,"rope coil","a bolt rope"),(4.92,"net basket","roots"),(9.1,"stack of small casks","oysters")]):
+        r.at("sample"+str(i),piece,"store",x,7.,180,why)
+    r.lay("tools",2.37,7.,"stores",["hinge","nail","certificate","blade"],"hardware and its bill")
+    return r
+
+
 def UpperGallery():
     F = .95+burnt.UP
     r = Yard("UpperGallery", "gallery", "The upper gallery", "the smith's family", (.4, -1.2, 11.6, 1.2), F, "street", "families put out here what has no room indoors", kind="home", way=[(.6, -.6), (11.4, -.6)], wide=1.0, people=[dict(who="a child", at="spot-box", side="front", does="looks down the shaft")])
@@ -343,7 +364,7 @@ def UpperGallery():
     return r
 
 
-ALL = dict(WeirDeck=WeirDeck, MendRoof=MendRoof, WeirLanding=WeirLanding, SpikeYard=SpikeYard, BoneTable=BoneTable, RibStreet=RibStreet, HallSquare=HallSquare, ShellStall=ShellStall, RoseStall=RoseStall, SquatVilla=SquatVilla, QuaySide=Quay, PearlRoof=PearlRoof, ShipSmithy=ShipSmithy, ShipYard=ShipYard, BurntYard=BurntYard, UpperGallery=UpperGallery)
+ALL = dict(LakeQuay=LakeQuay, LakeMarket=LakeMarket, WeirDeck=WeirDeck, MendRoof=MendRoof, WeirLanding=WeirLanding, SpikeYard=SpikeYard, BoneTable=BoneTable, RibStreet=RibStreet, HallSquare=HallSquare, ShellStall=ShellStall, RoseStall=RoseStall, SquatVilla=SquatVilla, QuaySide=Quay, PearlRoof=PearlRoof, ShipSmithy=ShipSmithy, ShipYard=ShipYard, BurntYard=BurntYard, UpperGallery=UpperGallery)
 
 
 def main(argv):

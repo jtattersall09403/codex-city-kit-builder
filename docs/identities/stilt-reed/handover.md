@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lakefront.py builds 128 placements with seven doors and two stair flights. Next room, yard and camera records.
+In hand, lakerooms.py and yards.py contain the first furnishing pass with clearances being adjusted. Next check the new settings and attach the cameras.
 
 ## For the lead
 

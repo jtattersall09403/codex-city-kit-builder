@@ -78,7 +78,7 @@ def build():
             if k in SHOPS[1::2]:
                 put("Awning",lambda:works.canopy(3.2,1.5,DYES,"rose",WOOD,REED,high=2.42,bury=.05),x,y-3.52,z)
     put("Lift",lake.jib,14.2,-4.48,STREET,-1.)
-    put("Hook",lambda:finery.beamhoist(5.2,2.1),-2.4,.85,STREET-.26)
+    put("Hook",lambda:finery.beamhoist(5.2,1.18),-2.4,.85,STREET-.26)
     put("Skiff",lambda:water.boat(4.4,1.08,.48,WOOD,"lapped",seed=6),1.22,-5.1,0,math.pi/2)
     for x,y in ((-4.46,-5.72),(-.32,-5.72),(-.32,-3.88)):
         put("Bollard",lambda:frame.mooring(1.,0,COAST),x,y,PIER)
@@ -87,6 +87,6 @@ def build():
     for i,x in enumerate((-8.4,1.6,5.8)):
         put("Stall",lambda:gear.table(2.4,.83,.86,COAST),x,.68,STREET)
         put("Bale",lambda:fittings.case(.68,.48,.38),x-.6,.7,STREET+.86,.08*i)
-    put("CraneCoil",hang.coil,11.2,-4.65,STREET+1.35)
+    put("CraneCoil",hang.hung_coil,11.2,-4.65,STREET+1.35)
     base.green(s,ground,(-39,-15,39,39),450,84,trees=.46,tall=((10,19),(.55,1.65)))
     return s
