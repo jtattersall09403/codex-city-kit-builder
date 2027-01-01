@@ -113,7 +113,7 @@
 {"id":"xanmeer/b374ce22ef4a781d","mesh":"ARGXanAltarAFD4","type":"STAT","slot":null,"position":[0.0,20.2997,1.4],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/bdf212b0a848f396","mesh":"ARGXanFirebowlB469","type":"STAT","slot":null,"position":[-2.15,0.75,1.4],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/64103aefef9225eb","mesh":"ARGXanFirebowlB469","type":"STAT","slot":null,"position":[2.15,0.75,1.4],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/5ce044ae3c83dc54","mesh":"ARGXanRoots5E56","type":"STAT","slot":null,"position":[4.572,13.8989,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
+{"id":"xanmeer/622e82c31328b069","mesh":"ARGXanRoots837D","type":"STAT","slot":null,"position":[4.572,13.8989,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/180bbd9acf21d593","mesh":"ARGXanRoots5933","type":"STAT","slot":null,"position":[-4.572,6.4008,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/afbc0962e5dd20e2","mesh":"ARGXanRoots703C","type":"STAT","slot":null,"position":[-4.572,4.6634,-2.2],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/285e8cf6579ef26c","mesh":"ARGXanRootsA7D1","type":"STAT","slot":null,"position":[4.572,6.1265,-2.2],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
@@ -195,4 +195,4 @@
 {"id":"xanmeer/01ed2708327ad00c","mesh":"ARGXanMossSkinFDA7","type":"STAT","slot":null,"position":[2.2,17.2,1.404],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/1fb718c4192b3b7e","mesh":"ARGXanNicheGod3511","type":"STAT","slot":null,"position":[-17.6792,16.0934,2.3],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
 {"id":"xanmeer/107fa6124e4bc4b8","mesh":"ARGXanNicheGod3511","type":"STAT","slot":null,"position":[-17.6792,20.8483,2.3],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/WaterHall"},
-{"id":"xanmeer/08d296a47924f81d","mesh":"ARGXanNicheGod3511","type":"STAT","slot":null,"position":[-15.4475,13.6789,2.2],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/WaterHall"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":256943,"draws":297,"placed":142,"models":119,"lights":9},"ref_frame":"metres-ccw"}
+{"id":"xanmeer/08d296a47924f81d","mesh":"ARGXanNicheGod3511","type":"STAT","slot":null,"position":[-15.4475,13.6789,2.2],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/WaterHall"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":254765,"draws":297,"placed":142,"models":119,"lights":9},"ref_frame":"metres-ccw"}
