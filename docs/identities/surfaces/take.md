@@ -9,7 +9,10 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Thatch** | `fibre.stock(NAME)` | `fibre.stock(NAME, coat=True)`, its sheet painted at 2048 through `strand.shag(c, h, s, a, straw, hem=strand.FINE)`. `thatch_roof` lays the ridge and the gables' rolls by itself. Age, mending and moss are arguments of `reed.coat`; `fine=False` for a roof nobody comes within 15 m of |
 | **Sacking** | `wares.sack`, `wares.pile`, bags of your own | `drape.sack`, `laid`, `stack`, over one sheet of `sheets/weave.py` |
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
-| **Hides** | A rectangle | `drape.hide` with a row of `sheets/beast.py`; `beasts.hide` stays right for a wall of bands |
+| **Hides** | A rectangle; a seam drawn as a flat zigzag | `drape.hide` with a row of `sheets/beast.py`; `drape.seam` where two are sewn together; `beasts.hide` stays right for a wall of bands |
+| **Furs** | A flat card with a spiked edge | `drape.fur(m, drape.lying(top, yaw, wide), F, ...)`, `F = pelt.stock(NAME)`, the sheet `pelt.pelt()` at 2048, two sided and cut out. Its colours are lit hard by a lamp: start at half of what the hair should look like |
+| **Poles that cross** | `craft.wrap` both ways, which stands off the joint | `craft.crossing(m, at, a, b, see, ra, rb, FIBRE)`: as small as the joint, for what `wrap` costs |
+| **Thatch from below** | One bright straw colour | `cover.soffit(..., age=.8)`: each bundle its own brown, blacker behind the laths and up to the ridge |
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
 | **Baskets** | `wares.basket`, lathed cones | `basketry.figured` in the pattern of your people's mat, `basketry.basket` for the coarse ones, with `wares.heap` in them |
 | **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |

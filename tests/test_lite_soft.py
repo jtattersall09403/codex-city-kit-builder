@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'tools')]
 import solved as S  # noqa: E402
 from lite import basketry as K, craft, drape as D, fire, grown as G, hearth as H, mesh  # noqa: E402
-from sheets import beast, embers, fibre, weave, wood  # noqa: E402
+from sheets import beast, embers, fibre, pelt, weave, wood  # noqa: E402
 
 C, F, W, E, R = weave.stock('c'), fibre.stock('f'), craft.Stock('w', wood.rows(), 2., hewn=1.), embers.stock('e'), craft.Stock('r', G.ROWS, 2.4)
 I = craft.Stock('i', dict(bar=(0, .2)), .5, 'iron')
@@ -40,6 +40,21 @@ def test_cloth_is_never_stretched_across_a_fold_of_its_picture():
 
 def test_a_skin_has_its_outline():
     m, _ = made(D.hide, lambda x, y: np.array([x, y, .02]), craft.Stock('b', dict(scraped=(0, .5)), 2.)); T = tris(m); assert 1.4 < np.ptp(T[..., 0]) < 2.2 and T[..., 2].min() > 0 and hasattr(beast, 'beast')
+
+
+def test_a_fur_lies_on_its_bed_and_hangs_over_its_side():
+    F_ = pelt.stock('p'); m, _ = made(D.fur, D.lying((1, 2, .6), .4, .9, seed=3), F_, (1., 1.3), seed=3); T = tris(m); assert .25 < T[..., 2].min() < .56 and .6 < T[..., 2].max() < .74 and len(T) < 1300
+    m, _ = made(D.fur, lambda x, y: np.array([x, y, .01]), F_); assert tris(m)[..., 2].min() > 0
+
+
+def test_a_tie_at_a_crossing_is_as_small_as_the_joint():
+    for a, b in (((1, 0, 0), (0, 0, 1)), ((1, 0, .4), (-.3, 0, 1))):
+        m, _ = made(craft.crossing, (0, 0, 0), a, b, (0, -1, 0), .035, .035, F, (3, 2)); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); front = T[..., 1].mean(1) < -.06; assert len(T) == 160 and abs(T).max() < .11 and N[front][:, 1].sum() < 0
+
+
+def test_a_lining_without_age_is_the_lining_it_was():
+    from lite import cover
+    f = lambda **k: made(cover.soffit, lambda u, t: np.array([u*3, 2*t, 1+t]), lambda u, t: np.array([0, -.45, .89]), craft.Stock('s', dict(under=(0, .5)), 2.), [0, .5, 1.], **k)[0].parts['s'][0]; a, b, c = f(), f(age=0.), f(age=.8); assert np.array_equal(a[2], b[2]) and np.array_equal(a[0], c[0]) and c[2].mean() < .8*a[2].mean()
 
 
 def test_roots_keep_to_their_wall_and_start_behind_its_top():
@@ -83,3 +98,7 @@ def test_a_tie_is_a_sleeve_until_its_rope_says_by_hand():
 
 def test_a_figured_basket_is_a_ware():
     m, top = made(K.figured, (0, 0, 0), F, .24, .3, lid=True); T = tris(m); assert len(T) <= 2228 and T[..., 2].max() < .5 and abs(top-.3) < 1e-9
+
+
+def test_a_seam_lies_on_its_skin_and_looks_out():
+    m, _ = made(D.seam, [(0, 0, z) for z in np.linspace(0, 1.2, 9)], (0, -1, 0), F); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); assert T[..., 1].max() < .006 and -.03 < T[..., 1].min() < -.008 and abs(T[..., 0]).max() < .03 and N[:, 1].sum() < 0 and len(T) < 520
