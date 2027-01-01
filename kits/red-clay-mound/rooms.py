@@ -83,6 +83,7 @@ class Room(earth.Site):
             for a, b in zip(L, L[1:]):
                 n = max(1, math.ceil(math.dist(a[:2], b[:2])/.25)) if abs(a[2]-b[2]) > .05 else 1
                 for i in range(n): p, q = a+(b-a)*i/n, a+(b-a)*(i+1)/n; low.append((max(p[2], q[2]), LineString([p[:2], q[:2]]).buffer(w/2+.1, cap_style='flat') if math.dist(p[:2], q[:2]) > .01 else Polygon()))
+        low += [(f, Polygon(q) if q is not None else shapely.Point(c).buffer(r, quad_segs=5)) for c, r, f, q in self.chambers]          # and where a deeper hollow opens beside it
         for c, r, z, poly in self.chambers: g = (Polygon(poly) if poly is not None else shapely.Point(c).buffer(r+.1, quad_segs=5))-shapely.union_all([q for h, q in low if h < z-.02]); collide.slab(m, g, lambda x, y, h=z: np.full(len(x), h))
         for L, w, _ in self.ways:
             for a, b in zip(L, L[1:]):

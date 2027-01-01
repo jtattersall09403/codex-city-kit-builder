@@ -818,8 +818,8 @@
   {
    "kind": "candle",
    "at": [
-    13.379,
-    17.581,
+    13.925,
+    17.213,
     -2.3
    ],
    "light": true,
@@ -875,7 +875,7 @@
    "at": [
     14.996,
     14.962,
-    -2.3
+    -2.39
    ],
    "light": true,
    "fixture": "built in",
@@ -1523,8 +1523,8 @@
   }
  ],
  "cost": {
-  "triangles": 147918,
+  "triangles": 148017,
   "draws": 23,
-  "solids": 1490
+  "solids": 1510
  }
 }

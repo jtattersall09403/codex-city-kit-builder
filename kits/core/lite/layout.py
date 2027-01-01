@@ -268,6 +268,17 @@ def read(f, empty=()): return json.loads(f.read_text()) if f.is_file() else empt
 def listed(v, *names): return v if isinstance(v, list) else next((v[n] for n in names if n in v), []) if v else []
 
 
+def sheets_of(rows):
+    """A room's sheets of water as (outline, level): by their outline, or round `at` with `r`."""
+    out = []
+    for w in rows or []:
+        z = w.get('level', w.get('z'))
+        if z is None: continue
+        if w.get('outline'): out.append(([p[:2] for p in w['outline']], float(z)))
+        elif w.get('at') and w.get('r'): out.append(([(w['at'][0]+w['r']*math.cos(a), w['at'][1]+w['r']*math.sin(a)) for a in np.linspace(0, 2*math.pi, 25)[:-1]], float(z)))
+    return out
+
+
 def in_metres(r, M):
     """Are a room's models placed in metres with counter-clockwise turns? It says so itself, or its `bounds`, always in metres, do (docs/explorer.md)."""
     if r.get('ref_frame'): return r['ref_frame'] == 'metres-ccw'
@@ -325,7 +336,7 @@ def spaces(folder, only=None):
             for q in r.get('doors') or []:
                 p = q.get('position') or q.get('pos')
                 if p: D.append(dict(name=q.get('slot') or 'a door', also=[q.get('slot'), q.get('id')], partner=q.get('partner'), at=np.array(p[:3], float), arrival=np.array(q['arrival'][:3], float) if q.get('arrival') else None, key=q.get('base') or q.get('leaf')))
-            b = r.get('bounds'); V = [P for q in rs for P, _ in q['solids']]; V = np.concatenate(V) if V else np.zeros((1, 3)); lo, hi = (np.array(b['lo'], float)-.6, np.array(b['hi'], float)+.6) if isinstance(b, dict) else (V.min(0), V.max(0)); ws = [(w['outline'], w['level']) for w in r.get('waters') or [] if w.get('outline')]; level = r.get('water')
+            b = r.get('bounds'); V = [P for q in rs for P, _ in q['solids']]; V = np.concatenate(V) if V else np.zeros((1, 3)); lo, hi = (np.array(b['lo'], float)-.6, np.array(b['hi'], float)+.6) if isinstance(b, dict) else (V.min(0), V.max(0)); ws = sheets_of(r.get('waters')); level = r.get('water')
             s = [np.array(r['arrival'][:3], float)] if r.get('arrival') else []
             return dict(name=n, inside=True, rows=open_up(rs, D), doors=D, start=s or [q['arrival'] for q in D if q['arrival'] is not None][:1], water=wet(level if isinstance(level, (int, float)) else None, ws), earth=None, lo=lo, hi=hi, gone=gone, flats=[(k, np.array(v[:3], float)) for k, v in (r.get('checks') or {}).items() if len(v) > 2])
         yield n, inside
