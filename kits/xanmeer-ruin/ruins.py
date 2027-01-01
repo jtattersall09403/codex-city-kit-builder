@@ -142,10 +142,17 @@ def beard(L=2.4, long=.55, n=34, seed=1):
     m = Mesh(); R = random.Random(f'beard{L}{seed}'); grown.hang(m, [(L*(i+R.random())/n, -.02-R.uniform(0, .06), -.01) for i in range(n)], look.BARK, long=long, seed=seed, out=(0, -1, 0), each=3); return m
 
 
-def moss_skin(way, L=2.4, much=.25, thick=.03, seed=1, fringe=0., tone=1.2):
+def moss_skin(way, L=2.4, much=.25, thick=.03, seed=1, fringe=0., tone=1.2, ragged=False):
     """Moss that has grown over an edge, a step or a wall as one thick skin: along x from the origin. way: the (y, z) line of the stone under it, from its top inwards out over the lip (-y) and down; the skin follows that, thick in the middle of each patch and running out to nothing, so that the stone shows between. much: -.5 a few cushions, 0 half, .6 nearly all. fringe: how long it hangs at its lower edge, 0 for a floor. No solid."""
     m = Mesh(); g = np.random.default_rng(seed); W = np.array(way, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(W, axis=0), axis=1))]; nt = max(4, round(s[-1]/.065)); nx = max(4, round(L/.085)); T, X = np.linspace(0, s[-1], nt+1), np.linspace(0, L, nx+1); Y, Z = (np.interp(T, s, W[:, i]) for i in (0, 1)); d = np.stack([np.gradient(Y), np.gradient(Z)], 1); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
     A, B = np.meshgrid(X, T); q = np.stack([A+seed*7.3, B, 0*A+seed], -1).reshape(-1, 3); N_ = (1.1*noise(q, 2.1, seed)+.6*noise(q, 6.3, 3.)+.28*noise(q, 15., 5.)).reshape(A.shape); low = s[-1]*(.62+.34*noise(np.c_[X*2.6, 0*X+seed, 0*X], 1., 2.)); edge = np.minimum(np.minimum(A, L-A)/.25, np.minimum(B/.12+.2, (low[None]-B)/.16)); w_ = 1.3*np.clip(1-edge, 0, 2); v = np.clip(N_+much+max(0., .45-float((N_+much-w_).max())), -1, 1.1)-w_; H = .004+np.where(v > 0, thick*np.clip(v, 0, 1)**.7, 0)+.006*g.uniform(-1, 1, A.shape)*(v > .25)
+    if ragged:
+        # Vary the patch boundary along both axes. Bury the fine fringe in
+        # the stone between tufts so a cutoff never shows as a square seam.
+        field = noise(q, 4.4, seed+11).reshape(A.shape)
+        v -= .40*field + .53*np.exp(-np.minimum(A, L-A)/.23)
+        A += g.uniform(-.32, .32, A.shape)*(L/nx)
+        H = thick*np.clip(v, 0, 1)**.67 + .011*field + .016*np.clip(v*3, -1, 0)
     P = np.stack([A, Y[:, None]+d[:, 1:]*H, Z[:, None]-d[:, :1]*H], -1); C = (np.clip(.62+.50*np.clip(v, 0, 1), .5, 1.1)*g.uniform(.86, 1.08, A.shape)*tone)[..., None]*np.ones(3); keep = np.maximum.reduce([v[:-1, :-1], v[1:, :-1], v[:-1, 1:], v[1:, 1:]]) > -.26
     dP = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); dP /= np.maximum(np.linalg.norm(dP, axis=-1, keepdims=True), 1e-9); O = np.stack([0*A, np.broadcast_to(d[:, 1:], A.shape), np.broadcast_to(-d[:, :1], A.shape)], -1); dP *= np.sign((dP*O).sum(-1, keepdims=True)+1e-9); UV = np.stack([A, B], -1)/.7; gA, gB = np.abs(np.gradient(v, axis=1)), np.abs(np.gradient(v, axis=0)); V_ = np.clip((v+.30)/.45, .02, .98); J, JU = [], []; face = lambda a, b, c: np.dot(np.cross(P[b]-P[a], P[c]-P[a]), O[a]) > 0; I = []
     for i, j in zip(*np.nonzero(keep)):
@@ -251,4 +258,22 @@ def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.8
                     start+(reach*1.23, -.04, -length*.75), start+(reach*1.2, .004, -length)]
             grown.root(m, grown.smooth(np.array(tips), 2), r*.26, .001, bark,
                        col=np.array(colour)*.78, moss=.25, seed=seed+i*9+j)
+    return m
+
+def stair_moss(w, h, run, cheek=.5, seed=1):
+    """Low growth on sloping stair caps, from the same top line as flight."""
+    m = Mesh()
+    along = np.array([0., -run-.15, -h+.08])
+    length = np.linalg.norm(along)
+    along /= length
+    across = np.array([1., 0., 0.])
+    up = np.cross(along, across)
+    basis = np.stack([along, across, up], 1)
+    for side in (-1, 1):
+        start = np.array([side*(w+cheek)/2, .1, h+.02]) + up*.34
+        skin = moss_skin([(cheek/2, 0), (0, .005), (-cheek/2, 0)],
+                         L=length, much=.08, seed=seed+side, thick=.044, ragged=True)
+        for mat, rows in skin.parts.items():
+            for points, uv, colour, normals in rows:
+                m._put(mat, points @ basis.T + start, uv, colour, normals @ basis.T)
     return m
