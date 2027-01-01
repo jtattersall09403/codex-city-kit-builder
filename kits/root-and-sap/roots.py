@@ -36,6 +36,11 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
     def rad(i, t):
         x = plies*(t-w[i])/2+ph[0]
         lob = abs(np.cos(x))**.7-.62
+        if sides >= 48:          # near enough to be walked under: the cords it is made of, which part and close again, the clefts between them a hand deep, and knots
+            m, u = round(sides/5.3), s[i]/max(r.mean(), .3)
+            c_ = np.sin(m/2*t+1.5*np.sin(u*.8+ph[1]+2*np.sin(t+ph[2]))+.8*np.sin(u*2.1+3*t+ph[0]))
+            k_ = np.exp(-(((u*.55+ph[3]) % 1.-.5)/.10)**2-((np.cos(t-2.4*np.floor(u*.55+ph[3])+ph[2])-1)/.05)**2)
+            lob = lob*.75+.62*(abs(c_)**.55-.62)*(.6+.4*np.sin(u*1.3+2*t+ph[1]))+.12*np.sin(m*1.7*t+2*np.sin(u*1.9+ph[0]))+.55*k_
         return r[i]*(1+.30*lob+.05*np.sin(5*t+ph[1]+s[i]*1.3)+.045*np.sin(round(sides/2.6)*t+ph[3]-.5*s[i]/max(r.mean(), .3))+.05*np.sin(s[i]*1.1/max(r.mean(), .3)+ph[2]))
     I = np.arange(n)[:, None]
     q = rad(I, th[None])
@@ -50,7 +55,7 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
     N = np.where((N*d).sum(-1, keepdims=True) < 0, -N, N)
     rep = max(1, round(2*math.pi*r.mean()/2.4))
     UV = np.stack(np.broadcast_arrays((s/2.4+ph[3])[:, None], th[None]/(2*math.pi)*rep), -1)
-    c = np.repeat((np.clip(.50+.55*(q/r[:, None]-.80)/.28, .42, 1.1))[..., None], 3, -1)*state*col
+    c = np.repeat((np.clip(.50+.55*(q/r[:, None]-.80)/.28, .42 if sides < 48 else .20, 1.15))[..., None], 3, -1)*state*col
     up = np.clip(N[..., 2:], 0, 1)*moss*(.6+.4*np.sin(s*1.7+ph[0]))[:, None, None]
     c = c*(1-up)+c*np.array([.66, .98, .42])*up
     sheet(M, mat, X, UV, N, c)

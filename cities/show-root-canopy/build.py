@@ -20,7 +20,7 @@ from lite import mesh, shade
 
 SCENES = ("village", "rootroad", "eggbank", "caps", "fallen")
 WORK = ROOT/"work/root-canopy"
-BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip", "HallTwigs", "KnotMoss", "NestMoss", "NestRings", "TrunkFurs"          # a blade's foot stands in the mud: shaded like a solid it goes black
+BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip", "HallTwigs", "KnotMoss", "RoadDownWall", "KnotThroat", "NestMoss", "NestRings", "TrunkFurs"          # a blade's foot stands in the mud: shaded like a solid it goes black
 SKIP = (rk.LEAF, rk.MOSS, rk.HIDE, rk.AMBER, rk.GLOW)
 TEX = r"Argonia\RootAndSap"
 
@@ -254,6 +254,7 @@ def green(name, d, w):
     keep.append((*d["start"][:2], 2.5))
     keep += [(*q["at"][:2], 5.5) for q in d["hist"]]
     keep += dict([("egg-bank", [(6.2, -5.6, 2.8), (6.6, -3.2, 2.2)])]).get(d["scene"], [])          # the way up from the bridge to the Wardens' yard: nothing tall stands in it
+    keep += dict([("three-caps", [(4.8, -9.4, 2.4), (7.2, -8.8, 2.6), (9.8, -7.6, 2.6), (12., -6.4, 2.2), (-9.8, -10.4, 2.6)]), ("tapped-root", [(0, 1.5, 2.6), (0, -1.5, 2.2)])]).get(d["scene"], [])          # what was built here is not hidden behind a fern
     K = np.array(keep)
     out = []
     kinds = dict(fern=(.46, .78, 1.0), leafy=(.66, 1.1, .9), shrub=(.9, 1.6, 1.4), palm=(1.4, 2.5, 1.8))

@@ -40,7 +40,7 @@ def outside():
     # the root that rears up over the river: its head blunt and dead, its foot in the bank
     M = mesh.Mesh()
     L = [(-13., 12.5, -1.5), (-12.2, 9.0, 3.4), (-10.2, 5.4, 7.6), (-6.6, 1.4, 9.7), (-2.0, -2.6, 9.3), (2.2, -6.0, 7.5), (4.4, -8.0, 5.9)]
-    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=36, n=34, plies=4, twist=.16, strands=16, seed=4, moss=.25, blunt=True)
+    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=100, n=88, plies=4, twist=.16, strands=14, seed=4, moss=.25, blunt=True)
     f = rk.unit(np.gradient(C, axis=0))
     n = len(C)
 
@@ -53,19 +53,21 @@ def outside():
         a = math.radians(-175+350*v)-S
         o = s*math.cos(a)+b*math.sin(a)
         return c+o*r*.99, o
-    sap.taps(M, face, 210, 5, .30)
-    hang.hair(M, C[4:-6], R[4:-6], 60, 1.7, 5, rk.DEAD)
-    hang.green(M, C, R, 190, 6, 1.2, ("mat", "mat", "mat", "mat", "fern", "trails", "ivy"), 1.0, (.68, .76, .40), k0=1, k1=len(C)*4//5)
-    crown.vines(M, [C[k]+rk.unit(np.cross(f[k], (0, 0, 1.)))*sd*R[k]*.9-(0, 0, R[k]*.3) for k in range(5, len(C)-8) for sd in (-1, 1)], 1, 1.7, 9)
+    TP = mesh.Mesh()
+    sap.taps(TP, face, 210, 5, .30)
+    hang.hair(TP, C[10:-16:3], R[10:-16:3], 60, 1.7, 5, rk.DEAD)
+    hang.green(TP, C[::3], R[::3], 190, 6, 1.2, ("mat", "mat", "mat", "mat", "fern", "trails", "ivy"), 1.0, (.68, .76, .40), k0=1, k1=len(C[::3])*4//5)
+    crown.vines(TP, [C[k]+rk.unit(np.cross(f[k], (0, 0, 1.)))*sd*R[k]*.9-(0, 0, R[k]*.3) for k in range(14, len(C)-20, 3) for sd in (-1, 1)], 1, 1.7, 9)
     g_ = rk.rng(8)
-    sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]-(0, 0, .15) for i in range(12)], 3, 1.5, .06)
+    sap.drips(TP, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]+(0, 0, .06) for i in range(12)], 3, 1.5, .07, find=False)
     hang.mossy(M, .8, seed=5)
+    P.put("RearingTaps", 0, 0, 0, 0, "the taps of a hundred years, and what grows over them", TP, True)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)
     # two more that hold the bank up, and what runs over the shelf
     M = mesh.Mesh()
-    roots.great(M, [(10, 14, 2.), (8.8, 9.0, 5.6), (7.4, 5.4, 4.0), (6.6, 2.6, .9), (6.4, -1.2, .3), (7.2, -6., -1.6)], [1.5, 1.35, 1.15, 1.0, .8, .5], rk.DEAD, seed=9, strands=6, moss=.4)
-    roots.great(M, [(3.8, 12, 4.2), (3.4, 8.0, 4.6), (4.6, 5.0, 2.6), (4.0, 2.4, .5), (2.8, -1.5, -.4)], [.7, .66, .6, .5, .3], rk.DEAD, seed=10, strands=3, sides=12)
-    roots.great(M, [(-4.5, 12, 4.4), (-3.9, 7.8, 4.8), (-3.5, 5.0, 2.9), (-4.2, 2.0, .5), (-6.4, -1.8, -.4)], [.8, .72, .62, .5, .32], rk.DEAD, seed=12, strands=3, sides=12)
+    roots.great(M, [(10, 14, 2.), (8.8, 9.0, 5.6), (7.4, 5.4, 4.0), (6.6, 2.6, .9), (6.4, -1.2, .3), (7.2, -6., -1.6)], [1.5, 1.35, 1.15, 1.0, .8, .5], rk.DEAD, sides=48, n=36, seed=9, strands=6, moss=.4)
+    roots.great(M, [(3.8, 12, 4.2), (3.4, 8.0, 4.6), (4.6, 5.0, 2.6), (4.0, 2.4, .5), (2.8, -1.5, -.4)], [.7, .66, .6, .5, .3], rk.DEAD, seed=10, strands=3, sides=14)
+    roots.great(M, [(-4.5, 12, 4.4), (-3.9, 7.8, 4.8), (-3.5, 5.0, 2.9), (-4.2, 2.0, .5), (-6.4, -1.8, -.4)], [.8, .72, .62, .5, .32], rk.DEAD, seed=12, strands=3, sides=14)
     g_ = rk.rng(31)
     for i in range(120):          # stones and clods that the rain has washed out of the clay
         x = g_.uniform(-13, 16)
@@ -140,7 +142,7 @@ def outside():
     P.put("GatherYard", 0, 0, 0, 0, "the gatherers' bench, creels, split wood and skins to dry", F, True)
     for i, (x, y, a_, l_) in enumerate(((-6.4, -2.6, .3, 3.4), (-3.4, -5.0, 2.7, 2.6))):          # logs that came down with the bank
         M_ = mesh.Mesh()
-        A_, r_ = roots.great(M_, [(-l_/2, 0, .22), (0, .1, .26), (l_/2, 0, .18)], [.34, .38, .30], rk.DEAD, sides=12, plies=2, n=8, strands=1, ends=(True, True), seed=50+i)
+        A_, r_ = roots.great(M_, [(-l_/2, 0, .22), (0, .1, .26), (l_/2, 0, .18)], [.34, .38, .30], rk.DEAD, sides=48, plies=2, n=24, strands=1, ends=(True, True), seed=50+i)
         hang.green(M_, A_, r_, 22, 51+i, .6, ("mat", "mat", "fern"), .9, (.66, .76, .40))
         hang.mossy(M_, 1., seed=7+i)
         P.put(f"DownLog{i}", x, y, None, a_, "a log that came down with the bank", M_)

@@ -33,7 +33,7 @@ def outside():
     P = Place("crown-village", (0, 0), ground)
     g = P.g
     # the house
-    t = trunk.Trunk(4.1, 18.5, 4, flare=1.7, foot=2.6, clear=(-S,), lobes=9, jag=2.6)
+    t = trunk.Trunk(4.1, 16.2, 4, flare=2.1, foot=2.9, clear=(-S,), lobes=9, jag=4.4, taper=.30, flute=.21)
     d = t.door(-S, DECK, w=1.32, h=2.26)
     for l, W in WIN.items():
         for k in W:
@@ -111,7 +111,7 @@ def outside():
     hang.charms(M, (-2.5, -5.82, DECK+.98), (.2, -6.33, DECK+.98), 11, .5, 3)
     hang.hammock(M, (-5.6, -2.6, DECK+1.25), (-4.4, -4.6, DECK+1.25), .85, .5, 5, "straw", "red")
     hang.hanks(M, (3.9, -4.98, DECK+.98), (5.42, -3.27, DECK+.98), 7, .45, 6)
-    P.put("DeckStrings", 0, 0, 0, 0, "shells, dyed weft and a hammock along the rail", M)
+    P.put("DeckStrings", 0, 0, 0, 0, "shells, dyed weft and a hammock along the rail", M, True)
     # the landing and the smoking floor
     j = works.jetty([(0, 0), (6.4, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.75, start=True, seed=3)
     P.put("Jetty", 8.6, -17.0, 0, -.9, "the landing", j)
@@ -136,7 +136,7 @@ def outside():
         P.fire(f"far{lit}", "lantern", (float(p[0]), float(p[1]), float(z)), .12)
         lit += 1
     # the forest that closes it in
-    far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)))
+    far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)), ring=6)
     M = mesh.Mesh()
     hang.undergrowth(M, g, ((-4.5, -4.5, 3.5, 34), (4.8, -4.6, 3., 30), (-12.5, 5.2, 4.2, 40), (15, .5, 4., 40), (-4.4, -13.6, 2.6, 26), (8.6, -9.0, 2.6, 24), (0, 6, 5, 30)), 41, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.2) > .8)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the islets", M)
@@ -253,7 +253,7 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
 def basket_lamp(r=.85, seed=5):
     """A ball of withies as big as a child, patched with scraped hide, a light in it: the hanging room's own form, small. Its hook is 3.2 over its middle's foot."""
     b = hung.Basket(r, r*2.05, ribs=6, hides=(0, 2, 4), floor=r, seed=seed, wick=(.92, .80, .62))
-    b.sew = 2.4
+    b.sew = 3.4
     M = mesh.Mesh()
     old, hung.BAND = hung.BAND, r*.42
     try:

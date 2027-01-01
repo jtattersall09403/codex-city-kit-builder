@@ -64,14 +64,14 @@
  ],
  "bounds": {
   "lo": [
-   -6.876,
-   -0.555,
-   -1.633
+   -6.887,
+   -0.031,
+   -0.953
   ],
   "hi": [
-   2.516,
-   19.05,
-   3.463
+   2.029,
+   18.592,
+   3.449
   ]
  },
  "headroom": 2.6,
@@ -506,7 +506,29 @@
    "what": "the nest room"
   },
   {
-   "id": "show-root-canopy/e465ba5dbc481b47",
+   "id": "show-root-canopy/b99ab6e02c5ddc1e",
+   "key": "ARGRcnGalleryRoot",
+   "mesh": "ARGRcnGalleryRoot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/768dcd221b3a9ba6",
    "key": "ARGRcnNestFit",
    "mesh": "ARGRcnNestFit",
    "type": "STAT",
@@ -528,7 +550,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/fe24d3b77c1116a4",
+   "id": "show-root-canopy/f747d57881c347cf",
    "key": "ARGRcnNestRings",
    "mesh": "ARGRcnNestRings",
    "type": "STAT",
@@ -550,7 +572,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/2c825ce8f4007e79",
+   "id": "show-root-canopy/a1e77d6155e5919c",
    "key": "ARGRcnNestMoss",
    "mesh": "ARGRcnNestMoss",
    "type": "STAT",
@@ -572,7 +594,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/da62f8c40b58d82c",
+   "id": "show-root-canopy/b295e71eea70a50e",
    "key": "ARGRcnNestHair",
    "mesh": "ARGRcnNestHair",
    "type": "STAT",
@@ -594,7 +616,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/8e735d24bd7321f2",
+   "id": "show-root-canopy/3e1caebe529ea62e",
    "key": "ARGRcnNestRoots",
    "mesh": "ARGRcnNestRoots",
    "type": "STAT",

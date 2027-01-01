@@ -49,7 +49,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[0, :, :2] = 1.6*unit(P-c)
     N[1, :, :2] = .9*unit(P-c)
     N[2, :, :2] = .35*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([.50, .40, .26, .17, .12, .10, .09])[:, None], n, 1)[..., None], 3, -1)
+    c_ = np.repeat(np.repeat(1.6*np.array([.12, .15, .17, .14, .115, .10, .095])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 
@@ -73,33 +73,48 @@ def above(M, p, most=6.):
     return best
 
 
-def drips(M, pts, seed=1, long=.8, r=.05, find=True):
+def drips(M, pts, seed=1, long=.8, r=.05, find=True, skin=None):
     """Sap that wells out of the wood over each point, runs down in strings and has set, a bead at the end of each. Every string starts in the surface that is
-    really over it (`above`), so none hangs from nothing; a point with no wood over it gets none."""
+    really over it (`above`), so none hangs from nothing; a point with no wood over it gets none. The wound it comes from lies on that same surface, lobe by lobe."""
     g = rk.rng(seed)
     for p in pts:
         p = np.asarray(p, float)
-        first = None
-        for i in range(int(g.integers(3, 6))):
-            o = p+(g.normal(0, .11), g.normal(0, .11), 0)
-            if find:
-                z = above(M, o-(0, 0, .5))
-                if z is None:
-                    continue
-                o[2] = z
+        over = lambda q: above(M, q-np.array([0, 0, .5])) if find else q[2]
+        first, n = None, int(g.integers(3, 6))
+        tops = []
+        for i in range(n):
+            o = p+(0, 0, 0) if i == 0 else p+(g.normal(0, 1.6*r), g.normal(0, 1.6*r), 0)
+            z = over(o)
+            if z is None or first is not None and abs(z-first[2]) > .35:
+                continue
+            o = np.array([o[0], o[1], z])
             first = o if first is None else first
-            l, k = long*g.uniform(.25, 1.)**1.3, r*g.uniform(.45, .85)
-            t = np.array([-.06, .02, .10, .22, .50, .80, .93, 1.0, 1.06])
-            q = np.array([3.4, 2.7, 1.5, .85, .45, .34, .62, .95, .25])
+            tops.append(o)
+            l, k = long*(g.uniform(.75, 1.) if i == 0 else g.uniform(.15, .8)), r*(1. if i == 0 else g.uniform(.35, .8))
+            t = np.array([-.06, .00, .03, .07, .13, .22, .36, .54, .72, .84, .91, .96, .99])
+            q = np.array([3.0, 2.5, 1.9, 1.35, .95, .68, .50, .40, .38, .50, .66, .62, .36])
             z = -t*l
-            z[:3] = (.07, -.02, -min(.10, l*.2))
-            tube(M, np.stack([o[0]+.012*np.sin(t*5+i), o[1]+.012*np.cos(t*4+i), o[2]+z], 1), k*q, 7, AMBER, 1., tip=True)
-        if first is not None:          # the wound it comes from: a swelling of old sap on the wood, darker, spread along it
-            a = np.linspace(0, 2*math.pi, 13)
-            w = r*g.uniform(3.6, 5.)
-            X = np.stack([np.stack([first[0]+k*w*(1+.25*np.sin(3*a+seed))*np.cos(a)*1.5, first[1]+k*w*(1+.25*np.sin(3*a+seed))*np.sin(a), first[2]+v+0*a], -1) for k, v in ((1., .05), (.75, -.015), (.35, -.045), (0, -.05))])
-            N = unit(np.stack([np.stack([k*np.cos(a), k*np.sin(a), -1+0*a], -1) for k in (1.6, .8, .3, 0)]))
-            sheet(M, AMBER, X, X[..., :2]/1.2, N, np.array([.45, .7, .95, 1.])[:, None, None]*np.ones((1, 13, 3)))
+            z[0] = .07
+            e = .02*min(1, l)
+            c = np.interp(t, [0, .15, .7, 1.], [.26, .40, .62, .95])[:, None]*np.array([1., .92, .8])
+            tube(M, np.stack([o[0]+e*np.sin(t*4+i)*t, o[1]+e*np.cos(t*3+i)*t, o[2]+z], 1), k*q, 11, AMBER, c, tip=True)
+        if first is None:
+            continue
+        a = np.linspace(0, 2*math.pi, 33)
+        w = r*g.uniform(3.0, 4.)
+        ph = g.uniform(0, 6.28, 3)
+        lobes = 1+.28*np.sin(3*a+ph[0])+.20*np.sin(5*a+ph[1])+.12*np.sin(9*a+ph[2])
+        X = np.zeros((6, 33, 3))
+        for i, (k, v) in enumerate(((1., -.03), (.94, .012), (.78, .028), (.50, .036), (.22, .050), (0, .055))):
+            for m in range(33):
+                u = first+k*w*lobes[m]*np.array([math.cos(a[m])*1.3, math.sin(a[m]), 0])
+                z = over(u) if find and m < 32 else X[i, 0, 2]+v if find else first[2]
+                z = first[2] if z is None else min(max(z, first[2]-.5*k*w-.02), first[2]+.5*k*w+.02)
+                X[i, m] = u[0], u[1], z-v
+            X[i, -1] = X[i, 0]
+        N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+np.array([0, 0, -1e-7]))
+        N = np.where(N[..., 2:] > 0, -N, N)
+        sheet(M, AMBER, X, X[..., :2]/1.2, N, (np.array([.16, .22, .28, .30, .30, .30])[:, None, None]*np.array([1., .90, .78]))*np.ones((1, 33, 1)))
 
 
 def run(M, line, r=.10, seed=1):

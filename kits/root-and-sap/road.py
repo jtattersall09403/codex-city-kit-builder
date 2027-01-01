@@ -15,6 +15,7 @@ from rootkit import DEAD, HEART, LIVE, MUD, STRAND, loft, mesh, sheet, spline, t
 
 END = (1.75, 3.05)
 F0 = np.linspace(-.02, math.pi+.02, 25)
+F1 = np.linspace(-.02, math.pi+.02, 41)
 
 
 def ring(p, a, w=END[0], h=END[1], f=F0):
@@ -25,15 +26,23 @@ def ring(p, a, w=END[0], h=END[1], f=F0):
     return np.asarray(p, float)+side*X[..., None]+np.array([0, 0, 1.])*Z[..., None]
 
 
-def dangle(M, p, l, state, g):
-    """A root that came through overhead and hangs, `l` long: it wanders and forks. A straight one reads as a stick."""
-    q = np.linspace(0, 1, 9)
-    a, b, c = g.uniform(-.16, .16), g.uniform(-.16, .16), g.uniform(0, 6.28)
-    T = p+np.stack([a*q+.045*np.sin(q*9+c), b*q+.045*np.cos(q*8+c*2), .1-(l+.1)*q], 1)
-    tube(M, T, [.024, .015, .004], 5, STRAND, state*.85, tip=True)
-    for j in (3, 5, 6):
-        t, e = np.linspace(0, 1, 5), g.uniform(-.22, .22, 2)
-        tube(M, T[j]+np.stack([e[0]*t, e[1]*t, -l*.35*t+.03*np.sin(t*7)], 1), [.010, .006, .002], 4, STRAND, state*.85, tip=True)
+def dangle(M, p, l, state, g, r=.024, out=None, near=False):
+    """A root that came through overhead and hangs, `l` long: it wanders, kinks where it met a stone, and forks, and its forks fork. A straight one reads as a stick. out: the way off a wall behind it."""
+    q = np.linspace(0, 1, 13)
+    a, b, c, e = g.uniform(-.22, .22)*l, g.uniform(-.22, .22)*l, g.uniform(0, 6.28), g.uniform(.03, .07)*min(1.4, l+.3)
+    T = np.asarray(p)+np.stack([a*q+e*np.sin(q*7+c)+.4*e*np.sin(q*19+c*3), b*q+e*np.cos(q*6+c*2)+.4*e*np.cos(q*17+c), .1-(l+.1)*q], 1)
+    if out is not None:
+        T += np.asarray(out)*(.22*l*np.sin(q*2.2))[:, None]
+    T[0] = p+np.array([0, 0, .06])-(0 if out is None else np.asarray(out)*.06)
+    tube(M, spline(T, 20 if near else 12), [r*1.5, r, r*.8, r*.55, r*.18], 6 if near else 5, STRAND, state*.85, tip=True)
+    for j, w in ((3, .55), (5, .7), (7, .5), (9, .35))[::1 if near else 2]:
+        t, v = np.linspace(0, 1, 7), g.uniform(-.5, .5, 2)*l*w
+        m = l*w*g.uniform(.35, .8)
+        F = T[j]+np.stack([v[0]*t**.8+.25*e*np.sin(t*9+j), v[1]*t**.8+.25*e*np.cos(t*8+j), -m*t**1.3], 1)
+        tube(M, F if near else F[::2], [r*.62, r*.4, r*.12], 5 if near else 4, STRAND, state*.85, tip=True)
+        for k in (3, 5) if near else (4,):
+            v2 = v*.5+g.uniform(-.3, .3, 2)*l*w
+            tube(M, F[k]+np.stack([v2[0]*t[::2]*.7, v2[1]*t[::2]*.7, -m*.45*t[::2]**1.2], 1), [r*.28, r*.18, r*.06], 4, STRAND, state*.85, tip=True)
 
 
 def braided(M, c, a, n=9, seed=1, state=LIVE, span=(-.5, 1.3), thick=(.10, .24), w=END[0], h=END[1], foot=1.2, line=None):
@@ -76,6 +85,118 @@ def braided(M, c, a, n=9, seed=1, state=LIVE, span=(-.5, 1.3), thick=(.10, .24),
             tube(M, q_+(v*np.cos(th)[:, None]+d*np.sin(th)[:, None])*r*1.06, [.02, .035, .03, .012], 5, STRAND, state*g.uniform(.8, 1.15), tip=True)
 
 
+class Throat:
+    """Where a way opens into a hall: no row of pipes but one mass, grown in ring upon ring round the opening as bark closes round a wound. Ridges as thick as a thigh run up one wall, over and
+    down the other, part, close again and lap one another; between them it is a hand deep and dark. at: the floor point it starts from; a: the way one walks; long: how far; floor(x): its floor.
+    skin(x, f) and inward(x, f) like a Way's, for what is hung on it."""
+
+    def __init__(s, at, a, long=4., seed=1, state=LIVE, n=15, floor=None, w=END[0], h=END[1], flare=1.3, fine=.045):
+        g = s.g = rk.rng(seed*11+5)
+        s.at0, s.L, s.state, s.w, s.h, s.flare, s.fine = np.asarray(at, float), long, np.asarray(state), w, h, flare, fine
+        s.d, s.s_ = np.array([math.cos(a), math.sin(a), 0]), np.array([math.sin(a), -math.cos(a), 0])
+        s.floor = floor or (lambda x: 0*x)
+        x = (np.arange(n)+g.uniform(.15, .85, n))/n*(long+.3)-.1
+        s.R = [(x_, g.uniform(.11, .25)*(1.25 if i % 3 == 0 else 1), g.uniform(.14, .34)*(1.35 if i % 3 == 0 else 1)*(1 if x_ < long-1.6 else .75), g.uniform(-.26, .26), g.uniform(.05, .13), *g.uniform(0, 6.28, 3)) for i, x_ in enumerate(x)]
+        s.ph = g.uniform(0, 6.28, 6)
+
+    def rise(s, x, f):
+        """(how far it stands in, how deep in a cleft 0..1)"""
+        t = (f-math.pi/2)
+        H = np.zeros(np.broadcast(x, f).shape)
+        for c, w, h, lean, wan, p0, p1, p2 in s.R:
+            m = c+lean*t/1.57+wan*np.sin(f*2.3+p0)+.05*np.sin(f*5.7+p1)
+            ww = w*(1+.22*np.sin(f*3.1+p2))
+            r = np.clip(1-((x-m)/ww)**2, 0, 1)**.62*h*(1+.18*np.sin(f*4.3+p1)+.10*np.sin(f*9+p0))
+            H = np.maximum(H, r)+.18*np.minimum(H, r)
+        base = H.copy()
+        u = x*21+1.9*np.sin(f*2.1+s.ph[0])+.9*np.sin(f*6.3+x*3+s.ph[1])          # the cords each ridge is made of
+        H = H+.028*(abs(np.sin(u))**.6-.5)+.014*np.sin(x*57+3*np.sin(f*4+s.ph[2])+f*2)
+        knot = np.exp(-(((x*.9+s.ph[3]) % 1.-.5)/.13)**2-(((f*1.9+s.ph[4]+np.floor(x*.9+s.ph[3])*1.7) % 2.1-1.05)/.16)**2)
+        return H+.085*knot, base
+
+    def _wall(s, x, f, off):
+        foot = np.clip(1-np.sin(np.clip(f, 0, math.pi))/.42, 0, 1)**2
+        off = off*(1+.9*foot)+.10*foot
+        out = np.clip((x-(s.L-.55))/.55, 0, 1)**2*s.flare+np.clip(1-x/.35, 0, 1)*.30
+        w, h = s.w+.02+out-off, s.h+.02+out-off
+        c, z = np.cos(f), np.sin(f)
+        X, Z = np.sign(c)*abs(c)**.72*w, np.sign(z)*abs(z)**.82*h
+        return s.at0+s.d*x[..., None]+s.s_*X[..., None]+np.array([0, 0, 1.])*(Z+s.floor(x))[..., None]
+
+    def skin(s, x, f, o=0.):
+        x, f = np.broadcast_arrays(np.asarray(x, float), np.asarray(f, float))
+        return s._wall(x, f, s.rise(x, f)[0]+o)
+
+    def inward(s, x, f):
+        x = np.asarray(x, float)
+        return unit(s.at0+s.d*x[..., None]+np.array([0, 0, 1.25])+np.array([0, 0, 1.])*s.floor(x)[..., None]-s.skin(x, f))
+
+    def build(s, M, moss=.5):
+        X = np.linspace(0, s.L, round(s.L/s.fine)+1)
+        F = np.linspace(-.05, math.pi+.05, 95)
+        x, f = np.meshgrid(X, F, indexing="ij")
+        H, b = s.rise(x, f)
+        P = s._wall(x, f, H)
+        N = unit(np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))+1e-12)
+        I = s.inward(x, f)
+        N = np.where((N*I).sum(-1, keepdims=True) < 0, -N, N)
+        k = np.clip(.08+3.0*b+4.2*(H-b), .07, 1.15)*np.interp(x, [0, .5], [.7, 1.])
+        col = k[..., None]*s.state
+        q = .5+.5*np.sin(x*2.3+f*3+s.ph[5])*np.sin(f*5-x*1.7+s.ph[1])+.25*np.sin(x*9+f*13)          # moss keeps to the clefts and the feet
+        q = np.clip((q-.62)*3+1.2*np.clip(.5-np.sin(np.clip(f, 0, math.pi)), 0, 1), 0, 1)*moss*np.clip(1.5-3*b, .25, 1)
+        col = col*(1-q[..., None])+np.clip(k*1.05, .25, 1)[..., None]*np.array([.52, .66, .22])*q[..., None]
+        sheet(M, STRAND, P, np.stack([f*2.35/1.6+.05*np.sin(x*7), x/1.6], -1), N, col)
+        for c, w, h, lean, wan, p0, p1, p2 in s.R:          # every ridge goes to ground as a root: out over the floor, forked, and under
+            for side in (0, 1):
+                if s.g.random() < .4:
+                    continue
+                f0 = .05 if side == 0 else math.pi-.05
+                x0 = float(np.clip(c+lean*(f0-1.57)/1.57+wan*math.sin(f0*2.3+p0), .1, s.L-.3))
+                v_ = s.g.uniform(.12, .42)
+                a_ = s.skin(x0, f0+(v_ if side == 0 else -v_))
+                fl = np.array([0, 0, float(s.floor(np.array(x0)))+s.at0[2]])
+                o = -s.s_*(1 if side == 0 else -1)
+                r, l = .5*w+.03, s.g.uniform(.5, 1.15)
+                e = unit(o*s.g.uniform(.25, .75)+s.d*s.g.choice([-1, 1, 1])*s.g.uniform(.5, 1.))
+                n_ = np.array([-e[1], e[0], 0])*s.g.uniform(-.25, .25)
+                g0 = a_*(1, 1, 0)+fl
+                L = [a_-o*(r*1.5)+(0, 0, .12), a_*(1, 1, .5)+fl*.5-o*r*.5, g0+o*.05+(0, 0, r*.8), g0+e*l*.35+n_+(0, 0, r*.45), g0+e*l*.7+n_*.3+(0, 0, r*.22), g0+e*l-(0, 0, r*.9)]
+                Y = spline(np.array(L), 17)
+                tube(M, Y, [r*1.25, r*1.15, r*.85, r*.55, r*.25], 9, STRAND, s.state*s.g.uniform(.66, 1.), tip=True)
+                for j in (8, 11):
+                    v = unit((Y[j+1]-Y[j-1])*(1, 1, 0)+np.array([-e[1], e[0], 0])*s.g.choice([-1, 1])*s.g.uniform(.5, 1.))
+                    m = l*s.g.uniform(.3, .6)
+                    tube(M, spline(np.array([Y[j], Y[j]*(1, 1, 0)+fl+v*m*.5+(0, 0, r*.2), Y[j]*(1, 1, 0)+fl+v*m-(0, 0, r*.5)]), 9), [r*.5, r*.32, r*.10], 7, STRAND, s.state*s.g.uniform(.66, 1.), tip=True)
+        return s
+
+
+def near_wall(M, skin, inward, spans, seed=1, state=LIVE, n=14, moss=60, sap_=3):
+    """What the eye meets on a wall it stands beside: fine roots that grip it, moss in the hollows, and sap that has run down a split and set.
+    skin, inward: of a Way (along, round); spans: ((from, to along), (from, to round)) in those measures."""
+    import hang
+    import sap
+    g = rk.rng(seed)
+    for (q0, q1), (f0, f1) in spans:
+        side = 1 if (f0+f1)/2 < math.pi/2 else -1
+        F = lambda a, h: (skin(np.clip(a, q0-.3, q1+.3), np.clip(h if side > 0 else math.pi-h, .02, math.pi-.02)), inward(np.clip(a, q0-.3, q1+.3), np.clip(h if side > 0 else math.pi-h, .02, math.pi-.02)))
+        lo, hi = (f0, f1) if side > 0 else (math.pi-f1, math.pi-f0)
+        for i in range(n):
+            r = g.uniform(.008, .034)
+            rk.gripping.grip(M, F, (g.uniform(q0, q1), g.uniform(lo+.5*(hi-lo), hi)), rk.ROOT_, r, g.uniform(.7, 1.9), (g.normal(0, .5), -1), (0, -.7), seed*50+i, 3, 1 if r < .02 else 2, .34, .2, col=state*g.uniform(.72, 1.15), moss=.3)
+        for c_ in range(moss//16):          # in cushions, where the wet stands, never one leaf here and one there
+            a0, h0, w0 = g.uniform(q0, q1), lo+(hi-lo)*g.random()**2.2*.8, g.uniform(.06, .16)
+            for i in range(16):
+                p, o = F(a0+g.normal(0, w0), max(.03, h0+g.normal(0, w0*.5)))
+                hang.tuft(M, p+o*.004, g.uniform(.025, .05), 6, g, np.array((.34, .42, .15))*g.uniform(.7, 1.15), up=o, spread=1.8, w=.018)
+        for i in range(sap_):
+            a, h = q0+(q1-q0)*(i+g.uniform(.3, .7))/max(1, sap_), lo+(hi-lo)*g.uniform(.5, .9)
+            L = [F(a+.05*math.sin(j*1.3+i), h*(1-.11*j)) for j in range(8)]
+            for k, w in ((0, .030), (.035, .016), (-.04, .012)):
+                m = 8 if k == 0 else 5
+                P = np.array([p+o*.055 for p, o in L[:m]])+k*np.array([math.cos(a), math.sin(a), 0])
+                tube(M, spline(P, 14), [w*.7, w*1.5, w, w*.8, w*1.2, w*1.9], 7, rk.AMBER, 1., tip=True, flat=.8)
+
+
 def column(M, foot, head, skin=None, n=9, r=.34, turns=.8, seed=1, state=LIVE, thick=.19, out=(1.0, 2.3), moss=.0, floor=None):
     """Roots that came down from the vault and wound round each other on their way to the floor. Above they part over the vault (skin(angle, v), a chamber's own), below they part
     over the floor and dive: one root from end to end, so there is no joint at either. foot, head: where its middle stands and where it meets the vault; r: how thick the bundle is at its waist."""
@@ -88,7 +209,7 @@ def column(M, foot, head, skin=None, n=9, r=.34, turns=.8, seed=1, state=LIVE, t
         a = 2*math.pi*(i+g.uniform(-.2, .2))/n
         rr = thick*g.uniform(.70, 1.30)
         u = np.linspace(0, 1, 15)
-        R = r*(1+1.15*np.exp(-u/.085)+1.5*np.exp(-(1-u)/.10))-rr*.25          # a waist, and a flare at both ends
+        R = r*(1+1.15*np.exp(-u/.085)+2.2*np.exp(-(1-u)/.15))-rr*.25          # a waist, and a flare at both ends
         th = a+way*turns*2*math.pi*(u+.04*np.sin(u*7+i))
         C = foot+(head-foot)*u[:, None]+bow*np.sin(u*math.pi)[:, None]
         P = C+np.stack([R*np.cos(th), R*np.sin(th), 0*u], 1)
@@ -130,7 +251,7 @@ def column(M, foot, head, skin=None, n=9, r=.34, turns=.8, seed=1, state=LIVE, t
             tube(M, spline(np.stack([p+e*l2*w for w in (0, .35, .7, 1.)])*(1, 1, 0)+np.array([[0, 0, z] for z in z_]), 8), [rr*.55, rr*.45, rr*.3, rr*.08], 7, STRAND, state*g.uniform(.72, 1.), tip=True)
     for i in range(round(n*1.3)):          # thin ones wound about the whole of it
         u = np.linspace(g.uniform(0, .25), g.uniform(.6, .95), 18)
-        R = r*(1+1.15*np.exp(-u/.085)+1.5*np.exp(-(1-u)/.10))+thick*.62
+        R = r*(1+1.15*np.exp(-u/.085)+2.2*np.exp(-(1-u)/.15))+thick*.62
         th = g.uniform(0, 6.28)+way*(turns+g.uniform(-.55, .25))*2*math.pi*u+.12*np.sin(u*17+i)
         P = foot+(head-foot)*u[:, None]+bow*np.sin(u*math.pi)[:, None]+np.stack([R*np.cos(th), R*np.sin(th), 0*u], 1)
         P[:, 2] = foot[2]+T*(.045+.90*u)
@@ -187,14 +308,23 @@ class Way:
     def shell(s, floor=MUD, holes=()):
         M = s.M
         Q = np.linspace(0, s.L, s.n)
-        q, f = np.meshgrid(Q, F0, indexing="ij")
-        P, e = s.skin(q, f), .05
-        N = unit(np.cross(s.skin(np.clip(q+e, 0, s.L), f)-s.skin(np.clip(q-e, 0, s.L), f), s.skin(q, f+e)-s.skin(q, f-e)))
+        Qf = np.linspace(0, s.L, max(4, round(s.L/.34)+1))
+        q, f = np.meshgrid(Qf, F1, indexing="ij")
+        end = np.clip(np.minimum(q, s.L-q)/.5, 0, 1)*np.clip(np.sin(np.clip(f, 0, math.pi))*3, 0, 1)
+
+        def deep(q, f):          # the small relief: cords as thick as a wrist that wander along the wall, knots where they part, hollows between
+            p = s.ph
+            a = f*11+1.3*np.sin(q*.9+p[0])+.8*np.sin(q*2.3+f*2+p[1])
+            return .060*(abs(np.sin(a))**.7-.55)+.035*np.sin(f*23+q*1.3+2*np.sin(q*1.7+p[2]))+.050*np.exp(-(((q*.55+p[3]) % 1-.5)/.10)**2-((np.sin(f*3+p[4])-.3)/.25)**2)
+        face = lambda q, f: s.skin(q, f)+s.inward(q, f)*(deep(q, f)*end)[..., None]
+        P, e = face(q, f), .03
+        N = unit(np.cross(face(np.clip(q+e, 0, s.L), f)-face(np.clip(q-e, 0, s.L), f), face(q, f+e)-face(q, f-e))+1e-12)
         N = np.where((N*s.inward(q, f)).sum(-1, keepdims=True) < 0, -N, N)
         UV = np.stack([q*1.25, (f-math.pi/2)*2.2*1.2+.3*np.sin(q*.7)], -1)/2.4
+        rel = deep(q, f)
         w, h = s.half(q)
         dep = np.linalg.norm(P-s.at(q)-(0, 0, 1.2), axis=-1)
-        k = np.clip(.62+.22*np.sin(f*3+q+s.ph[0])*-1+.10*np.sin(q*2.1)+.34*(abs(np.sin(f*4.5+.45*np.sin(q*.9+s.ph[3])+s.ph[4]))**.6-.6)*-1, .30, 1.08)
+        k = np.clip(.62+.22*np.sin(f*3+q+s.ph[0])*-1+.10*np.sin(q*2.1)+.34*(abs(np.sin(f*4.5+.45*np.sin(q*.9+s.ph[3])+s.ph[4]))**.6-.6)*-1+5.5*rel, .22, 1.12)
         col = np.repeat(k[..., None], 3, -1)*s.state
         low = np.clip(1-np.sin(np.clip(f, 0, math.pi))*2.4, 0, 1)[..., None]*(.7 if s.state[2] < 1 else .15)
         col = col*(1-low)+col*np.array([.62, .92, .42])*low
@@ -209,14 +339,14 @@ class Way:
         sheet(M, floor, G, G[..., :2]/2.4, np.broadcast_to((0, 0, 1.), G.shape), np.repeat((np.interp(abs(x), [.4, 1], [1., .5])[None]*np.ones((len(Q), 1)))[..., None], 3, -1)*(np.array([1, .96, .9]) if s.state[2] < 1 else np.array([.95, .98, 1.])))
         return s
 
-    def roots(s, n=None, thick=(.06, .19), sides=8, across=.6, braid=True):
+    def roots(s, n=None, thick=(.06, .19), sides=8, across=.6, braid=True, upto=None):
         """Roots over the wall: some run with it, some come up one side, cross overhead and go down the other."""
         n = n or round(s.L*2.2)
         for i in range(n):
             r = s.g.uniform(*thick)
             t = np.linspace(0, 1, 17)
             if braid and s.g.random() < across:          # one that goes up, over and down, its feet run out along the floor
-                a = s.g.uniform(.12, .88)*s.L
+                a = min(s.g.uniform(.12, .88)*s.L, (upto or s.L)-.8)
                 f = np.linspace(.0, math.pi, 23)
                 q = np.clip(a+s.g.uniform(-.7, .7)*np.linspace(-1, 1, 23)+.14*np.sin(f*3+i)+.06*np.sin(f*7+i*2), .1, s.L-.1)
                 P = s.skin(q, f)
@@ -277,12 +407,12 @@ class Way:
         return s
 
 
-def road(line, seed=1, state=LIVE, half=None, n=None, hair=6, floor=MUD, **k):
+def road(line, seed=1, state=LIVE, half=None, n=None, hair=6, floor=MUD, upto=None, **k):
     w = Way(line, half, seed, state, **k).shell(floor)
-    return w.roots(n).crawl(round(w.L*1.1)).hair(hair).solids()
+    return w.roots(n, upto=upto).crawl(round(w.L*1.1)).hair(hair).solids()
 
 
-def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62, fold=.15, mouths=8, clear=(), bare=()):
+def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62, fold=.15, mouths=8, clear=(), bare=(), throat=()):
     """A round place. ways: angles, or (angle, metres its ring stands over the floor). mouths: how many roots braid each way in; clear: (x, y, r) where something stands, so no root crawls; bare: (from, to), angles whose wall carries no root."""
     M, g = mesh.Mesh(), rk.rng(seed)
     out = out or r+.8
@@ -296,11 +426,13 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         a, v = np.broadcast_arrays(np.asarray(a, float), np.asarray(v, float))
         p = v*math.pi/2
         b = (.11*np.sin(3*a+4*v+ph[0])+.09*np.sin(5*a-3*v+ph[1])+.06*np.sin(8*a+7*v+ph[2])-fold*(abs(np.sin(a*ply/2+.7*np.sin(v*4+ph[3])+ph[4]))**.6-.6))*min(1.6, r/3.2)*np.cos(p)**.3
+        if fold:
+            b = b+(.040*(abs(np.sin(a*r*4.2+1.3*np.sin(v*7+ph[0])))**.7-.55)+.03*np.sin(a*r*7.1+v*9+2*np.sin(v*5+ph[1])))*np.cos(p)**.5
         R = np.cos(p)**vault*(r-b-o)
         return np.stack([R*np.cos(a), R*np.sin(a), z+np.sin(p)**.92*(high-o)-.02], -1)
     inward = lambda a, v: unit(np.array([0, 0, z+min(high*.4, 1.8)])-skin(a, v))
-    A = np.linspace(-math.pi, math.pi, (around or int(np.clip(2*math.pi*r/.30, 48, 120)))+1)+.5*math.pi/180
-    V = np.linspace(0, 1, 11)**.9
+    A = np.linspace(-math.pi, math.pi, (around or int(np.clip(2*math.pi*r/(.24 if r > 6 else .30), 48, 150)))+1)+.5*math.pi/180
+    V = np.linspace(0, 1, 19 if r > 6 else 12)**.9
     cuts = []
     for a, dz in W:
         a = (a+math.pi) % (2*math.pi)-math.pi
@@ -363,7 +495,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
                 q_ = c*xx[:, None]+s_*(y_+.06*np.sin(t_*11+i*2+ph[0]))[:, None]+np.array([0, 0, 1.])*(q_[:, 2]+z+dz)[:, None]
                 q_ = np.vstack([q_[0]*(1, 1, 0)+(0, 0, z-.25), q_, q_[-1]*(1, 1, 0)+(0, 0, z-.25)])
                 tube(M, q_, [rr*1.35, rr, rr*.85, rr, rr*1.3], 8, STRAND, state*g.uniform(.62, 1.), tip=False)
-        else:
+        elif w not in throat:
             braided(M, c*(r*.93)+np.array([0, 0, z+dz]), w, mouths, seed+int(abs(w)*10), state, (-.55, out-r*.93+.25), (.085, .19) if mouths > 9 else (.10, .24))
         t_ = np.linspace(0, 1, 15)          # the widest lies against the wall itself, and shuts what is seen past the others from aside
         for k_ in (1.24, 1.42):

@@ -74,7 +74,7 @@ class Basket:
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="bark", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, .040 if inside else .090 if door else .19)
+        s.withies(s.weave, A, inside, door, dh, getattr(s, 'step', .043) if inside else .106 if door else .19)
         s.stitches(s.weave, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
@@ -216,7 +216,7 @@ class Basket:
         for z0, z1, k in ((0, .5, .8), (.5, s.h-s.fz, 1.)):
             q = np.arange(8)*E8_
             k_ = min(z1, 2.2)
-            lean = np.where(q == 6*E8_, np.minimum(0, float(s.prof(s.fz))-s.prof(s.fz+k_)), 0)          # over the door it stands no farther out than the sill: whoever comes out is not met by the belly of the room
+            lean = np.where(abs(q-6*E8_) < 1.1*E8_, np.minimum(0, float(s.prof(s.fz))-s.prof(s.fz+k_)), 0)          # over the door it stands no farther out than the sill: whoever comes out is not met by the belly of the room
             M.hull(np.concatenate([s.at(q, s.fz+z0, -.12), s.at(q, s.fz+k_, -.12+lean)]))
         M.hull(np.concatenate([s.at(np.arange(8)*E8_, .05, -.05), s.at(np.arange(8)*E8_, s.fz, -.12)]))
         M.hull(np.concatenate([s.at(np.arange(8)*E8_, s.fz+2.2), s.at(np.arange(8)*E8_, s.h*.97)]))

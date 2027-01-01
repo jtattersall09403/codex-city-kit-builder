@@ -294,11 +294,11 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(30, 11, 3), lin(112, 60, 10), k**1.6)
+    C = mix(lin(26, 9, 2), lin(86, 42, 6), k**1.6)
     C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**2.2)*(.10+.50*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**2.2)*(.05+.26*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
     h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
-    return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
+    return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .93, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 
 def flesh(N=1024, metres=2., seed=101):
@@ -371,5 +371,5 @@ def glow(N=512, seed=121):
     spot, soft = np.clip(noise(seed+1, 10, 90, 1., shape=s)-1.1, 0, 1), noise(seed+2, 1, 8, 1.5, shape=s)
     k = np.clip(.50+.22*soft+.24*ray, .03, 1)
     C = mix(lin(26, 64, 66), lin(112, 172, 156), k)
-    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.05+.36*k+.6*spot)[..., None]
+    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.03+.20*k+.5*spot)[..., None]
     return np.clip(C, 0, 1).astype("f4"), (.0012*ray+.002*spot).astype("f4"), np.full(s, .35, "f4"), 1., None, np.clip(G, 0, 1).astype("f4")

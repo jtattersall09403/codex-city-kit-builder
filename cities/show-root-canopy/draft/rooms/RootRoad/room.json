@@ -29,7 +29,7 @@
   },
   {
    "kind": "boss",
-   "what": "a hall eight metres high round three braided roots",
+   "what": "a hall six metres high round three braided roots",
    "at": [
     "zone:B"
    ]
@@ -78,7 +78,7 @@
   "hi": [
    15.723,
    50.032,
-   4.685
+   3.332
   ]
  },
  "headroom": 2.6,
@@ -194,14 +194,14 @@
   ],
   "the hall of the braid": [
    [
-    -2.68,
-    24.300000000000004,
-    -1.74
+    -2.1559743352468432,
+    23.163636991420844,
+    -1.58
    ],
    [
-    -6.4,
-    33.2,
-    -1.85
+    -6.2,
+    32.800000000000004,
+    -1.8800000000000001
    ],
    17
   ],
@@ -556,7 +556,7 @@
    "at": [
     -6.0,
     32.0,
-    2.0
+    0.8
    ],
    "radius": 6.0,
    "colour": [
@@ -564,7 +564,61 @@
     0.72,
     0.36
    ],
-   "strength": 0.4675,
+   "strength": 0.595,
+   "shadow": false,
+   "why": "light in the sap itself"
+  },
+  {
+   "id": "sap-5",
+   "kind": "glow",
+   "at": [
+    -6.5,
+    28.3,
+    -0.7
+   ],
+   "radius": 6.5,
+   "colour": [
+    1.0,
+    0.72,
+    0.36
+   ],
+   "strength": 0.765,
+   "shadow": false,
+   "why": "light in the sap itself"
+  },
+  {
+   "id": "sap-6",
+   "kind": "glow",
+   "at": [
+    -10.1,
+    31.2,
+    -1.6
+   ],
+   "radius": 4.5,
+   "colour": [
+    1.0,
+    0.72,
+    0.36
+   ],
+   "strength": 0.425,
+   "shadow": false,
+   "why": "light in the sap itself"
+  },
+  {
+   "id": "sap-7",
+   "kind": "glow",
+   "at": [
+    -2.2,
+    32.8,
+    -1.2
+   ],
+   "radius": 4.5,
+   "colour": [
+    1.0,
+    0.72,
+    0.36
+   ],
+   "strength": 0.425,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -636,7 +690,7 @@
     0.7,
     0.36
    ],
-   "strength": 0.95,
+   "strength": 0.5,
    "shadow": false,
    "why": "sap that weeps through the wall"
   },
@@ -734,9 +788,9 @@
    "form": "Skyrim.esm:01397E",
    "want": "a dagger set fast in the sap",
    "at": [
-    -7.343,
-    38.167,
-    -1.075
+    -7.347,
+    38.19,
+    -1.868
    ],
    "turn": 0.0,
    "why": "things set fast in the wall of sap"
@@ -746,9 +800,9 @@
    "form": "Skyrim.esm:012FE8",
    "want": "a gatherer's basket set fast in the sap",
    "at": [
-    -8.366,
-    37.881,
-    -0.301
+    -8.363,
+    37.875,
+    -1.342
    ],
    "turn": 1.2,
    "why": "things set fast in the wall of sap"
@@ -758,9 +812,9 @@
    "form": "Skyrim.esm:0319E4",
    "want": "a skull behind the sap",
    "at": [
-    -9.093,
-    37.713,
-    -1.254
+    -9.097,
+    37.722,
+    -1.989
    ],
    "turn": 2.4,
    "why": "things set fast in the wall of sap"
@@ -770,9 +824,9 @@
    "form": "Skyrim.esm:0318EC",
    "want": "a lantern that went under",
    "at": [
-    -8.029,
-    38.236,
-    -1.852
+    -8.023,
+    38.216,
+    -2.396
    ],
    "turn": 3.6,
    "why": "things set fast in the wall of sap"
@@ -1073,7 +1127,51 @@
    "what": "a lamp of hide"
   },
   {
-   "id": "show-root-canopy/c5afd3a18a267760",
+   "id": "show-root-canopy/3ae7966d2de03130",
+   "key": "ARGRcnKnotThroat",
+   "mesh": "ARGRcnKnotThroat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/dd350058c0b33b0c",
+   "key": "ARGRcnRoadDownWall",
+   "mesh": "ARGRcnRoadDownWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/0a27233f67cc54ff",
    "key": "ARGRcnKnotBraid",
    "mesh": "ARGRcnKnotBraid",
    "type": "STAT",
@@ -1095,7 +1193,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/ea8531a044a1338c",
+   "id": "show-root-canopy/88358e2167c4e8c1",
    "key": "ARGRcnKnotSap",
    "mesh": "ARGRcnKnotSap",
    "type": "STAT",
@@ -1117,7 +1215,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/17b6f2b9231a910c",
+   "id": "show-root-canopy/5621dd9a3176cca0",
    "key": "ARGRcnKnotFit",
    "mesh": "ARGRcnKnotFit",
    "type": "STAT",
@@ -1139,7 +1237,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/a58b43b1f964dffc",
+   "id": "show-root-canopy/5b3e0c1a0e6ae477",
    "key": "ARGRcnKnotHair",
    "mesh": "ARGRcnKnotHair",
    "type": "STAT",
@@ -1161,7 +1259,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/c4646c6aa4d493f8",
+   "id": "show-root-canopy/cee37350b52c46fb",
    "key": "ARGRcnKnotMoss",
    "mesh": "ARGRcnKnotMoss",
    "type": "STAT",
@@ -1183,7 +1281,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/4e9313aedbe933e5",
+   "id": "show-root-canopy/89d4e0dc5da458ad",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -1191,21 +1289,21 @@
    "position": [
     10.927,
     19.6062,
-    1.566
+    1.5725
    ],
    "yaw": 3.9,
    "section": "show-root-canopy/RootRoad",
    "pos": [
     10.927,
     19.6062,
-    1.566
+    1.5725
    ],
    "turn": 3.9,
    "scale": 1,
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/6ea64e55bab2d1b5",
+   "id": "show-root-canopy/0f54cbef451f91c7",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1227,7 +1325,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/fa55709e81943671",
+   "id": "show-root-canopy/91a914391e4c8c28",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1249,7 +1347,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/0f54cbef451f91c7",
+   "id": "show-root-canopy/30fe854384e83cae",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",

@@ -156,7 +156,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         X = np.stack([T-(0, 0, 1.)*(l*k)[:, None]+o*w*f for k, f in ((0, 0), (.45, .5), (.82, 1.2), (1., 1.8))])
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
         U = np.stack([np.stack([0*l, l*.45, l*.82, l])/2+i*.13, np.broadcast_to(d[None]/2., X.shape[:2])+i*.29], -1)
-        k = np.array([[.20, .21, .20], [.46, .50, .47], [.74, .86, .81], [.95, 1.18, 1.10]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
+        k = np.array([[.10, .11, .105], [.24, .27, .26], [.42, .49, .47], [.60, .74, .70]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
         for u in (1, -1):
             sheet(M, rk.GILL, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], np.stack([U[..., 1]*2., U[..., 0]*2.], -1), np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
 

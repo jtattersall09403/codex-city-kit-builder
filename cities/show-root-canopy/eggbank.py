@@ -64,7 +64,7 @@ def outside():
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
     A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
     hang.green(M, A_, r_, 40, 3, .8, side=1.3)
-    A_, r_ = roots.great(M, [(-8.9, -2.0, -1.2), (-9.9, -1.0, 1.1), (-10.9, 1.6, 2.4), (-10.9, 5.4, 2.6), (-11.0, 9.0, 1.9), (-11.4, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
+    A_, r_ = roots.great(M, [(-8.9, -2.0, -1.2), (-9.9, -1.0, 1.1), (-10.9, 1.6, 2.4), (-10.9, 5.4, 2.6), (-11.0, 9.0, 1.9), (-11.4, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6, sides=56, n=60)
     hang.green(M, A_, r_, 170, 4, 1., ("mat", "mat", "mat", "fern", "ivy", "trails"), 1.4)
     hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
     roots.great(M, [(-17.5, 1.5, -.6), (-17.6, 4.5, 1.4), (-17.4, 8.0, 3.6), (-16.0, 11.5, 3.2)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
@@ -215,6 +215,6 @@ def outside():
     P.put("ArchFoot", 0, 0, 0, 0, "a boarded place to turn at the foot of the steps", decks.span((-9.15, -2.42, 1.44), (-7.72, -2.28, 1.44), 1.35, foot=lambda x, y: G(x, y), rails=(0, 0), seed=17))
     P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M, True)
     P.put("Boat", -.6, -9.0, -.20, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
-    far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))
+    far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)), ring=5)
     P.start = (8.6, -11.6, .6, 325)
     return P
