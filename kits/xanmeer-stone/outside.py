@@ -233,7 +233,7 @@ def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, .55); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
     from lite.hearth import lump
     for i in range(int(L*7)): r_ = g_.uniform(.025, .075); lump(m, np.array((g_.uniform(.05, L-.05), g_.uniform(-w/2+.06, w/2-.06), .12+r_*.2)), (r_*1.3, r_, r_*.7), SLAB, None, g_, g_.uniform(.45, .9), 6)      # what the spring has carried down
-    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+.28-.02*i, .275), None, .03, 'd', R=R, rough=.05) for i, (a, b, z) in enumerate(((.02, 1.56, -.33), (-.13, 1.26, -.60), (-.28, .96, -.87)))]      # three courses that step out of the wall and carry the spout
+    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+.28-.02*i, .275), None, .03, 'd', R=R, rough=.05) for i, (a, b, z) in enumerate(((.02, 1.56, -.335), (-.13, 1.26, -.61), (-.28, .96, -.885)))]; [block(m, (L+a-.04, 0, z), (b-.10, w+.17, .36), None, .01, 'ud', R=R, rough=0, tone=.6) for a, b, z in ((.02, 1.56, -.37), (-.13, 1.26, -.64), (-.28, .96, -.87))]      # three courses that step out of the wall and carry the spout
     return weather(m)
 
 

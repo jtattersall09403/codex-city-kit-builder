@@ -31,7 +31,8 @@ def offering_shelf(w=2.2, steps=2, seed=1):
 
 def star_table(w=3.0, h=.34, basins=8, seed=1):
     """A low square table cut with the sky: a ring of basins, one for each month's star, round a middle that holds a glowing stone. Things can be laid in the basins."""
-    m = Mesh(); R = random.Random(f'star{w}{seed}'); block(m, (0, 0, 0), (w, w, h-.02), None, .04, 'du', R=R); top = h
+    m = Mesh(); R = random.Random(f'star{w}{seed}'); block(m, (0, 0, 0), (w, w, h-.02), None, .04, 'du', R=R); top = h; f_ = w/2+.17
+    for i in range(4): block(m, rot(i*math.pi/2) @ np.array((-.17, -w/2-.05, -.03)), (w+.24, .24, .13), rot(i*math.pi/2), .035, 'd', R=R, rough=.12)      # the step it stands on
     for i in range(4): _band(m, 'fret', -w/2+.06, w/2-.06, .05, h-.12, -w/2-.012, A=rot(i*math.pi/2))
     a = np.linspace(0, math.tau, basins, endpoint=False)+math.pi/basins; r = w*.36; q = w*.075; H = [[(r*math.cos(b)+q*math.cos(c), r*math.sin(b)+q*math.sin(c), top) for c in np.linspace(0, math.tau, 8, endpoint=False)] for b in a]; e = w*.10; H.append([(x*e, y*e, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
     m.poly(SLAB, [(x*w/2, y*w/2, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .80, H)

@@ -27,7 +27,7 @@ def land(x, y):
 
 def outdoors():
     P = Place('DrownedTemple', water=0.)
-    z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1)}, band=('keys', 'keys', 'keys', 'keys', 'keys'))
+    z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1), (2, 2, 0), (3, 2, 1)}, band=('keys', 'keys', 'keys', 'keys', 'keys'))
     HEAPS = []; w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
     n = 41; s = .2/.30
     for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y+.42, 1.565), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
@@ -51,6 +51,9 @@ def outdoors():
     gx, gy = X+10.4, Y+.55; gz = float(land(np.array(gx), np.array(gy))); P.put(ruins.portal, (gx, gy, gz-.10), math.pi/2+.22, w=2.1, h=3.1, lintel='glyph', teeth=3, seed=2)       # the old gate of the way to the bank
     for q, (dx, dy) in enumerate(((-1.6, -3.3), (-1.2, 3.9))): P.put(ruins.claw, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))-.15), math.pi/2+.22+(.35 if q else -.35)+math.pi, h=3.7, seed=1+q)
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
+    yb = STEPS[1][1]/2*U; zb = .9-2*H+H; P.put(relics.sun_bay, (0, yb+.10, zb+1.22+.25), math.pi, r=.62, seed=3); P.put(relics.sun_disc, (0, yb+.14, zb+1.22+.25), math.pi, r=.62); [P.put(relics.stele, (g*3.4, yb+.62, zb-.05), math.pi+g*.05, w=1.3, h=2.5, panel=('serpent', 'tree')[g > 0], lean=.08, seed=7+g) for g in (-1, 1)]
+    HEAPS += [(-4.6, STEPS[2][1]/2*U+.9, 3.6, 1.8, 9, .95, 7), (5.6, yb+.9, 4., 1.8, 9, .9, 8)]
+    for x, L, t, q in ((-7.4, 3.4, 1, 21), (7.8, 3.0, 2, 22), (1.8, 2.8, 3, 23), (8.6, 2.6, 1, 24)): P.put(outside.wall_creeper, (x+L/2, STEPS[t][1]/2*U, .9-2*H+t*H), math.pi, L=L, h=H, seed=q, full=.9, long=q % 2 == 0)
     for x, y, w_, d_, n_, big, q in HEAPS: P.heap(x, y, w_, d_, n_, big, q)
     P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); jungle(P, land, (-46, -44), (56, 50), lambda x, y: min(max(abs(x-X), abs(y-Y))-6.4, max(abs(x)-19, abs(y)-17), 9 if not (X+4 < x < X+17 and abs(y-Y-1) < 2.6) else -1), wet=.25, tries=2800, seed=5, trees=.42, belt=2.)
     b = .9-2*H
@@ -127,6 +130,8 @@ def hall():
     P.chamber('Star', S, S, 3.2, at=(X, Y), z=FL, floor=False, roof='vault', seed=21, vaulted=dict(rise=2.4, steps=4, gap=1.3), e=dict(doors=((round(S-2.9*U, 3), 1.5, 2.5),)), n=dict(niches=((round(1.2*U, 3), .62, 1.9, 1.0, .8), (round(3.8*U, 3), .62, 1.9, 1.0, .8))), wst=dict(niches=((round(1.2*U, 3), 1.0, .9, 1.2, .45), (round(3.8*U, 3), 1.0, .9, 1.2, .45))), s=dict(niches=((round(3.9*U, 3), 1.0, .8, 1.1, .45),)))
     c = (X+2.15*U, Y+2.75*U); P.put(relics.star_table, (*c, FL), 0., w=2.8, as_='star'); P.put(relics.vakka, (*c, FL+.25), 0., s=.42); P.put(relics.offering_shelf, (X+.0, Y+2.5*U, FL), math.pi/2, w=2.4, as_='shelf')
     P.put(relics.slab_door, (-W2-.32, 10.5*U-.75, FL), math.pi/2, w=1.5, h=2.5, tag='door:star-slab')
+    for x, y, a, p_, q_ in ((X+4.45*U, Y+4.72*U, .12, 'keeper', 11), (X+.42, Y+4.35*U, math.pi/2-.1, 'serpent', 12)): P.put(relics.stele, (x, y, FL-.02), a, w=1.05, h=2.15, t=.30, panel=p_, lean=.10, seed=q_)      # the stones that were turned to the wall when the room was shut
+    P.put(ruins.grit, (X+4.1*U, Y+2.0*U, FL), .4, w=2.4, d=2.0, n=80, seed=9); P.put(ruins.grit, (X+1.2*U, Y+1.5*U, FL), .9, w=2.0, d=1.4, n=60, seed=10); P.put(fittings.reed_mat, (X+2.15*U, Y+1.62*U, FL+.004), .05, w=2.3, d=1.1, seed=61)
     for x, y, a in ((X+1.3*U, Y+5*U-.62, 0.), (X+3.5*U, Y+5*U-.62, 0.)): P.put(relics.bier, (x, y, FL), a, as_=f'bier-{1 if x < X+2*U else 2}'); P.slab = dict(slot='star-slab', at=[-W2-.32, 10.5*U-.75, FL], yaw=math.pi/2)
     for x, y, s in ((-1.6, 2.6, 1), (1.2, 7.6, 2)): P.put(ruins.tumble, (x*U, y*U, DEEP), s*2., w=2.0, d=1.5, n=6, seed=s, big=.7)
     for x, y, z, s in ((-W2-.25, 5.45*U, FL+.85, .22), (W2+.25, 6.55*U, FL+.85, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26)): P.put(relics.vakka, (x, y, z), 0., s=s, dry=True)

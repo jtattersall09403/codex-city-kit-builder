@@ -131,24 +131,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "bed",
-   "piece": "sleeping pallet",
-   "role": "bed",
-   "put": {
-    "against": "e",
-    "in": "zone:B",
-    "along": 0.35
-   },
-   "why": "the leader's bed",
-   "pose": [
-    12.237,
-    13.056,
-    0.0,
-    0.0
-   ],
-   "form": "ware:ReedPallet"
-  },
-  {
    "id": "basket",
    "piece": "deep basket",
    "role": "store",
