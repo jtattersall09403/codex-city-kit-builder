@@ -80,6 +80,52 @@ def strand(N=2048, metres=2.4, seed=5, age=.5):
     return C, h, shine, metres
 
 
+def sinew(N=2048, metres=2.4, seed=5, bark=((46, 34, 24), (112, 86, 60), (160, 130, 94)), moss=.22, wet=0., cleft=0., n1=11):
+    """Living root, close before the eye: long fibres that flow and swell like muscle, thinner roots grown over them, skin that has split along the grain and lifts in
+    slivers. It has no plates: for the plated bark of an old trunk take strand(). bark: its hollows, its body, its rubbed ridges. moss: how much has rooted in its hollows.
+    cleft: 1 for an old trunk, whose greater ridges stand a hand deep with dark between them, n1 of them across the sheet; 0 for a root.
+
+    Every line is a height that never turns back across the grain (each warp is less than the line's own width), so no furrow closes into a ring, which is what reads as a hide."""
+    s, g = (N, N), np.random.default_rng(seed)
+    v = np.mgrid[0:N, 0:N][0].astype("f4")/N
+    slow = .050*noise(seed+1, 1, 3, 1.4, stretch=.30, shape=s)+.0075*noise(seed+2, 2, 9, 1.2, stretch=.20, shape=s)
+    def lines(k, sway, e, seed_):          # k round strands side by side, no two of one width
+        w = np.cumsum(g.uniform(.45, 1.6, k)); w = np.r_[0, w/w[-1]]
+        p = (v+slow+sway*noise(seed_, 2, 16, 1.1, stretch=.16, shape=s)) % 1
+        i = np.clip(np.searchsorted(w, p, "right")-1, 0, k-1); a = (p-w[i])/(w[i+1]-w[i])
+        return np.clip(4*a*(1-a), 0, 1)**e, i
+    a1, i1 = lines(n1, .006, .55, seed+11)
+    a2, i2 = lines(46, .0028, .60, seed+12)
+    a3, i3 = lines(170, .0011, .8, seed+13)
+    swell = ease(noise(seed+5, 1, 8, 1.2, stretch=.35, shape=s), -1.3, 1.2)
+    R, I, X = strands(N, seed+3, 42, (7, 40), .9)          # roots of their own, laid over it
+    on = ease(R, -.55, -.05)*(1-.55*X*X)
+    fib = noise(seed+6, 8, 560, .7, stretch=.055, shape=s)
+    grain = noise(seed+7, 60, 760, .5, shape=s)
+    split = np.clip(1-abs(noise(seed+8, 6, 44, .8, stretch=.06, shape=s))/.050, 0, 1)*ease(noise(seed+9, 1, 10, 1.3, stretch=.4, shape=s), .0, 1.1)
+    flake = ease(noise(seed+14, 8, 70, 1., stretch=.22, shape=s), .7, 1.7)
+    if cleft:          # clefts of their own, that open, part and close again
+        c1 = np.clip(1-abs(noise(seed+21, 1, 8, .8, stretch=.085, shape=s))/(.34*cleft), 0, 1)*ease(noise(seed+22, 1, 9, 1.2, stretch=.35, shape=s), -1.2, .6)
+        c2 = np.clip(1-abs(noise(seed+23, 3, 22, .9, stretch=.10, shape=s))/(.30*cleft), 0, 1)*ease(noise(seed+24, 2, 14, 1.2, stretch=.35, shape=s), -.6, 1.)
+        c0 = np.maximum(c1, .7*c2)
+    else: c0 = 0.
+    h0 = .024*a1+.011*a2*(.35+.65*swell)+.0034*a3
+    h = h0*(1-.55*on)+on*.020*(1+.35*a2)-split*.006-.030*cleft*c0+.0016*flake+.0009*fib+.0003*grain
+    top = np.clip(.42*a1+.36*a2+.16*a3+.06, 0, 1)
+    top = top*(1-on)+on*np.clip(.42+.55*(1-X*X)+.10*(a3-.5), 0, 1)
+    tone = 1+.11*(g.random(46)[i2]-.5)*2*(1-on)+.10*(g.random(200)[I % 200]-.5)*2*on+.13*fib+.07*grain+.05*(g.random(170)[i3]-.5)
+    C = mix(lin(*bark[0]), lin(*bark[1]), ease(top, .10, .78))
+    C = mix(C, lin(*bark[2]), .62*ease(top+.18*fib+.25*flake, .74, 1.15))
+    C = C*tone[..., None]*(1-.62*split)[..., None]*(1-.80*np.asarray(c0)*np.ones(s, 'f4'))[..., None]*(.62+.38*ease(top, .0, .45))[..., None]
+    if moss:
+        tuft = noise(seed+15, 60, 640, .7, shape=s)
+        q = np.clip(ease(noise(seed+16, 3, 50, 1.2, shape=s)+.9*(1-top)-.55, .75-.5*moss, 1.9-.6*moss)*(.7+.5*tuft), 0, 1)
+        C = mix(C, mix(lin(38, 44, 22), lin(92, 100, 50), ease(tuft, -1.2, 1.6)), q*.85); h = h+q*(.0016+.0014*tuft)
+    else: q = 0.
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.24+.16*ease(top, .5, 1.)+.25*wet-.1*q, 0, 1).astype("f4"), metres, "wood", .8)
+    return C, h, shine, metres
+
+
 def skin(N=1024, metres=1.6, seed=31):
     """The strands have closed: long low waves of grain, and scales of bark that lie along it."""
     g = np.random.default_rng(seed)
@@ -235,7 +281,7 @@ def sap(N=1024, metres=1.2, seed=95):
     s = (N, N)
     deep, veil = noise(seed, 1, 7, 1.5, shape=s), noise(seed+1, 2, 26, 1.4, stretch=.6, shape=s)
     swirl = np.sin(6*noise(seed+2, 1, 6, 1.8, shape=s)+3*veil)
-    k = np.clip(.50+.17*deep+.05*swirl+.07*veil, 0, 1)
+    k = np.clip(.52+.11*blur(deep, N/40)+.018*swirl+.030*veil, 0, 1)          # clear all through: veils in strong contrast read as a beast's spotted hide
     g = np.random.default_rng(seed)
     B, D = np.zeros(s, "f4"), np.zeros(s, "f4")
     for i in range(260):
@@ -248,9 +294,9 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(38, 13, 2), lin(134, 76, 6), k**1.4)
+    C = mix(lin(30, 11, 3), lin(112, 60, 10), k**1.6)
     C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**1.8)*(.14+.50*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**2.2)*(.10+.50*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
     h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
@@ -310,8 +356,8 @@ def cap(N=1024, metres=3., seed=111):
         a = np.minimum(a, d)
     gap = 1-ease(b-a, 3, 15)
     fine, mid = noise(seed+3, 30, 400, .7, shape=s), noise(seed+4, 4, 40, 1.2, shape=s)
-    C = mix(lin(104, 46, 32), lin(58, 30, 28), ease(mid, -1, 1.2))
-    C = mix(C, lin(136, 66, 40), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
+    C = mix(lin(92, 46, 33), lin(46, 27, 24), ease(mid, -1, 1.2))
+    C = mix(C, lin(122, 68, 44), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
     C = mix(C, lin(120, 78, 54), gap*.45)*(1-.35*np.exp(-((b-a-20)/9)**2))[..., None]
     h = -.0095*gap+.0030*ease(b-a, 15, 60)+.0022*mid+.0004*fine
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.42-.3*gap+.08*mid, 0, 1).astype("f4"), metres, "stone", .7)
@@ -324,6 +370,6 @@ def glow(N=512, seed=121):
     ray = noise(seed, 5, 160, .9, stretch=.10, shape=s)
     spot, soft = np.clip(noise(seed+1, 10, 90, 1., shape=s)-1.1, 0, 1), noise(seed+2, 1, 8, 1.5, shape=s)
     k = np.clip(.50+.22*soft+.24*ray, .03, 1)
-    C = mix(lin(48, 84, 82), lin(168, 206, 178), k)
-    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.16+.60*k+.8*spot)[..., None]
+    C = mix(lin(26, 64, 66), lin(112, 172, 156), k)
+    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.05+.36*k+.6*spot)[..., None]
     return np.clip(C, 0, 1).astype("f4"), (.0012*ray+.002*spot).astype("f4"), np.full(s, .35, "f4"), 1., None, np.clip(G, 0, 1).astype("f4")
