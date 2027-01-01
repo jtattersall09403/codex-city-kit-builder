@@ -75,8 +75,8 @@ def _chance(seed, p):
 
 def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1., seed=0, taper=1., ends=(True, True)):
     """A squared timber or a dressed stone bar. w across, h along `up`. arris=0 for what is never seen close: 12 triangles.
-    A stock that says `hewn` has its timbers of more than 6 cm by half a metre hewn: joinery.beam."""
-    if stock.hewn and arris != 0 and min(w, h) >= .06 and math.dist(a, b) >= .5 and row not in stock.whole:
+    A stock that says `hewn` has its timbers of 7 cm and more by half a metre hewn: joinery.beam."""
+    if stock.hewn and arris != 0 and min(w, h) >= .07 and math.dist(a, b) >= .5 and row not in stock.whole:
         from . import joinery
         return joinery.beam(m, a, b, w, h, stock, row, end, up, col, seed, taper, ends, stock.hewn)
     a, b = np.asarray(a, float), np.asarray(b, float)
