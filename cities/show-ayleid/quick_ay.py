@@ -64,6 +64,7 @@ def room_preview(scene,inside=True,growth=()):
     city=pack.City("show-ayleid")
     record=next(row for row in pack.load(here/"scenes.json")["scenes"] if row["id"]==scene)
     shop=pack.props.Shop(record.get("props") or pack.guess(city,record))
+    shop.mine=city.mine()
     out=Mesh()
     from record import SPACES
     # Both records use poses relative to the scene, before the exterior
@@ -72,6 +73,7 @@ def room_preview(scene,inside=True,growth=()):
     for name in spaces:
         folder=city.draft/("rooms" if inside else "outdoors")/name
         room=pack.load(folder/"room.json")
+        shop.standing={str(row.get("mesh")).lower() for row in room.get("refs",[])}
         space=pack.Space(name)
         count=pack.furnish(city,shop,space,folder,room,np.eye(4),lambda p:p)
         if city.wrong:

@@ -13,7 +13,7 @@ echo "Ayleid source $source_id and export $export_id"
 mkdir -p work/scratch
 stage=$(mktemp -d "$PWD/work/scratch/ayleid-review.XXXXXXXX")
 city="$stage/cities/show-ayleid"
-git archive "$source_id" cities/show-ayleid/scenes.json cities/show-ayleid/draft docs/identities/ayleid/studies | tar -xf - -C "$stage"
+git archive "$source_id" cities/show-ayleid/scenes.json cities/show-ayleid/draft kits/ayleid-white/items.json docs/identities/ayleid/studies | tar -xf - -C "$stage"
 git archive "$export_id" Data manifest.json | tar -xf - -C "$city/draft"
 PYTHONPATH="tools:${PYTHONPATH:-}" python - "$city" "$source_id" <<'PY'
 import json
@@ -28,6 +28,13 @@ scenes=json.loads((city/"scenes.json").read_text())["scenes"]
 names={"theatre","sculptor","bath","library","gemin","arches"}
 if {s["id"] for s in scenes}!=names or not all(s["rooms"] for s in scenes):
     raise SystemExit("Missing a scene or room")
+# The kit inventory identifies explicit loose objects, so the goods
+# pass reserves their places without drawing a second copy.
+items={r["id"]:r for r in json.loads((city.parents[1]/"kits/ayleid-white/items.json").read_text())}
+room=json.loads((city/"draft/rooms/SculptorsCourt/room.json").read_text())
+knife=items["sculptors-knife"]["model"]
+if sum(r.get("mesh")==knife for r in room["refs"]) != 1:
+    raise SystemExit("Expected one Sculptor's Knife in the court")
 print("Verified",len(manifest["files"]),"files for",len(scenes),"scenes.")
 PY
 echo "Scores and proofs in $stage/docs/identities/ayleid/studies"
