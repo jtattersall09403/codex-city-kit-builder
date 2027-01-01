@@ -10539,7 +10539,7 @@
 "radius": 213.7
 },
 "ARGSrdStair12": {
-"triangles": 600,
+"triangles": 632,
 "sheets": [
 "SrReed",
 "SrWood"
@@ -12698,9 +12698,9 @@
 "middle": [
 0.0,
 0.0,
-157.4
+180.9
 ],
-"radius": 306.5,
+"radius": 320.7,
 "big": true
 },
 "ARGSrdY_HighDeck": {
@@ -13042,9 +13042,9 @@
 "middle": [
 0.0,
 0.0,
-226.1
+240.8
 ],
-"radius": 430.9,
+"radius": 439.5,
 "big": true
 },
 "ARGSrdY_LoftDeck": {
@@ -15586,7 +15586,7 @@
 "radius": 133.3
 },
 "ARGSrdY_StairHigh": {
-"triangles": 900,
+"triangles": 932,
 "sheets": [
 "SrReed",
 "SrWood"

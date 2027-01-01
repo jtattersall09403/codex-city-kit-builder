@@ -77,3 +77,4 @@ RoofHouse passed at 96 / 96.9. Both angles pass. Minor straw and firebrick detai
 SkullRoom passed at 97 / 97.2. Both sides of the bed pass, with minor stiffness near the hem and posts.
 Vault passed at 97 / 95.9. All three views pass including the flooded gate. Remaining differences in brick staining and board wear are minor.
 HullHouse passed at 96 / 95.8. Bow and stern cleared. Soot, pitting and dried fish seam detail remain below the strongest areas.
+Full access rebuild succeeded with 1,154 regular and 116 far models. Reuse this complete build for the six room and scene receipts. Each points to a clean revision.
