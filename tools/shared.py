@@ -5,6 +5,7 @@
 
 Merge origin/main into your branch first: `send` lays whole files over main's, so your copy must hold what main has. Send one thing at a time, with
 its test and its line on the page that owns it. What stays with you: your kits/<kit>, your cities/show-<lane>, docs/identities/<lane>."""
+import os
 import re
 import subprocess
 import sys
@@ -46,7 +47,9 @@ def send(what, files=(), at=ROOT):
         try:
             git('sparse-checkout', 'disable', at=w, ok=True)
             git('checkout', git('rev-parse', 'HEAD', at=at).strip(), '--', *todo, at=w)
-            if (w/'tools/main_check.py').exists() and subprocess.run([sys.executable, 'tools/main_check.py'], cwd=w).returncode: raise SystemExit("main's check is red with these files laid in: nothing was sent. A thing they need may be missing from the list")
+            os.environ.setdefault('KIT_PYTHON', sys.executable)          # the push hook runs main's check with this Python
+            hooked = (w/'tools/hooks/pre-push').exists() and git('config', 'core.hooksPath', at=w, ok=True).strip() == 'tools/hooks'          # then the push itself is checked: once, or main moves on meanwhile
+            if not hooked and (w/'tools/main_check.py').exists() and subprocess.run([sys.executable, 'tools/main_check.py'], cwd=w).returncode: raise SystemExit("main's check is red with these files laid in: nothing was sent. A thing they need may be missing from the list")
             git('commit', '-qm', what, at=w); git('push', '-q', 'origin', 'HEAD:main', at=w)
         finally: git('worktree', 'remove', '--force', str(w), at=at, ok=True)
     return todo
