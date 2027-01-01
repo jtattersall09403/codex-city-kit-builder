@@ -105,3 +105,4 @@
 - Added tapering rootlets seeking separate wall joints and moved the crown into the wall. Branching fissures now follow each flag and lichen reaches the end coping. Checked 5920 triangles for the tree and under 3900 per landing half.
 - Four different winding profiles keep the same collision. Only room.json changed in the room record. Furnishing check clean.
 - Eight near models updated, 1083 in the build. The door and ledge show the new narrow lower turns and rounded throat relief.
+- Fresh review returned 97, 95, 97 and 96 for the changed views. Minor observations kept with their squares.
