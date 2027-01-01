@@ -130,3 +130,32 @@ def test_a_pelt_over_cushions_lies_on_their_real_shape():
 
 def test_a_pelt_near_the_eye_ends_in_locks_with_a_body():
     a, _ = made(D.fur, lambda x, y: np.array([x, y, .05]), pelt.stock('p'), (1.1, 1.1)); b, _ = made(D.fur, lambda x, y: np.array([x, y, .05]), pelt.stock('p'), (1.1, 1.1), near=True); T = tris(b); assert len(tris(a)) < 1900 < len(T) < 4500 and np.ptp(T[..., 0]) < 1.6 and T[..., 2].min() > -.06
+
+
+def test_a_wall_of_osiers_goes_before_and_behind_its_stakes_and_leaves_its_door_open():
+    from lite import cover, craft
+    S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); X = np.linspace(0, 2.4, 13); m = mesh.Mesh()
+    cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays(x, -np.asarray(o, float), z), -1), X, 0, 2., S, lambda x: np.broadcast_to((0, -1., 0), (len(x), 3)), skip=lambda x, z: (x > .8) & (x < 1.6) & (z < 1.4))
+    P = np.concatenate([np.asarray(r[0]).reshape(-1, 3, 3) for r in m.parts['Osier']]); c = P.mean(1)
+    assert P[..., 1].min() < -.012 and P[..., 1].max() > .012
+    assert not ((c[:, 0] > .82) & (c[:, 0] < 1.58) & (c[:, 2] < 1.3)).any() and ((c[:, 0] > .82) & (c[:, 0] < 1.58) & (c[:, 2] > 1.5)).any()
+    assert len(P)/(2.4*2-.8*1.4) < 1000
+
+
+def test_a_ring_of_osiers_closes_on_itself():
+    from lite import cover, craft
+    S = craft.Stock('Osier', {'osier': (0, 1)}, 1.6, 'wood'); a = np.linspace(0, 2*np.pi, 61); m = mesh.Mesh()
+    cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays((1.8-o)*np.cos(x), (1.8-o)*np.sin(x), z), -1), a, 0, .3, S, lambda x: -np.stack([np.cos(x), np.sin(x), 0*x], 1), closed=True)
+    for r in m.parts['Osier']:
+        P, U = np.asarray(r[0]).reshape(-1, 3), np.asarray(r[1]).reshape(-1, 2); q = np.round(P, 6)
+        for z in np.unique(q[(abs(q[:, 1]) < 1e-5) & (q[:, 0] > 0)][:, 2]):
+            u = U[(abs(q[:, 1]) < 1e-5) & (q[:, 0] > 0) & (q[:, 2] == z), 0]
+            assert np.allclose((u-u[0]+.5) % 1, .5, atol=1e-4)
+
+
+def test_osiers_are_cut_out_of_the_gaps_between_them():
+    from sheets import root
+    c, h, s, metres, a = root.osiers(512)
+    assert .30 < a.mean() < .80 and c[a > 0].mean() > 0
+    for j in range(root.OSIERS):          # a band keeps to itself
+        assert not a[j*512//root.OSIERS].any()

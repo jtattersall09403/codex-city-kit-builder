@@ -480,6 +480,33 @@ def mat_over(m, outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9
         for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
 
 
+def osiers(m, at, X, z0, z1, stock, out, pitch=.052, deep=.016, high=.10, col=1., seed=0, skip=None, stakes=None, closed=False):
+    """A wall of thin withies in loose bunches, seen from a step away: each strip carries four to six rods cut out of the gaps between them (sheets.root.osiers), bent before one stake and behind the next, so the stakes and the dark behind show through.
+
+    at(x, z, o): points of the wall, o metres towards the eye; x and z arrays. X: where the stakes stand, .12 to .25 m apart, in whatever `at` takes; an even number of spaces where closed (a ring).
+    out(x): which way it looks, a row of vectors. skip(x, z): True where a door, window or hide leaves it open, x the middles of the spaces. stakes: (stock, colour) for the pairs of uprights, None where there are some already.
+    Put something dark .03 m behind it. 2 triangles a stake and course: about 350 a square metre with its stakes, a fifth of what rods one by one cost."""
+    from sheets.root import OSIERS; from . import strand
+    X = np.asarray(X, float); n = len(X); g = np.random.default_rng([seed, n]); O = np.asarray(out(X), float); mid = (X[1:]+X[:-1])/2; up = np.array([0, 0, 1.]); j, z = 0, z0
+    def runs(ok):
+        e = np.flatnonzero(np.diff(np.r_[0, np.asarray(ok, int), 0])); return zip(e[::2], e[1::2])
+    while z < z1:
+        way = np.where((np.arange(n)+j) % 2, 1., -1.); zz = z+.012*np.sin(X*3+j*1.7)+.006*np.sin(X*9+j)
+        if closed: zz[-1], way[-1] = zz[0], way[0]
+        hi, b, turn, tone = high*.5*g.uniform(.90, 1.12), int(g.integers(OSIERS)), (1 if g.random() < .5 else -1), g.uniform(.62, 1.05)
+        P = np.stack([np.asarray(at(X, zz+q*hi, deep*way+e), float) for q, e in ((-1, .005), (1, -.005))]); N = np.stack([craft.unit(O+q*.55*up) for q in (-1, 1)])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[1], axis=0), axis=1))]/stock.metres; s = s*(round(s[-1]) or 1)/s[-1] if closed and s[-1] > 1 else s
+        U = np.stack(np.broadcast_arrays((s*turn+g.random())[None], (1-(b+np.array([.995, .005]))/OSIERS)[:, None]), -1); C = tone*np.where(way > 0, 1.08, .62)[None, :, None]*np.ones((2, n, 3))*np.array([1, .95, .88])*col
+        for a, e in runs(np.ones(n-1, bool) if skip is None else ~np.asarray(skip(mid, z))): strand.sheet(m, stock.mat, P[:, a:e+1], U[:, a:e+1], N[:, a:e+1], np.clip(C[:, a:e+1], 0, 1))
+        z += pitch*g.uniform(.82, 1.15); j += 1
+    if stakes:
+        H = np.linspace(z0-high/2, z1+high/2, max(3, round((z1-z0)/.42)+1)); q = H[1:]/2+H[:-1]/2; w = np.diff(X).mean()
+        for i, x in enumerate(X[:-1] if closed else X):
+            for d in (-.06, .06):
+                for a, e in runs(np.ones(len(q), bool) if skip is None else [not (np.asarray(skip(np.array([x-w*.5, x+w*.5]), v)).all()) for v in q]):
+                    k = H[a:e+1]; strand.wand(m, np.asarray(at(x+d*w+.03*w*np.sin(k*4+i*9+d*80), k, 0*k), float), .0095, stakes[0], 'bark', 3, np.clip(np.asarray(stakes[1])*g.uniform(.7, 1.), 0, 1))
+
+
 def wattle(m, a, b, z0, z1, stock, wood, gap=.32, col=1., seed=0, ragged=.09, broken=0.):
     """Stakes with split withies passed before one and behind the next, each course the other way about, the top left ragged.
     broken: the share of withies snapped off part way. 470 triangles a square metre, 300 with a gap of .42."""
