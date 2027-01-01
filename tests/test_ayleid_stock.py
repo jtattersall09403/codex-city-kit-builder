@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay","gemin_ay","vaults_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -1072,3 +1072,52 @@ def test_stair_hood_leaves_library_door_clear(kit):
     points=np.concatenate(hood.hulls)
     assert points[:,2].max()>9.
     assert points[:,1].max()>-.2
+
+
+@pytest.mark.parametrize("sign", [-1,1])
+def test_gemin_cleft_keeps_the_approach_open(kit,sign):
+    import gemin_ay as g
+    for band in range(3):
+        for pits in (True,False):
+            m=g.fold(sign,band,pits)
+            assert 0 < m.count <= 5200
+            assert not m.boxes and not m.hulls
+            for p,uv,c,n in m.merged().values():
+                assert all(np.isfinite(a).all() for a in (p,uv,c,n))
+                q=p.reshape(-1,3)
+                assert np.all(sign*q[q[:,2]<2.16,0]>.55)
+
+
+@pytest.mark.parametrize("seed",range(5))
+def test_gemin_worn_lip_retains_a_level_step(kit,seed):
+    import gemin_ay as g
+    m=g.roundstone(seed,.793,.637)
+    assert len(m.hulls)==1
+    p=m.merged()[g.ORT][0].reshape(-1,3)
+    assert np.isclose(p[:,2].max(),.14)
+    top=p[np.isclose(p[:,2],.14)]
+    assert np.ptp(top[:,0])>.87 and np.ptp(top[:,1])>.78
+
+
+def test_orma_floor_marks_have_rounded_walkable_crests(kit):
+    import vaults_ay as v
+    for m in (v.rings(),v.track([(0.,0.),(.47,1.3),(1.5,1.71)])):
+        assert not m.boxes and not m.hulls
+        assert 0 < m.count < 5200
+        p,uv,c,n=m.merged()[v.WORN]
+        assert p[...,2].min()<0. and .021<p[...,2].max()<.035
+        assert c.min()>=0
+        assert np.all(n[...,2][p[...,2]>.022]>0.)
+
+
+@pytest.mark.parametrize("name",["bench","bars","feel"])
+def test_orma_furniture_is_closed_and_within_budget(kit,name):
+    import senses_ay as s
+    m=getattr(s,name)()
+    assert 0<m.count<=4932 and m.boxes
+    p=np.concatenate([x for x,*_ in m.merged().values()])
+    _,idx=np.unique(p.reshape(-1,3),axis=0,return_inverse=True)
+    idx=idx.reshape(-1,3)
+    edges=np.stack((idx,np.roll(idx,1,axis=1)),axis=2).reshape(-1,2)
+    _,copies=np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)
+    assert np.all(copies==2)

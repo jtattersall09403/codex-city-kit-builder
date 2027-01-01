@@ -6,7 +6,7 @@ import numpy as np
 import bays
 from lite import cliff
 from lite.mesh import Mesh
-from stock import ORT, WORN, sweep, slab as ledge
+from stock import ORT, sweep
 
 
 def dark():
@@ -35,22 +35,68 @@ def _skin(m, points, tone, upright=False):
     m.poly(ORT,points[-1],col=tone[-1])
 
 
-def _veil(m, p, g, number, drop):
-    """Let the weep grow over the lip and out beyond the ledge below."""
-    if not len(p):
-        return
-    c = bays.m_cover(m)
-    for i in range(number):
-        a = p[i % len(p)]
-        w = g.uniform(.15,.52)
-        L = drop*g.uniform(.32,1.24)
-        e = np.array([w,0,0.])
-        d = a+[0,.095,.1]
-        cliff.card(c,d-e,d+e,(g.uniform(-.1,.1),.11,-L),
-                   "beard" if i%3 else "moss", bow=.055,N=(0,.87,.49))
-        cliff.card(c,d-e,d+e,(0,-.46,-.22),"moss",N=(0,.4,.92))
-        if i%2:
-            cliff.card(c,a+e,a-e,(.08,.41,.72*w),"fern2",N=(0,.63,.78))
+def _veil(m,p,g,number,drop):
+    """Fine beards of moss hooked over the leading arris of a bed."""
+    import roots_ay as roots
+    cover=bays.m_cover(m)
+    for i in range(number if len(p) else 0):
+        a=p[i%len(p)]
+        w=g.uniform(.041,.175)
+        h=drop*g.uniform(.26,1.)
+        anchor=a+[g.uniform(-.061,.061),-.044,.011]
+        side=np.array([w,.012,0.])
+        roots.lock(cover,anchor-side,anchor+side,[g.uniform(-.12,.12),.15,-h],
+                   "beard",bow=.062,N=(0,.97,.18),col=1.08)
+        if i%3==0:
+            roots._rosette(cover,g,anchor,g.uniform(.16,.43))
+
+
+def fold(sign,band,pits=False):
+    """Splinters of a tipped-up seam, hooked back into the face at both ends."""
+    import roots_ay as roots
+    from stock import FLOOD
+    g=bays.rng(f"upright cleavage {sign} {band}")
+    m=Mesh()
+    anchors=[]
+    for j in range(6):
+        n=j+6*band
+        x0=1.27+.178*n
+        height=(8.85 if sign>0 else 8.52)-.084*n+g.uniform(-.47,.21)
+        width=g.uniform(.112,.211)
+        length=g.uniform(.17,.59)
+        slant=g.uniform(.112,.221)
+        t=np.linspace(0.,1.,34)
+        z=height*t-.31*(1.-t)
+        x=x0-z*(.169+slant*(n/18)*t)+.055*np.sin(8*t+n)
+        x=np.maximum(x,1.085-.162*z+width)
+        y=4.32-1.02*t**2+.15*np.sin(n*2.48+3*t)
+        # Mineral lines continue across local breakage instead of turning
+        # up around the chips. Water darkens the backs of the splits.
+        offsets=np.array([[-1.,-.93],[-.91,.16],[-.61,.66],[-.23,.87],
+                          [.48,.72],[.83,.47],[1.,.09],[.9,-.97]])
+        d=g.uniform(-.094,.041,(len(t),8))
+        d[:,(0,7)]-=.55
+        d[[0,-1]]-=.51
+        d[g.integers(4,30,4),2:6]-=g.uniform(.076,.33,(4,1))
+        U=x[:,None]+offsets[:,0]*width+g.uniform(-.026,.026,d.shape)
+        V=y[:,None]+offsets[:,1]*length+d
+        Z=z[:,None]+g.uniform(-.06,.06,d.shape)+.092*offsets[:,0]
+        p=np.stack([sign*U,V,Z],2)
+        grain=(.68+.18*np.cos(13*U+Z*1.21)+.086*np.sin(53*U+Z*7))
+        colour=np.clip(grain+.38*d-.46*(t[:,None]<.11),.14,.89)*(.38+.19*np.cos(13*U+Z*2))
+        m.grid(FLOOD if j%3==0 else ORT,p,np.stack([U+.67*V,.67*Z],2)/3.2,
+               colour,smooth=True,back=sign>0)
+        for i in (0,-1):
+            m.poly(ORT,p[i,::sign if i==0 else -sign],col=.46)
+        anchors.append(p[:,3])
+        for k in g.integers(3,32,3):
+            a=p[k,3]
+            if abs(a[0])<1.12 or a[2]<.25:
+                continue
+            roots._ivy(m,g,a,np.array([0.,1.,0.]),g.uniform(.094,.25),g.uniform(.19,.58))
+    if pits:
+        return pocks(sign,band,anchors)
+    return m
 
 
 def slab(sign=1, high=9.4):
@@ -68,7 +114,7 @@ def slab(sign=1, high=9.4):
         b = 1.88+(2.68-.9*f**2)*y*r+cut-.21*h/high
         z = h+.13*x+g.uniform(-.058,.058,n)-f**5*(.53*y+.46*sign*x)
         rings.append(np.stack((sign*a,b,z),axis=1))
-        shadow = np.clip((a-.7)*.23+(b-2.6)*.49,.085,1.)
+        shadow = np.clip((a-.7)*.23+(b-2.6)*.49,.085,.52)
         tones.append(shadow*np.clip(.88+cut+g.uniform(-.15,.25,n),.28,1.14))
     p = np.array(rings)
     _skin(m,p,np.array(tones),True)
@@ -78,7 +124,7 @@ def slab(sign=1, high=9.4):
     return m
 
 
-def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12):
+def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12, lip=False):
     """Weathered beds run out into little shelves undercut by the rain."""
     m, g = Mesh(), bays.rng(f"seams {seed}")
     n = 36
@@ -93,10 +139,12 @@ def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12):
         a,b = wide*x*t,deep*y*t
         z = high*(h+.066*np.sin(a*2.4+seed)+g.uniform(-.038,.038,n))+a*tilt
         rings.append(np.stack((a,b,z),axis=1))
-        tones.append((r-.74)*1.96+g.uniform(.25,.6,n) if h<.94 else g.uniform(.78,1.12,n))
+        tones.append((r-.74)*1.73+g.uniform(.13,.38,n) if h<.94 else g.uniform(.43,.72,n))
     p = np.array(rings)
     _skin(m,p,np.array(tones))
     m.hull(p[[0,2,11,14],::3].reshape(-1,3))
+    if lip:
+        return overhang(p,seed,high)
     if high>1.1:
         for j in range(6,14):
             # Each vine begins inside its own ledge and hooks over the lip.
@@ -113,43 +161,78 @@ def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12):
 
 
 def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
-    """A rounded limestone tread with a shallow crown, or a dry bank seat."""
+    """A level footfall worn through the moss at the centre of each stone."""
     m, g = Mesh(), bays.rng(f"tread {seed}")
-    n = 22
-    x,y = _outline(n,3.8 if seat else 2.12)
+    n = 40
+    x,y = _outline(n,3.8 if seat else g.uniform(2.,2.7))
+    phase = g.uniform(0,math.tau)
+    cut = .055*np.sin(5*x+4*y+phase)+g.uniform(-.042,.038,n)
+    cut[g.choice(n,5,replace=False)] -= .088
+    wet = np.clip(.44+.42*np.cos(7*x-3*y+phase)-2*cut,0,1)
     rings, tones = [], []
-    cut = g.uniform(-.055,.043,n)
-    for z,r in ((-.55,.81),(-.11,1.02),(.0,1.),(height*.57,.96),(height*.88,.845),(height,.73)):
-        t = r+cut+g.uniform(-.02,.02,n)
-        q = z+g.uniform(-.013,.013,n) if z<height else z+0*x
+    # A darker, scoured seam below the lip. Keep the flat centre at height.
+    for z,r,value in ((-.55,.8,.24),(-.07,1.,.28),(0.,1.01,.34),
+                      (.25*height,.94,.22),(.53*height,.96,.23),
+                      (.83*height,.89,.32),(.95*height,.77,.48),(height,.70,.59)):
+        t = r+(cut+g.uniform(-.021,.021,n))*(.20+.8*abs(x))
+        q = z+g.uniform(-.010,.010,n) if z<.9*height else z+0*x
         rings.append(np.stack((width*x*t,depth*y*t,q),axis=1))
-        tones.append(g.uniform(.78,1.12,n)*(.61 if z<=0 else 1.))
-    p = np.array(rings)
-    _skin(m,p,np.array(tones))
-    m.hull(p[[0,2,4,5],::2].reshape(-1,3))
+        moss = wet*np.clip(1.5-1.6*z/height,0,1)
+        tint = (1.,.92,.78)-moss[:,None]*(.23,.06,.55)
+        tones.append(tint*value*g.uniform(.8,1.12,(n,1)))
+    p, tones = np.array(rings), np.array(tones)
+    # Follow the rolled edge in both directions so the grain keeps its scale.
+    rim = np.concatenate((p,p[:,:1]),axis=1)
+    u = np.linalg.norm(np.diff(rim,axis=1),axis=2).mean(axis=0)
+    v = np.linalg.norm(np.diff(rim,axis=0),axis=2)
+    U,V = np.broadcast_arrays(np.r_[0,u.cumsum()],np.vstack((np.zeros(n+1),v.cumsum(axis=0))))
+    shift = g.random(2)
+    m.grid(ORT,rim,shift+np.stack((U,V),axis=2)/3.2,np.concatenate((tones,tones[:,:1]),axis=1))
+    m.poly(ORT,p[0,::-1],col=.25)
+    m.poly(ORT,p[-1],shift+p[-1,:,:2]/3.2,tones[-1])
+    # Keep the fore and aft contacts on the hull through the full step.
+    m.hull(np.vstack((p[0,::4],p[2,::2],p[5,::2],p[7,::4])))
+    # Tufts follow the damp patches and curl back over the shoulder.
+    c = bays.m_cover(m)
+    for i in np.flatnonzero(wet>g.uniform(.05,.91,n)):
+        d = np.array([x[i],y[i],0.])
+        e = np.array([-y[i],x[i],0.])*g.uniform(.037,.081)
+        a = p[4,i]+d*.017+[0,0,g.uniform(.001,.029)]
+        cliff.card(c,a-e,a+e,.034*d-(0,0,.128),"moss",col=.38,N=.8*d+(0,0,.6))
+        cliff.card(c,a+e,a-e,p[g.integers(5,7),i]-a,"moss",col=.35,bow=.013,N=(0,0,1))
     return m
 
 
 def ribs(sign, start, end):
-    """The three guides alongside the walk dive beneath the inner treads."""
+    """Three worn guides, with paired raised bands abreast of each stone."""
     m = Mesh()
-    y = np.linspace(start,end,24)
-    a = np.arange(8)*math.pi/4
-    ring = np.column_stack((.068*np.cos(a),.094*np.sin(a)))
+    c = bays.m_cover(m)
+    g = bays.rng(f"guide {sign} {start}")
+    a = np.arange(10)*math.tau/10
+    ring = np.column_stack((.067*np.cos(a),.09*np.sin(a)))
     for i in range(3):
-        x = (1.134+.194*i+.10*np.sin(.94*y+.3)+.11*np.cos(.62*y))*np.clip((y-1.)/4.,.33,1.)
-        z = .008+.016*np.sin(2*y+.33*i)-.076*np.clip(4.-y,0,1)
-        sweep(m,ORT,np.column_stack((sign*x,y,z)),ring,smooth=True,
-              caps=(True,True),col=.91+.09*np.cos(.67*y))
-        # Raised transverse sockets, grouped at a foot's interval.
-        # Each group marks the next stepping stone by touch.
-        for k in range(4+i,22,5):
-            if y[k]<5.:
-                continue
-            cx = sign*x[k]
-            ledge(m,ORT,cx-.093,y[k]-.14,cx+.093,y[k]+.14,-.38,.052,.016,.65)
-            for dy in (-.075,.075):
-                ledge(m,WORN,cx-.087,y[k]+dy-.022,cx+.087,y[k]+dy+.022,.025,.126,.012)
+        # Sample the same wave at the join of the two reaches.
+        marks = np.arange(2,13)*1.32+.08*(i-1)
+        bands = (marks[:,None]+np.array([-.126,-.074,0,.074,.126])).ravel()
+        y = np.linspace(start,end,49)[1:-1]
+        y = y[np.min(abs(y[:,None]-bands),axis=1)>.048]
+        y = np.sort(np.r_[start-.008,y,bands[(bands>start+.03)&(bands<end-.03)],end+.008])
+        beat = np.min(abs(y[:,None]-marks),axis=1)
+        rise = np.maximum(0,1-abs(beat-.074)/.052)
+        phase = i*2.1+sign
+        x = (1.17+.211*i+.14*np.sin(.94*y+.3)+.11*np.cos(.62*y))*np.clip((y-1.)/4.,.33,1.)
+        x += .008*np.sin(13*y+phase)
+        z = -.018+.016*np.sin(2*y+.33*i)-.076*np.clip(4.-y,0,1)+.007*np.cos(15*y+phase)
+        scale = 1.+.08*np.sin(17*y+phase)+.24*rise
+        tone = .245+.07*np.sin(4*y+phase)+.068*np.cos(17*y)+.09*rise
+        rib = sweep(m,ORT,np.column_stack((sign*x,y,z)),ring,uv0=start+i,smooth=True,
+                    caps=(True,True),col=tone[:,None]*(1.,.94,.66),scale=scale)
+        for k in np.flatnonzero((tone<.235)&(y>4.)):
+            j = g.choice([1,4])
+            e = np.array([0,g.uniform(.04,.105),0])
+            d = np.array([.037 if j==1 else -.037,0,-.084])
+            a0 = rib[k,j]
+            cliff.card(c,a0-e,a0+e,d,"moss",col=.42,N=(0,0,1))
     return m
 
 
@@ -162,19 +245,26 @@ def recess():
 
 
 def shingle(soil, sign, centre=10., seed=9):
-    """A scatter of water-smoothed limestone under the first creek bend."""
+    """Small heaps of sorted stones left on the inside of the bend."""
     m, g = Mesh(), bays.rng(f"shingle {sign} {seed}")
     x, y = _outline(8,2.3)
-    for _ in range(64):
-        a = g.uniform(1.68,3.25)*sign
-        b = centre+g.uniform(-2.65,2.65)
-        r = g.uniform(.06,.24)
-        h = max(-.12,soil(a,b))
-        rings = []
-        for z,s in [(-1.86,.77),(.23,1.),(.54,.61)]:
-            q = r*s*g.uniform(.77,1.14,8)
-            rings.append(np.stack((a+x*q,b+.87*y*q,h+r*z+0*x),axis=1))
-        _skin(m,np.array(rings),g.uniform(.58,1.22,(3,8)))
+    for _ in range(9):
+        cx = g.uniform(1.95,2.97)
+        cy = centre+g.uniform(-2.45,2.45)
+        for j in range(8):
+            a = sign*max(1.77,cx+g.normal(0,.23))
+            b = cy+g.normal(0,.31)
+            if sign>0 and abs(b-10.56)<.8:
+                continue
+            r = g.uniform(.13,.26) if j<2 else g.uniform(.044,.146)
+            h = max(-.12,soil(a,b))
+            slope, aspect = g.uniform(-.3,.3), g.uniform(.51,1.14)
+            rings = []
+            for z,s in [(-1.86,.77),(.08,1.),(.53,.79),(.72,.43)]:
+                q = r*s*g.uniform(.85,1.14,8)
+                rings.append(np.stack((a+x*q,b+aspect*y*q,h+r*z+slope*x*q),axis=1))
+            tone = np.array([.25,.38,.52,.67])[:,None,None]*g.uniform(.6,1.22)
+            _skin(m,np.array(rings),tone*g.uniform(.8,1.1,(4,8,1))*(1.,.93,.79))
     return m
 
 
@@ -227,4 +317,100 @@ def cap():
     """The inner seam of an overhanging bed at the apex of the cleft."""
     m = strata(21,1.65,1.6,1.47,.04)
     m.shade(lambda p,n: np.clip(.006+.32*(p[:,2]-.49),.006,.55))
+    return m
+
+
+def overhang(p,seed,high):
+    """Thin plates detach under a wet joint. Small ferns take the exposed lip."""
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    cover=bays.m_cover(m)
+    g=bays.rng(f"parting {seed}")
+    for i in (2,6,11):
+        for j in range(3,15):
+            a,b=p[i,j:j+2]
+            if i==2 and j%3==0:
+                continue
+            s=np.linspace(-.17,1.15,9)[:,None]
+            line=a+(b-a)*s
+            out=roots.direction((j+.5)*math.tau/36)
+            up=np.array([0.,0.,min(high,.92)])
+            reach=g.uniform(.12,.36)*np.sin(np.linspace(.16,2.97,9))[:,None]**.35
+            edge=line+out*(reach+g.uniform(-.09,.06,s.shape))+up*g.uniform(-.051,.047,s.shape)
+            thick=up*g.uniform(.053,.172,s.shape)
+            plate=np.array([line-out*.41-thick*2.1,edge-out*.066-thick,
+                            edge,edge-out*.061+thick*.21,line-out*.52+up*.146])
+            uv=np.stack([plate[...,0]-.57*plate[...,1],plate[...,2]-.63*plate[...,1]],2)
+            tint=g.uniform(.71,1.05,plate.shape[:2])*np.array([.16,.32,.68,.71,.33])[:,None]
+            m.grid(FLOOD if j%4==1 else ORT,plate,uv/3.2,tint,smooth=False)
+            for k in (0,-1):
+                m.poly(ORT,plate[::1 if k==0 else -1,k],col=.34)
+            anchor=edge[g.integers(2,7)]
+            if g.random()<.36:
+                roots._canopy(cover,g,anchor,g.uniform(.18,.58))
+            if i>2:
+                roots._ivy(m,g,anchor,out,g.uniform(.14,.35),g.uniform(.28,1.21)*min(high,1.3))
+                _veil(m,edge[3:6],g,3,g.uniform(.4,1.5)*min(high,1.3))
+    return m
+
+
+def water_roots(soil,sign,band):
+    """Run from the thin earth above high water down to the first wet gravel."""
+    import roots_ay as roots
+    m=Mesh()
+    cover=bays.m_cover(m)
+    g=bays.rng(f"marsh runners {sign} {band}")
+    for j in range(9):
+        t=np.linspace(0.,1.,17)
+        y0=4.1+2.6*band+.29*j
+        x0=g.uniform(3.73,6.11)
+        x1=g.uniform(1.89,2.62)
+        x=sign*(x0+(x1-x0)*t+.16*np.sin(7*t+j))
+        y=y0+g.uniform(.64,2.37)*t+.23*np.sin(9*t+j)
+        if sign>0:
+            # Keep off the crossing stones and out of the warden's space.
+            if y0<10.56:
+                y=np.minimum(y,9.43)
+            if np.any((abs(y-10.56)<1.) | ((x>3.88)&(y>6.4)&(y<12.68))):
+                continue
+        r=g.uniform(.058,.14)*(1.-.87*t)
+        z=np.array([soil(a,b) for a,b in zip(x,y)])+.071*np.sin(13*t+j)
+        z[[0,-1]]-=.28
+        path=np.stack([x,y,z],1)
+        roots._root(cover,path,r,6,j,.72)
+        for k in (3,7,13):
+            at=path[k]
+            roots._canopy(cover,g,at,g.uniform(.28,.63))
+            roots._rosette(cover,g,at,g.uniform(.19,.43))
+            if k==7:
+                roots._fronds(cover,g,at,g.uniform(.69,1.12))
+    return m
+
+
+def pocks(sign,band,anchors):
+    """Rain pits in crusted mineral runs. The throat of each hole darkens inward."""
+    import roots_ay as roots
+    g=bays.rng(f"pitting {sign} {band}")
+    m=Mesh()
+    a=np.linspace(0.,math.tau,15)
+    for j,line in enumerate(anchors):
+        for k in g.choice(np.arange(6,29),2,replace=False):
+            at=line[k]
+            h=g.uniform(.046,.156)
+            r=g.uniform(.49,.91)*h
+            c=1.+g.uniform(-.12,.14,len(a))
+            c[-1]=c[0]
+            z=h*np.sin(a)*c
+            x=r*np.cos(a)*c-sign*.23*z
+            # Sink the rim back into the seam all around the lip.
+            rows=[]
+            for d,t in [(-.155,1.73),(.012,1.28),(.042,.97),(.047,.76),(.029,.61),(.005,.49)]:
+                rows.append(at+np.stack([t*x,0*x+d+.008*np.sin(3*a+j),t*z],1))
+            p=np.array(rows)
+            tone=np.array([.19,.22,.26,.23,.126,.054])[:,None]*(1.+.25*np.sin(a))
+            m.grid(ORT,p,np.stack((p[...,0]-.6*p[...,1],p[...,2]),2)/3.2,tone,back=True)
+            m.poly(ORT,p[-1,-2::-1],col=.033)
+            if k%3==0 and abs(at[0])>1.3:
+                roots._ivy(m,g,p[3,4],np.array([0.,1.,0.]),g.uniform(.11,.3),h*4.)
     return m

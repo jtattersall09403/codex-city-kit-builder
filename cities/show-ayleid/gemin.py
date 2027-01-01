@@ -33,8 +33,11 @@ def outside():
         (5.5,1.8,1.,2.97,2.8,1.66,-.45,.093),(4.9,.21,3.19,2.5,2.36,1.2,-.54,-.02),
         (4.41,-.85,5.21,2.7,2.14,1.03,-.52,.03),(7.62,2.9,.2,3.48,2.,.81,-.18,.021),
         (4.73,4.2,.036,2.25,1.53,.58,-.18,.22),(2.9,5.21,.06,1.21,.66,.35,-.03,-.38),
-        (-3.92,10.6,.16,1.83,1.35,.41,-.064,-.37))):
+        (-3.92,10.6,.16,1.83,1.35,.41,-.064,-.37),
+        (-4.88,5.44,2.15,1.98,1.33,.59,-.11,-.17),(-4.35,6.35,1.42,1.62,1.43,.41,-.06,-.38),
+        (-3.54,6.91,.79,1.29,1.34,.44,-.052,-.11),(-5.28,8.13,1.08,2.95,1.46,.39,-.047,.19))):
         P.put(f"AyGeminBeds{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t),x,y,z,a)
+        P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip=True),x,y,z,a)
     for i in range(13):
         k = i%5
         P.put(f"AyGeminTread{k}" if i>1 else f"AyGeminLipStone{k}",
@@ -42,11 +45,16 @@ def outside():
               .127*math.sin(i*2.24),
               i*1.32,.014*math.sin(i*1.44),.13*math.cos(i*.91))
     for sign,side in ((-1,"West"),(1,"East")):
+        for band in range(3):
+            if sign<0 or band==0:
+                P.put(f"AyGeminRoots{side}{band}",lambda s=sign,b=band:G.water_roots(soil,s,b),0,0)
+            P.put(f"AyGeminFold{side}{band}",lambda s=sign,b=band:G.fold(s,b),0,0,0)
+            P.put(f"AyGeminPits{side}{band}",lambda s=sign,b=band:G.fold(s,b,pits=True),0,0,0)
         for j in range(2):
             P.put(f"AyGeminThreads{side}{j}",lambda j=j,sign=sign: G.ribs(sign,2.5+7*j,9.5+7*j),0,0)
         P.put(f"AyGeminShingle{side}",lambda sign=sign: G.shingle(soil,sign),0,0)
     for j in range(3):
-        P.put(f"AyGeminTread{j}",lambda j=j: G.roundstone(j,.793,.637),1.27*(1+j),10.56,.055+.11*j,math.pi/2)
+        P.put(f"AyGeminSpur{j}",lambda j=j: G.roundstone(j,.91,.79),1.27*(1+j),10.56,(.055,.13,.252)[j],math.pi/2)
 
     P.put("AyGeminApron",G.apron,7.,9.5, .46)
     P.zones.append(dict(zone="warden",lo=[4.4,7.,.46],hi=[9.6,12.,3.46]))
@@ -139,3 +147,28 @@ VIEWS = dict(outside={
                      "the vault at the foot": ((-23.19,-22.6,-7.54),(-29.54,-21.96,-8.14),15)})
 HOUR = "morning"
 EXPOSURE = dict(outside=.66, inside=2.05)
+
+
+CLOSE=dict(outside={
+    "the-stone-teeth": ((-.76,9.24,1.1),(.26,4.7,.13),29),
+    "the-carved-bank": ((-.12,6.39,2.27),(-3.44,4.12,3.05),22),
+    "leaning-bed": ((1.27,6.41,1.82),(2.39,4.24,4.72),21),
+    "at-the-water": ((-1.58,8.16,.62),(-3.98,6.7,.35),24),
+    "waterline": ((-.51,7.61,.53),(.26,5.12,.07),29),
+    "among-the-ferns": ((1.23,6.76,2.19),(3.94,5.48,1.07),26),
+    "tilted-courses": ((-1.59,10.16,3.72),(-6.88,3.82,5.07),22),
+    "the-wet-flank": ((2.62,7.7,3.11),(5.43,3.24,2.7),26),
+    "marks-on-the-tread": ((.29,10.98,1.37),(-.32,9.58,.138),33)},
+    inside={
+    "at-the-turn": ((.54,-2.26,1.22),(-.95,-7.6,1.29),18),
+    "from-the-drop": ((5.42,-6.85,1.22),(-1.14,-8.81,1.45),19),
+    "the-guide": ((-.63,-1.54,1.42),(-1.31,-2.81,1.14),19),
+    "listening": ((1.01,-4.89,1.62),(-1.08,-9.17,1.58),17),
+    "the-pipes": ((-.67,-8.12,1.32),(.06,-10.56,1.19),24),
+    "the-rest": ((-.89,-8.03,1.45),(-2.73,-9.37,.72),21),
+    "the-hollows": ((-1.83,-7.85,1.58),(-2.61,-10.19,1.93),21),
+    "grooved": ((.24,-3.71,1.44),(-.09,-5.95,.08),23),
+    "the-foot-rings": ((-.84,-5.41,1.19),(.15,-7.31,.03),23),
+    "turning": ((2.31,-7.02,1.49),(-.18,-7.4,.48),20),
+    "the-cup": ((-1.52,-5.78,1.16),(-2.72,-4.92,.72),27),
+    "the-warning": ((2.87,-22.,-7.4),(.34,-22.,-9.),23)})

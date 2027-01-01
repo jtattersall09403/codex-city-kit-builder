@@ -14,39 +14,107 @@ from stock import ORT, WORN, SILVER, slab
 def bench(width=2.35, depth=.91, high=.70):
     """The seat bends round a ring, its outer edge rising into a low back."""
     m = Mesh()
-    X = np.linspace(-1.,1.,21)
-    curve = .28*depth*X*X
-    rows = ((.21,0),(.23,.35),(.25,.52),(.214,.61),(.14,.64),(-.07,.62),
-            (-.22,.64),(-.27,.73),(-.30,.91),(-.34,.99),(-.40,1.),(-.46,.91),(-.46,0))
-    G = np.array([np.stack([X*width/2,curve+y*depth,high*z*(1-.12*X**8)],1) for y,z in rows])
-    for a,b,mat in ((0,3,ORT),(3,10,WORN),(10,12,ORT)):
-        P = G[a:b+1]
-        m.grid(mat,P,np.stack([P[...,0],P[...,2]-P[...,1]],-1)/3.2,1.,True,back=True)
+    # Return the nose beneath the knees. Leave a recess for the heels and
+    # two shallow worn seats behind the continuous hand-polished edge.
+    y,z,tone = np.array([
+        (.21,0,.62),(.179,.11,.78),(.149,.32,.62),(.166,.42,.56),
+        (.193,.458,.69),(.23,.484,.89),(.247,.51,.98),(.25,.554,1.),
+        (.24,.601,1.),(.22,.627,1.),(.188,.64,1.),(.134,.641,.98),
+        (.035,.632,.94),(-.092,.62,.91),(-.177,.625,.88),(-.216,.642,.83),
+        (-.247,.682,.84),(-.267,.747,.9),(-.282,.856,.95),(-.30,.94,.98),
+        (-.327,.981,1.),(-.367,1.,1.),(-.401,.998,1.),(-.44,.968,.96),
+        (-.457,.92,.91),(-.46,.834,.87),(-.445,.45,.79),(-.46,0,.6)
+    ]).T[:,:,None]
+    X = np.r_[-1.,-.994,-.977,np.linspace(-.95,.95,39),.977,.994,1.]
+    end = np.interp(abs(X),[.95,.977,.994,1.],[0,.007,.026,.064])
+    worn = np.exp(-((X+.51)/.23)**2)+.76*np.exp(-((X-.46)/.28)**2)
+    grain = np.sin(14*X+5*z)+.53*np.cos(39*X-9*y)
+    Y = .28*X**2+y-end*(y+.10)*2.5+.004*grain
+    Y += .038*abs(X)**12
+    Y = np.where(z==0,.28*X**2+y,np.clip(Y,-.46,.53))
+    Z = z*(1-.12*X**8-end+.005*grain)-.032*worn*np.exp(-((y+.04)/.17)**4)*z
+    Z = np.minimum(Z,1.)
+    G = np.stack(np.broadcast_arrays(X*width/2,Y*depth,Z*high),-1)
+    # Measure the sheet over both bends, including under the rolled lip.
+    u = np.r_[0,np.cumsum(np.hypot(np.diff(X)*width/2,.28*depth*np.diff(X**2)))]
+    v = np.r_[0,np.cumsum(np.hypot(depth*np.diff(y[:,0]),high*np.diff(z[:,0])))]
+    uv = np.stack(np.broadcast_arrays(u,v[:,None]),-1)/3.2
+    for a,b,mat in ((0,4,ORT),(4,24,WORN),(24,27,ORT)):
+        m.grid(mat,G[a:b+1],uv[a:b+1],tone[a:b+1]*(1+.03*grain[a:b+1]),back=True)
     for i in (0,-1):
         P = G[:,i]
         m.poly(ORT,P if i==-1 else P[::-1])
+    m.grid(ORT,G[[-1,0]],G[[-1,0],:,:2]/3.2,.55,back=True)
     for x in (-.38,0.,.38):
         m.solid((x*width,depth*((x*2)**2*.28-.09),high*.32),(width*.31,depth*.63,high*.64))
     return m
 
 
+def _hollow(m,x,profile,n,seed=0,squash=1.):
+    """Follow the cut round the rim and down the inside of a sounding stone."""
+    r,z,shade = np.asarray(profile).T[:,:,None]
+    a = np.linspace(0,math.tau,n+1)
+    # The chisel wanders a little between the foot and the head. Keep the
+    # axis, first bed and uppermost edge level, including on the inner return.
+    wave = np.sin(3*a+seed+3*z)+.6*np.cos(5*a-7*z)
+    radius = r*(1+.016*wave*(z>z.min())*(r<r.max()))
+    P = np.stack(np.broadcast_arrays(x+radius*np.cos(a),squash*radius*np.sin(a),z),-1)
+    if squash != 1.:
+        # Retain the vessel's fifteen-sided footing and bounding flats.
+        P[1,1::2] = (P[1,:-1:2]+P[1,2::2])/2
+        P[...,0] = np.maximum(P[...,0],x-r.max()*math.cos(math.tau/n))
+    P[:,-1]=P[:,0]  # Join at exactly the same point across the UV seam.
+    run = np.r_[0,np.cumsum(np.hypot(np.diff(r[:,0]),np.diff(z[:,0])))]
+    uv = np.stack(np.broadcast_arrays(a*r.max()+.83*seed,run[:,None]+.69*seed),-1)/3.2
+    m.grid(WORN,P,uv,shade*(1+.04*wave))
+
+
+def _plinth(m,width):
+    """Keep flat beds above and below, easing the stone under the wrists."""
+    # A quarter circle at each corner and a handful of points across
+    # each long side to let small losses bite into the front edge.
+    rings = []
+    for inset,height in ((0,0),(.006,.138),(.011,.284),(.021,.326),(.042,.351),(.067,.36)):
+        loop = []
+        for i,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+            a = (i+np.linspace(0,1,5))*math.pi/2
+            centre = np.array([sx*(width/2-.13),sy*.21])
+            loop.extend(centre+(.13-inset)*np.column_stack((np.cos(a),np.sin(a))))
+            if not i%2:
+                for x in sx*np.linspace(width/2-.13,.13-width/2,10)[1:-1]:
+                    gap = .017*np.exp(-((x+.24)/.14)**2)+.009*(1+math.sin(16*x))
+                    wear = gap*math.exp(-((height-.326)/.046)**2)
+                    loop.append([x,sy*(.34-inset-wear)])
+        rings.append([(*point,height) for point in loop+[loop[0]]])
+    P = np.array(rings)
+    run = np.r_[0,np.cumsum(np.linalg.norm(np.diff(P[0],axis=0),axis=1))]
+    uv = np.stack(np.broadcast_arrays(run,P[...,2]),-1)/3.2
+    m.grid(ORT,P,uv,np.broadcast_to(np.array([.62,.84,.91,.95,1.,1.])[:,None],P.shape[:2]))
+    m.poly(ORT,P[-1,:-1])
+    m.poly(ORT,P[0,-2::-1],col=.55)
+
+
 def bars(n=7, width=1.94, high=2.12):
     """A graded comb of resonating stone bars resting in cut sockets."""
     m = Mesh()
-    slab(m,ORT,-width/2,-.34,width/2,.34,0,.36,.067)
+    _plinth(m,width)
     m.solid((0,0,.18),(width,.68,.36))
     for i,x in enumerate(np.linspace(-width*.41,width*.41,n)):
         top = high-(high-.84)*.69*i/(n-1)
         r = min(.089,.35*width/n)
-        m.lathe(WORN,(x,0,0),[(r*1.3,.34),(r*1.26,.40),(r,.45),
-                              (r*.82,top-.15),(r*1.2,top-.024),(r*1.16,top),
-                              (r*.84,top),(r*.53,top-.09),(.001,top-.17)],
-                12,[.58,.9,.75,.84,.97,1.15,.84,.29,.06])
-        # A blind hand can count the pitch at the foot of each bar.
+        # Count the pitch by touch. Cut the rings from the bar itself,
+        # preserving the full thickness of the shaft between the rings.
+        profile = [(0,.34,.44),(r*1.25,.34,.52),(r*1.16,.38,.72),(r,.425,.91)]
         for j in range(1+i%3):
             z = .48+.068*j
-            m.lathe(ORT,(x,0,0),[(r*.94,z),(r*1.23,z+.021),(r*.95,z+.049)],10,.67)
-        slab(m,ORT,x-.048,.087,x+.048,.266,.348,.388,.009,.63)
+            profile.extend([(r,z,.81),(1.16*r,z+.018,1.),(1.16*r,z+.03,.98),
+                            (r,z+.047,.74)])
+        profile.extend([(r,.74,.94),(.98*r,(top+.74)/2,.97),(1.02*r,top-.09,.99),
+                        (1.04*r,top-.027,1.),(.98*r,top-.006,1.),(.85*r,top,.96),
+                        (.71*r,top-.012,.79),(.63*r,top-.051,.43),
+                        (.64*r,top-.23,.08),(0,top-.26,.04)])
+        _hollow(m,x,profile,max(9,min(14,93//n)),i)
+        slab(m,ORT,x-.048,.087,x+.048,.266,.348,.388,.009,.63,under=True)
         m.solid((x,0,(top+.36)/2),(2*r,2*r,top-.36))
     return m
 
@@ -82,8 +150,21 @@ def bed(width=2.06, depth=.89, high=.32):
 def feel(high=.78):
     """A narrow neck into which a finger fits to change the hum."""
     m = Mesh()
-    m.lathe(WORN,(0,0,0),[(r,z*high) for r,z in ((.18,0),(.20,.08),(.288,.37),(.265,.56),(.08,.86),(.085,.97),
-                          (.065,1.),(.042,.97),(.046,.84),(.174,.5),(.01,.16))],15,.86,.9)
+    # Three ridges lead the thumb up the shoulder to the open throat.
+    profile = [(0,0,.52),(.18,0,.68),(.194,.027,.82),(.202,.08,.88),
+               (.257,.219,.91),(.28,.299,.96),(.288,.37,.93),
+               (.279,.475,.94),(.261,.56,.91),(.232,.63,.94),(.182,.701,.94),
+               (.137,.756,.87),(.113,.79,.8)]
+    for j in range(3):
+        r = (.107,.09,.08)[j]
+        z = .803+j*.055
+        profile.extend([(r,z,.82),(r+.01,z+.013,.99),(r+.009,z+.026,.98),
+                        (r-.005,z+.042,.82)])
+    profile.extend([(.08,.97,.94),(.079,.988,1.),(.066,1.,1.),(.049,.996,.93),
+                    (.042,.98,.82),(.043,.90,.52),(.054,.84,.32),(.092,.771,.18),
+                    (.188,.609,.13),(.228,.47,.09),(.199,.31,.08),(.112,.16,.06),
+                    (0,.145,.05)])
+    _hollow(m,0,[(r,z*high,t) for r,z,t in profile],30,squash=.9)
     m.solid((0,0,high*.37),(.44,.4,high*.74))
     return m
 

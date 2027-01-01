@@ -20,22 +20,23 @@ def _grid(m, P, u, v, tint, mat=ORT, back=False):
 
 def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=True):
     """One wall, straight or a concave arc whose centre is at (0,radius).
-    The two shoulder cuts preserve a continuous polished bead. Mouths are
-    bowls cut into the rock, with a radiused lip and a dark, closed throat.
+    The thumb cut and the rubbed bead share a continuous profile. Above
+    them the mouths of the listening bowls roll into blind stone throats.
     """
     m = Mesh()
     G = bays.rng(f"orma-wall{seed}{mode}")
-    echo = mode in ("echo","niche","hum","bed","fall")
-    n = 41 if echo else min(32,max(10,round(width/.22)))
-    U = np.linspace(-width/2,width/2,n+1)
-    V = np.unique(np.r_[np.linspace(0,high,31 if echo else 15),
-                        .87,.92,.98,1.04,1.09,1.15,1.21,1.32,1.37,1.44])
-    V = V[V<=high]
-    u,v = np.meshgrid(U,V)
-    ease = np.minimum(1.,(width/2-np.abs(u))/.31)*np.clip(np.minimum(v,high-v)*4,0.,1.)
-    grain = .032*np.sin(3.2*u+v*2)+.029*np.cos(6.7*v+u)+G.uniform(-.023,.023,u.shape)
-    y = ease*grain
-    tint = .87+.10*np.sin(4*v-u*.72)+G.uniform(-.035,.035,u.shape)
+    turn = bool(radius) and mode in ("echo","hum")
+    pocket = mode in ("echo","hum","niche","bed")
+    rail = turn or not (pocket or mode in ("bare","fall"))
+    if pocket:
+        steps = 8 if turn else 16
+        cells = width*(np.array([0,.402,.518,.865,1])-.5) if turn else np.array([-width/2,width/2])
+        U = np.concatenate([np.linspace(l,r,steps,endpoint=False)
+                            for l,r in zip(cells,cells[1:])]+[cells[-1:]])
+    else:
+        n = min(55,max(12,round(width/.084)))
+        U = np.linspace(-width/2,width/2,n+1)
+    phase = G.uniform(0,math.tau)
     def map_points(x,depth,z):
         if radius:
             xx = (radius-depth)*np.sin(x/radius)
@@ -43,59 +44,139 @@ def face(width=2.8, mode="ridge", radius=0., rise=0., high=HEAD, seed=0, solid=T
         else:
             xx,yy = x,depth
         return np.stack([xx,yy,z+rise*(.5+x/width)],-1)
-    def pocket(cx,cz,a,b,d,p=2):
-        q = (np.abs((u-cx)/a)**p+np.abs((v-cz)/b)**p)**(2/p)
-        inward = np.sqrt(np.clip(1-q,0,1))
-        return d*inward-.047*np.exp(-((q-1.)/.27)**2),1.-.74*inward**2
-    if mode=="niche":
-        off,c = pocket(0,1.37,.79,.63,.63,4)
-        y -= off
-        tint *= c
-    if mode=="bed":
-        off,c = pocket(0,1.09,1.18,.78,.72,4)
-        y -= off
-        tint *= c
-    if mode in ("echo","hum"):
-        for i,(t,z,r) in enumerate(((-.36,1.59,.29),(-.155,2.08,.48),(.123,1.82,.53),(.361,2.37,.32))):
-            if mode=="hum":
-                r *= .73
-                z -= .23
-            r = min(width*.109,r)
-            off,c = pocket(t*width,z,r,r*1.1,r*1.63)
-            y -= off
-            tint *= c
+
+    # Elongated scallops of softer rock follow the bedding through each cut.
+    def stone(x,z):
+        f = x+.056*np.sin(2.9*z+x+phase)+.027*np.cos(5*x-4*z)
+        vein = .64*np.cos(11*f+phase)+.35*np.sin(23*f+z)+.21*np.cos(34*f-2*z)
+        grain = .049*np.cos(3.7*x+2*z)+.039*np.sin(6*z-2*x)+.065*vein
+        ease = np.clip((width/2-np.abs(x))/.26,0,1)*np.clip(np.minimum(z,high-z)*4,0,1)
+        tone = (.81+.115*vein+.086*np.sin(4*z-x*.72))*np.interp(z,[0,.23,1.9,high],[.56,1,1,.74])
+        return grain*ease,tone
+
+    if rail:
+        # Shoulder, polished crown and undercut are one skin. The rail can
+        # never separate from the rock, even on a curved or rising flight.
+        profile = np.array([
+            (0,.04,.56),(.17,.012,.93),(.35,-.015,1),(.54,.008,1),
+            (.73,-.01,.96),(.825,-.032,.76),(.887,-.045,.47),
+            (.924,-.002,.54),(.938,.098,.71),(.955,.166,.88),
+            (.987,.197,1.),(1.023,.202,1.),(1.059,.178,1.),
+            (1.081,.116,1.),(1.095,.046,.92),(1.116,.006,.89),
+            (1.18,-.018,.79),(1.30,-.033,.75),(1.39,-.056,.67),
+            (1.445,-.103,.39),(1.482,-.134,.27),(1.535,-.116,.48),
+            (1.56,-.04,.85),(1.585,.018,1.),(1.65,.027,1.)])
+        V = profile[:17,0] if turn else np.r_[profile[:,0],np.linspace(1.78,high,16)]
+    elif pocket:
+        V = np.array([0.,.06,.12])
+    else:
+        V = np.linspace(0,high,43)
+    V = V[V<=high]
+    u,v = np.meshgrid(U,V)
+    y,tint = stone(u,v)
+    z = v.copy()
+    if rail:
+        reach = np.clip((width/2-np.abs(u))/.21,0,1)
+        hand = np.clip((.177-np.abs(v-1.016))/.097,0,1)
+        shoulder = np.clip((.37-np.abs(v-1.45))/.23,0,1)
+        y *= (1-hand)**2*(1-.64*shoulder)
+        cut = np.interp(v,profile[:,0],profile[:,1],right=0)
+        y += cut*np.where(cut>0, np.maximum(reach,hand), reach)
+        if radius:
+            # Roll each end into the stone before it meets a niche or door.
+            y *= np.sqrt(1-(1-reach)**2)
+        z += reach*hand*(.013*np.sin(3.6*u)+.005*np.sin(11*u))
+        z += reach*shoulder*(.018*np.sin(u*3+phase)+.009*np.sin(u*7))
+        tint = (tint*(1-hand)+hand)*np.interp(v,profile[:,0],profile[:,2])
+        if turn:
+            z[-1] = V[-1]
+            y[-1],tint[-1] = stone(U,V[-1])
     if mode=="fall":
         for p in (-.63,-.44,-.37,-.1,.09,.46):
             d = np.exp(-((u-p+.037*np.sin(v*3.2))/.088)**2)
-            y -= .105*d*ease
+            y -= .105*d*np.clip(np.minimum(v,high-v)*4,0,1)
             tint *= 1-.33*d
-    if mode not in ("niche","bed","fall","echo","hum","bare"):
-        y += ease*(.067*np.exp(-((v-1)/.104)**2)-.105*np.exp(-((v-1.24)/.121)**4))
-        tint *= 1-.45*np.exp(-((v-1.24)/.127)**4)
-        A = np.linspace(0,-math.tau,11)
-        depth = .099+.103*np.cos(A)
-        grip = 1.009+.078*np.sin(A)
-        X,Z = np.meshgrid(U,grip)
-        P = map_points(X,np.broadcast_to(depth[:,None],X.shape),Z)
-        _grid(m,P,X,np.broadcast_to(A[:,None]*.101,X.shape),1.,WORN)
-        for i in (0,-1):
-            m.poly(WORN,P[:-1,i] if i==0 else P[-2::-1,i])
+    P = map_points(u,y,z)
+    # Measure the texture over the entire arc of the grip.
+    if rail:
+        arc = np.r_[0.,np.cumsum(np.hypot(np.diff(cut[:,0]),np.diff(V)))]
+        run = np.broadcast_to(arc[:,None],u.shape)
+        for sl,mat in ((slice(None,9),ORT),(slice(8,15),WORN),(slice(14,None),ORT)):
+            _grid(m,P[sl],u[sl],run[sl],tint[sl],mat,True)
     else:
-        # The rounded reveal blends into adjacent courses without a line of sky.
-        y[:,0] = y[:,-1] = 0
-    P = map_points(u,y,v)
-    _grid(m,P,u,v,tint,ORT,True)
-    # A ramp meets the curved return tangentially. Its end cap would cut through the curve.
-    for i in (() if rise else (0,-1)):
+        _grid(m,P,u,v,tint,ORT,True)
+
+    if pocket:
+        # Each rectangle turns into a ring of precisely the same perimeter
+        # vertex count. Neighbouring cells therefore meet edge for edge.
+        if turn:
+            # Fractional heights and radii, measured above the bead.
+            mouths = [(.53,.875),(.245,.80),(.43,.875),(.69,.81)]
+        else:
+            mouths = [(.49,.79)]
+        lo = V[-1]
+        for i,(centre,size) in enumerate(mouths):
+            l,r = cells[i:i+2]
+            cx,cz = (l+r)/2,lo+(high-lo)*centre
+            a = min(.5*(r-l),cz-lo,high-cz)*size
+            b = a*(1.01 if turn else 1.07)
+            depth = min(.87,1.58*a)
+            if mode=="bed":
+                cz,a,b,depth = 1.09,1.18,.78,.72
+            elif mode=="niche":
+                cz,a,b,depth = 1.37,.79,.63,.63
+            corners = np.array([(r,lo),(r,high),(l,high),(l,lo),(r,lo)])
+            edge = np.linspace(corners[:-1],corners[1:],steps,endpoint=False,axis=1).reshape(-1,2)
+            ex,ez = np.vstack([edge,edge[0]]).T
+            angle = np.linspace(-PI/4,7*PI/4,len(ex))
+            rays = np.unwrap(np.arctan2(ez-cz,ex-cx))
+            angle = .32*angle+.68*rays
+            rough = 1+.024*np.sin(3*angle+i)+.013*np.cos(7*angle+phase)
+            dx,dz = np.cos(angle),np.sin(angle)
+            if not turn:
+                # Deep arch over the sounding bars, squarer at its foot.
+                power = 4. if mode=="bed" else 3.1-.72*dz
+                rough /= (abs(dx)**power+abs(dz)**power)**(1/power)
+            dx,dz = dx*a*rough,dz*b*rough
+            scale = min(1,a/.56)
+            rings = []
+            for mix in (0.,.28,.55,.8):
+                x = ex+mix*(cx+dx*1.09-ex)
+                h = ez+mix*(cz+dz*1.09-ez)
+                d,c = stone(x,h)
+                rings.append((x,d,h,c))
+            # Radiused outer lip, steep reveal and concave back. Shadows
+            # deepen towards the crown and the far end of the bore.
+            for rad,offset,shade in ((1.09,0,.91),(1.046,.03,1),(1.014,.04,1),
+                                     (.975,.02,.96),(.942,-.033,.96),(.919,-.13,.94),
+                                     (.87,-.31,.78),(.78,-.56,.37),(.65,-.79,.125),
+                                     (.49,-.93,.045),(.27,-.99,.024),(0,-1,.02)):
+                x,h = cx+dx*rad,cz+dz*rad
+                d,c = stone(x,h)
+                d = d*min(1.,rad**4)+offset*(scale if offset>0 else depth)
+                c = c*shade*(1-np.clip(-offset*6,0,1)*.76*np.sin(angle)*min(1.,rad*2))
+                rings.append((x,d,h,c))
+            X,D,H,C = np.array(rings).transpose(1,0,2)
+            Q = map_points(X,D,H)
+            _grid(m,Q[:7],X[:7],H[:7],C[:7],back=True)
+            dist = np.vstack([D[6]*0,np.cumsum(np.linalg.norm(np.diff(Q[6:],axis=0),axis=2),axis=0)])
+            _grid(m,Q[6:10],angle[None]*3.2/math.tau,dist[:4],C[6:10],WORN,back=True)
+            _grid(m,Q[9:13],angle[None]*3.2/math.tau,dist[3:7],C[9:13],back=True)
+            _grid(m,Q[12:],X[12:],H[12:],C[12:],back=True)
+    # Curved returns already meet their neighbours on the wall plane.
+    # A full end cap there would cut across the groove in a crossing ramp.
+    for i in (() if rise or radius else (0,-1)):
         points = P[:,i]
         deep = map_points(u[:,i],np.full(len(V),-.24),v[:,i])
         G0 = np.stack([points,deep],1)
-        _grid(m,G0,np.array([0,.24]),V[:,None],.5,back=i==0)
+        _grid(m,G0,np.array([0,.24]),V[:,None],.5,back=i!=0)
     # The skirt covers every riser and the recess behind the handrail.
     a = np.linspace(-width/2, width/2, 15 if radius else 2)
     q = np.broadcast_to(a,(2,len(a)))
-    for lo,hi,y0 in ((-.28,.2,-.016),(.2,high+.025,-.95 if echo else -.18)):
-        G0 = map_points(q,q*0+y0,np.broadcast_to(np.array([lo,hi])[:,None],q.shape))
+    for lo,hi,y0 in ((-.28,.2,-.1),(.2,high+.025,-.95 if pocket or mode=="fall" else -.37)):
+        # Keep the backing clear of the cut on a crossing passage.
+        x = q*(1-.57/width) if radius else q
+        G0 = map_points(x,q*0+y0,np.broadcast_to(np.array([lo,hi])[:,None],q.shape))
         _grid(m,G0,q,G0[...,2],.36,back=True)
     if solid:
         count = 9 if radius else max(1,math.ceil(abs(rise)/.24))
@@ -113,11 +194,20 @@ def drum(radius=4., side=R, lift=1.64):
     arc = np.column_stack([side+(radius-side)*np.cos(turn),-side+(radius-side)*np.sin(turn)])
     edge = np.concatenate([arc,np.stack([-arc[:,1],arc[:,0]],1),-arc,np.stack([arc[:,1],-arc[:,0]],1)])
     m.poly(WORN,[(*q,0.) for q in edge],None,.66)
-    A = np.linspace(0,PI/2,12)
+    A = np.linspace(0,PI/2,20)
     loop = np.vstack([edge,edge[0]])
-    U = np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(loop,axis=0),axis=1))])
+    # Divide the broad flats for the same relief as the tighter turns.
+    loop = np.vstack([np.linspace(p,q,12,endpoint=False) if np.linalg.norm(q-p)>1. else p
+                      for p,q in zip(loop,loop[1:])]+[loop[0]])
     Q = np.stack([np.column_stack([loop*math.cos(t),np.full(len(loop),HEAD+lift*math.sin(t))]) for t in A])
-    _grid(m,Q,U[None],A[:,None]*radius,np.broadcast_to(.85-.38*np.sin(A[:,None]),Q.shape[:2]),back=True)
+    x,y = Q[...,0],Q[...,1]
+    vein = .59*np.sin(3.5*x+2*y)+.49*np.sin(5*y-2*x)+.28*np.cos(9*x+y)
+    shell = np.sin(A[:,None])
+    Q[...,2] += .132*vein*shell**.6
+    tone = (.81+.12*vein)*(.99-.49*shell)
+    # Project over the crown, expanding the outermost rows of the soffit.
+    scale = 1+.35*(1-shell)
+    _grid(m,Q,x*scale,y*scale,tone,back=True)
     slab(m,ORT,-radius,-radius,radius,radius,-.24,-.06,.01,.46)
     m.hull(np.concatenate([np.column_stack([edge,np.full(len(edge),z)]) for z in (-.24,0)]))
     m.solid((0,0,HEAD+lift+.08),(radius*2,radius*2,.16))
@@ -126,18 +216,17 @@ def drum(radius=4., side=R, lift=1.64):
 
 def brow(half=R, high=HEAD):
     m = Mesh()
-    a = np.linspace(-PI/2,PI/2,25)
-    x = half*np.sin(a)
-    z = SPRING+half*np.cos(a)
-    Q = np.stack([np.column_stack([x,x*0,h]) for h in (z,x*0+high)])
-    _grid(m,Q,Q[...,0],Q[...,2],.88,back=True)
+    # Continue the tunnel's last ring into a soft arris on the chamber side.
+    a,t = np.meshgrid(np.linspace(-PI/2,PI/2,37),np.linspace(0,1,13))
+    spring = SPRING+half*np.cos(a)
+    shoulder = np.sin(t*PI)**.61*np.cos(a)**.52
+    relief = .09+.034*np.sin(9*a+4*t)+.016*np.cos(18*a-7*t)
+    Q = np.stack([half*np.sin(a),relief*shoulder,spring+(high-spring)*t],-1)
+    _grid(m,Q,Q[...,0],Q[...,2]+Q[...,1],.81+.12*shoulder,back=True)
+    x = half*np.sin(np.linspace(-PI/2,PI/2,25))
     for p,q in zip(x,x[1:]):
         h = SPRING+math.sqrt(max(0,half**2-((p+q)*.5)**2))
         m.solid(((p+q)*.5,0,(h+high)/2),(q-p,.12,high-h))
-    # Behind the chamfer at each side of the arch the stone runs past the joint.
-    for sign in (-1,1):
-        x = sign*half
-        slab(m,ORT,min(x,x+sign*.25),-.24,max(x,x+sign*.25),.003,-.31,SPRING+.12,.008)
     return m
 
 
@@ -145,12 +234,16 @@ def roof(length, rise=0., half=R, seed=0):
     """Open at both ends. Collision follows the wall heads into the crown."""
     m = Mesh()
     g = bays.rng(f"vault{seed}")
-    a = np.linspace(0,PI,25)
-    t = np.linspace(0,1,max(5,round(length/.38)))
+    a = np.linspace(0,PI,37)
+    t = np.linspace(0,1,min(63,max(7,round(length/.13))))
     u,v = np.meshgrid(a,t)
-    r = half+g.uniform(-.056,.056,u.shape)*np.sin(u)*np.sin(v*PI)
+    # Continuous channels arch over the passage from one shoulder to the other.
+    bed = length*v+.066*np.sin(6*u+3*v)+.039*np.cos(14*u+length*v)
+    flute = np.sin(11*bed)+.47*np.cos(19*bed-2*u)
+    relief = .046*flute+.058*np.sin(5*u+length*v)+g.uniform(-.022,.022,u.shape)
+    r = half+relief*np.sin(u)**.45*np.sin(v*PI)**.55
     Q = np.stack([r*np.cos(u),length*v,SPRING+r*np.sin(u)+rise*v],-1)
-    _grid(m,Q,u*half,v*length,.83)
+    _grid(m,Q,u*half,v*length,(.86-.106*flute)*(1-.24*np.sin(u)))
     count = max(1,round(abs(rise)/.28))
     for i in range(count):
         m.solid((0,length*(i+.5)/count,SPRING+half+.035+rise*(i+.5)/count),(half*2,length/count,.23))
@@ -189,30 +282,46 @@ def warning(count=4):
 
 
 def rings(radii=(.63,.90,1.16,1.37)):
-    m = Mesh()
-    a = np.linspace(0,math.tau,49)
-    for r in radii:
-        profile = [(r-.079,-.024),(r-.049,.009),(r,.029),(r+.044,.021),(r+.067,-.015)]
-        m.lathe(WORN,(0,0,0),profile[::-1],len(a)-1,.96)
+    """Broad, hand-worn rings taper gradually into the bed of the chamber."""
+    m=Mesh()
+    a=np.linspace(0.,math.tau,81)
+    for i,r in enumerate(radii):
+        d=np.array([-.101,-.084,-.052,-.014,.021,.052,.071,.089])[:,None]
+        h=np.array([-.024,-.001,.018,.026,.028,.021,.009,-.017])[:,None]
+        # A foot crossing at either end wears the upper ridge down.
+        wear=(.38*np.cos(2*a)**12+.14*np.sin(a*13+i)*np.cos(7*a-i))
+        size=r+d+.004*np.sin(11*a+i)+.0023*np.cos(23*a)
+        p=np.stack([size*np.cos(a),size*np.sin(a),h-np.maximum(h,0.)*wear],2)
+        colour=np.array([.37,.56,.73,.98,1.04,.89,.69,.44])[:,None]*(1.-.13*wear)
+        _grid(m,p,r*a,d,colour,WORN,True)
     return m
 
 
 def track(path, wide=.65, pitch=.125):
-    """Bent ribs and their two raised margins. Follow this by foot."""
-    path = np.asarray(path,float)
-    s = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
-    t = np.linspace(0,s[-1],max(3,round(s[-1]/pitch)))
-    C = np.stack([np.interp(t,s,x) for x in path.T],1)
-    tangent = np.gradient(C,axis=0)
-    tangent /= np.linalg.norm(tangent,axis=1)[:,None]
-    side = np.stack([-tangent[:,1],tangent[:,0]],1)
-    m = Mesh()
+    """Rounded cross-ridges and twin margins, with shallow wear underfoot."""
+    path=np.asarray(path,float)
+    s=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+    t=np.linspace(0,s[-1],max(3,round(s[-1]/pitch)))
+    C=np.stack([np.interp(t,s,x) for x in path.T],1)
+    tangent=np.gradient(C,axis=0)
+    tangent/=np.linalg.norm(tangent,axis=1)[:,None]
+    side=np.stack([-tangent[:,1],tangent[:,0]],1)
+    m=Mesh()
+    g=bays.rng(f"rib wear {wide} {s[-1]}")
     for p,n,d in zip(C[1:-1],side[1:-1],tangent[1:-1]):
-        Q = np.array([[(*(p+n*k*wide+d*u),z) for k in (-.47,.47)] for u,z in ((-.041,-.009),(-.021,.012),(.013,.016),(.039,-.009))])
-        _grid(m,Q,Q[...,0],Q[...,1],.97,WORN,True)
+        cross=np.linspace(-1,1,7)[None,:]
+        roll=np.array([-.049,-.036,-.019,.004,.022,.039,.049])[:,None]
+        profile=np.array([-.009,.006,.017,.022,.019,.004,-.012])[:,None]
+        scar=np.exp(-((cross-g.uniform(-.54,.54))/.26)**2)*g.uniform(.001,.009)
+        z=profile-.014*cross**8-scar
+        u=roll+.006*np.cos(3*cross)+g.uniform(-.002,.002,z.shape)
+        v=cross*(wide*.5-.012)
+        q=np.stack([p[0]+n[0]*v+d[0]*u,p[1]+n[1]*v+d[1]*u,z],2)
+        _grid(m,q,q[...,0],q[...,1],np.clip(.55+18*z,.19,1.),WORN,True)
     for sign in (-1,1):
-        Q = np.array([np.column_stack([C+side*sign*(wide*.5+u),np.full(len(C),z)]) for u,z in ((-.036,-.016),(-.014,.018),(.023,.019),(.055,-.019))])
-        _grid(m,Q,Q[...,0],Q[...,1],.99,WORN,sign==-1)
+        Q=np.array([np.column_stack([C+side*sign*(wide*.5+u),np.full(len(C),z)]) for u,z in
+                   ((-.049,-.018),(-.028,.011),(-.012,.026),(.014,.031),(.035,.023),(.056,-.019))])
+        _grid(m,Q,Q[...,0],Q[...,1],.69+9*Q[...,2],WORN,sign==-1)
     return m
 
 

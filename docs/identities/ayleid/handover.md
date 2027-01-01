@@ -6,15 +6,15 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `e1801a2d000a0a52c0f686f3eb19b9ed9fb02437` and export `80ae41fae3f5e4277d30e977fc83dbc02b48a5f0`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**1 January 01:18 UTC verified delivery.** Source `a5d612dd663171630b1ff8a233943a6dae2afe06` and export `7cfc69c6218d2c8d097a9f17529fb896207aeb60` matched all 1,225 hashes on download. The 292 MB build includes the passed stacks. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
+**1 January 01:38 UTC verified delivery.** Source `127a6880dbdf67a004fb63bf2b74f658ee1f50ed` and export `5b445c6610d529ffe6d13de7afcc651bac1f5f96` matched all 1,228 hashes on download. This 292 MB build includes the passed inside and outside of Gandranen. Posted the pin for the lead on PR 26. [Gemin in progress](../../../cities/show-ayleid/progress/gemin.md) shows newer work pending the next joint build.
 
 The latest joint build produced 1071 models, 95 distant versions and 62 texture maps from 30 sheets. The worst view used 408,238 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 897 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,024 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 112 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+The 123 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
 The clean build and full test suite passed on the earlier geometry at 20857d745. All 14 browser door directions passed across serial walks. The previous refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the four study rows below. Resume at Gemin.
 
-**1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The previous verified build remains available until publication.
+**1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
 ## Independent readings
 
@@ -30,8 +30,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| gemin | — | — | Unread. Leaning rock folds and moss. |
-| VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
+| gemin | — | — | Awaiting comparison. Tipped beds, cleft, worn treads and ford rebuilt. Warden approach and pack sizes checked. |
+| VaultsOfGemin | — | — | Awaiting comparison. Listening hollows and hand guide cut into the stone. Curved bench, hollow pipes, vessels, rings and both dives checked. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 

@@ -739,3 +739,9 @@ Viewed all six sheets of the fresh comparison. Whole 96, mean of eight squares 9
 ### 01:36 UTC · Gandranen in the six-scene build
 
 Kept the two returned half piers because the exposed side of the gate needed its own arch at the turn. Checked the earlier sight line with the current reference IDs. No uncovered large model. Updated the two gallery and buttress pictures. All 1,071 models and their placements matched. The shared walker reported zero faults over 10,024 exterior and 8,208 interior points. Left the carried lamp in the dark vaults as ordered.
+
+### 01:43 UTC · Gemin, first full-width views
+
+The lead has the verified 1,228-file delivery from 127a6880d. The refreshed Explorer supplied 24 files for all six scenes, six rooms and sixty cameras. The room without permanent light remains the single reported packing fault.
+
+At Gemin the smooth hillside did not explain why the slabs lean. Replaced its face with shattered folds and a succession of tipped wet beds, then rooted the new plants at the lip of each plate. Reduced the raised lips of the rain pits after the first looked like pipe mouths. Retained a seat, water, list and ringing stones at the crossing. The warden route climbed 302 mm off the edge of the new worn stones. Widening the three stones leading to the bank and lowering the middle step brought that down to 205 mm. The four swims and the 96.9 m interior route passed. All 123 stock tests passed including exact edge closure on the new comb, bench and hollow finger vessel. Kept the furniture, held and loose item placements and sound sockets while cutting real listening bowls, turning a continuous ledge out of the wall and rounding the floor marks. The hand lamp belongs to the visitor. No other light added.
