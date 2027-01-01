@@ -72,7 +72,7 @@ def knight(P, k):
 def granite(base, moss=.35, lichen=.3, dark=.62):
     base = np.array(base, 'f4')
     def paint(P, k):
-        t = 1+.10*N1(P)+.09*N2(P)+.10*N3(P); c = base*t[:, None]*(1-dark*(1-np.clip(k['shade'], 0, 1)**1.15))[:, None]; c = c*(1+.28*np.clip(k['edge']-.9, 0, .5)*1.)[:, None]
+        t = 1+.10*N1(P)+.09*N2(P)+.10*N3(P); f = np.asarray(k['fine']); t = t*np.clip(1+(95*f-.10)*np.clip(1.6-60*np.abs(f), .25, 1), .50, 1.28); c = base*t[:, None]*(1-dark*(1-np.clip(k['shade'], 0, 1)**1.15))[:, None]; c = c*(1+.28*np.clip(k['edge']-.9, 0, .5)*1.)[:, None]
         g = np.clip((1-k['shade'])*1.5+.5*N1(P*1.3)-.55, 0, 1)*moss; c = c*(1-g[:, None])+np.array([.055, .068, .026], 'f4')*g[:, None]
         l = cv.ease(N2(P*.6)+.5*N1(P*2), .62, .95)*lichen*np.clip(k['up']+.4, 0, 1); return c*(1-l[:, None])+np.array([.44, .44, .34], 'f4')*l[:, None]
     return paint

@@ -15,6 +15,7 @@ from sheets import hung as drying
 from sheets import leaf
 
 D = math.pi/180
+TIMBER_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
 CELL = leaf.cells(GREEN)
 
 
@@ -54,18 +55,27 @@ def hang(m, q, at, a=0.):
 def coil(m, at, r=.2, turns=4, wire=True, seed=0, lie=False):
     """A coil of rope or of metal wire, hung on a peg at `at` with its back to y = 0, or lying flat."""
     g, at = np.random.default_rng(seed), np.asarray(at, float)
-    P = []
-    seg = 20 if lie else 14
-    for i in range(turns*seg+1):
-        a = i*math.tau/seg
-        q, o = r*(1+.05*math.sin(i*.7+seed)), .016*(i/seg-turns/2)*1.3
-        P.append(at+([(q-.018*(i/seg % 3))*math.cos(a), (q-.018*(i/seg % 3))*math.sin(a), .018+.020*int(i/seg/3)+.006*math.sin(i*1.3)] if lie else [q*math.sin(a)*.9, -.05+o, -r*.94+q*math.cos(a)*1.06]))
+    seg = 20 if lie else 16
+    sag, wob = g.uniform(1.10, 1.32), g.uniform(-1, 1, (turns+1, 3))
+    top, P = r*.94*sag+.01, []
+    def turn_(i):                                            # each turn lies its own way; one that hangs is drawn into a drop by its weight
+        a, t = i*math.tau/seg, i/seg
+        w = [np.interp(t, np.arange(turns+1), wob[:, k]) for k in range(3)]
+        q, o = r*(1+.06*w[0]), .016*(t-turns/2)*1.3+.007*w[1]
+        if lie:
+            k = t % 3
+            return at+[(q-.018*k)*math.cos(a)+.012*w[1], (q-.018*k)*math.sin(a)+.012*w[2], .018+.020*int(t/3)+.006*math.sin(i*1.3)]
+        return at+[q*math.sin(a)*(.84+.06*w[2])*(1-.14*math.cos(a)), -.05+o, -top+(r+.03*r*w[0])*math.cos(a)*sag]
+    P = [turn_(i) for i in range(turns*seg+1)]
+    if not lie and not wire:                                 # its end, left hanging
+        e = P[-1]
+        P += [e+[.03, -.012, -.05], e+[.045, -.01, -.16], e+[.04, .0, -.16-r*g.uniform(.6, 1.6)]]
     if wire:
-        T.wire(m, P, .014, sides=4)
+        T.wire(m, P, .012, sides=5)
     else:
-        craft.rope(m, P, .017, NEW if seed % 2 else OLD, sides=5, tail=False)
-    for a in (.6, 3.4):
-        c = at+([r*math.cos(a), r*math.sin(a), .03] if lie else [r*math.sin(a)*.9, -.05, -r*.94+r*math.cos(a)*1.06])
+        craft.rope(m, P, .016, NEW if seed % 2 else OLD, sides=5, tail=True)
+    for a in (.6, 3.4) if lie else ((.9, 2.9) if seed % 3 else (2.2,)):
+        c = np.mean([turn_(round(a/math.tau*seg)+k*seg) for k in range(turns)], 0)
         cord(m, c, (-math.sin(a), math.cos(a), 0) if lie else (math.cos(a), 0, -math.sin(a)), .05, .05, 3, .008)
 
 
@@ -88,7 +98,7 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     """A curtain drawn along a rail (x, z = 0) to `drawn` of its width, tied back by a cord. Hides a bed in an alcove or a store."""
     m = Mesh()
     craft.member(m, (-w/2-.12, 0, .03), (w/2+.12, 0, .03), .045, .045, TIMBER, "beam0", arris=.008)
-    cloth.curtain(m, (-w/2, 0, .005), (w/2, 0, .005), h, WOOL, DYE[colour], folds=folds/w, deep=.055, open_=1-drawn, seed=seed, rings=NEW, gather=.60, out=(0, -1, 0), band=DYE[BAND[colour]])
+    cloth.curtain(m, (-w/2, 0, .005), (w/2, 0, .005), h, WOOL, DYE[colour], folds=folds*.52/w, deep=.085, open_=1-drawn, seed=seed, rings=NEW, gather=.60, out=(0, -1, 0), band=DYE[BAND[colour]])
     z = -h*.60
     craft.rope(m, [(-w/2+w*drawn*(q*.42), -.13*math.sin(q*math.pi)-.02, z+.02*math.sin(q*5)) for q in np.linspace(0, 1, 7)], .014, NEW, sides=5, col=(.8, .62, .3), tail=False)
     return m
@@ -246,7 +256,7 @@ def basket_house(r=1.5, h=2.1, seed=0):
     T.wire(m, [(0, 0, r*1.9-.1), (0, 0, r*1.9+.45)], .035)
     for i in range(5):
         a = i*math.tau/5+.2
-        T.tube(m, (r*.7*math.cos(a), r*.7*math.sin(a), -h-.04), .3+.1*(i % 3), .022, i+seed)
+        T.tube(m, (r*.99*math.cos(a), r*.99*math.sin(a), -h-.02), .3+.1*(i % 3), .022, i+seed)
     m.hull([(r*math.cos(a), r*math.sin(a), z) for a in A[:-1] for z in (-h-.1, .1)])
     return m
 
@@ -258,7 +268,15 @@ def wax(m, at, n=5, seed=0, spread=.22):
         x, y = g.normal(0, spread, 2)*[1, .4]
         h, r = g.uniform(.03, .13), g.uniform(.018, .030)
         p = np.asarray(at, float)+[x, y, 0]
-        m.lathe(CLAY, p, [(r*2.1, 0), (r*1.3, .012), (r, .02), (r*.95, h), (r*.4, h-.006)], 7, .95)
+        n_, A = 11, np.linspace(0, math.tau, 12)
+        run = np.r_[g.uniform(0, 1, n_), 0]                   # how far the wax came down on each side
+        run[-1] = run[0]
+        rows = []
+        for z, q in ((0, 1.9), (.10, 1.45), (.28, 1.12), (.62, 1.03), (.90, 1.0), (1., .90), (.93, .62), (.88, .0)):
+            k = q*r*(1+(.55*run**2*(1-z)*(z < .9)+.10*np.sin(A*3+i))*(z < .95))
+            rows.append(np.stack([p[0]+k*np.cos(A), p[1]+k*np.sin(A), p[2]+h*z-.010*run*(z > .88)*(z < 1.01)], -1))
+        P = np.array(rows)
+        m.grid(CLAY, P, P[..., :2]/3+P[..., 2:]/3, np.array([.80, .86, .92, .98, 1.06, 1.12, .80, .45])[:, None, None]*np.array([1., .93, .76])*np.ones((8, 12, 3)), True)
         out.append(p+[0, 0, h+.004])
     return out
 
@@ -321,13 +339,22 @@ def straw(m, at, w, l, n=70, seed=0, yaw=0.):
 def litter(m, at, w, l, n=80, seed=0):
     """Dead leaves blown in and never swept: w by l metres about `at`, each lying a little curled."""
     g, at = np.random.default_rng(seed), np.asarray(at, float)
-    u0, v0, u1, v1 = CELL["ivy"]
+    C_ = [CELL["ivy"], CELL["mat"], CELL["broad"]]
     for i in range(n):
-        p, a, k = at+[g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(.006, .02)], g.uniform(0, 6.3), g.uniform(.022, .045)
-        d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.3, np.array([-math.sin(a), math.cos(a), 0])*k*.8
-        cu, cv, q = u0+(u1-u0)*g.uniform(.38, .62), 1-(v0+(v1-v0)*g.uniform(.38, .62)), .025
-        P = np.array([[p-d, p-e*.9+[0, 0, .012]], [p+e*.9+[0, 0, .012], p+d+[0, 0, g.uniform(0, .02)]]])
-        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array([1.15, .74, .44])*g.uniform(.5, 1.))
+        p, a, k = at+[g.normal(0, w/4), g.normal(0, l/4), g.uniform(.006, .02)], g.uniform(0, 6.3), g.uniform(.020, .050)
+        if i % 5 == 4:                                       # a twig, or a crumb of stone
+            d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.04, .13)
+            if g.random() < .5:
+                craft.rope(m, [p-d, p+[0, 0, .006], p+d+[g.normal(0, .02), g.normal(0, .02), 0]], g.uniform(.003, .006), TIMBER_, sides=3, tail=False, col=.5)
+            else:
+                e = g.uniform(.012, .034)
+                stones(m, [cuboid(tuple(p-[0, 0, .012]), (e*1.6, e*1.1, e), a)], STONE, g.uniform(.5, .85), .01, .004, g)
+            continue
+        u0, v0, u1, v1 = C_[i % 2]
+        d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.25, np.array([-math.sin(a), math.cos(a), 0])*k*g.uniform(.55, .9)
+        cu, cv, q = u0+(u1-u0)*g.uniform(.34, .66), 1-(v0+(v1-v0)*g.uniform(.34, .66)), .022
+        P = np.array([[p-d, p-e*.9+[0, 0, g.uniform(.004, .02)]], [p+e*.9+[0, 0, g.uniform(.004, .02)], p+d+[0, 0, g.uniform(0, .03)]]])
+        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array(((1.10, .72, .44), (.72, .46, .30), (1.2, .92, .5), (.9, .5, .3))[int(g.integers(4))])*g.uniform(.4, .85))
 
 
 def sprout(m, at, h=.45, seed=0, out=(0, 0), kind="fern"):

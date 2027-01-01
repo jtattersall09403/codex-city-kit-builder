@@ -76,7 +76,7 @@ def tube(m, at, L, r=.028, seed=0, sides=10, tip=0., chain=True):
     m.poly(METAL, ring(top, r*.78, 0*A)[:-1]-[0, 0, .004], [(.1, v0)]*sides, .08)
     wire(m, [top+[-r*1.05, 0, -.022], top+[-r*.5, 0, .012], top+[0, 0, .024], top+[r*.5, 0, .012], top+[r*1.05, 0, -.022]], .0055, sides=3)
     if chain:
-        craft.chain(m, [at+[0, 0, .004], top+[0, 0, .018]], IRON, "bar", .036, .0042)
+        craft.chain(m, [at+[0, 0, .004], top+[0, 0, .018]], IRON, "bar", .052, .0062)
     else:
         wire(m, [at, top+[0, 0, .02]], .006, sides=3)
 
@@ -108,7 +108,7 @@ def rail(w, L=(.45, 1.3), n=None, seed=0, wood=True, beads=False):
         l = L[1]+(L[0]-L[1])*i/max(n-1, 1)
         tube(m, (x, 0, 0), l, .030+.006*min(1, l), seed*7+i, tip=g.uniform(-.012, .012))
         if beads and i < n-1:                                # a string of stone and glass between each two, knotted, no two of one length
-            string(m, (x+w/n/2, 0, -.01), (x+w/n/2+g.uniform(-.01, .01), 0, -.01-l*g.uniform(.55, .95)), 0, .066, seed*5+i, (.010, .019), .003)
+            string(m, (x+w/n/2, 0, -.01), (x+w/n/2+g.uniform(-.01, .01), 0, -.01-l*g.uniform(.55, .95)), 0, .066, seed*5+i, (.012, .022), .003, dull=True)
     return m
 
 
@@ -128,7 +128,7 @@ def frame(w=1.6, h=2., seed=0):
     return m
 
 
-def string(m, a, b, sag=.12, gap=.11, seed=0, r=(.018, .034), wr=.007):
+def string(m, a, b, sag=.12, gap=.11, seed=0, r=(.018, .034), wr=.007, dull=False):
     """Glass beads on a wire from a to b."""
     from ko_stone import bead
     g = np.random.default_rng(seed)
@@ -137,7 +137,15 @@ def string(m, a, b, sag=.12, gap=.11, seed=0, r=(.018, .034), wr=.007):
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     s = np.arange(gap/2, L[-1], gap)
     s = s+g.uniform(-.3, .3, len(s))*gap
-    bead(m, np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1), g.uniform(*r, len(s)), g.choice(4, len(s), p=(.34, .28, .24, .14)))
+    Q = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1)
+    if dull:                                                 # of stone and fired clay, with a glass one here and there
+        k = g.random(len(s)) < .8
+        for q, r_ in zip(Q[k], g.uniform(*r, int(k.sum()))):
+            t = g.uniform(.5, 1.)
+            m.lathe(STONE, tuple(q-[0, 0, r_]), [(0, 0), (r_*.8, r_*.45), (r_, r_), (r_*.75, r_*1.6), (0, r_*2)], 6, (t*.9, t*.70, t*.52) if g.random() < .6 else (t*.55, t*.72, t*.64))
+        Q = Q[~k]
+        if not len(Q): return
+    bead(m, Q, g.uniform(*r, len(Q)), g.choice(4, len(Q), p=(.34, .28, .24, .14)))
 
 
 def curtain(w, h, n=None, seed=0, torn=0.):
@@ -210,7 +218,7 @@ def bell(r=.8, h=None, seed=0, clapper=True):
         Q = [np.array([.17*r*math.cos(a)*math.sin(t), .17*r*math.sin(a)*math.sin(t), -.03+.24*r*(1-math.cos(t))/2*1.2]) for t in np.linspace(0.6, math.pi, 5)]
         craft.rope(m, Q, .035*r, WIRE, sides=5, tail=False)
     if clapper:
-        m.beam(METAL, (0, 0, -.1*h), (0, 0, -.86*h), .03*r, .03*r, .5, (v0, v0+.02))
+        m.beam(METAL, (0, 0, .02), (0, 0, -.90*h), .03*r, .03*r, .5, (v0, v0+.02))
         m.lathe(STONE, (0, 0, -.99*h), [(0, 0), (.10*r, .03*r), (.13*r, .11*r), (.08*r, .2*r), (0, .24*r)], 8, .7)
     m.hull([p for p in P[::3, ::3].reshape(-1, 3)])
     return m

@@ -210,7 +210,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                     C.append([f(a, v(z), .10) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))]+[f(a, v(z), -k_) for a, z in ((c0, e0), (c1, e0), (c1, e1), (c0, e1))])
             stones(m, C, STONE, tone(g, len(C), .70, .98), .026, .010, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.24, .07, .12, .27) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.27, .05, .20, .30) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g, teeth=.09 if kind == "window" else .18)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])

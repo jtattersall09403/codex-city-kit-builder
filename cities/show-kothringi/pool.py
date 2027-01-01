@@ -45,18 +45,21 @@ def keepers(r, h, holes, seed, chimney=None, rise=None):
             t = np.array([-p[1], p[0]])
             c = p*(q+.10)
             cover.mat_over(m, [np.r_[c-t*.45, q0["z"]+q0["h"]+.14], np.r_[c+t*.45, q0["z"]+q0["h"]+.14], np.r_[c+t*.45+p*.42, q0["z"]+q0["h"]*.45], np.r_[c-t*.45+p*.42, q0["z"]+q0["h"]*.45]], NEW, out=(*p, .4), sag=.02, fringe=.08)
+            for s_ in (-.38, .38):                           # the shade stands on two sticks let into the wall
+                w_ = c+t*s_
+                craft.member(m, np.r_[w_-p*.24, q0["z"]+q0["h"]*.62], np.r_[w_+p*.36, q0["z"]+q0["h"]*.55], .032, .032, TIMBER, "beam0", arris=.004)
     a = -90*D
     for s in (-1, 1):                                    # a porch of two bent poles and a mat roof
         x = s*.98
         craft.member(m, (x, -q-1.35, -.1), (x*.96, -q-1.2, 2.12), .09, .09, TIMBER, "beam0", arris=.014)
         craft.member(m, (x*.96, -q-1.28, 2.10), (x*.9, -q+.05, 2.42), .07, .07, TIMBER, "beam1", arris=.01)
         craft.turns(m, (x*.96, -q-1.21, 2.06), (0, 0, 1), .09, .09, 4, .012, NEW)
-        T.tube(m, (x*.5, -q-1.22, 2.10), .34+.1*(s > 0), .022, seed+s+2)
+        T.tube(m, (x*.5, -q-1.20, 2.15), .34+.1*(s > 0), .022, seed+s+2)
     craft.member(m, (-1.12, -q-1.2, 2.16), (1.12, -q-1.2, 2.16), .07, .07, TIMBER, "beam0", arris=.01)
     cover.mat_over(m, [(-1.15, -q+.02, 2.50), (1.15, -q+.02, 2.50), (1.15, -q-1.42, 2.18), (-1.15, -q-1.42, 2.18)], NEW, out=(0, -.2, 1), sag=.05, fringe=.14)
     for j, (a, hi, w) in enumerate(((-52+seed % 5*4, 1.9, 1.3), (60, 2.1, 2.2), (150-seed % 3*9, 2.0, 2.0), (-160, 1.7, 1.5))):
         L_.climb(m, q-.02, h, a, min(hi, h-.3), w, seed+j, holes=[(q0["a"]-18, q0.get("z", 0)-.1, q0["a"]+18, q0.get("z", 0)+q0["h"]+.3) for q0 in holes])
-    X.hang(m, X.herbs(.8, 3, seed, .34), (1.62, -q-.38+.18, 1.72), .28)
+    X.hang(m, X.herbs(.8, 3, seed, .34, .78), (1.62, -q-.38+.18, 1.72), .28)
     if chimney:
         c = K.chimney(chimney[1], .36, seed)
         m.add(c, ((r-.1)*math.cos(chimney[0]*D), (r-.1)*math.sin(chimney[0]*D), h-.2))
@@ -84,7 +87,7 @@ def models():
     piece("Quay", lambda: quay())
     piece("QuaySteps", lambda: K.steps(9, 2.4, .22, .34, seed=9, moss=.6))
     l0, l1 = (3.0, 0.), (3.0, 0.)
-    piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.05, 3)[0], big=True)
+    piece("PillarStair", lambda: K.pillar(8.6, 1.55, (2.6, 0), True, 200, 1.25, 3)[0], big=True)          # its head comes out a quarter turn from where the street leaves, so that nobody climbs into the deck
     piece("PillarPlain", lambda: K.pillar(8.6, 1.55, (2.6, 0), False, seed=5)[0])
     piece("PillarTop", pillartop)
     piece("Stall", lambda: stall())
@@ -197,7 +200,8 @@ def shrine():
     """The smiths' shrine to Z'en: an old Kothringi stone with an open hand, new beads and a mat before it."""
     m = K.menhir(1.9, .95, .5, 9, (0, .08), "hand")
     for s in (-1, 1):
-        T.string(m, (s*.34, -.30, 1.72), (s*.42, -.34, .5), .02, .11, 3+s, (.02, .036))
+        craft.member(m, (s*.34, -.10, 1.70), (s*.34, -.36, 1.74), .03, .03, COPPER, "bar", arris=.004)
+        T.string(m, (s*.34, -.33, 1.735), (s*.42, -.37, .5), .02, .11, 3+s, (.02, .036))
     stones(m, [cuboid((0, -.62, -.08), (1.1, .5, .40), 0)], STONE, .95, .03, .008)
     m.solid((0, -.62, .1), (1.1, .5, .42))
     return m
@@ -232,7 +236,7 @@ def build():
             if mine:
                 S.put(leaf, *p, LEVEL, yaw, "the rope-weaver's door", door="pool/neighbour/out")
             else:
-                next(q for q in reversed(S.refs) if q["key"] == "SmallHouse")["key"] = "OpenHouse"
+                next(q for q in reversed(S._refs) if q["key"] == "SmallHouse")["key"] = "OpenHouse"
                 store(S, x, y, yaw, a)
             if mine:
                 S.doors.append(dict(id="neighbour", slot="pool/neighbour/out", building=key, key=leaf, to="NeighbourHouse", at=[*(p+c*w/2), LEVEL], turn=yaw, arrival=[*(p+c*w/2+d*1.3), LEVEL], w=w, h=2.03))
@@ -549,11 +553,11 @@ def cellardress():
         T.wire(m, [(x, y, z+.26), (x, y, K.under_corbel(3.3, 1.6, 1.9, x, y))], .008, sides=3)
     for i, a in enumerate((205, 232, 262, 330, 352, 14)):
         X.sprout(m, (3.16*math.cos(a*D), 3.16*math.sin(a*D), .78), .28, i, (-math.cos(a*D), -math.sin(a*D)))
-    X.coil(m, (-.9, -1.2, .79), .30, 6, False, 3, True); X.coil(m, (-2.3, .1, .79), .22, 5, False, 4, True)
+    X.coil(m, (-.9, -1.2, .79), .30, 6, False, 3, True); X.coil(m, (-2.35, -.95, .79), .22, 5, False, 4, True)
     for z0, r0 in ((1.60, 3.12), (2.32, 2.92), (2.92, 2.28)):      # roots that have found the joints under each course, and hang there
-        for i in range(9):
-            a = (i*40+z0*50)*D
-            L_.hanging(m, [(r0*math.cos(a), r0*math.sin(a), z0)], (.18, .55), .014, i+int(z0*9), 4)
+        for i in range(6 if z0 > 1.7 else 7):
+            a = i*(60 if z0 > 1.7 else 51)+z0*50
+            L_.mass(m, L_.Round(r0+.06, z0-.08, a, 2., batter=-.10 if z0 > 1.7 else 0., inner=True), 1., (.55, .8, .45)[i % 3], i+int(z0*9), (.032, .018, .024)[i % 3])
     X.lattice(m, lambda s, z: f(s, z)*[.93, .93, 1], .92, 1.0, 0., .42, 3)
     X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water
     for i, (x, y, z) in enumerate(((2.95, -.7, .98), (-2.75, 1.15, .33))):
@@ -569,6 +573,9 @@ def weaverdress():
     around(m, X.pegs(1.35, 5, 2, .35), 3.23, 38, 1.98); around(m, X.pegs(1.2, 5, 5, .2), 3.23, 148, 1.98); around(m, X.pegs(1.0, 4, 9, .1), 3.23, -48, 1.98)
     for (a, b), n_, sd in ((((-2.7, .7, 2.55), (-.2, 2.75, 2.55)), 7, 1), (((.6, 2.7, 2.55), (2.75, .4, 2.55)), 7, 2)):           # lines from wall to wall with fibre drying on them
         m.add(X.hanks(a, b, n_, sd))
+        for p in (a, b):                                     # each end is tied to a stick let into the wall
+            r_ = math.hypot(*p[:2])
+            craft.member(m, (p[0]*.985, p[1]*.985, p[2]-.01), (p[0]/r_*3.42, p[1]/r_*3.42, p[2]+.03), .035, .035, TIMBER, "beam0", arris=.004)
     around(m, X.hanging_cloth(.95, 1.0, "red", 4), 3.23, 172, 2.05)
     X.bracket_lamp(m, 3.3, 205, 1.5)
     X.coil(m, (1.6, -1.2, .01), .26, 6, False, 3, True); X.coil(m, (1.9, -.75, .01), .20, 5, False, 8, True); X.straw(m, (1.5, .9, .015), 1.1, 1.1, 80, 5)
@@ -600,7 +607,7 @@ def hangings():
     for i, (x, y) in enumerate(((1.9, .9), (-.6, -1.6), (-2.4, .2))):
         X.hung(m, T.cluster(5, .55, .13, i+3), (x, y, 3.7), K.under(5.55, 2.52, 3.9, x, y))
     K.frieze(m, 4.41, 2.24, .20)
-    X.hang(m, X.herbs(1.5, 7, 9, .4, .30), (3.72, 1.35, 2.30), 1.92)
+    X.hang(m, X.herbs(1.5, 7, 9, .4, K.under(5.55, 2.52, 3.9, 3.72, 1.35)-2.30), (3.72, 1.35, 2.30), 1.92)
     lampwires(m, ((-1.6, 1.9, 3.1), (2.4, -1.4, 3.1)), lambda x, y: K.under(5.55, 2.52, 3.9, x, y))
     shutters(m, 4.5, GUEST)
     for x, y, z, a, n, s in ((2.2, 1.9, 3.0, -.7, 6, 2), (-1.9, -1.9, 3.05, .8, 5, 4), (-.2, 3.0, 3.0, .0, 6, 7)):

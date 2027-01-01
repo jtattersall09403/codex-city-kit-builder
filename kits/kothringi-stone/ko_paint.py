@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ko_base  # noqa: E402,F401
-from sheets import cliff, cloth, embers, fibre, field, glass, goods, hung, leaf, masonry, metal, plaster, root, strand, weave, wood  # noqa: E402
+from sheets import cliff, cloth, embers, fibre, field, glass, goods, hung, leaf, masonry, metal, moss, plaster, root, strand, weave, wood  # noqa: E402
 from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 
 S = masonry.Stone
@@ -119,7 +119,7 @@ def _drawing(k, x, y):
 
 
 def carving():
-    look = masonry.of(PLAIN, moss=.05, rough=.0026, pits=.3, stain=.25, depth=.42)
+    look = masonry.of(PLAIN, moss=.05, rough=.0026, pits=.3, stain=.25, depth=.8)
     c, h, s, *_ = masonry.stone(look, 2048)
     k = N//4
     y, x = (np.mgrid[0:k, 0:k].astype("f4")+.5)/k*2-1
@@ -139,7 +139,7 @@ def carving():
 
 
 def rock():
-    return cliff.face(cliff.Face(scans=(("cliff_side", 1.), ("rock_face", .22)), ramp=((.19, .17, .13), (.40, .37, .30), (.60, .57, .48)), contrast=.6, deep=.05, beds=0, runs=.35, metres=6., depth=.7, seed=65))
+    return cliff.face(cliff.Face(scans=(("marble_cliff_03", 1.), ("rock_face_03", .30)), ramp=((.15, .13, .10), (.40, .365, .29), (.62, .58, .48)), contrast=.8, deep=.05, beds=0, runs=.25, metres=6., depth=1., fine=.35, seed=65))
 
 
 def moonclay():
@@ -194,6 +194,7 @@ def lamplight(n=256):
 
 
 MAKE["KoUnder"] = lambda: strand.wattle(strand.Strand(straw=(168, 138, 86), seed=4))
+MAKE["KoMoss"] = lambda: moss.moss()
 MAKE["KoHung"] = lambda: hung.hung(hung.Hung())
 MAKE["KoEmber"] = embers.embers
 MAKE["KoLamp"] = lamplight
@@ -223,7 +224,7 @@ def one(out, k):
     r = MAKE[k]()
     r = r[0] if isinstance(r, tuple) and isinstance(r[0], tuple) else r
     a = g = None
-    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf", "KoWeave", "KoHung", "KoUnder"):
+    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf", "KoWeave", "KoHung", "KoUnder", "KoMoss"):
         a = next((x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 2), None)
     if k in ("KoBead", "KoDay", "KoLamp", "KoEmber"):
         g = next(x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 3)

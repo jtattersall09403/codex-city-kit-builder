@@ -15,7 +15,7 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot", "KoCaptain", "KoFigures", "KoGuard", "KoHung", "KoUnder"]
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber", "KoWeave", "KoRoot", "KoCaptain", "KoFigures", "KoGuard", "KoHung", "KoUnder", "KoMoss"]
 SMALL = {"KoLamp", "KoEmber", "KoDay", "KoMetal", "KoBead", "KoCloth", "KoGoods"}
 
 
@@ -28,7 +28,7 @@ def far(m, share=8):
     import fast_simplification as fs
     out = Mesh()
     for mat, (P, UV, C, N) in m.merged().items():
-        if mat in ("KoBead", "KoCloth", "KoWeave", "KoLeaf", "KoDay", "KoLamp", "KoEmber", "KoHung"):
+        if mat in ("KoBead", "KoCloth", "KoWeave", "KoLeaf", "KoDay", "KoLamp", "KoEmber", "KoHung", "KoMoss"):
             continue
         n = max(24, len(P)//share)
         V, k = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)
@@ -109,7 +109,7 @@ def main():
     only = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")), None)      # a scene or two while they are worked on: the rest of the export stays as it is
     every, S = S, [s for s in S if not only or s.name in only]
     used = {r["key"] for s in S for q in (s, *s.rooms.values()) for r in q.refs}
-    P = {k: m for k, m in site_.PIECES.items() if k in used}
+    P = {k: site_.PIECES[k] for k in site_.PIECES.all() if k in used}
     outside = {r["key"] for s in S for r in s.refs}
     refs = [(r["key"], np.array(r["at"])+[*s.o, 0], r["yaw"], r["scale"], s.name) for s in S for r in s.refs]
     shade.place({k: P[k] for k in outside}, refs, low=.42, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp", "KoEmber"), store=DRAFT/"maps/shade.pkl", reach=3.5)

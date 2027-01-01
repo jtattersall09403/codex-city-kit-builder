@@ -190,7 +190,7 @@ def awnings():
         for q in (a, b):
             craft.member(m, (q, -1.92, z-.05), (q, -1.95, z+2.34), .06, .06, TIMBER, "beam0", arris=.01)
             craft.member(m, (q, -.1, z+2.80), (q, -2.0, z+2.32), .05, .05, TIMBER, "beam1", arris=.008)
-    DR.hang(m, DR.herbs(1.3, 6, 3, .4), (LEDGES[1][0]+1.9, -.4, LEDGES[1][1]+2.5))
+    DR.hang(m, DR.herbs(1.3, 6, 3, .4), (LEDGES[1][0]-LEDGES[1][2]/2+1.35, -.36, LEDGES[1][1]+2.46))
     return m
 
 
@@ -270,8 +270,8 @@ def props():
         r = .4+1.5*(i % 3)/2
         m.add(G.prop(2.2+.5*(i % 3), 1.2+.25*(i % 2), i, True), (r*math.cos(a), r*math.sin(a), 0), a*1.7)
     for i in range(5):
-        a = i*1.3
-        m.add(T.cluster(4, .6+.12*i, .12, i), (1.3*math.cos(a), 1.3*math.sin(a), 2.35+.1*i))
+        a, r = i*1.05+.3, .4+1.5*(i % 3)/2                   # each from the lintel of one of them
+        m.add(T.cluster(4, .6+.12*i, .12, i), (r*math.cos(a)+.35*math.cos(a*1.7), r*math.sin(a)+.35*math.sin(a*1.7), 2.2+.5*(i % 3)+.01))
     return m
 
 
@@ -393,7 +393,7 @@ def house(S):
     R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.07, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
     R.put("RockRoom"); piece("FounderDress", founderdress, big=True); R.put("FounderDress"); R.lights.append(dict(id="roof", kind="glow", at=[.3, 2.6, 2.0], radius=4.5, strength=.45, colour=[1., .72, .42], shadow=False, fixture="firelight thrown back by the rock")); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
     R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorFlapS", partner="seam/house/out")
-    R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.72, 0, 0, "shelves")
+    R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.90, 0, 0, "shelves")
     R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 3.45, 0, math.pi/2, "his bench")
     piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
     R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.45, .88, -math.pi/2, (1.7, .6, .8), True)
@@ -416,6 +416,9 @@ def founderdress():
     DR.lattice(m, lambda s, z: np.stack([s, 0*s, z], -1), .62, .72, 1.5, 1.15)
     m.add(DR.drape(1.5, 2.0, "red", 3, 8, .52), (-.55, 3.28, 2.16))
     m.add(DR.drape(1.2, 1.9, "blue", 5, 7, .5), (2.1, 3.05, 2.1), -1.1)
+    for q in (-.66, .66):                                    # the blue one hangs from the rock overhead, for there is no post on that side
+        x, y = 2.1+q*math.cos(-1.1), 3.05+q*math.sin(-1.1)
+        craft.rope(m, [(x, y, 2.12), (x+.01, y, 2.6), (x, y+.01, 3.3)], .010, NEW, sides=4, tail=False)
     for i in range(6):
         T.wire(m, [(.55+.13*i, 3.50, 2.35), (.55+.13*i, 3.50, 2.16-.0*i)], .005, sides=3)
         T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .022, i+3)
@@ -425,6 +428,8 @@ def founderdress():
         T.wire(m, [(x, y, 2.42), (x, y, z)], .006, sides=3)
         m.add(T.bell(.055+.008*i, clapper=False), (x, y, z))
     craft.member(m, (-2.55, .05, 2.43), (-2.55, 1.8, 2.43), .05, .05, TIMBER, "beam0", arris=.008)
+    for y in (.2, .78, 1.3, 1.7):                            # let into the rock on four sticks
+        craft.member(m, (-2.50, y, 2.42), (-3.3, y+.03, 2.44), .045, .045, TIMBER, "beam1", arris=.006)
     for i in range(5):                                       # bells he has cast this month, hung by their crowns from the prop's lintel to be heard
         x, z = -1.35+.24*i, 1.86-.05*(i % 2)
         T.wire(m, [(x, 3.42, 2.36), (x, 3.42, z)], .007, sides=3)
@@ -518,7 +523,7 @@ def mineroof():
 def site_dark(k):
     """Old workings: five hundred years of lamp smoke on the rock."""
     from site_ import PIECES
-    PIECES[k].shade(lambda P, N: np.array([.66, .62, .56])*(1-.25*np.clip(P[:, 2:]-1.3, 0, 1)))
+    PIECES.then(k, lambda m: m.shade(lambda P, N: np.array([.66, .62, .56])*(1-.25*np.clip(P[:, 2:]-1.3, 0, 1))))
 
 
 def site_size(p):

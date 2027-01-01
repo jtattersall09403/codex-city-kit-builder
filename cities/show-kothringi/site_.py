@@ -6,6 +6,7 @@ import importlib
 import io
 import json
 import math
+import types
 import sys
 from pathlib import Path
 
@@ -28,7 +29,6 @@ def _size(p):
     return v["size"] if "size" in v else next(q["size"] for q in v["variants"])
 SIZES = {k: [max(_size(q)[i] for q in (v if isinstance(v, list) else [v])) for i in range(3)] for k, v in _T.items()}
 from ko_base import TILES as LOOK_TILE  # noqa: E402
-PIECES, META, SCENES = {}, {}, {}
 
 
 def held(name):
@@ -41,16 +41,61 @@ def held(name):
     return min(got, key=lambda k: (not k.startswith("Skyrim.esm"), k))
 
 
+class Made(dict):
+    """The kit's models by name, each made when it is first asked for: a picture of one room makes that room's and no other."""
+    def __init__(self):
+        super().__init__()
+        self.todo = {}
+
+    def __contains__(self, k): return super().__contains__(k) or k in self.todo
+
+    def __missing__(self, k):
+        make = self.todo.pop(k)
+        m = make() if callable(make) else make
+        n, built = m.count, sum(len(P[0]) for q in ("KoField", "KoStone", "KoRock", "KoReed", "KoFibre", "KoGuard", "KoFigures", "KoCaptain") for P in m.parts.get(q, ()))
+        if n > 6000 and built > .25*n or k.startswith("Line") and n > 6000:          # a wall, a tower, a roof or a cave's side: stones and straw in relief are what it is made of
+            META[k]["big"] = True
+        if n > 40000:                                        # a whole house with its roof, or a hall
+            META[k]["kind"] = "hall"
+        self[k] = m
+        return m
+
+    def then(self, k, f):
+        """f(mesh) done to a model once it is made."""
+        make = self.todo.get(k)
+        if make is None:
+            f(self[k])
+            return
+        def both():
+            m = make() if callable(make) else make
+            f(m)
+            return m
+        self.todo[k] = both
+
+    def all(self):
+        for k in list(self.todo): self[k]
+        return self
+
+    def items(self): return dict.items(self.all())
+    def values(self): return dict.values(self.all())
+    def keys(self): return dict.keys(self.all())
+    def __iter__(self): return dict.__iter__(self.all())
+    def __len__(self): return dict.__len__(self)+len(self.todo)
+
+
+PIECES, META, SCENES = Made(), {}, {}
+
+
 def piece(key, make, **meta):
     """One model of the kit, made once however often it is placed. make: a Mesh, or a function that gives one."""
     if key not in PIECES:
-        m = make() if callable(make) else make
-        n, built = m.count, sum(len(P[0]) for k in ("KoField", "KoStone", "KoRock", "KoReed", "KoFibre", "KoGuard", "KoFigures", "KoCaptain") for P in m.parts.get(k, ()))
-        if n > 6000 and built > .25*n or key.startswith("Line"):                        # a wall, a tower, a roof or a cave's side: stones and straw in relief are what it is made of
-            meta = {**meta, "big": True}
-        if n > 40000:                                        # a whole house with its roof, or a hall
-            meta["kind"] = "hall"
-        PIECES[key], META[key] = m, meta
+        META[key] = meta
+        if callable(make) and getattr(make, "__closure__", None):      # made later, with what its names mean now: a loop has moved on by then
+            def now(c):
+                try: return types.CellType(c.cell_contents)
+                except ValueError: return c
+            make = types.FunctionType(make.__code__, make.__globals__, make.__name__, make.__defaults__, tuple(now(c) for c in make.__closure__))
+        PIECES.todo[key] = make
     return key
 
 
@@ -96,7 +141,27 @@ LOW = (("fern", .7, 1.3), ("fern", .6, 1.1), ("leafy", .9, 1.9), ("shrub", 1., 2
 FOOT = (("fern", .5, 1.1), ("fern", .6, 1.0), ("leafy", .7, 1.3), ("fern", .45, .8), ("flowering", .7, 1.1))
 
 
-class Scene:
+class Placed:
+    """What stands in a scene or a room. Reading `refs` asks each model that stands there what hangs on its hooks: the bunches of herbs, each a thing of its own, harvested where it hangs."""
+    @property
+    def refs(self):
+        ask, self._ask = getattr(self, "_ask", []), []
+        for r in ask:
+            for (hx, hy, hz), a, k in getattr(PIECES[r["key"]], "hooks", ()):
+                c, s = math.cos(r["yaw"]), math.sin(r["yaw"])
+                self._refs.append(dict(key=piece(f"HerbBunch{k}", lambda k=k: __import__("ko_dress").herb(k)), at=(r["at"][0]+c*hx-s*hy, r["at"][1]+s*hx+c*hy, r["at"][2]+hz), yaw=r["yaw"]+a, scale=1., what="a bunch of herbs to harvest", door=None))
+        return self._refs
+
+    @refs.setter
+    def refs(self, v): self._refs, self._ask = v, []
+
+    def lay(self, r):
+        self._refs.append(r)
+        self._ask.append(r)
+        return r
+
+
+class Scene(Placed):
     """One scene of the show: its middle, its own ground, and what stands on it."""
     def __init__(self, name, middle, ground, **said):
         self.name, self.o, self._g, self.said = name, np.array(middle, float), ground, said
@@ -108,16 +173,7 @@ class Scene:
 
     def put(self, key, x, y, z=None, yaw=0., what="", scale=1., door=None):
         """A piece at a place of the scene; z None stands it on the ground."""
-        self.refs.append(dict(key=key, at=(float(x), float(y), self.g(x, y) if z is None else float(z)), yaw=float(yaw), scale=scale, what=what, door=door))
-        r = self.refs[-1]
-        self.herbs(key, r)
-        return r
-
-    def herbs(self, key, r):
-        """The bunches of herbs that hang on a piece: each is a thing of its own, harvested where it hangs."""
-        for (hx, hy, hz), a, k in getattr(PIECES.get(key), "hooks", ()):
-            c, s = math.cos(r["yaw"]), math.sin(r["yaw"])
-            self.refs.append(dict(key=piece(f"HerbBunch{k}", lambda k=k: __import__("ko_dress").herb(k)), at=(r["at"][0]+c*hx-s*hy, r["at"][1]+s*hx+c*hy, r["at"][2]+hz), yaw=r["yaw"]+a, scale=1., what="a bunch of herbs", door=None))
+        return self.lay(dict(key=key, at=(float(x), float(y), self.g(x, y) if z is None else float(z)), yaw=float(yaw), scale=scale, what=what, door=door))
 
     def fire(self, i, kind, at, width=None, fixture="", outside=True, **k):
         self.fires.append(dict(id=f"{self.name}/{i}", kind=kind, at=list(map(float, at)), fixture=PRE+fixture if fixture else "built in", **({"width": width} if width else {}), **k))
@@ -158,7 +214,7 @@ class Scene:
         self.grow(LOW, low, seed+2, clear)
 
 
-class Space:
+class Space(Placed):
     """A room, or an outdoor space, in its own metres: what is built in it, its reserved spots, its furniture by relation, its loose things."""
     def __init__(self, scene, name, title, about, kind, whose, by="Kothringi", outdoors=None, ambient=.10, tone=(1., .92, .82), tall=3.2, zone=None, exposure=.6):
         self.s, self.name, self.title, self.about, self.kind, self.whose, self.by = scene, name, title, about, kind, whose, by
@@ -168,8 +224,7 @@ class Space:
         (scene.rooms if outdoors is None else scene.spaces)[name] = self
 
     def put(self, key, x=0., y=0., z=0., yaw=0., what="", door=None):
-        self.refs.append(dict(key=key, at=(float(x), float(y), float(z)), yaw=float(yaw), scale=1., what=what, door=door))
-        Scene.herbs(self, key, self.refs[-1])
+        self.lay(dict(key=key, at=(float(x), float(y), float(z)), yaw=float(yaw), scale=1., what=what, door=door))
 
     def round(self, key, r, a, z=0., what=""):
         """A piece made to stand against a straight wall, set against a round one of radius r at a degrees, facing the middle."""
@@ -187,7 +242,8 @@ class Space:
     def door(self, slot, x, y, z, a, w, h, to, says, kind="entry", leaf=None, partner=None):
         """A way out whose threshold is at (x, y, z). a: degrees, the way one walks in through it."""
         t = a*D-math.pi/2
-        arr = [x+1.05*math.cos(a*D), y+1.05*math.sin(a*D), z, t]
+        far = 1.35 if kind == "trap" else 1.05              # clear of a hatch's rim
+        arr = [x+far*math.cos(a*D), y+far*math.sin(a*D), z, t]
         self.doors.append(dict(slot=f"{self.s.name}/{slot}", base=PRE+(leaf or "Dark"), kind=kind, leaves=1, partner=partner or f"{self.s.name}/{slot}/out", to=to, position=[x, y, z, t], arrival=arr, clear=[w, h], says=says))
         if self.arrival is None:
             self.arrival = arr

@@ -208,7 +208,7 @@ def cobbled(c, wide, ragged, g, size=(.34, .27)):
             l = size[0]*g.uniform(.62, 1.35)
             if g.random() > .02+.5*max(0., (abs(x+l/2)-w*.80)/(w*.4)):
                 X.append(mid+o*(x+l/2)+d*g.uniform(-.03, .03))
-                T.append((l*1.10, row*1.10, math.atan2(o[1], o[0])+g.normal(0, .07)))
+                T.append((l*1.17, row*1.17, math.atan2(o[1], o[0])+g.normal(0, .07)))
             x += l
         s += row
     return np.array(X), np.array(T)
@@ -227,11 +227,11 @@ def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
     def ring(q, h):
         a, b = u*q, v*q
         return np.stack([X[:, :1]+c*a-s*b, X[:, 1:]+s*a+c*b, z0[:, None]+h+a*lean[:, :1]+b*lean[:, 1:]], -1)
-    O, I = ring(1.02, -.075), ring(.84, .0)
+    O, I = ring(1.0, -.055), ring(.80, .0)
     M = np.stack([X[:, 0], X[:, 1], z0+.016], -1)
     tone_ = tone(g, n, .62, .96)*np.array([.98, 1., .93]) if col is None else np.broadcast_to(np.asarray(col, float), (n, 3))
     off, kt = g.random((n, 1, 2))*3, TILES.get(mat, 1.)
-    uv = lambda P: P[..., :2]/kt+off
+    uv = lambda P: (P[..., :2]+(P[..., :2]-X[:, None])*(np.clip(z0[:, None]-P[..., 2], 0, 1)*6)[..., None])/kt+off          # a flank takes its own stretch of the picture, and is not drawn out over it
     I2, O2 = np.roll(I, -1, 1), np.roll(O, -1, 1)
     up = np.array([0, 0, 1.])
     def nrm(P):
@@ -300,7 +300,7 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             n_ = max(1, round(float(np.linalg.norm(np.diff(up_, axis=0), axis=1).sum())/.40))
             for q in np.array_split(np.arange(4), 4):        # a quarter at a time, so the bundles follow the round
                 u0, u1 = q[0]/4, (q[0]+1)/4
-                cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=1.2)
+                cover.soffit(m, lambda u, t, u0=u0: f(u0+(u-.0)*.25, t), lambda u, t, u0=u0: nn(u0+u*.25, t), UNDER, np.linspace(0, 1, n_+1), col=(.92, .88, .80) if st is NEW else (.62, .60, .56), seed=seed+k*4+int(q[0]), loose=1.6, sheaf=.27, hang=.055, belly=.062, lip=.075)
             return
         cover.thatch(m, f, st, course=course, sheaf=.62, thick=thick, seed=seed+k, out=lambda u, t: way(a0+(a1-a0)*u, t0+(t1-t0)*t), under=under)
     L_ = np.array([S(0., t) for t in np.linspace(0, .97, 40)])
@@ -797,8 +797,15 @@ def disc_cut(m, at, n, size, cell, up=(0, 0, 1), col=.95, square=False):
     K = [(-1, -1), (1, -1), (1, 1), (-1, 1)] if square else [(math.cos(a), math.sin(a)) for a in np.linspace(0, math.tau, 19)[:-1]]
     P = [np.asarray(at, float)+x*u*size/2+y*v*size/2 for u, v in K]
     m.poly(CARVE, P, [((q+.5+u*.49)/4, 1-(r+.5-v*.49)/4) for u, v in K], col)
+    if not square and size > .3:                              # the mason's raised rim: a worn roll of stone all round the sign
+        R_, w_ = size/2, .030+.030*size
+        A_ = np.linspace(0, math.tau, 25)
+        G_ = np.array([[np.asarray(at, float)+(x*math.cos(a)+y*math.sin(a))*(R_+d*w_)*(1+.010*math.sin(a*5+size*9))+n*h*w_*(.92+.08*math.sin(a*7)) for a in A_] for d, h in ((-.75, -.02), (-.35, .42), (.25, .55), (.85, .30), (1.15, -.5), (1.2, -2.2))])
+        V_ = np.stack(np.broadcast_arrays((A_*R_/2.6)[None], np.array([0, .3, .7, 1.1, 1.7, 3.0])[:, None]*w_/1.6), -1)
+        nn = np.cross(G_[0, 1]-G_[0, 0], G_[1, 0]-G_[0, 0]) @ n
+        m.grid(STONE, G_, V_, np.array([.55, .9, 1., .94, .7, .5])[:, None, None]*col*np.ones((6, 25, 3)), True, back=bool(nn < 0))
     # the edge of the carved panel stands on a bed of the same stone, so its rim is never paper
-    B = [p-n*.05+(p-np.asarray(at, float))*.06 for p in P]
+    B = [p-n*.14+(p-np.asarray(at, float))*.07 for p in P]
     for j in range(len(P)):
         k = (j+1) % len(P)
         m.quad(STONE, B[j], B[k], P[k], P[j], None, .8)
@@ -874,7 +881,7 @@ def setting(m, P, N, r, seed=3):
 def under(r, z, rise, x, y):
     """How high the inside of a dome hangs over (x, y): what is hung there reaches up to it."""
     k = min(1., math.hypot(x, y)/r)
-    return z+rise*math.sin(math.acos(k**(1/1.04)))**1.12-.16
+    return z+rise*math.sin(math.acos(k**(1/1.04)))**1.12-.04
 
 
 def under_corbel(r, z, rise, x, y):

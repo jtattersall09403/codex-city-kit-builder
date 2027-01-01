@@ -6,7 +6,7 @@ import numpy as np
 
 from ko_base import LEAF, ROOTS, WOOD
 from ko_paint import GREEN
-from lite import climber, grown
+from lite import climber, cover, grown
 from lite.mesh import Face
 from sheets import leaf
 
@@ -75,4 +75,15 @@ def hanging(m, points, long=(.6, 1.8), r=.03, seed=0, each=3):
             L, a = g.uniform(*long), g.uniform(0, 6.3)
             k = g.uniform(.05, .22)
             limb(m, [p+[k*t*math.cos(a)+.07*math.sin(t*9+a), k*t*math.sin(a)+.07*math.cos(t*7+a), .15-L*t] for t in np.linspace(0, 1, 6)], r*g.uniform(.6, 1.2), .004, int(g.integers(9999)), None, (.90, .80, .66))
-    grown.hang(m, P, ROOTS, long[1]*.75, max(.005, r*.22), seed, col=(.92, .80, .64), each=each+1, sway=.14)
+    grown.hang(m, P, ROOTS, long[1]*.75, max(.005, r*.22), seed, col=(.92, .80, .64), each=each+2, sway=.14)
+    cover.moss(m, P+g.normal(0, .06, P.shape)*[1, 1, 0], "KoMoss", seed, long=(long[1]*.25, long[1]*.7), wide=(.14, .34), col=.8)
+
+
+def mass(m, face, s, drop, seed=0, r=.035):
+    """A root that has found a joint in a wall and come through it: it grips the stone under it, forks, and carries a beard of hair and moss. face: Round or Face, its head at the joint."""
+    over(m, face, s, drop, r, seed, back=.1, fork=1, moss=.75, bounds=(s-1.2, s+1.2, face.H-drop*1.3, face.H+.1))
+    p = np.asarray(face.at(s, face.H-.02, .07)).reshape(3)
+    g = np.random.default_rng(seed+9)
+    Q = np.array([np.asarray(face.at(s+x, face.H-.02-abs(x)*.3, .05)).reshape(3) for x in g.normal(0, .16, 5)])
+    grown.hang(m, Q, ROOTS, drop*.7, .007, seed, col=(.92, .80, .64), each=5, sway=.12, out=p-np.asarray(face.at(s, face.H-.02, 0.)).reshape(3))
+    cover.moss(m, Q[:3], "KoMoss", seed, long=(drop*.25, drop*.6), wide=(.14, .30), col=.8)

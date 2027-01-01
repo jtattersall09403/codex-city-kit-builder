@@ -24,11 +24,11 @@ FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMo
 METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP, EMBER, WEAVE, ROOT_ = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp", "KoEmber", "KoWeave", "KoRoot"
 HUNG = "KoHung"
 CAPTAIN, FIGURES, GUARD = "KoCaptain", "KoFigures", "KoGuard"          # what ko_sculpt.py has carved: each a sheet of its own
-TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: 1., WEAVE: 2., ROOT_: 2., CAPTAIN: 1., FIGURES: 1., GUARD: 1., HUNG: 1., "KoUnder": 2.}
+TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 2.8, MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1., EMBER: 1., WEAVE: 2., ROOT_: 2., CAPTAIN: 1., FIGURES: 1., GUARD: 1., HUNG: 1., "KoUnder": 2., "KoMoss": 1.}
 mesh.TILE.update(TILES)
 LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(gloss=90, spec=.8, tint=(.95, 1., 1.05)),
          METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),
-         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=10, spec=.05, glow=1.6), WEAVE: dict(gloss=8, spec=.04, solid="cloth", cutout=True, two=True), ROOT_: dict(gloss=16, spec=.14, solid="wood"), "KoUnder": dict(gloss=12, spec=.12, solid="wood", cutout=True), HUNG: dict(gloss=30, spec=.2, solid="wood", cutout=True, two=True), GUARD: dict(gloss=28, spec=.25), CAPTAIN: dict(gloss=30, spec=.25), FIGURES: dict(gloss=60, spec=.45, tint=(.97, 1., 1.03)), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
+         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), EMBER: dict(gloss=10, spec=.05, glow=1.6), WEAVE: dict(gloss=8, spec=.04, solid="cloth", cutout=True, two=True), ROOT_: dict(gloss=16, spec=.14, solid="wood"), "KoUnder": dict(gloss=12, spec=.12, solid="wood", cutout=True), "KoMoss": dict(gloss=8, spec=.05, solid="wood", cutout=True, two=True), HUNG: dict(gloss=30, spec=.2, solid="wood", cutout=True, two=True), GUARD: dict(gloss=28, spec=.25), CAPTAIN: dict(gloss=30, spec=.25), FIGURES: dict(gloss=60, spec=.45, tint=(.97, 1., 1.03)), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=6, spec=.02, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
 COPPER = craft.Stock(METAL, metal.rows(0), metal.METRES, "bronze", metal.EDGED)
 IRON = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", metal.EDGED)
 OLD = fibre.stock(FIBRE, coat=True)          # the Kothringi's thatch: grey, rotted
@@ -229,7 +229,7 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
         up = near is True and z1 > HIGH+.5 and abs(float(np.asarray(f(np.array((x0+x1)/2), np.array(HIGH))).ravel()[2])-HIGH) < .05      # its second measure is height: what stands over a walker's head is laid coarser
         for near_, part, free in ((True, region & box(x0-1, z0-1, x1+1, HIGH+.05), (HIGH+.05,)), ("far", region & box(x0-1, HIGH-.05, x1+1, z1+1), (HIGH-.05,))) if up else ((near, region, ()),):
             k = mesh.TILE.get(mat, 1.)/(grain or 1.)
-            for q in relief.lay(tile_(near_, mat), part, f, *((k, uv0, flip, tint, col, .22) if mat == FIELD else (slabs, uv0, flip, tint, col, .6, .30)), free=free, wears=k):
+            for q in relief.lay(tile_(near_, mat), part, f, *((k, uv0, flip, tint, col, .22) if mat == FIELD else (slabs, uv0, flip, tint, col, .5, .42)), free=free, wears=k, **(dict(scale=.47*k/4., sink=.004) if mat == FIELD else dict(scale=.75*slabs/5.6))):
                 m.tris(mat, *q)
         return
     S = np.concatenate(S)
@@ -310,8 +310,8 @@ def reveal(m, mat, o, fa, fb, col=.8, foot=False, inner=.62):
         run += L
 
 
-def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, foot=True, col=None, key=True):
-    """Single stones round an opening, on the face f(s, z, d) (d metres out): jambs of long and short, an arch of wedges or one lintel."""
+def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, foot=True, col=None, key=True, teeth=.18):
+    """Single stones round an opening, on the face f(s, z, d) (d metres out): jambs of long and short, an arch of wedges or one lintel. teeth: how much longer every second stone is."""
     g = g or np.random.default_rng(5)
     C = []
     cz = o[1:, 1].min()
@@ -333,7 +333,7 @@ def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, 
         return np.array([d[1], -d[0]])
     for i, (a, b) in enumerate(zip(E, E[1:])):
         a, b = a-.003, b+.003
-        w = wide*(1.22 if i % 2 else .86)*g.uniform(.92, 1.08)*(1.12 if key and i == n//2 else 1.)
+        w = wide*(1+teeth if i % 2 else 1-.78*teeth)*g.uniform(.92, 1.08)*(1.12 if key and i == n//2 else 1.)
         p, r = at(a), at(b)
         na, nb = way(a), way(b)
         d = out*g.uniform(.75, 1.2)

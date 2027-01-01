@@ -63,9 +63,9 @@ def models():
         piece(f"Gallery{j}", lambda part=part, s0=s0, s1=s1, j=j: Q.gallery(part, W, WALL, [dict(q, s=q["s"]-s0) for q in holes if s0+.0 <= q["s"] < s1], rib=2.2, seed=3, moss=.10, grain=1.4, stout=.20, out=.26, sill=('r', .27), ends=(j == 0, True))[0], big=True)
     top = [dict(a=a % 360, w=1.25, h=1.85, z=10.+PATH.at(at(a))[0][2]+.46, day=False) for a in WINDOWS]
     for j in range(n):                                    # a burial way: lamp smoke on its stone, darker overhead
-        site_.PIECES[f"Gallery{j}"].shade(lambda P, N: np.array([.80, .74, .66])*(1-.22*np.clip(-N[:, 2:], 0, 1)))
+        site_.PIECES.then(f"Gallery{j}", lambda m: m.shade(lambda P, N: np.array([.80, .74, .66])*(1-.22*np.clip(-N[:, 2:], 0, 1))))
     piece("Shaft", lambda: Q.shaft(RS, 13.4, top, seed=6, rings=4.4), big=True)
-    site_.PIECES["Shaft"].shade(lambda P, N: np.array([.42, .52, .66])*(1-.35*np.clip((7-P[:, 2:])/7, 0, 1)))          # lit by nothing but the sky far over it
+    site_.PIECES.then("Shaft", lambda m: m.shade(lambda P, N: np.array([.42, .52, .66])*(1-.35*np.clip((7-P[:, 2:])/7, 0, 1))))          # lit by nothing but the sky far over it
     piece("ShaftTop", lambda: K.corbel(RS, 13.3, 3.2, 6, side="in", eye=.9, seed=4))
     piece("ShaftFloor", lambda: Q.cavefloor(RS*1.02, 3, (0, 0, 2.7, .9)))
     piece("ChimeRail", rail)
@@ -328,9 +328,9 @@ def gallery(S):
         d = np.array([math.cos(a), math.sin(a), 0])*(-1 if not f else 1)
         R.put("EndWall", *(p+d*.16), a+math.pi/2 if not f else a-math.pi/2+math.pi)
         R.door(f"gallery/{slot}", *(p+d*.02), math.degrees(a)+(180 if f else 0), 1.7, 2.6, to, says, leaf="ChimeDoor", partner="hill/deep/out" if not f else "deep/cairns/in")
-    R.refs[-1]["at"], R.refs[-3]["at"] = R.refs[-1]["at"], R.refs[-3]["at"]
-    for r in (R.refs[-1], R.refs[-3]):                    # the wrought leaf is hung by its middle
-        d_ = next(q for q in R.doors if q["slot"].endswith("low" if r is R.refs[-1] else "top"))
+    R._refs[-1]["at"], R._refs[-3]["at"] = R._refs[-1]["at"], R._refs[-3]["at"]
+    for r in (R._refs[-1], R._refs[-3]):                    # the wrought leaf is hung by its middle
+        d_ = next(q for q in R.doors if q["slot"].endswith("low" if r is R._refs[-1] else "top"))
         r["at"] = tuple(d_["position"][:3])
     for s, k in ((0., -1), (PATH.L, 1)):
         p, a = PATH.frame(s)
@@ -377,9 +377,9 @@ def gallery(S):
         stones(w, [cuboid((*(p[:2]+n*(W/2-.02)), float(p[2])+.80), (.34, .36, .12), y, top=1.08)], STONE, .8, .025, .006)
         w.lathe(CLAY, (*q, float(p[2])+.92), [(.0, 0), (.06, .005), (.10, .035), (.105, .055)], 10, .55)
         w.lathe(CLAY, (*q, float(p[2])+.925), [(.0, .032), (.092, .036)], 10, .22)
-    for i, s in enumerate((9.0, 19.5, 30.0, 38.0)):
+    for i, s in enumerate((3.2, 9.0, 14.5, 19.5, 24.0, 30.0, 34.5, 38.0)):
         p, y = PATH.frame(s)
-        L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .018, i, 3)
+        L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .026, i, 5)
     for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
@@ -430,7 +430,7 @@ def cairns(S):
     for slot, a, to, says, partner in (("mouth", -80, "deep", "out to the hillside", "deep/mouth/out"), ("cairns", 90, "ChimeGallery", "up the chime gallery", "deep/gallery/low")):
         x, y = 10.05*math.cos(a*D), 10.05*math.sin(a*D)
         R.door(f"{slot}/in", x, y, 0, a+180, 1.7, 2.6, to, says, leaf="ChimeDoor", partner=partner)
-        R.refs[-1]["at"] = (x, y, 0.)
+        R._refs[-1]["at"] = (x, y, 0.)
         R.put("Behind", x+.45*math.cos(a*D), y+.45*math.sin(a*D), 0, a*D-math.pi/2, "what lies past the bars")
     R.lights += [dict(id="eye", kind="daylight", at=[.3, .2, 7.4], radius=13., strength=1.5, colour=[.86, .94, 1.], shadow=True, fixture="the crack in the crown"), dict(id="old", kind="glow", at=[-9.75, 0, 1.6], radius=6., strength=.8, colour=[.35, .80, 1.], shadow=True, fixture="light of the older people's stones, through the split"), dict(id="pool", kind="glow", at=[-3.6, 1.6, .7], radius=4., strength=.35, colour=[.35, .70, .85], shadow=False, fixture="the pool")]
     R.fires += [dict(id="lamp", kind="candle", fixture="ARGKoLamp", at=[2.4, -2.2, 2.45], light=True, why="a copper lamp the robbers have filled"), dict(id="t1", kind="torch", fixture="built in", at=[-1.9, 8.8, 2.0], light=True, why="beside the way up"), dict(id="t2", kind="torch", fixture="built in", at=[3.2, -8.4, 2.0], light=True, why="beside the way out"),

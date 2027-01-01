@@ -213,7 +213,7 @@ def prop(h, w, seed=0, chimes=True):
         craft.lashing(m, (s*w/2, 0, h-.11), (0, 0, 1), .222, .202, 5, .012, OLD, up=(0, 1, 0))
     if chimes:
         for i in range(3):
-            T.tube(m, (w*(-.22+.22*i), -.04, h-.02), .42+.13*((i*2+seed) % 3), .026, seed+i)
+            T.tube(m, (w*(-.22+.22*i), -.04, h+.03), .42+.13*((i*2+seed) % 3), .026, seed+i)
     return m
 
 
@@ -240,13 +240,13 @@ def hoist(h=5.2, reach=2.4, seed=0, drop=3.):
         m.grid("KoWood", P, np.stack(np.broadcast_arrays(A*r/2, np.array([.02, .10, .12, .10, .02])[:, None]+.02), -1), .8)
     craft.member(m, c-[.14, 0, 0], c+[.14, 0, 0], .05, .05, IRON, "bar", arris=0)
     d = np.array([0, -.42, .98])
-    P = np.array([[d+[x, q*math.cos(a), q*math.sin(a)] for a in A] for q, x in ((.17, -.55), (.17, .55))])
-    m.grid("KoMetal", P, np.stack(np.broadcast_arrays(A*.2, np.array([.55, .98])[:, None]), -1), (.9, 1, .9))
+    P = np.array([[d+[x, q*math.cos(a), q*math.sin(a)] for a in A] for q, x in ((.05, -.57), (.21, -.57), (.21, -.52), (.17, -.50), (.17, .50), (.21, .52), (.21, .57), (.05, .57))])
+    m.grid("KoMetal", P, np.stack(np.broadcast_arrays(A*.2, np.linspace(.55, .98, 8)[:, None]), -1), (.9, 1, .9))
     for s in (-1, 1):
         for a in (.4, 1.97, 3.54, 5.11):
             craft.member(m, d+[s*.72, 0, 0], d+[s*.72, .46*math.cos(a), .46*math.sin(a)], .05, .05, TIMBER, "beam0", arris=.006)
     hook = np.array([0, -reach-.32, h-drop])
-    T.wire(m, [d+[0, -.12, .12], c+[0, .22, .22], c+[0, 0, .31], c+[0, -.22, .22], c+[0, -.30, 0], hook+[0, 0, .2]], .02)
+    T.wire(m, [d+[0, -.12, .12], c+[0, .22, .22], c+[0, 0, .31], c+[0, -.22, .22], c+[0, -.30, 0], hook+[0, 0, .08]], .02)
     for a, b in zip(*(lambda Q: (Q, Q[1:]))([hook+[0, .11*math.sin(t), .10*math.cos(t)] for t in np.linspace(0, 4.4, 7)])):
         craft.member(m, a, b, .035, .035, IRON, "bar", arris=0)
     for s in (-1, 1):
