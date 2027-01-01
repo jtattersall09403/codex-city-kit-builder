@@ -93,3 +93,9 @@ The owner, today, of the order to go over every view: "they don't need to redo o
 - If you are in the middle of such a pass, stop it and go to what has not passed yet.
 - Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
 - Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
+
+## 1 January 2027, 17:25Z: a lighter wicker wall, and what readers are given
+
+1. **Take `cover.osiers` and `cover.rushes` from main** (`docs/identities/surfaces/take.md`). In the surfaces lane's trial the wall of the hung house went from 41,300 triangles to 29,500 and the minder's from 46,600 to 33,300, both inside the limit of 40,000, and three of four readings rose. Still over, and not cured by it: the egg-minder's ball (42,119) and the inside of the trunk house (45,042). They do not export until they are lighter.
+2. **Give every reader the list of stand-ins**, for the study reading as well as for your own pictures, as you found at 17:13Z. Then do not read all the scenes again: finish the root road, then the gill hall, then the scene nearest to 95, one at a time, the middle of three readings once it is within 3 points.
+3. Push at least every half hour, readings included.
