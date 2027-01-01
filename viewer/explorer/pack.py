@@ -71,6 +71,15 @@ class City:
         if p is None: self.wrong.append(f'{key}: placed, but no model of that name is in draft/Data'); return []
         return readback.dressed(p)
 
+    def mine(self):
+        """The loose things that the city's kits made themselves (kits/<kit>/items.json), by the id a room's goods give."""
+        out = {}
+        for f in [self.at/'items.json', *sorted((self.at.parents[1]/'kits').glob('*/items.json'))]:
+            for q in load(f, []):
+                stem = Path(str(q.get('model') or '').replace('\\', '/')).stem
+                if self.file(stem): out[f"{f.parent.name}:{q['id']}"] = dict(name=q['name'].lower(), kind=q.get('kind', 'misc'), size=q['size'], stem=stem.lower(), shapes=lambda stem=stem: self.shapes(stem))
+        return out
+
     def _solid(self, key): p = self.file(key); return readback.model(p)['solid'] if p else np.zeros((0, 3, 3))
 
 
@@ -314,6 +323,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
 def logs(shop, space, fires, metres):
     """The wood on a hearth: the game's own flame brings its logs, so here ours lie under it."""
     for n, f in enumerate(fires):
+        if f.get('kind') == 'hearth' and not f.get('own_logs') and shop.library and (k := shop.library.key('piece', 'hearth logs')): s = float(f.get('width') or 1.37)/1.37; shop.made.setdefault(k, shop.library.shapes(k)); space.add(k, shop.made[k], turn(f.get('yaw') or 0., metres(f['at']))@np.diag((s, s, s, 1.))); continue          # the bed of the flame's own model is 1.37 m wide
         if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('charred', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
 
 
@@ -330,7 +340,7 @@ def moved(S):
 def scene(city, S, out, shop=None):
     """Packs one row of scenes.json. Returns its scene.json."""
     S = moved(S)
-    out = Path(out)/S['id']; out.mkdir(parents=True, exist_ok=True); [p.unlink() for p in out.glob('*.bin')]; d = city.draft; centre = np.array(S['centre'][:2], float); radius = float(S['radius']); O = np.array([*centre, 0.]); make = S.get('props') or guess(city, S); shop = props.Shop(make); mats = {}
+    out = Path(out)/S['id']; out.mkdir(parents=True, exist_ok=True); [p.unlink() for p in out.glob('*.bin')]; d = city.draft; centre = np.array(S['centre'][:2], float); radius = float(S['radius']); O = np.array([*centre, 0.]); make = S.get('props') or guess(city, S); shop = props.Shop(make); shop.mine = city.mine(); mats = {}
     local = lambda p: (np.asarray(p, float)-O).round(3).tolist(); world = lambda p: (city.metres(p)-O).round(3).tolist()
     W = Space('world'); reach = {}; seen = 0
     for r in city.refs:
@@ -423,7 +433,7 @@ def unit(rec):
 def room(city, shop, name, S):
     f = city.draft/'rooms'/name; rec = load(f/'room.json', {})
     if not rec: city.wrong.append(f"{S['id']}: rooms/{name}/room.json is not there"); return None, 0
-    R = Space(name); each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
+    R = Space(name); shop.standing = {str(r.get('mesh')).lower() for r in rec.get('refs') or []}; each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
     for r in rec.get('refs') or []:
         if not r.get('mesh'): continue
         R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.)*(1 if each == 1 else -1), np.array(r['position'][:3], float)/each, float(r.get('scale') or 1.)), city.solid(r['mesh']))
