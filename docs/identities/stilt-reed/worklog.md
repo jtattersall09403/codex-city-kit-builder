@@ -48,3 +48,4 @@ Decisions, each with its reason.
 - Both corrected packs report nothing wrong. Avoid rendering each headless still twice because goTo already settles the camera and snapshot draws a complete frame. No explorer changes.
 - SwiftShader took about five minutes for the first PostHouse still. Added STILT_ANGLE for a Mesa timing comparison, with the same camera and resolution. EGL surfaceless reported llvmpipe on this machine.
 - Added wide.py --other to take reverse, upper, underwater and yard views from the existing room and scene records. Checked 18 distinct additional cameras across the nine outstanding spaces. PostHouse main still opened at 2560 by 1440.
+- The unused initial yard frame at room startup took minutes. Start small and require a full-size canvas before positioning the camera and saving any requested image. Testing on the remaining room cameras.
