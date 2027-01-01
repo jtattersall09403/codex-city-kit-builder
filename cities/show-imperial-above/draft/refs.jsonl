@@ -122,7 +122,7 @@
 {"id": "ia/55021eaf85a5a0", "key": "ARGIaLeafBarredShutH2p12He0p2W1p18", "section": "fort fixed", "pos": [14084.7, 862.4, 5.6], "turn": 0.0, "scale": 1.0}
 {"id": "ia/47563b4e298042", "key": "ARGIaFortNailed", "section": "fort mending", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/327da64d195c29", "key": "ARGIaTowerBa4p1D7p4Fl0p04p2Hi7p6HoSX3p8KindSlitW0p2Z04p9H1p2fc02db68", "section": "fort shell", "pos": [14798.0, 973.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7Fecb444Ef20Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "ia/b1545d538636c3", "key": "ARGIaForgeWallBuFalseHi3p6Lo6p3Se13TeFunctionStubAt0X7Ff91A11B380Th0p9WaFalse", "section": "fort shell", "pos": [13118.0, 147.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42d4a33b29e791", "key": "ARGIaLeantoD3p1Hi2p45Ri1p1Se3W5p0", "section": "fort shell", "pos": [13356.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
 {"id": "ia/2841010c34da8b", "key": "ARGIaStackHi6p3Se2", "section": "fort shell", "pos": [13251.0, 182.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/42447b6b95f7ed", "key": "ARGIaForgeHearth", "section": "fort shell", "pos": [13251.0, 143.5, 4.2], "turn": 0.0, "scale": 1.0}
@@ -237,14 +237,7 @@
 {"id": "ia/8a6108ef0921a3", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [9184.0, 462.0, 106.7], "turn": 1.2526, "scale": 1.106}
 {"id": "ia/ddd8e61d00bb13", "key": "ARGIaTreeStandInH15p0KiCypressSe0", "section": "fort show: the game stands its own tree here", "pos": [11676.0, -63.0, 3.4], "turn": 0.0378, "scale": 1.13}
 {"id": "ia/75acbe36c94439", "key": "ARGIaTreeStandInH15p0KiCypressSe1", "section": "fort show: the game stands its own tree here", "pos": [13216.0, 4627.0, 107.2], "turn": 1.0068, "scale": 1.293}
-{"id": "ia/74748f9059de02", "key": "ARGIaFortTide", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/a8f09101c91681", "key": "ARGIaFortTide1", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/ce542fbcee68be", "key": "ARGIaFortTide2", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/7f119c08548319", "key": "ARGIaFortTide3", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/5ecb1271124cf3", "key": "ARGIaFortTide4", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/a98821214a3713", "key": "ARGIaFortTide5", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/f4a70a48f9fa87", "key": "ARGIaFortTide6", "section": "fort green", "pos": [14000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "ia/26f69036dc8c17", "key": "ARGIaHoardingLo4p3Se2", "section": "fort timber", "pos": [14371.0, -1169.0, 248.5], "turn": 0.0, "scale": 1.0}
+{"id": "ia/74748f9059de02", "key": "ARGIaHoardingLo4p3Se2", "section": "fort timber", "pos": [14371.0, -1169.0, 248.5], "turn": 0.0, "scale": 1.0}
 {"id": "ia/1ff00ab1e43a77", "key": "ARGIaReefRock", "section": "light_ hill", "pos": [28000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/a5ee70e096c6ae", "key": "ARGIaDrumCoTrueCr6Dom1p5707963267948966Fo0p0Hi7p7Pr34R4p75Se5Sl6Ta0p955", "section": "light_ shell", "pos": [28000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/3d25713362fe61", "key": "ARGIaDoorLampH2p1He0p2W1p18", "section": "light_ door", "pos": [27958.7, -304.5, 2.1], "turn": 0.0, "scale": 1.0}
@@ -294,9 +287,9 @@
 {"id": "ia/c124368076f2f3", "key": "ARGIaRoofLadder", "section": "street walks", "pos": [42322.0, 502.6, 52.5], "turn": 0.0, "scale": 1.0}
 {"id": "ia/505eea91123862", "key": "ARGIaRoofDeck", "section": "street walks", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/be049efc2a994b", "key": "ARGIaWorksCanopy", "section": "street mending", "pos": [42238.0, 623.0, 369.6], "turn": 0.0, "scale": 1.0}
-{"id": "ia/a5e92151ef5c51", "key": "ARGIaStreetBoat0", "section": "street landing", "pos": [41727.0, 105.0, -14.0], "turn": 6.0032, "scale": 1.0}
-{"id": "ia/76d03e46a96612", "key": "ARGIaStreetBoat1", "section": "street landing", "pos": [42798.0, 91.0, -14.0], "turn": 3.3832, "scale": 1.0}
-{"id": "ia/6eb2219fee4413", "key": "ARGIaStreetBoat2", "section": "street landing", "pos": [40936.0, -252.0, -14.0], "turn": 5.0832, "scale": 1.0}
+{"id": "ia/a5e92151ef5c51", "key": "ARGIaStreetBoat0", "section": "street landing", "pos": [41727.0, 105.0, -10.5], "turn": 6.0032, "scale": 1.0}
+{"id": "ia/76d03e46a96612", "key": "ARGIaStreetBoat1", "section": "street landing", "pos": [42798.0, 91.0, -10.5], "turn": 3.3832, "scale": 1.0}
+{"id": "ia/6eb2219fee4413", "key": "ARGIaStreetBoat2", "section": "street landing", "pos": [40936.0, -252.0, -10.5], "turn": 5.0832, "scale": 1.0}
 {"id": "ia/faa2137e34be85", "key": "ARGIaStreetWash", "section": "street mending", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/967ea2e3f16b6e", "key": "ARGIaLanternCageBracket", "section": "street lamp", "pos": [41188.0, 439.6, 217.0], "turn": 0.0, "scale": 1.0}
 {"id": "ia/b2e9409965a8e3", "key": "ARGIaLanternCageBracket", "section": "street lamp", "pos": [42448.0, -502.6, 217.0], "turn": 3.1416, "scale": 1.0}

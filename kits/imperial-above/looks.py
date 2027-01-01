@@ -28,7 +28,7 @@ ROSE = plaster.Plaster(base=(180, 134, 114), under=(150, 126, 104), washes=(((19
 LIME = replace(ROSE, base=(206, 200, 182), washes=(((190, 180, 156), .22), ((214, 208, 194), .16)), beneath='stone', beneathcolour=(118, 114, 102), fallen=.08, seed=175)
 OAK = wood.Wood(base=(98, 76, 54), grey=.42, smoke=.08, wear=.6, checks=1., knots=6, tool='hewn', moss=.12, depth=1.1, seed=177)
 FIBRE = fibre.Fibre(straw=(150, 128, 82), cane=(138, 116, 72), rope=(134, 112, 80), dark=(44, 34, 22), age=.5, weave='plain', strand=.014, seed=178)
-IRON = metal.of(metal.IRON, rust=.7)
+IRON = metal.of(metal.IRON, rust=.38)
 BRONZE = metal.of(metal.BRONZE, base=(104, 86, 52), skin=(70, 62, 42), green=.95, greencolour=(104, 150, 132), gloss=.6)
 SLATE = roof.Roof(shape='slate', base=(72, 78, 82), others=(((92, 94, 92), .3), ((56, 58, 64), .3)), across=16, down=14, askew=.7, broken=.35, vary=.75, moss=.4, mosscolour=(66, 78, 34), seed=5)
 TILE = roof.Roof(shape='barrel', base=(134, 80, 60), others=(((106, 64, 50), .3), ((154, 108, 82), .22), ((98, 74, 60), .12)), across=18, down=12, askew=.6, broken=.3, vary=.75, moss=.45, mosscolour=(78, 86, 40), grime=.7, seed=6)

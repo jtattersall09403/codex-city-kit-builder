@@ -2,9 +2,9 @@
 import math
 import numpy as np
 from scenekit import Mesh, Space, held
-from lite import cover, craft, drape, hearth, wares, works
-import dress, growth, home, land, sets, stone, tower, vault, watch                                      # noqa: F401
-from looks import BAY, DYES, E, F, I, W, WV
+from lite import cover, craft, drape, grown, hearth, wares, works
+import dress, drift, growth, home, land, sets, stone, tower, vault, watch                                      # noqa: F401
+from looks import BAY, DYES, E, F, I, R as BARK, W, WV
 P = tower.polar; UP = 2.9; Q = math.pi/2; SPIN = -Q; BED = [-.98+k*.62 for k in range(8)]
 WA = math.radians(210)+.13; WU = np.array([-math.sin(WA), math.cos(WA), 0]); WC = P(WA, 3.40, 0)          # the well of the stair: its middle line, and the way it falls
 
@@ -26,6 +26,8 @@ def pit():
     for a, r, w_ in ((.9, 3.0, .7), (3.5, 2.2, .55), (5.0, 3.7, .6)):                    # dark where it was wet
         A_ = np.linspace(0, math.tau, 15); q = P(a, r, -.055); rag = [w_*g.uniform(.55, 1.1) for _ in A_[:-1]]; [m.tris('iwsand', [[q, q+P(A_[i], rag[i], -.004), q+P(A_[(i+1) % 14], rag[(i+1) % 14], -.004)]], [[tuple(v_[:2]/2.1) for v_ in (q, q+P(A_[i], rag[i], 0), q+P(A_[(i+1) % 14], rag[(i+1) % 14], 0))]], np.array([[[.34, .22, .16], [.80, .68, .55], [.80, .68, .55]]])) for i in range(14)]
     d.own('PitFloorLitter', m, section='mending')
+    gaps = [(a, w/2+.16) for a, w, h in pens]+[(-Q, 1.0)]; d.put(watch.parapet, r=5.02, gaps=tuple((round(a, 4), round(w, 3)) for a, w in gaps))
+    for i, (a, r_, dr) in enumerate(((math.radians(56), 2.9, .55), (math.radians(128), 3.1, .30), (math.radians(-30), 3.2, .42))): d.put(home.hungcage, P(a, r_, 3.72), a, drop=dr, h=(1.15, 1.3, 1.05)[i], seed=i, section='iron'); d.own(f'CageHook{i}', (lambda m: (stone.rod(m, (0, 0, -.04), (0, 0, .30), .018), m)[1])(Mesh()), P(a, r_, 3.72), 0, section='iron')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.74, 1.95), a+Q if i else math.radians(-112.5)+Q)
     for i, a in enumerate((math.radians(134),)): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
@@ -89,10 +91,18 @@ def outside():
     d.put(watch.scaffold, (-10.2, 2.4, h(-10.2, 2.4)), .35, high=4.9, section='timber')
     d.own('CageWalk', dress.gangway((-8.9, 1.9, 4.9), P(math.radians(165), 6.0, 4.9), .9, seed=5, rail=True, foot=3.9), section='timber') if False else None
     # the road with its chain, the milestone, the well
-    X = np.arange(-34, 35, 3.4); d.own('CageRoad', stone.paving(line=tuple((float(x), float(road(x))) for x in X), wide=3.0, height=h, lost=.05, bed=True), section='ground')
+    X = np.arange(-34, 35, 3.4); [d.own(f'CageRoad{i_}', stone.paving(line=tuple((float(x), float(road(x))) for x in X_), wide=3.0, height=h, lost=.05, bed=True), section='ground') for i_, X_ in enumerate((X[X < -10.1], X[X > 9.9]))]
+    m = Mesh(); xs = np.linspace(-10.4, 10.0, 25); stone.flagged(m, [(x, road(x)-1.52) for x in xs]+[(x, road(x)+1.52) for x in xs[::-1]], .055, None, .95, height=h); g = np.random.default_rng(23)          # before the watch the old flags still lie as they were fitted
+    for f_ in (-1, 1):
+        x = -10.3
+        while x < 9.8: w_ = g.uniform(.55, 1.05); xm = x+w_/2; y_ = road(xm)+f_*1.66; (f_ < 0 or abs(xm) > 2.1) and g.random() > .08 and vault.block(m, (xm, y_, h(xm, y_)-.16), (w_-.015, .30, .34+g.uniform(-.03, .05)), yaw=math.atan2(road(xm+.3)-road(xm-.3), .6)+g.uniform(-.03, .03), arris=.055, jag=.014, seed=int(g.integers(999)), skip='b', col=np.array(stone.TONES[int(g.integers(5))][0])*g.uniform(.75, 1.02)); x += w_
+    d.own('CageFlags', stone.weathered(m), section='ground')
     d.put(watch.roadchain, (4.6, road(4.6), h(4.6, road(4.6))), Q-.09, wide=4.6, section='ground'); d.put(stone.milestone, (-5.2, -10.1, h(-5.2, -10.1)), .2, section='ground'); m = tower.wellhead(1); d.own('CageWellhead', stone.weathered(m), (10.6, -6.2, h(10.6, -6.2)), .4)
     m = Mesh(); [m.add(vault.block(Mesh(), (0, 0, 0), (1.1, .8, .55), arris=.06, jag=.03, seed=i), p, y) for i, (p, y) in enumerate((((0, 0, -.1), .2), ((1.0, .5, -.1), .9), ((.3, .1, .44), .5)))]; d.own('CageBlocks', stone.weathered(m), (8.4, 3.2, h(8.4, 3.2)))
     for i, (x, y) in enumerate(((-7.2, -6.6), (7.0, -7.4))): d.lamp(f'yard{i}', (x, y, h(x, y)-.05), .5-i*1.3, hang='post', high=2.7)
+    for i, a in enumerate((math.radians(-62), math.radians(66), math.radians(164))):          # roots come over the rim and down the drum
+        R0 = 6.17; m = Mesh(); F_ = lambda s, h_, a=a: (P(a+s/R0, R0+.02, h_), P(a+s/R0, 1, 0)); grown.overgrow(m, F_, (-.9, .9), (.05, UP-.25), BARK, seed=i+3, r=.10, every=.6, moss=.5); d.own(f'CageRoots{i}', m, section='green')
+    for i, (a, r_, hh) in enumerate(((math.radians(-50), 7.0, (1.1, .8, .5)), (math.radians(140), 6.9, (1.0, .7, .45)))): q = P(a, r_, 0); d.put(drift.fall, (q[0], q[1], h(q[0], q[1])-.06), a, seed=i+40, half=hh, n=34, mats=('iwstone', 'iwdress', 'iwbrick'), section='fallen')
     S = d.shell(); [d.own(f'CageClimber{i}', growth.creeper(S, P(a, 6.3, .1), P(a, 1, 0), w_, 2.9, seed=i+2), section='green') for i, (a, w_) in enumerate(((math.radians(38), 2.6), (math.radians(100), 2.2), (math.radians(200), 2.8), (math.radians(-35), 2.0)))]
     d.own('CageWash', (lambda m: (home.washing(m, P(math.radians(64), 5.3, UP+2.15), P(math.radians(120), 5.3, UP+2.1), 6, 4, sag=.25), m)[1])(Mesh()), section='mending')
     # furniture

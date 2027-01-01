@@ -36,13 +36,13 @@ def weathered(m, foot=0., sills=(), **k):
 
 
 _T = []
-def flagged(m, region, z=0., tint=None, col=.95, mat='iwflag'):
+def flagged(m, region, z=0., tint=None, col=.95, mat='iwflag', height=None):
     """A paved floor at height z over a flat outline (shapely, or a list of corners): flags that stand out of their joints, each worn its own way. Its solid is yours: a level block."""
     import shapely as sh
     from lite import relief
     if not _T: import looks; _T.append(looks.flags())
     region = region if hasattr(region, 'bounds') else sh.Polygon(region)
-    for q in relief.lay(_T[0], region, lambda s, t: np.column_stack((s, t, np.full(len(s), z))), metres=BAY, tint=tint, col=col, joint=.34, sink=.016): m.tris(mat, *q)
+    for q in relief.lay(_T[0], region, (lambda s, t: np.column_stack((s, t, np.full(len(s), z)))) if height is None else (lambda s, t: np.column_stack((s, t, [float(height(x_, y_))+z for x_, y_ in zip(s, t)]))), metres=BAY, tint=tint, col=col, joint=.34, sink=.016): m.tris(mat, *q)
 
 
 TONES = (((.80, .79, .74), .44), ((.66, .67, .65), .20), ((.90, .76, .56), .11), ((.74, .64, .51), .15), ((.96, .94, .88), .10))
@@ -207,7 +207,7 @@ def brace(m, foot, out, reach=.85, drop=.95, w=.15, seed=0, col=.66, strap=True)
 
 def voussoir(m, at, half, v0, v1, over, y, f, proud, col, du=0., mat='iwdress', soft=.022, back=.16):
     """One wedge of a round head: its face bent with the arch, every edge rubbed off, its under side running back into the wall. at: the middle of the head's foot. half: the head's half width and its rise."""
-    (x, s), (a, r) = at, half; yy, yc, yb = y-f*proud, y-f*(proud-soft), y+f*back; R = lambda v, q, yv: (x+(a+q)*math.cos(v), yv, s+(r+q)*math.sin(v)); dv = soft/max(a+over*.5, .3); mid = (v0+v1)/2
+    (x, s), (a, r) = at, half; a, r, over = a-.018, r-.018, over+.018; yy, yc, yb = y-f*proud, y-f*(proud-soft), y+f*back; R = lambda v, q, yv: (x+(a+q)*math.cos(v), yv, s+(r+q)*math.sin(v)); dv = soft/max(a+over*.5, .3); mid = (v0+v1)/2
     uv = lambda v, q: ((v*(a+over*.5))/BAY+du, (a+q)/BAY+du*.7); up = np.array([math.cos(mid), 0, math.sin(mid)]); side = np.array([-math.sin(mid), 0, math.cos(mid)]); fr = np.array([0, -f, 0])
     def q4(P, n, c): T.facing(m, mat, [R(v, q, w) for v, q, w in P], n, [uv(v, q+(w-yy)*f) for v, q, w in P], col*c)
     V = [v0, mid, v1]; I_ = [v0+dv, mid, v1-dv]
@@ -258,6 +258,8 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
                 else: block(m, (x, yy, z1), (w+.48, d, .24), arris=.024, seed=4, skip='', jag=.008)
             if z0 > .2: block(m, (x, yy-f*.03, z0-.13), (w+.50, d+.08, .15), arris=.03, seed=5, skip='', jag=.008)
     if k in ('door', 'doorway') and z0 >= 0: block(m, (x, t/2, z0-.14), (w+.1, t+.24, .15), arris=.035, seed=6, jag=.01, col=.92)
+    if k == 'niche':
+        yb = t*.72; top = [(x+a*math.cos(v), s+r*math.sin(v)) for v in np.linspace(0, math.pi, 12)] if h['round'] else [(x+a, z1), (x-a, z1)]; T.facing(m, 'iwstone', [(x-a, yb, z0), (x+a, yb, z0), *[(px, yb, pz) for px, pz in top]], (0, -1, 0), [(px/BAY, pz/BAY) for px, pz in ((x-a, z0), (x+a, z0), *top)], .62)
     if k == 'slit': m.quad('iwearth', (x-a-.02, t*.62, z0), (x+a+.02, t*.62, z0), (x+a+.02, t*.62, z1), (x-a-.02, t*.62, z1), None, .05)
     if k == 'window' and h.get('bars', True):
         for i in range(1, 4): q = -a+w*i/4; rod(m, (x+q, .16, z0-.02), (x+q, .16, top_+(math.sqrt(max(a*a-q*q, 0))*(z1-top_)/a if h['round'] else 0)+.02), .014, I, 'bar', sides=5, heads=(False, False))
@@ -449,6 +451,20 @@ def slated(m, seed=0, size=(.36, .30), lost=.03, tone=(.60, .63, .68)):
     return m
 
 
+def drain(w=1.9, high=1.05, seed=0, deep=.55):
+    """The mouth of a drain in a fort's wall, blocked when the garrison left: two rings of brick on stone jambs, the dark behind, and the stones and silt that were thrown in. On a wall at y = 0; its zero is the water."""
+    m = Mesh(); g = rnd(seed, 181); a = w/2; rise = min(a, high*.8); s = high-rise; V = np.linspace(0, math.pi, 27)
+    T.facing(m, 'iwearth', [(-a, -.012, -1.), (a, -.012, -1.), *[(a*math.cos(v), -.012, s+rise*math.sin(v)) for v in V]], (0, -1, 0), None, .07)
+    for k_ in range(2):
+        b = k_*.25; n = 25+k_*6; A_ = np.linspace(0, math.pi, n+1)
+        for v0, v1 in zip(A_, A_[1:]): voussoir(m, (0, s), (a+b, rise+b), v0+.006, v1-.006, .235, 0., 1, .17-.06*k_+g.uniform(0, .016), np.array(CLAY[int(g.integers(5))][0])*g.uniform(.85, 1.15), g.uniform(0, 1), soft=.010, back=.05)
+    for q in (-1, 1):
+        z = -1.; j = 0
+        while z < s-.04: h = min(g.uniform(.26, .40), s-z); h = s-z if s-z-h < .14 else h; block(m, (q*(a+.25), -.10, z), (.50+.06*(j % 2), .34, h-.006), arris=.035, jag=.008, seed=int(g.integers(999)), skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.8, 1.)); z += h; j += 1
+    for i in range(26): x = g.uniform(-a*.86, a*.86); z = g.uniform(-.5, max(.05, (s+rise*math.sqrt(max(0, 1-(x/a)**2)))*.62)); stone(m, (x, -.06-.30*max(0, .5-z)*g.uniform(.2, 1), z), (g.uniform(.24, .52), .34, g.uniform(.18, .32)), seed*40+i, 'iwstone' if i % 3 else 'iwdress', .74)
+    return weathered(m)
+
+
 def hoarding(long=4.2, high=1.35, seed=0, out=.62):
     """A timber walk hung on the face of a broken wall with hurdles before it: struts, joists, planks, posts of unlike height, wattle between them. Its zero is the walk's top on the wall's face; it stands out to -y."""
     from lite import cover
@@ -552,7 +568,7 @@ def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='be
         region = sh.box(0, 0, w, d).difference(sh.box(*well)) if well else sh.box(0, 0, w, d); flagged(m, region, 0., lambda P, a, b: .66+.34*np.minimum(1, np.minimum(np.minimum(a, w-a), np.minimum(b, d-b))/.7)+.05*np.sin(a*2.1+b*1.7), 1., floor)
     for a, b, c, e in ([(0, 0, w, d)] if not well else [(0, 0, w, well[1]), (0, well[3], w, d), (0, well[1], well[0], well[3]), (well[2], well[1], w, well[3])]):
         if c-a > .05 and e-b > .05: m.solid(((a+c)/2, (b+e)/2, -.15), (c-a, e-b, .3))
-    if ceiling: beams(m, w, d, h, step, seed)
+    if ceiling: beams(m, w, d, h, step, seed, clear=[(v['x'] if (k in 'n') else (w-v['x']), v['w']/2) for k in 'ns' for v in H_.get(k, ())] if w >= d else ())
     from lite import weather
     import dataclasses
     return weather.apply(m, dataclasses.replace(T.CLIMATE, damp=.9, foot=.5, runs=.35), KINDS, foot=0., indoors=True)
@@ -573,12 +589,12 @@ def boarded(m, w, d, well, seed, lay='x'):
     m.quad('iwearth', (0, 0, -.07), (w, 0, -.07), (w, d, -.07), (0, d, -.07), None, .08) if not well else None
 
 
-def beams(m, w, d, h, step=1.05, seed=0, tie=True):
+def beams(m, w, d, h, step=1.05, seed=0, tie=True, clear=()):
     """A ceiling: boards on joists across the short way, two great ties under them on stone corbels."""
     g = rnd(seed, 321); long_x = w >= d; L, D = (w, d) if long_x else (d, w); V = lambda a, b, z: (a, b, z) if long_x else (b, a, z); n = max(2, round(L/step))
     for i in range(n): a = (i+.5)*L/n; craft.member(m, V(a, -.1, h-.11), V(a, D+.1, h-.11), .15, .20, W, f'beam{i % 2}', seed=i, col=g.uniform(.52, .68))
     for k in range(max(1, round(L/4.2))+1):
-        a = L*k/max(1, round(L/4.2))
+        a = L*k/max(1, round(L/4.2)); a = next((a+s for s in sorted(np.arange(-1.5, 1.51, .1), key=abs) if .5 < a+s < L-.5 and all(abs(a+s-x) > hw+.52 for x, hw in clear)), a) if .5 < a < L-.5 else a          # its knees come down clear of every window and door
         if .5 < a < L-.5: craft.member(m, V(a, -.1, h-.36), V(a, D+.1, h-.36), .28, .32, W, 'beam0', seed=k+9, col=.60); [brace(m, V(a, b, h-1.42), V(0, o_, 0), .92, .96, .17, seed=k*2+(b > 1), col=.60) for b, o_ in ((.0, 1), (D, -1))]
     y = 0.
     while y < D-.02:

@@ -187,6 +187,7 @@ def wetroom(w, d, deep=3.2, water=-.9, seed=0, well=None, finish='rose'):
 def fret(m, a, b, z, out, seed=0, high=.34, col=(.30, .42, .31), line=(.62, .46, .24), lost=.06, mat='iwlime'):
     """A painted border along an inside wall from a to b (2D) at height z: a key pattern between two lines, in green gone pale, flaked away where the wall has sweated. It lies two millimetres off the coat. out: the way the wall looks."""
     g = rnd(seed, 581); a, b, o = np.array(a, float), np.array(b, float), np.array(out, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; n = max(1, round(L/(high*1.28))); w = L/n; e = high/9; k = w/8; P = lambda s, h: (*(a+u*s+o*.004), z+h); bare = [(g.uniform(0, L), g.uniform(.25, .8)) for _ in range(max(1, round(L*lost)))]
+    T.facing(m, mat, [(*(a+o*.002), z-.055), (*(b+o*.002), z-.055), (*(b+o*.002), z+high+.055), (*(a+o*.002), z+high+.055)], (*o, 0), [(0, z/4.), (L/4., z/4.), (L/4., (z+high)/4.), (0, (z+high)/4.)], np.array([.80, .66, .42]))          # the band's own ground
     def bar(s0, h0, s1, h1, c):
         m_ = (s0+s1)/2
         if any(abs(m_-q) < r*(.6+.4*math.sin(9*h0+q)) for q, r in bare) or g.random() < .03: return

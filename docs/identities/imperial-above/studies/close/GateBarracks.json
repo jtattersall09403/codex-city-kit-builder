@@ -6,12 +6,12 @@
   "flooded-fort-9.jpg"
  ],
  "renders_sha": [
-  "6819a8d7e54005b95f6348fe6f469c3ec29e70480480013528bfcfcfbd64978c",
-  "8f49dcdf8000b1d053a9d6d83b4b47197517d9a7c81ae812e1c0d1aeecdbc3a9"
+  "c89e166312ee211054727d48baa358b781fdc202e38834e16583a1c2a0523dea",
+  "e4e553b6224c8ba84e567fb43e90333042486fb97a32a2b71c06997650863566"
  ],
  "whole": {
-  "says": "Near: ours is full, with good brick, flags, hearth and timber. Study richer in built form: brick groin vaults, deep massive piers with plinths and capitals; ours is a flat box with surfaces meeting plainly and some rough faceted arch stones.",
-  "score": 82
+  "says": "A well-furnished barrack range: timber braces, beams, arched door and window, hearth and good flags. The study is much richer in structure (piers with capitals, ribbed bays, deep recesses, long view, roots); ours is a plain box whose brick reads as thin slats, and the bunk-room wall has black gaps in it.",
+  "score": 74
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     5.5
    ],
    "render": 2,
-   "there": "Narrow grey stone jamb with brick beyond",
-   "says": "Study much richer: big chamfered ashlar, deep joints, string course; ours is smooth grey with shallow joints and a ragged flat edge",
-   "score": 62
+   "there": "grey stone jamb with chipped edge beside brick wall",
+   "says": "Study far richer: massive dressed blocks, deep joints, chamfer and band course; ours a thin flat grey strip with no clear joints and a ragged cut edge.",
+   "score": 52
   },
   {
    "square": "A2",
@@ -38,23 +38,23 @@
     3.2
    ],
    "render": 1,
-   "there": "Plank ceiling on beams, braces, hung netting, brick",
-   "says": "Study richer: ribbed groin vaults in depth with hanging roots; ours has real beams and net but flat planes and a repeating grain",
-   "score": 75
+   "there": "timber beams and boards with braced end arch",
+   "says": "Study richer: ribbed vault bays one behind another, roots, end window; ours three near-identical beams with tiled grain on a flat boarded lid.",
+   "score": 68
   },
   {
    "square": "A3",
    "shows": "brick vault, stone arch, niche window, a line hung with onions and fish, a hanging cloth",
    "ours": [
-    5,
-    1.6,
-    7.8,
-    4.8
+    5.4,
+    1.8,
+    9.2,
+    5.6
    ],
    "render": 1,
-   "there": "Hung line of cloths, shelves, timber arch springer, window stones",
-   "says": "Study richer: arched recess with niche window and vault; ours is one flat brick wall, and the stone string course is absent here",
-   "score": 76
+   "there": "hung line of cloths, bracketed shelves, arched lattice window with voussoirs",
+   "says": "Window surround rich; study has more layers (recessed arches, niche window, varied hung goods); ours cloths are small identical flat tabs, widely spaced.",
+   "score": 80
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.6
    ],
    "render": 2,
-   "there": "Timber arch brace landing on the window head, lantern on bracket",
-   "says": "Study richer: a stone capital with springing voussoirs and a string course; our brace ends on a thin post over jagged flat stone scraps",
-   "score": 68
+   "there": "timber brace springing from stone, lantern on bracket, hung rope",
+   "says": "Study richer: moulded capital, fanned springing stones, string course, moss; ours brace lands on a loose-looking pile of jagged blocks with no capital.",
+   "score": 66
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.6
    ],
    "render": 1,
-   "there": "Door in a surround of rough stone blocks under a timber brace",
-   "says": "Study richer in mass; ours has door boards and strap, but the surround blocks are skewed facets with streaked paint and gaps",
-   "score": 70
+   "there": "arched door with voussoirs and quoins, timber brace above",
+   "says": "Door and arch well made; study has heavier blocks with deeper joints and an iron ring; ours arch stones and top block jut unevenly and overlap the brace foot.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Stone fireplace with arched opening, strapped brick hood, fire",
-   "says": "Near: our hearth is a good built piece; its hood is flat brick with pasted stone strips where the study has a deep alcove and crane",
-   "score": 82
+   "there": "tall stone hearth with fire, crane and barrel",
+   "says": "Hearth and chimney as rich in form; study adds depth, soot staining and a hung cauldron; ours chimney is flat stepped blocks.",
+   "score": 85
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Ashlar wainscot, string course, arched window, shelves",
-   "says": "Near: our stone wainscot and window are as good; study bay has a pier between and more depth (casks and shelves not counted)",
-   "score": 86
+   "there": "bracketed shelves of jugs, barrel, brick over jagged stone dado",
+   "says": "Shelves sound; study wall is busier with a stone pilaster, string course and hung things; ours dado blocks project raggedly and the wall is otherwise bare.",
+   "score": 80
   },
   {
    "square": "B4",
@@ -122,23 +122,23 @@
     5.4
    ],
    "render": 2,
-   "there": "Brick wall with moss and arched leaded window behind a bunk",
-   "says": "Near: window arch and moss are as rich as the study pier and brick; voussoirs a little flat (bunk not counted)",
-   "score": 88
+   "there": "brick wall with arched lattice window behind a bunk head",
+   "says": "Study richer: stone pier beside brick, tally marks; ours brick has black slit holes where bricks are missing or torn (upper wall), and no pier.",
+   "score": 66
   },
   {
    "square": "C1",
    "shows": "ashlar pier foot with chamfered plinth and curb",
    "ours": [
-    8,
-    4,
+    7.8,
+    4.6,
     10,
-    7.6
+    9.4
    ],
    "render": 2,
-   "there": "Stone ledge and jamb stones over coursed wall foot",
-   "says": "Study richer: a chamfered plinth and kerb; ours ledge is slabs with stretched grain and no moulding",
-   "score": 78
+   "there": "coursed stone wall foot with sill ledge",
+   "says": "Study richer: dressed pier with chamfered plinth and curb; ours thin ragged courses, ledge edges jagged, no plinth.",
+   "score": 70
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Large irregular flags with deep joints and straw",
-   "says": "Near: as deep and varied; study adds wet patch and a plinth, our joints are softer and the faces more smeared",
-   "score": 90
+   "there": "irregular flags with deep joints and scattered straw, bench",
+   "says": "Flags about as rich; no wet sheen or stone plinth; straw reads as thin stiff sticks.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 2,
-   "there": "Large irregular flags and a stone kerb at the wall",
-   "says": "Near: relief and joints are good; flags a little more waxy and uniform than the study",
-   "score": 90
+   "there": "irregular flags with deep joints under table and stools",
+   "says": "Flags as rich; a few slabs look smeared and wavy.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.2
    ],
    "render": 2,
-   "there": "Coursed ashlar wall behind a bunk",
-   "says": "Near: ashlar and brick about as rich; courses flatter with painted joints (bunk not counted)",
-   "score": 84
+   "there": "bunk with blankets against stone wall",
+   "says": "Only a bunk in the study square: a plain stand-in for the game's own, not counted; the floor is hidden in ours.",
+   "score": null
   }
  ],
- "whole_sha": "e7479b75483eac3a93d9926f91c61f89554d56795bbb4224f8760a7f1a871b4a"
+ "whole_sha": "251b99abc137f3a449491c5142b949df932f27942eac8d617372af272dacdaa8"
 }

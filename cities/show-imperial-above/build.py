@@ -20,9 +20,10 @@ def lean(P, outdoors):
     d = KEEP.parent/'lean'; d.mkdir(parents=True, exist_ok=True)
     for k, m in P.items():
         if m.count < 300 or 'Climber' in k: continue
-        h = h_.sha1(); [h.update(a.encode()+b''.join(np.asarray(v).astype('f4').tobytes() for q in r for v in q)) for a, r in sorted(m.parts.items())]; f = d/f'{h.hexdigest()[:20]}.pkl'
+        h = h_.sha1(b'2'); [h.update(a.encode()+b''.join(np.asarray(v).astype('f4').tobytes() for q in r for v in q)) for a, r in sorted(m.parts.items())]; f = d/f'{h.hexdigest()[:20]}.pkl'
         if f.exists(): m.parts = pickle.loads(f.read_bytes()); continue
-        unseen.drop({k: m}, [(k, (0, 0, 0), 0., 1.)], lambda x, y: np.full(np.shape(x), -9.), skip=looks.CUT, clear=looks.CUT, n=40); f.write_bytes(pickle.dumps(m.parts))
+        keep = {n: list(m.parts[n]) for n in ('iwstone', 'iwbrick', 'iwearth') if n in m.parts}          # the joints show what lies behind the stones: that stays
+        unseen.drop({k: m}, [(k, (0, 0, 0), 0., 1.)], lambda x, y: np.full(np.shape(x), -9.), skip=looks.CUT, clear=looks.CUT, n=40); m.parts.update(keep); f.write_bytes(pickle.dumps(m.parts))
 
 
 def spaces(name):

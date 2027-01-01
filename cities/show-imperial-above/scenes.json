@@ -279,13 +279,13 @@
      "name": "the long table",
      "room": "GateBarracks",
      "eye": [
-      7.3,
-      0.6,
+      7.45,
+      1.25,
       1.65
      ],
      "look": [
       0.5,
-      4.3,
+      3.7,
       1.15
      ],
      "lens": 17
@@ -394,16 +394,16 @@
     {
      "name": "under the sail",
      "eye": [
-      397.1,
-      -2.5,
+      402.9,
+      0.2,
       9.35
      ],
      "look": [
-      401.2,
-      1.2,
+      398.1,
+      -0.9,
       9.05
      ],
-     "lens": 16
+     "lens": 15
     },
     {
      "name": "the shed and the sea side",

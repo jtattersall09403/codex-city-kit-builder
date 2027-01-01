@@ -70,6 +70,8 @@ def outside():
     V = SCENE['views']; keep = ((-21, -21, 21, 20, 0), (-3, -36, 3, -20, .5)); land.green(d, shape, 120, 42, 9, views=V, wet=(-.75, .9), min_r=0, tall=(.6, 1.7), clear=keep, kinds=('reed', 'reed', 'fern', 'leafy', 'reed', 'shrub'))
     land.wood(d, shape, [(-24, -20), (-27, -8), (-25, 6), (-22, 20), (-8, 23), (4, 24), (16, 22), (24, 12), (26, -1), (24, -24), (-24, -31), (16, -35), *land.ring_of_trees(54, 27, 74, 12, lambda x, y: not (abs(x) < 24 and y < -18), 4.4)], 9, (14, 22), .85, V)
     fy = GY-GD/2+1.
+    d.put(stone.drain, (-GW/2-10.5+6.2, fy, WATER), w=1.9, high=1.15, seed=1); d.put(stone.drain, (GW/2+6.35, fy, WATER), w=1.9, high=1.05, seed=2)
+    m = Mesh(); [craft.member(m, a, b, .18, .22, W, 'beam0', seed=i+5, col=.46) for i, (a, b) in enumerate((((11.0, -19.6, WATER-.05), (14.4, -18.3, WATER+.10)), ((12.4, -20.6, WATER-.12), (13.9, -18.0, .30)), ((-12.0, -18.9, WATER-.02), (-9.1, -19.8, WATER-.06))))]; d.own('FortDrift', m, section='fallen')
     d.put(stone.hoarding, (GW/2+1.1, fy, 3.55), long=4.3, seed=2, section='timber')
     stone.WET[0] = None
     return d
@@ -119,7 +121,7 @@ def barracks():
     d.put(home.bunkbed, (w-.03, 1.25, 0), -Q, seed=3, section='fixed')
     for i, x in enumerate((10.7, 13.08)): d.put(dress.pegrail, (x, dd-.02, 0), 0, seed=i, wide=.8, z=1.75, hang=(2, 3)[i], section='fixed') if False else None
     for i, (x, h_) in enumerate(((10.4, 1), (12.95, 2))): d.put(dress.pegrail, (x, .02, 0), math.pi, seed=i, wide=1.4, z=1.9, hang=h_, section='fixed')
-    d.put(dress.armsrack, (5.35, .03, 0), math.pi, wide=1.5, section='fixed'); d.put(dress.shelf, (2.2, dd-.02, 0), 0, wide=1.7, high=1.5, boards=2, seed=1, section='fixed')
+    d.put(dress.armsrack, (2.38, .03, 0), math.pi, wide=1.4, section='fixed'); d.put(dress.shelf, (2.2, dd-.02, 0), 0, wide=1.7, high=1.5, boards=2, seed=1, section='fixed')
     for b in range(2): d.reserve(f'shelf{b}', 'top', (2.2, dd-.16, 0), 0, (1.6, .24, 1.5+.42*b)); d.goods(f'shelf{b}-on', {'on': f'shelf{b}'}, [['crock', 'bowl', 'ewer', 'pot', 'crock#2'], ['bottle', 'candle', 'salt', 'food wine bottle', 'glazed pot']][b], ('crocks, a bowl and a ewer', 'bottles, a candle and the salt')[b], 'the garrison', 'kitchen', 'full')
     m = Mesh(); home.washing(m, (12.9, .03, 3.0), (13.1, dd-.03, 3.0), 6, 11, sag=.2); home.washing(m, (.04, 4.55, 3.0), (3.0, dd-.03, 3.0), 4, 12, sag=.15, long=(.3, .5), wide=(.25, .4)); [stone.rod(m, p_, q_, .012) for p_, q_ in (((12.9, -.03, 3.0), (12.9, .12, 3.03)), ((13.1, dd+.03, 3.0), (13.1, dd-.12, 3.03)), ((-.03, 4.55, 3.0), (.12, 4.55, 3.03)), ((3.0, dd+.03, 3.0), (3.0, dd-.12, 3.03)))]; d.own('BarracksWash', m, section='mending')
     for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.), ((15.35, 3.9, 0), -Q))): d.put(growth.roots, at_, yaw, seed=i+1, wide=1.5, high=3.75, section='marsh')
@@ -137,5 +139,5 @@ def barracks():
 
 SCENE = dict(id='flooded-fort', title='The fort that became a lake', outside=outside, rooms=[gateroom, barracks], hour='day', review=True, start=(0, -31, 0), radius=40,
              line='The drains of this Legion fort were blocked when the Legion marched out, and its yard filled; whoever holds it now goes in by plank or by boat, and sleeps on the one dry bank.',
-             views=[('from the track', None, (-7.5, -33.5, 1.9), (.8, -14, 5.0), 22), ('at the gate', None, (3.6, -27.4, 1.65), (-.8, -15, 4.0), 21), ('the yard from the planks', None, (4.5, -8.6, 1.6), (-4.6, 9, 2.3), 20), ('back from the bank', None, (1.5, 9.6, 1.72), (-4.6, -11, 4.0), 20), ('the torn tower', None, (1.2, 3.2, 1.55), (17, -11, 4.6), 26), ('the captain\'s room', 'GateRoom', (.55, 2.35, 1.65), (7.2, 4.0, 1.2), 17), ('the strongroom', 'GateRoom', (4.4, 2.6, 1.65), (9.6, 4.2, 1.2), 20), ('the long table', 'GateBarracks', (7.45, 1.25, 1.65), (.5, 3.7, 1.15), 17), ('the bunks', 'GateBarracks', (7.2, 2.0, 1.65), (15, 4.2, 1.0), 18)],
+             views=[('from the track', None, (-7.5, -33.5, 1.9), (.8, -14, 5.0), 22), ('at the gate', None, (3.6, -27.4, 1.65), (-.8, -15, 4.0), 21), ('the yard from the planks', None, (4.5, -8.6, 1.6), (-4.6, 9, 2.3), 20), ('back from the bank', None, (1.5, 9.6, 1.72), (-4.6, -11, 4.0), 20), ('the torn tower', None, (1.2, 3.2, 1.55), (17, -11, 4.6), 26), ('the captain\'s room', 'GateRoom', (.55, 2.35, 1.65), (7.2, 4.0, 1.2), 17), ('the strongroom', 'GateRoom', (4.4, 2.6, 1.65), (9.6, 4.2, 1.2), 20), ('the long table', 'GateBarracks', (7.45, 1.25, 1.65), (.5, 3.7, 1.15), 17), ('the bunks', 'GateBarracks', (8.75, 1.05, 1.65), (15, 4.3, 1.0), 16)],
              stands_for=['imperial-ruin-m23-m103', 'fort-rustmoth', 'fort-willowmoth', 'fort-silvermoth', 'fort-gysilla', 'rainbreaker-keep', 'southwatch-keep', 'fort-shellmoth', 'imperial-ruin-2-m109', 'imperial-ruin-22-m105', 'imperial-ruin-14-m109', 'fort-swiftmoth', 'fort-reedmoth'])

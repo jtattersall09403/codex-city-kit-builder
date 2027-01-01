@@ -6,12 +6,12 @@
   "flooded-fort-7.jpg"
  ],
  "renders_sha": [
-  "a72d3977cbaab4a6e548261bf5ef0a6d89e6638e85c33b17022a8c62b6e947e1",
-  "ef7388b8436553a12f79b96ea258f83c77802a91a3681be6d5a8ba79cb726e90"
+  "b766a24adc101034a30bb30fcc0a9d99081076d193b805d61b9954252aa07b64",
+  "0916a1ba003fc9032be2971a6b61471238cfca59fe389c649443cb037c3016ff"
  ],
  "whole": {
-  "says": "Study richer: deep beam ceiling with braces, carved stone hoods, stair, a long passage. Ours has arches, chimney hood and windlass in real depth, but walls and beams are broad flat faces under tiled stretched textures, bars are thin flat strips and dressed stones look faceted.",
-  "score": 75
+  "says": "A solid soldier's room with tall hearth, beamed ceiling, brick and stone arches and a windlass over the gate slot. Study far richer: carved stone orders, closer timbering with braces, depth into a further room; ours surfaces are flatter, grain and stone textures streak and repeat, and a pale zigzag-patterned flat panel on the right reads as unfinished.",
+  "score": 72
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.4
    ],
    "render": 2,
-   "there": "Round voussoir arch with gate into a brick recess; moss patch",
-   "says": "Study richer: carved order, braced joists and a lantern; our voussoirs are flat facets with smeared paint and plain arrises",
-   "score": 70
+   "there": "round voussoir arch with iron gate in brick wall, red hanging",
+   "says": "Study richer: knotwork carving in two orders, heavy joists and brace over it; ours is a plain voussoir ring, no moulding, nothing above but brick.",
+   "score": 58
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     3.6
    ],
    "render": 1,
-   "there": "Three broad beams on boards over brick wall with two arches",
-   "says": "Study richer: close deep joists, post and brace, broken plaster; our beams are smooth slabs with a repeating grain pattern",
+   "there": "two big beams on plank ceiling, corbel, brick wall with arch heads",
+   "says": "Study richer: closely spaced joists, post and brace, broken plaster with brick showing; ours few beams with a repeating woven-looking grain, and the wall is one brick all over.",
    "score": 68
   },
   {
@@ -52,9 +52,9 @@
     4.6
    ],
    "render": 1,
-   "there": "Brick chimney hood with thin stone straps on a stone mantel",
-   "says": "Study much richer: two-order carved hood; our hood is a flat brick face with stuck-on straps and a plain mantel",
-   "score": 66
+   "there": "stepped stone chimney breast above mantel shelf",
+   "says": "Study richer: tall carved hood in moulded orders; ours is a plain stack of stepped blocks with no moulding or carving, streaked at the sides.",
+   "score": 60
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     6.3
    ],
    "render": 2,
-   "there": "Arched barred window with voussoirs and sill, lantern and shield behind",
-   "says": "Study richer: lattice lights, deep reveal, braced stair; our bars are thin smooth rods and the cross bars run past the jamb in mid air",
-   "score": 65
+   "there": "arched voussoir window with iron grille, lantern and green disc beyond",
+   "says": "Arch and sill good; study richer with lattice leading, deep splayed reveal, timber and sconce. Ours bars are thin plain rods with ends poking over the stone, and the flat green disc behind reads as a stray shape.",
+   "score": 70
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     8.3
    ],
    "render": 2,
-   "there": "Arched doorway with iron gate into a shallow brick closet with a little chest",
-   "says": "Study richer in depth: a long vaulted passage with shelves and arches beyond; ours ends a few feet in at a bare wall",
-   "score": 68
+   "there": "round arch with iron gate into a small brick closet",
+   "says": "Arch and gate well made; study shows a long vista of further arches and fitted shelves; ours room beyond is a bare shallow box.",
+   "score": 62
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.2
    ],
    "render": 2,
-   "there": "Brick corner with lantern, dangling thin dark stems, arch jamb",
-   "says": "Study much richer: bracketed shelves, built stone seat, post and niche; ours is bare brick and the stems read as loose wires",
-   "score": 50
+   "there": "brick corner with two bracketed shelves of jars",
+   "says": "Study richer: plaster broken over brick, stone seat niche, post, trailing growth; ours bare brick and two thin boards on flat brackets.",
+   "score": 66
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.6
    ],
    "render": 1,
-   "there": "Stone chimney breast with arched hearth, logs on iron, stone apron",
-   "says": "Near: our arch and stone apron have good depth; study hood is moulded and carved, ours blocks have stretched speckle paint and the fire burns out the detail",
-   "score": 78
+   "there": "arched stone hearth with logs, fire and kerb slab",
+   "says": "Arch and kerb sound; study deeper and more moulded, with hung pot on chain, iron firedogs and tools, soot; ours hearth has only logs and a thin spit, pale flat block faces.",
+   "score": 72
   },
   {
    "square": "B4",
@@ -122,23 +122,23 @@
     9.8
    ],
    "render": 1,
-   "there": "Windlass drum with chains between squared posts over a railed slot",
-   "says": "Near in form: ours is a working machine with chains and rope; its posts carry a stretched tiled grain, rope lashings are striped bands, the railing is flat bars",
-   "score": 78
+   "there": "timber windlass with chains over iron gate in a slot, posts",
+   "says": "A built mechanism about as rich as the stair it replaces; but rope drums are flat striped discs, post grain is tiled, and a pale zigzag panel behind looks like a placeholder.",
+   "score": 80
   },
   {
    "square": "C1",
    "shows": "large woven basket, fringed woven rug on irregular flags, bench",
    "ours": [
-    1.8,
-    6.6,
-    4.8,
-    9.6
+    2.1,
+    7.6,
+    5.4,
+    10
    ],
    "render": 1,
-   "there": "Stone hearth apron, plank floor with nails, striped rug",
-   "says": "Study richer: irregular worn flags with deep joints; our boards are flat with painted seams",
-   "score": 72
+   "there": "striped rug with fringe on plank floor by hearth kerb",
+   "says": "Rug and loose things not counted; floor boards with joints are sound but flatter and less worn than the study's irregular flags.",
+   "score": 82
   },
   {
    "square": "C2",
@@ -150,23 +150,23 @@
     7.4
    ],
    "render": 1,
-   "there": "Small table, chair and stool",
-   "says": "Furniture stand-ins; not counted",
+   "there": "round table, chair and stool on boards",
+   "says": "Only furniture in the study square: plain stand-ins for the game's own, not counted.",
    "score": null
   },
   {
    "square": "C3",
    "shows": "worn irregular stone flags, mossy carved plinths at the wall foot, fringed rug, bench",
    "ours": [
-    4.6,
-    5,
-    7.4,
-    8.8
+    4.4,
+    6,
+    7.6,
+    9.4
    ],
    "render": 1,
-   "there": "Ashlar wall foot with string course over a plank floor",
-   "says": "Study richer: flags and mossy plinths with relief; our boards are flat, with a hard-edged dark patch across them",
-   "score": 68
+   "there": "plank floor to the stone wall foot, hard-edged dark patch",
+   "says": "Study richer: worn flags, mossy plinths at the wall foot; ours boards uniform with a straight-edged dark band across them, wall foot bare.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Dressed stone kerb, iron grate over a water slot, boards",
-   "says": "Near: kerb and water add depth; study treads and newel are worn and jointed, our rails are flat rust-painted bars",
-   "score": 74
+   "there": "stone-kerbed gate slot with water, iron bars, chain and post",
+   "says": "Kerb, water and grille give depth as good as the steps; bars are plain square sticks with blotched rust and the post texture repeats.",
+   "score": 82
   }
  ],
- "whole_sha": "0d3e4640e5ef6fd5a947268f5c366561ac0ca19eab99350be92e0fb536b133ba"
+ "whole_sha": "dce57e3a04ecc790764d76540e438ae1164b3e7320c3500401b0040900ffaa6e"
 }

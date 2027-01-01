@@ -57,7 +57,7 @@ def gatewinch(w=2.7, high=3.1, seed=0):
     block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
     for z in (.30, .58): m.beam('iwmetal', (-w/2+.1, -.02, z), (w/2-.1, -.02, z), .08, .026, uvrow=v, up=(0, 1, 0), ends=True)
-    for s in (-1, 1): x = s*w*.32; craft.turned(m, (x-.07, 0, high-.28), (1, 0, 0), [(0, .05), (.01, .20), (.035, .21), (.05, .165), (.09, .165), (.105, .21), (.13, .20), (.14, .05)], W, 'edge', 14, .78); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [(x, .20, z) for z in np.linspace(high-.28, .62, 14)], I, 'bar', .11, .012); craft.chain(m, [(x, -.20, z) for z in np.linspace(high-.28, 1.22, 11)], I, 'bar', .11, .012); [craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .165), (.20, .165)], F, 'rope' if 'rope' in F.rows else list(F.rows)[0], 10)]
+    for s in (-1, 1): x = s*w*.32; craft.turned(m, (x-.07, 0, high-.28), (1, 0, 0), [(0, .05), (.01, .20), (.035, .21), (.05, .165), (.09, .165), (.105, .21), (.13, .20), (.14, .05)], W, 'edge', 14, .78); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); [craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .165), (.20, .165)], F, 'rope' if 'rope' in F.rows else list(F.rows)[0], 10)]
     craft.turned(m, (-w/2-.05, -.06, 1.06), (1, 0, 0), [(0, .13), (.10, .15), (.14, .13), (w-.04, .13), (w, .15), (w+.1, .13)], W, 'beam1', 12, .8)
     for s in (-1, 1):
         for k in range(4): a = k*math.pi/2+.35; x = s*(w/2-.22); craft.turned(m, (x, -.06+.12*math.cos(a), 1.06+.12*math.sin(a)), (0, math.cos(a), math.sin(a)), [(0, .030), (.24, .026), (.36, .034), (.40, .02)], W, 'edge', 7)
@@ -107,6 +107,29 @@ def banner(w=.95, drop=1.75, seed=0, col=(.42, .10, .08), band=(.66, .52, .26)):
     """A garrison's old colours on a turned staff, held off the wall at y = 0 by two irons: heavy wool gone dull, a gold border, its foot in rags."""
     m = Mesh(); y = -.12; craft.turned(m, (-w/2-.16, y, 0), (1, 0, 0), [(0, .01), (.03, .038), (.07, .022), (.10, .020), (w+.22, .020), (w+.25, .022), (w+.29, .038), (w+.32, .01)], W, 'beam1', 8, .9); [rod(m, (x, .03, .02), (x, y, .0), .012) for x in (-w/2-.02, w/2+.02)]
     drape.curtain(m, (-w/2, y, -.03), (w/2, y, -.03), drop, WV, col=col, folds=2.6, deep=.03, seed=seed, band=band, rings=F, out=(0, -1, 0)); return m
+
+
+def hungcage(r=.44, h=1.25, drop=.8, seed=0, tilt=.0):
+    """A beast's travelling cage slung on a chain: hoops and ribs of flat iron, every crossing riveted, a domed head drawn into a ring, a plate for its floor. z = 0 is the hook it hangs from; it hangs `drop` lower."""
+    from watch import strap, ironring
+    m = Mesh(); g = rnd(seed, 651); z1 = -drop-.30; z0 = z1-h; n = 10; rad = lambda q: np.array([q[0], q[1], .001]); craft.chain(m, [(0, 0, z) for z in np.linspace(.0, -drop, max(3, int(drop/.10)))], I, 'bar', .13, .019)
+    ironring(m, (0, 0, -drop-.06), (0, 1, 0), r=.085, bar=.018); craft.turned(m, (0, 0, -drop-.26), (0, 0, 1), [(0, .11), (.03, .13), (.07, .07), (.12, .03)], I, 'plate', 10)
+    for i in range(n):
+        a = math.tau*i/n; D = np.array([math.cos(a), math.sin(a), 0]); Q = [D*r+[0, 0, z0], D*r+[0, 0, z1-.28]]+[D*r*math.cos(v)+[0, 0, z1-.28+.28*math.sin(v)] for v in np.linspace(.3, 1.35, 4)]; strap(m, Q, .042, .014, lambda q: np.array([q[0], q[1], .001+max(0, q[2]-z1+.28)*1.6]), g.uniform(.75, 1.05))
+        for z in (z0+.03, z0+h*.38, z1-.30): craft.turned(m, D*(r+.016)+[0, 0, z], D, [(0, .017), (.010, .013), (.014, .003)], I, 'worn', 6)
+    for z, w in ((z0+.03, .07), (z0+h*.38, .05), (z1-.30, .06)): strap(m, [(math.cos(a)*(r+.014), math.sin(a)*(r+.014), z) for a in np.linspace(0, math.tau, 21)], w, .013, rad, g.uniform(.8, 1.))
+    craft.turned(m, (0, 0, z0-.01), (0, 0, 1), [(0, r*.98), (.02, r*1.01), (.03, r*.98)], I, 'plate', 20, .8); m.solid((0, 0, (z0+z1)/2), (r*1.5, r*1.5, h)); return m
+
+
+def pulley(reach=.62, seed=0):
+    """A wheel for a chain in a forked iron bracket on a stone corbel: at a wall or a pier at y = 0, out to -y; the chain falls from y = -reach-.2. Its zero is the wheel's middle."""
+    m = Mesh(); R = .25; y = -reach; block(m, (0, -.16, -.62), (.44, .42, .24), arris=.05, seed=seed, skip='', jag=.008, col=.9); block(m, (0, -.24, -.38), (.52, .60, .20), arris=.05, seed=seed+1, skip='', jag=.008)
+    for s in (-1, 1): craft.member(m, (s*.10, -.02, -.10), (s*.10, y-.10, .0), .028, .09, I, 'strap', arris=.006); craft.member(m, (s*.10, -.02, -.20), (s*.10, y+.06, -.03), .024, .05, I, 'strap', arris=.005); [craft.turned(m, (s*.115, yy, zz), (s, 0, 0), [(0, .022), (.014, .016), (.018, .004)], I, 'worn', 6) for yy, zz in ((-.10, -.10), (-.34, -.06), (y, .0))]
+    craft.turned(m, (-.055, y, 0), (1, 0, 0), [(0, R*.90), (.004, R), (.024, R*1.02), (.040, R*.84), (.070, R*.84), (.086, R*1.02), (.106, R), (.110, R*.90)], B, 'plate', 22, np.array([.80, 1., .92]))
+    for s in (-1, 1):
+        for k in range(5): v = math.tau*k/5; craft.member(m, (s*.056, y, 0), (s*.056, y+math.cos(v)*R*.86, math.sin(v)*R*.86), .016, .05, B, 'bar', arris=.004, col=np.array([.9, 1., .9]))
+        craft.turned(m, (s*.05, y, 0), (s, 0, 0), [(0, .075), (.02, .07), (.035, .045), (.06, .04), (.065, .01)], B, 'worn', 10)
+    return m
 
 
 def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
