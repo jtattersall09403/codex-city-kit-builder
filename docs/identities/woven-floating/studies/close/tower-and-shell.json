@@ -6,11 +6,11 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "ea5096554a3fbb07e04154f4fe9b510afe5a04ea9aa4e4b3ca68487536072431",
-  "0f98f866a98facad67c9285a4f9f749cdb480ec55d65906116d0021895b69c79"
+  "f725195b0bdf7e0e9c894818fcf776b9e6bf78635cd5acd068ae98871b40edb5",
+  "8b88959dad1b580c2d8b3fce1457524d98be2ddedc669d570804bc786c9c089c"
  ],
  "whole": {
-  "says": "the same three buildings, rack, boat and lamp, all well made; short in draped nets and weed, shell skirt depth and overlap, and flat water dressing",
+  "says": "Near the study in domes, thatch tower, rack and boat; short in the shell skirt, draped weed and net, water-line crust and lily pads.",
   "score": 91
  },
  "squares": [
@@ -24,8 +24,8 @@
     4.4
    ],
    "render": 1,
-   "there": "wicker dome with ribs, lashings, round barred window",
-   "says": "level or richer in weave and ribs",
+   "there": "wicker dome with ribs, barred window, straw patch",
+   "says": "Level: weave, ribs, lashings and window are as made as the study.",
    "score": 98
   },
   {
@@ -38,17 +38,17 @@
     3.8
    ],
    "render": 1,
-   "there": "dome crown with reed finial, thatch spire with rail",
-   "says": "level; crown and spire as crisp",
-   "score": 98
+   "there": "dome crown with reed finial, tower tip and rail",
+   "says": "Level: crown, finial, thatch tower and rail are as rich; study thatch courses are a little crisper.",
+   "score": 97
   },
   {
    "square": "A3",
    "shows": "sky, a scrap of rail",
    "ours": null,
    "render": 1,
-   "there": "nothing of ours",
-   "says": "not counted: sky and only a scrap of rail at the edge",
+   "there": "nothing",
+   "says": "Only sky and a scrap of rail, so not counted.",
    "score": null
   },
   {
@@ -61,9 +61,9 @@
     4.4
    ],
    "render": 1,
-   "there": "shell dome finial and curved timber frame",
-   "says": "level; shell courses and frame as good",
-   "score": 97
+   "there": "shell dome crown with finial and bent pole frame",
+   "says": "Level: finial, shells and lashed frame are as rich; trees are the game own.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -75,8 +75,8 @@
     7.2
    ],
    "render": 1,
-   "there": "wicker dome side, float ring, reeds, straw patch, trap",
-   "says": "weave level; study richer in draped net and fence detail, and its patch is woven in, ours is a square card",
+   "there": "dome flank with square straw patch, float ring, reeds, trap",
+   "says": "Study richer: a woven-in patch of loose withies, draped net and a trap by the fence; ours patch is a flat square card.",
    "score": 89
   },
   {
@@ -89,9 +89,9 @@
     7.0
    ],
    "render": 1,
-   "there": "dome side with window, float ring, stilts, tower behind",
-   "says": "level in dome and window; study stilts carry barnacles and baskets, ours plainer",
-   "score": 94
+   "there": "dome side with window, float ring, stilts, net on posts, tower",
+   "says": "Near level: study adds baskets, a plank jetty and crusted stilts; ours dome and ring are as rich.",
+   "score": 92
   },
   {
    "square": "B3",
@@ -103,9 +103,9 @@
     7.0
    ],
    "render": 1,
-   "there": "tower stair, drying rack, reed boat, float lamp, posts, net",
-   "says": "as full and well made as the study",
-   "score": 97
+   "there": "tower stair, drying rack, reed boat, float lamp, posts",
+   "says": "Level: rack, boat, lamp and stair match in form and fittings; study thatch is a little finer.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -117,9 +117,9 @@
     7.6
    ],
    "render": 1,
-   "there": "shell dome, window, bent timber frame with laths, large shells",
-   "says": "frame good; study richer in the exposed wattle and crisp overlapping shells, ours foot shells are faceted and heaped",
-   "score": 89
+   "there": "shell dome with window behind a pole frame, large shells",
+   "says": "Study richer: ribbed shells with sharp edges and depth; ours shells are softer and the window pane shows dark blotches.",
+   "score": 91
   },
   {
    "square": "C1",
@@ -131,8 +131,8 @@
     9.8
    ],
    "render": 1,
-   "there": "wattle fence with net and floats, fish trap, reed grass",
-   "says": "fence as rich; study richer in the slung net and dense blade grass, ours grass is thin stalks",
+   "there": "wattle fence with stakes, net strip, trap, tall reeds",
+   "says": "Study richer in a slung net and dense bent reeds; ours reeds are stiff separate spikes and the fence darker and flatter.",
    "score": 89
   },
   {
@@ -145,9 +145,9 @@
     9.6
    ],
    "render": 1,
-   "there": "wattle fence with net and floats, lily pads",
-   "says": "study richer in hanging weed and draped net and layered round pads; ours pads flat angular cut-outs",
-   "score": 86
+   "there": "wattle fence with floats and net, weed blades, lily pads",
+   "says": "Study richer: clumps of hanging weed, draped net and round layered lilies; ours has straight blade cards and angular pads.",
+   "score": 85
   },
   {
    "square": "C3",
@@ -159,9 +159,9 @@
     8.6
    ],
    "render": 1,
-   "there": "fence end with posts and net, lily pads",
-   "says": "fence as good; study richer in weed on it and fine duckweed, ours pads flat",
-   "score": 90
+   "there": "fence end with net, lily pads",
+   "says": "Near level fence; study has trailing weed and a mat of small duckweed, ours flat angular pads.",
+   "score": 89
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     8.8
    ],
    "render": 1,
-   "there": "shell skirt on a reed float ring, posts, grass",
-   "says": "study richer: fan shells with clean scalloped edges and weed and barnacles on the ring; ours faceted balls, bare ring",
-   "score": 84
+   "there": "shell skirt on a reed float ring, grass",
+   "says": "Study much richer: flat ribbed shells overlapping, weed and barnacles on the ring; ours are faceted striped balls heaped, ring bare.",
+   "score": 80
   }
  ],
- "whole_sha": "7a47cd941e48100bb1194978773f3e5b9742be1f6f1248c5467a2fd3833a5920"
+ "whole_sha": "6e2addae5c4e3ac37dd5029452d2a00d0172259da19b72b6904f1edb1e26a048"
 }

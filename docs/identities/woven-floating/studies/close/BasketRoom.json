@@ -5,11 +5,11 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "597b2ab26810d3185a4b7006e297f058ffc437f477d81cb39875d75d3296d68a"
+  "d16f2cb2348c716ed9867b100acdfc295cd5e3bed8df768443c0dce7c79306ea"
  ],
  "whole": {
-  "says": "rich round hall, level in wall, ribs, windows and beds; short in net floats, pots and stores, a real fire, and the well water",
-  "score": 91
+  "says": "Near the study in weave, ribs, windows, beds and well; short in the floated slung nets, the fire under the drying rack and the shaped hide.",
+  "score": 93
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.4
    ],
    "render": 1,
-   "there": "slung net on the wall beside a lantern over a shelf",
-   "says": "study net sags in depth on ropes with shell floats; ours is a flat square-cut sheet with none",
+   "there": "slung net over the cup shelf, weave, rib",
+   "says": "Study richer: its net sags with rope edges and round floats; ours is a flat mesh sheet passing through the shelf.",
    "score": 87
   },
   {
@@ -36,9 +36,9 @@
     4.6
    ],
    "render": 1,
-   "there": "pegged fur hide, peg rail with gourd and teeth, rib, weave",
-   "says": "level in wall; study hide has the richer shape and colour and a net with floats above, ours a rounder, uniform hide but adds the rail",
-   "score": 93
+   "there": "pegged hide, peg rail with gourd and teeth, ribs, weave",
+   "says": "Study hide has a skin shape and markings and a floated net beside it; ours is a plain blotched rectangle, though the peg rail adds detail.",
+   "score": 92
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "window, rib, lantern, slung net on weave",
-   "says": "wall and window level; study richer in the strung floats and corded lantern",
-   "score": 92
+   "there": "window, rib, herb string, net, lantern",
+   "says": "Study richer: a swag of floats on a rope with an open knotted net; ours herbs and net are flat sheets.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lashed curved rib, weave, rail, lantern, net edge",
-   "says": "level in post and weave",
-   "score": 99
+   "there": "lashed rib, lantern, net edge, diamond weave",
+   "says": "Level: weave, rib, lashings and rail are as rich in ours.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "oval barred window, weave, rail, bed end",
-   "says": "level in window form, weave depth and wear",
+   "there": "oval barred window, woven wall, rails, bed end",
+   "says": "Level: window, lashings and weave match in form and depth.",
    "score": 98
   },
   {
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "drying rack with strips over a pot, beds, rib, weave",
-   "says": "rack as full and beds good; study richer in the burning fire under it and the leaning spears",
-   "score": 93
+   "there": "drying rack with strips, smoke, beds with pale hide, baskets",
+   "says": "Study richer: a lit fire with a pot under the rack; ours smokes over nothing and its bed hide is a flat lint sheet.",
+   "score": 89
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "bed with blanket, tall basket, reeds, three bare poles, one cup shelf",
-   "says": "study clearly richer: clay storage pots, hung baskets, stacked bowls and horns; ours has one basket, reeds and bare poles",
-   "score": 82
+   "there": "bed with striped cloth, jars and baskets, ladder frame, rib",
+   "says": "Near level: ours jars and baskets are as varied but crowded together; study adds hung net baskets on the wall.",
+   "score": 93
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "lashed rib, rail, window, plain weave",
-   "says": "wall level; study richer in the shelf and barbed spears (spears are goods), ours is bare wall",
-   "score": 92
+   "there": "lashed curved rib, weave, rail, window edge, bed roll",
+   "says": "Level in post, lashing and wall; study spears are loose goods and not counted.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     9.4
    ],
    "render": 1,
-   "there": "baskets of reeds and roots, tipped basket, bed frame, table edge on mat",
-   "says": "level, as full, darker",
+   "there": "reed bundle and baskets, bed frame, table edge, mat and straw floor",
+   "says": "Level: ours is fuller with baskets and reeds; floor straw is a little patchier.",
    "score": 96
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "low round lashed table on a round woven mat, straw floor",
-   "says": "mat and table as well made; straw floor patches hard-edged and needle-like, a flat grey star disc on the table",
-   "score": 91
+   "there": "low round table with fan disc, round mat, straw floor",
+   "says": "Table and mat are level; study floor straw runs in laid courses, ours is separate stiff patches.",
+   "score": 93
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "bamboo well rim with rope bindings, ladder, green striped shaft",
-   "says": "rim and ropes as good; study water has depth and glints, ours a flat green tube and plate of water; rim visibly faceted",
-   "score": 87
+   "there": "lashed well ring, ladder frame, bamboo lining, dim water",
+   "says": "Level: ring, ropes and lining are as rich; facets show in both, and water is not counted.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.6
    ],
    "render": 1,
-   "there": "bed with fur throw over green cloth, reed floor, well rim",
-   "says": "fur as good; study richer in the basket under the bed and bed frame detail, ours floor streaks uniform",
+   "there": "bed with striped blanket and pale hide, ring edge, reed floor",
+   "says": "Near level: blanket and floor are good; study has a basket under the bed and a thicker fur edge.",
    "score": 93
   }
  ],
- "whole_sha": "0d2c5d3561ba3edf549c668680c3da4871c6351592db971d019044decd6e883e"
+ "whole_sha": "f66b852cd491437d82a59382975e2d9bd11a92c31ae065a071c7a302255721e1"
 }

@@ -271,7 +271,7 @@ def _laced_hides(look, c, h, thick, N, n, figures, across=3):
     yy, xx = np.mgrid[:N, :n]; w, t = n/across, N//(len(figures)//across); g = np.random.default_rng(look.seed+33); k = max(1, round(look.sewn)); Q, pale = [], []
     for p in range(len(figures)):
         for j in range(k):
-            for i in range(2 if (j+p) % 2 else 1): Q.append(((p % across+((i+.5)/2 if (j+p) % 2 else .5)+g.uniform(-.13, .13))*w, (p//across+(j+.5+g.uniform(-.20, .20))/k)*t)); pale.append(g.uniform(.92, 1.18) if figures[p] and g.random() < .84 else g.uniform(.12, .32) if g.random() < .74 else .9)
+            for i in range(2 if (j+p) % 2 else 1): Q.append(((p % across+((i+.5)/2 if (j+p) % 2 else .5)+g.uniform(-.13, .13))*w, (p//across+(j+.5+g.uniform(-.20, .20))/k)*t)); pale.append(g.uniform(.92, 1.18) if figures[p] and g.random() < .84 else g.uniform(.12, .32) if g.random() < (.74 if look.stitch == 1. else .9) else .9)
     Q, pale = np.array(Q), np.array(pale, 'f4'); panel = (np.minimum(xx//w, across-1).astype(int)+across*np.minimum(yy//t, len(figures)//across-1)).ravel(); wx, wy = 20*f(1, 3, 22), 20*f(2, 3, 22); d = np.empty((N*n, 2), 'f4'); i = np.empty((N*n, 2), int); at = np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1)
     own = np.array([int(min(x//w, across-1))+across*int(min(y//t, len(figures)//across-1)) for x, y in Q])
     for p in range(len(figures)): o = np.flatnonzero(own == p); s = panel == p; a, b = cKDTree(Q[o]).query(at[s], 2); d[s] = a; i[s] = o[b]

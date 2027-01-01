@@ -127,13 +127,13 @@ TAKEN = {**{f"HungFish{k}": _made(_fish(k)) for k in range(4)}, **{f"HungMeat{k}
          "HungRice": _made(_rice), **{f"Face{k}": _made(_face(k)) for k in range(6)}}
 
 
-def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84)):
+def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84), steps=None, back=True):
     """One half of a scallop: cupped, ribbed, its lip scalloped and thin, the hinge at `at`, its belly along `out`, its fan along `up`. 108 triangles."""
     g = np.random.default_rng(seed)
     o, u = unit(out), np.asarray(up, float)
     u = unit(u-o*(u @ o))
     s = np.cross(u, o)
-    A, c = np.linspace(-1.30, 1.30, 6 if r < .050 else 8 if r < .10 else 10), int(g.integers(5))          # its outline is round and comes back to the hinge: a fan with straight sides reads as folded paper
+    A, c = np.linspace(-1.30, 1.30, steps or (6 if r < .050 else 8 if r < .10 else 10)), int(g.integers(5))          # its outline is round and comes back to the hinge: a fan with straight sides reads as folded paper
     k = g.uniform(.88, 1.12)
     def ring(q, d):
         return [np.asarray(at, float)+(u*math.cos(a)*1.02+s*math.sin(a)*k)*r*2*q*(.30+.72*math.cos(a)**.8)*(1+(.026*(-1)**i if q > .9 else 0))+o*r*(d*math.cos(a*.9)+(.040*(-1)**i if q > .5 else 0)) for i, a in enumerate(A)]
@@ -143,7 +143,7 @@ def valve(m, P, at, out, up, r=.07, seed=0, tone=(1., .93, .84)):
     C = np.array([[np.asarray(tone)*w*g.uniform(.85, 1.08) for _ in A] for w in (.34, .66, .86, .70)])
     f = np.cross(G[1, 3]-G[1, 2], G[2, 2]-G[1, 2]) @ o > 0
     m.grid(st.mat, G, UV, C, True, flip=not f)
-    m.grid(st.mat, G-o*r*.05, UV, C*V(.62, .60, .60), True, flip=bool(f))
+    if back: m.grid(st.mat, G-o*r*.05, UV, C*V(.62, .60, .60), True, flip=bool(f))
 
 
 def unit(v): return np.asarray(v, float)/(np.linalg.norm(v)+1e-9)
@@ -166,12 +166,13 @@ def lock(m, P, p, u, o, w, k, tone, g):
     u, o, p = unit(np.asarray(u, float)), unit(np.asarray(o, float)), np.asarray(p, float)
     v, tone = float(P.fibre.v("reed", CANE)), np.asarray(tone, float)
     n = unit(o+Z*.55)
-    for _ in range(int(g.integers(3, 6))):
+    wet = tone[1] > 1.25*tone[0]                            # green weed is finer than straw, and there is more of it
+    for _ in range(int(g.integers(6, 10)) if wet else int(g.integers(3, 6))):
         x, l = g.normal(0, .42), k*g.uniform(.45, 1.1)
         a = p+u*w*x+o*g.uniform(.004, .02)
         b = a-Z*l*g.uniform(.35, .55)+u*(w*.35*x+g.normal(0, .12)*l)+o*(.012+.07*l)
         c = a-Z*l+u*(w*.5*x+g.normal(0, .16)*l)+o*g.uniform(.0, .06)*l
-        r, C = u*g.uniform(.0035, .0085)+Z*g.uniform(-.002, .002), tone*g.uniform(.55, 1.35)
+        r, C = u*g.uniform(.0035, .0085)*(.62 if wet else 1)+Z*g.uniform(-.002, .002), tone*g.uniform(.55, 1.35)
         q = np.array([a-r, a+r, b+r, a-r, b+r, b-r, b-r, b+r, c])
         if np.cross(q[1]-q[0], q[2]-q[0]) @ o < 0: q = q[[1, 0, 2, 4, 3, 5, 7, 6, 8]]
         m.tris(P.fibre.mat, q, [(0, v), (0, v+.001), (.1, v+.001), (0, v), (.1, v+.001), (.1, v), (.1, v), (.1, v+.001), (.2, v)], np.array([C*.7, C*.7, C, C*.7, C, C, C, C, C*.8]), np.tile(n, (9, 1)))
@@ -203,7 +204,7 @@ def barnacles(m, P, at, out, n=14, spread=.10, seed=0, r=(.008, .022)):
     return m
 
 
-WEED = V(.50, .80, .26)
+WEED = V(.21, .42, .11)          # over a sheet of gold reed
 
 
 def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95):

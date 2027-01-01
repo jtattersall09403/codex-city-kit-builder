@@ -92,6 +92,16 @@ def build():
     sc.put("FishRack", F.rack(P, 2.6, 1.8, 3, seed=8), (10.4, -21.0, g_(sc, 10.4, -21.0)), .3, "a rack of split river fish")
     for i, (x, y, tx, ty) in enumerate(((-7.9, 5.6, 2.2, -1.4), (7.9, 5.2, -2.2, -1.2), (13.9, -10.9, -1.2, -1.2), (-12.8, -8.2, 1.2, -.7), (5.4, -8.2, -1.2, -1.2), (-4.9, -16.2, 1.0, 1.0))):
         sc.put(f"Moor{i}", A.moor(P, 5.0, 1.3, 30+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
+    left = mesh.Mesh()                                      # weed and moss on the planks, thick at the edges and about the posts
+    g_w = np.random.default_rng(6)
+    spots = [(float(g_w.choice((-1, 1))*g_w.uniform(.55, 1.02)), float(g_w.uniform(-20.8, -7.6))) for _ in range(26)]
+    def where(g):
+        x_, y_ = spots[int(g.integers(len(spots)))]
+        q = (x_+float(g.normal(0, .13)), y_+float(g.normal(0, .22)))
+        return q if abs(q[0]) < 1.06 else None
+    L_.litter(left, P, 1100, where, 7, np.array((.26, .50, .15)), z=lambda x, y: .604)
+    L_.litter(left, P, 160, where, 9, .6, z=lambda x, y: .606)
+    sc.put("PierWeed", left, (0, 0, 0), 0., "weed that high water left on the landing", big=True)
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
     for i, (x, y) in enumerate(((-2.4, -17.6), (13.4, -16.6), (-13.8, -4.0), (12.2, 3.4))):
         sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", light=i not in (0, 3), what="a lamp on a raft a hand wide")
@@ -374,23 +384,33 @@ def hull_store():
     for i, (x, y) in enumerate(((-1.4, 1.35), (.6, 1.35))):
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
     for i, x in enumerate((-1.15, -.35, .45, 1.25, 1.95)):   # spare hides of the lantern on a rail, each folded over it, its two sides unlike
-        def pair(i=i, x=x):
-          q_ = mesh.Mesh()
-          for s in (1, -1):
-            f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.050+.05*max(0, .55-py)+(.050*math.sin(px*7+i*2)+.022*math.sin(px*15+i))*min(1, 2.2*max(0, .55-py))-.9*max(0, py-.53)), 2.095-max(0, .55-py)-.02*max(0, py-.53)])
-            L_.pelt(q_, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]), fur=(i+(s > 0)) % 3 > 0)
-          return q_
+        def pair(i=i, x=x):                                 # each is two long strips of amber hide sewn down their middle, hung over the rail, cut to a tail
+            import skins as K
+            from shapely import Polygon
+            q_, g_h = mesh.Mesh(), np.random.default_rng(40+i)
+            for s in (1, -1):
+                w_, l_ = g_h.uniform(.24, .33), g_h.uniform(1.15, 1.62)
+                f = lambda px, py, s=s, i=i, x=x, w_=w_: np.array([x+(px-w_)*(1+.10*max(0, 2-py))+.03*math.sin(py*4+i), -.80+s*(.052+.06*max(0, 2-py)+(.045*math.sin(px*13+i*2)+.018*math.sin(px*29+i))*min(1, 2.*max(0, 2-py))), .10+py])
+                side = lambda y0: [(0, 2.), (0, 2-l_*.45), (.02+.03*g_h.random(), 2-l_*.8), (w_*.35, 2-l_)]
+                a_ = Polygon([*side(0), (w_*.72, 2-l_*.84), (w_-.006, 2-l_*.74), (w_-.006, 2.)])
+                b_ = Polygon([(2*w_-p, q) for p, q in a_.exterior.coords])
+                t_ = np.array(((.70, .32, .09), (.52, .22, .06), (.80, .42, .14), (.44, .18, .05), (.64, .28, .08))[i])*g_h.uniform(.8, 1.1)
+                for d in (s, -s):
+                    K.sewn(q_, P, f, lambda px, py, d=d: np.array([0, d, .05]), [a_, b_], [t_*(1 if d == s else .45), t_*(.84 if d == s else .4)], i, .12, .11 if d == s else 0, .55, .010, grow=1.5, thread=1.1, lap=.004, seams=[a_.buffer(.012), b_.buffer(.012)])
+            return q_
         r.apart(f"HungHide{i}", pair, (0, 0, 0))
     r.apart("RollsA", lambda: L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
     r.apart("RollsB", lambda: L_.rolls(P, 2, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
     for i, (x, k) in enumerate(((-2.75, ("coil", "coil", "bag")), (.85, ("coil", "net", "coil")))):
         m.add(L_.pegs(P, 1.2, k, i), (x, 2.02 if i else -2.02, 1.52), 0. if i else math.pi)
     L_.swag(m, P, (2.0, 1.95, 2.0), (3.6, 1.75, 2.0), .8, .5, 4)
-    for x in (-2.4, 1.6):                                   # poles, a sweep and oars laid up under the deck
-        craft.rope(m, [(x, .99-.27*math.cos(t), 2.45-.345*math.sin(t)**.55) for t in np.linspace(0, math.pi, 17)], .013, P.fibre, sides=6, tail=False)
+    for x in (-1.5, .2, 1.9):                               # poles, a sweep and oars laid up under the deck in brackets cut from a crook
+        for e_ in (.68, 1.30):
+            craft.bent(m, [(x, e_, 2.52), (x, e_, 2.24), (x, e_+(.05 if e_ < 1 else -.05), 2.12)], .060, .050, P.wood, "beam0", up=(1, 0, 0), arris=.008, seed=int(x*3), col=.62)
+        craft.bent(m, [(x, .66, 2.135), (x, .83, 2.085), (x, .99, 2.105), (x, 1.15, 2.080), (x, 1.32, 2.135)], .065, .050, P.wood, "beam1", up=(0, 0, 1), arris=.010, seed=int(x*5), col=.70)
     for i, (y, z) in enumerate(((.80, 2.20), (.92, 2.17), (1.06, 2.15), (1.17, 2.18))):
-        works.pole(m, (-3.0+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), (.030, .026, .034, .025)[i], P.wood, seed=i, sides=8, col=(.62, .80, .46, .72)[i])
-        x0_ = -3.0+.2*i
+        works.pole(m, (-1.9+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), (.030, .026, .034, .025)[i], P.wood, seed=i, sides=8, col=(.62, .80, .46, .72)[i])
+        x0_ = -1.9+.2*i
         if i % 2:                                           # an oar: its loom runs into a blade that widens and is worn round at its end
             B_ = [(.30, .030, .024), (.12, .062, .017), (-.10, .088, .013), (-.34, .092, .011), (-.47, .070, .009), (-.52, .020, .005)]
             G_ = np.array([[(x0_+dx, y+w_*c_, z+t_*s_+.02*abs(c_)**2*(w_ > .05)) for c_, s_ in ((-1, 0), (-.5, .8), (0, 1), (.5, .8), (1, 0), (.5, -.8), (0, -1), (-.5, -.8), (-1, 0))] for dx, w_, t_ in B_])
@@ -398,17 +418,25 @@ def hull_store():
         elif i == 2:                                        # and a gaff with its hook
             craft.rope(m, [(x0_+.05, y, z), (x0_-.16, y, z), (x0_-.25, y, z-.04), (x0_-.25, y, z-.13), (x0_-.17, y, z-.17), (x0_-.10, y, z-.12)], .010, craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "fibre"), "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), sides=5, tail=False, col=.6)
             craft.bind(m, (x0_+.03, y, z), (1, 0, 0), .034, 4, P.fibre, .009)
-    for x in (-2.2, -.4, 1.45):
+    for x in (-1.3, 1.45):
         for k_, (y, z) in enumerate(((.86, 2.185), (1.115, 2.165))):
             TH.hug(m, P, (x+.05, y, z), (1, 0, 0), ((.06, .015, .032), (-.06, -.015, .030)), .010, 4, seed=k_)
     r.fill(5, 4, (-1.95, -1.52, 0), math.pi), r.fill(1, 5, (2.72, -1.62, 0), math.pi)
     r.dress("Crate", (3.05, 2.02, 0), 0.), r.dress("Coils", (1.75, 2.10, 1.50), 0.), r.dress("Netting", (-1.75, 2.10, 1.85), 0.), r.dress("Coils", (-1.6, -2.12, 1.62), math.pi)
     path_ = W.Path([(-4.2, 0, 0), (4.2, 0, 0)], 5.2-.48, 2.75-.24, bays=5)
     S_, out_ = path_.skin("loaf")
-    for i, (u, s_, w_, h_) in enumerate(((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.72, .78, .08, .10))):          # sacking tarred over the leaks
-        cover.skin(m, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_*(1-.12*math.sin(b*9+i)**2), s_+(b-.5)*h_*(1-.10*math.sin(a*11)**2)), P.fibre, "mat", lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), wide=.22, high=.2, col=lambda a, b: P.age(.7)*(.50+.22*math.sin(a*7+b*5)), off=.034, seed=i)
-    for i, (u, s_, w_, h_) in enumerate(((.33, .70, .10, .09), (.56, .80, .08, .12), (.14, .26, .08, .10), (.50, .20, .10, .08), (.86, .72, .07, .10))):          # and rags of sack nailed over others
-        L_.rag(m, P, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_, s_+(b-.5)*h_), lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), 60+i, .26, off=.045)
+    def sacking():                                          # rags of coarse sacking tarred over the leaks: open in the weave, their threads hanging
+        q_, g_ = mesh.Mesh(), np.random.default_rng(5)
+        for u, s_, w_, h_ in ((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.33, .70, .10, .09), (.56, .80, .08, .12), (.86, .72, .07, .10)):
+            at = lambda a, b, d=0., u=u, s_=s_, w_=w_, h_=h_: np.asarray(S_(u+(a-.5)*w_, s_+(b-.5)*h_), float)-np.asarray(out_(u, s_), float)*(.050+d)
+            for way in (0, 1):
+                for k_ in range(17):
+                    c, e0, e1 = (k_+.5)/17, -g_.uniform(-.10, .14), 1+g_.uniform(-.10, .14)
+                    if g_.random() < .10: e1 = g_.uniform(.3, .7)
+                    L = [at(*((t, c+.008*math.sin(t*9+k_)) if way else (c+.008*math.sin(t*9+k_), t)), .004*(-1)**(j_+k_)) for j_, t in enumerate(np.linspace(e0, e1, 5))]
+                    TH.rod(q_, P, L, .0064, np.array((.95, .80, .56))*g_.uniform(.45, .85), sides=3, new=True)
+        return q_
+    r.apart("Sacking", sacking, (0, 0, 0))
     m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):

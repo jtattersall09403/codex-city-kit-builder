@@ -5,11 +5,11 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "11574d29b278e2a1710825219572cb97843c9d193d8cf2643a67cf33ebecdd1b"
+  "1d121b6ce35e23da66b2f6808165e256c50bc116e6fb5e162d622b5e906dd7c5"
  ],
  "whole": {
-  "says": "the same long ribbed hold, warm and well filled; short in grime, moss and wear on clean boards, stiff hides, blocky slings and flat patches and net",
-  "score": 89
+  "says": "same hold, full and warm; the study is richer in moss, stain and worn timber, stitched leather and bracketed tools",
+  "score": 88
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, ceiling planks, poles and rope slings",
-   "says": "study richer in frayed open-weave patches and dark worn planks with knots; ours cleaner planks, hard-cornered rope slings and no patch",
+   "there": "plank overhead, ribs, poles in rope loops",
+   "says": "study richer in weathered grain, grime and open weave patches; ours clean planks and square stepped rope loops",
    "score": 87
   },
   {
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ceiling planks, ribs, three poles with rope lashings",
-   "says": "study richer in chain, woven patch and split, grimed planks; ours clean pale planks",
-   "score": 90
+   "there": "ceiling planks, ribs, long poles, lamp rope",
+   "says": "study richer in wear, pegs and iron chain; ours clean with smeared grain",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, planking, hide tops and rail post",
-   "says": "study has knots, splits and a rail carrying the hides; ours grain smeared, hide tops spiky",
+   "there": "ceiling planks, ribs, post head and top of the hides",
+   "says": "same structure; study richer in worn grain and nail detail",
    "score": 90
   },
   {
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "poles lashed under the ceiling in rope slings",
-   "says": "study richer: shaped brackets carrying gaff and oar, bound ferrules, rope bundles; ours bare poles in blocky slings",
-   "score": 85
+   "there": "long poles held in rope loops under the ceiling",
+   "says": "study much richer: carved bracket, hooked gaff, paddle and tied cords; ours bare poles in blocky loops",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "net on a woven mat, ribs, hull planks, sacking scraps",
-   "says": "net and mat rich; study richer in moss, stain, ledger rails and frayed patches; ours clean planks, flat cut-out patches",
-   "score": 91
+   "there": "ribbed hull wall with a hung net and sacking scraps",
+   "says": "ours net is full and good; study richer in moss, stain and frayed open patches; ours patches are flat pale cut-outs",
+   "score": 84
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "heron screen, cask on stand, jars, pot, lamps, ropes",
-   "says": "as full and well made; study adds mossy planks and grime; ladder left out on purpose",
-   "score": 94
+   "there": "painted hide screen, lamps, keg on a stand, jars, coils and nets",
+   "says": "level in fullness, ours has more hung rope and net; study richer in wear and the painting",
+   "score": 93
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hung hides on a rail, post, crate, basket, rolls",
-   "says": "study richer: translucent stitched skins with depth and stacked crates and casks behind; ours stiff bark-like boards, little behind",
-   "score": 86
+   "there": "hides hung on a rail, crate, basket, rolled goods",
+   "says": "study richer: supple stitched amber leather and stacked crates and barrels behind; ours stiff fibrous sheets",
+   "score": 80
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.9
    ],
    "render": 1,
-   "there": "rope coils on pegs, woven mat, lantern",
-   "says": "study richer in a strung net, woven patches and natural coils; ours coils neat, round pale hubs",
-   "score": 91
+   "there": "rope coils and woven mat on the hull wall, hung lamp, barrel",
+   "says": "rope coils and lamp are level or fuller in ours; study adds netting and sacking with wear",
+   "score": 93
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "iron pot on the bench, two woven jars, net",
-   "says": "study richer in pitted iron, a roped crate, a sack and mossy hull; ours smooth pot, clean wall",
-   "score": 89
+   "there": "fish net, iron pot on a slat bench, clay jars",
+   "says": "study richer in rust, moss, a roped crate and sacks; ours pot is smooth and faceted",
+   "score": 85
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "benches, jars, plank floor",
-   "says": "study richer in split, grimed boards, water in the gaps and tied sacks; ours even clean boards",
-   "score": 89
+   "there": "slat benches with jars, plank floor",
+   "says": "study richer in worn split planks, moss, sacks and water in the gaps; ours planks are even and dry",
+   "score": 86
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "floor, rolled goods, barrel, basket lid",
-   "says": "study richer in worn split boards, cloth-textured rolls and a netted crate; ours rolls like polished logs",
-   "score": 88
+   "there": "plank floor, rolled goods, post, barrel of grain",
+   "says": "study richer in wear and gaps; ours rolls read as turned wood and stray yellow lines lie on the floor",
+   "score": 87
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "grain and root barrels, basket, net on a crate",
-   "says": "barrels good; study richer in roped jars and a netted crate with depth; ours net a flat white grid",
+   "there": "grain and root barrels, patterned basket, net over a slat crate",
+   "says": "comparable fullness; study richer in rope-tied jars, netted crate and wear; ours net cuts the barrel",
    "score": 89
   }
  ],
- "whole_sha": "2f981bf2ef6be19442e16931f4deae7fa165e00621afc35bb6e873fa2310340a"
+ "whole_sha": "eb4657329d941a5952cfde9b660c08a38b6154b03aaca96c126ba14cd0eac4a5"
 }

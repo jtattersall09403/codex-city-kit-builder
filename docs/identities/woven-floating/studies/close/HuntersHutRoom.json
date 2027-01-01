@@ -5,11 +5,11 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "6e709cff5dd4220d365790b889972df3cfdf7d75fcc29f423a5ec2645e5d40cb"
+  "f1551cf6bd38baf29902c08d8cd31e0591e635fcd5550c73a23b491f275f6152"
  ],
  "whole": {
-  "score": 93,
-  "says": "fuller in hung goods, level in walls and roof; study richer in frayed worn floor with litter, mud at the wall foot and two-tone pelts"
+  "says": "Level: ours is fuller in hung goods, lashings and bedding; the study keeps finer floor, clay ware and hides.",
+  "score": 96
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "roof layers, roped post, rope cord, herb bunches, pelt corner",
-   "says": "ours richer: modelled lashing, herbs and roof slats",
+   "there": "thick herb bunches, bound rope post head, rafters, purlins, reed wall and a pelt",
+   "says": "Ours is richer: hung bunches and rope wraps add depth over the study's bare reed and post.",
    "score": 100
   },
   {
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "roof, rope cord, two hung fish, ribbed lamp, pelt",
-   "says": "level; study lamp has riveted bands and aged skin, fish have scales; ours lamp smooth and fish pale",
-   "score": 94
+   "there": "two fish, lamp, rafters, purlins, rope line, pelt and coil",
+   "says": "Level: the fish are smoother and plainer than the study's, but the roof, lamp and hung gear match its fullness.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lamp, three hung bunches, rafters, post",
-   "says": "roof and herbs level; study lamp richer in bands and rivets",
-   "score": 95
+   "there": "lamp, three herb bunches on a line, rafters, battens, window corner",
+   "says": "Ours is as rich: fuller bunches and a lamp with ribs, beside the study's finer stalks and window frame.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "window head frame, post with rope wrap, rafter and purlins",
-   "says": "as rich or richer in lashing and roof depth",
-   "score": 100
+   "there": "bound reed window frame, rope-wrapped post head, rafters and purlins",
+   "says": "Level: same members, lashed and textured; ours rope collar is a little stacked and regular.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     5.4
    ],
    "render": 1,
-   "there": "reed wall, rails, post wrap, furry pelt, herbs, slung mat",
-   "says": "ours richer in goods and depth",
+   "there": "pelt pinned on reed wall, rail, hung herbs, rope-wrapped post, slung mat",
+   "says": "Ours is much richer than the plain reed wall, rail and post of the study.",
    "score": 100
   },
   {
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "pelt, rope, net, baskets, reeds, cream jar, bed pelt",
-   "says": "as full; study has caked mud banked at the wall foot and richer jars; ours jar a plain faceted shape",
-   "score": 95
+   "there": "coil, net, tooth string, pelt, baskets and a white jar",
+   "says": "Level to richer in variety; only the white jar is smoother than the study's clay pots.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "leather bag, gourd flask, hide on pole frame, window, mat rolls",
-   "says": "study richer: hide laced with many cords, two-tone, and a buckled worn bag; ours one flat brown sheet",
-   "score": 90
+   "there": "leather bag, gourd, hide on ladder frame, rolled mat",
+   "says": "Study slightly finer: its hide is laced taut into the frame and the bag has straps; ours hide just lies over the frame and the bag is plain.",
+   "score": 91
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.4
    ],
    "render": 1,
-   "there": "bound window frame, rope-wrapped post, rail, reed wall",
-   "says": "as rich or richer",
+   "there": "bound window frame, rope-wrapped post, rail, reed wall, gourd",
+   "says": "Ours is as rich or richer in the lashings and post wraps.",
    "score": 100
   },
   {
@@ -134,8 +134,8 @@
     9.6
    ],
    "render": 1,
-   "there": "bed with rolled mats, woven top, layered cloth over earth floor",
-   "says": "weave and roll level; study has loose straw, draped cloth and mud at the foot",
+   "there": "rolled mat on a slatted bed end with blankets",
+   "says": "Level: weave, slats and blankets are as fine; straw litter under the study bed is missing.",
    "score": 96
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed side, earth, cut floor cloths, basket, lashed table",
-   "says": "study richer in frayed layered burlap, split cane and litter; ours cloths are flat polygons with hard edges",
-   "score": 86
+   "there": "bed edge, mats on earth floor, basket, low table",
+   "says": "Study richer in the floor: frayed cane matting and straw litter against our flat cut-out cards on a grainy ground.",
+   "score": 90
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "table, flat floor cloths on earth, right bed in burlap",
-   "says": "study richer in open frayed weave, loose straw and cane; ours flat cut sheets",
-   "score": 84
+   "there": "low table, floor cloth patches, right bed",
+   "says": "Study clearly richer: layered cane floor, frayed cloth and litter; ours floor patches are flat rectangles like decals on smooth-grained earth.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bed with draped burlap and a thick frayed straw throw",
-   "says": "close: ours has thickness and fringe; study hide has two tones and curled edges",
-   "score": 90
+   "there": "blanket and shaggy pelt over the right bed against the wall",
+   "says": "Study a little richer: pelt with two-tone fur and ragged outline over a visible patterned bed; ours pelt is one flat colour and the blanket a faceted lump.",
+   "score": 91
   }
  ],
- "whole_sha": "4231c0027e928c5eff5166a9ee1d064b3586e6986e7df97edd33aa78643138b3"
+ "whole_sha": "503ba719bf4ab29e6e6736e8042508ad920f9d517c9cad42af458d5e5ea1ac37"
 }

@@ -2,378 +2,450 @@
  "renders": [
   "reed-island-1.jpg",
   "reed-island-4.jpg",
-  "reed-island-5.jpg"
+  "reed-island-5.jpg",
+  "reed-island-9.jpg"
  ],
  "renders_sha": [
-  "ffa90d521c3f38bab4da4f3550a7b4d7ab05a9a37be6245233b1de9ed53ae3f1",
-  "a0a62629d79aa428b0bd81d6b79a01c79116935d3f84324aacba2a51e2af22bb",
-  "106d1030fe7e4257aab6daa5e1988117a093ad5d56f656b5f80583948f8161aa"
+  "63ddb5829b7d43c89b69ddec9f99056bdb06f132b138c516fc511bfe10897b90",
+  "3c58f4712d24af5fb5b28e24c8cf94973fecbeaf7aff75b34c9eb7e653b6576f",
+  "9904cf10517378eac3406165e1bd8bc2eb4a53c97bcb5b674264dd1a3af7dc0c",
+  "a4b4a846d6a0e75c7ad35095b3713eb17f0d26a689224fa2ad3b09f44212e33f"
  ],
  "levels": [
   {
    "render": 1,
    "score": 82,
-   "says": "longhouse, dome house, mast, canoes and lamps are well formed and full; short of the study in laid decking (bare deck), one repeated strapped tube for every raft, paper-flat lily pads and tangled prows"
+   "says": "longhouse, dome house, boats and lamps are well formed; short of the study in laid decking (bare deck), repeated strapped tubes, a tangle of prows, flat lily pads and a mast too small to read"
   },
   {
    "render": 2,
-   "score": 84,
-   "says": "thatch now has deep layered courses and the baskets and rack are rich; short in speckled thatch hems, hovering pot and baskets, a legless mat table and identical flat fish"
+   "score": 86,
+   "says": "deep layered thatch, fine baskets and a full rack; short in speckled hems, copied baskets and fish, blank flask and a purposeless stick stand"
   },
   {
    "render": 3,
-   "score": 78,
-   "says": "arch, tripod and fire are as good; short in a wide floor of hard-edged straw slabs, torn-card bench end, disc-ended roll seat and few built things"
+   "score": 77,
+   "says": "arch, vault, tripod and fire are as good; short in a floor of hard-edged straw slabs, disc-ended rolls and few built things"
+  },
+  {
+   "render": 4,
+   "score": 87,
+   "says": "mast with yard, net and shells is clear and made; short of the study in the swagged drapery, heavy rope stays and lashings"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "sky and a tree top",
+   "shows": "sky and a tree crown",
    "wrong": [],
-   "small": []
+   "small": [
+    "the tree leaves are flat painted cards"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "a leaf-shaped woven vane on a pole and the longhouse ridge with a thatch cap and bush behind",
+   "shows": "woven leaf-shaped vane on a pole above the longhouse ridge",
    "wrong": [],
    "small": [
-    "ridge cap is a ragged clump that reads as a nest"
+    "the vane is a flat symmetrical plate on a thin stick",
+    "the ridge vent tuft reads as a loose lump"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "a mast with a tied reed bundle top and hanging strings of shells beside the gable",
+   "shows": "ridge end crossed poles and a mast hung with shells",
    "wrong": [],
-   "small": []
+   "small": [
+    "the mast is tiny and faint at this range"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "sky and tree tops",
+   "shows": "open sky, nothing built",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "a curled reed prow, two bundled cones, stacked reed rolls and a rope rail on the raft",
+   "shows": "curled reed prow, two tied reed cones, a stack of reed bundles, rope fence",
    "wrong": [
-    "the stacked rolls and cones read as a dumped heap with no use or support"
+    "the stack of bundles is a dim faceted heap whose ends read as rocks or mud, not reed"
    ],
    "small": [
-    "raft edge is the same strapped tube repeated"
+    "the two reed cones are identical twins"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "longhouse side with layered thatch, a net on posts, a round window and a woven door",
+   "shows": "thatched longhouse with lattice window, reed door, rope fence and raft tubes",
    "wrong": [],
    "small": [
-    "net and fence stand a hair in front of the wall so they read as one flat layer",
-    "thatch hems are lacy cut-out edges"
+    "the deck inside the fence is a bare flat tan surface with no laid reed"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "a drying shelter with hung goods and a lantern, curled reed prows and two canoes against the raft",
+   "shows": "longhouse end, drying shelter with hung strings, curled reed prows",
    "wrong": [
-    "the canoe hulls and prows pass into the raft roll and each other so they read as one tangle"
+    "thick reed prows and hulls cross and pierce one another in a tangle in front of the shelter"
    ],
-   "small": [
-    "shelter roof is a plain thin flat slab"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "a rope bridge, a dome reed house, a canoe, a floating lamp and trees behind",
+   "shows": "arched rope bridge of reed, dome house with door, rack and lamps, trees",
    "wrong": [],
    "small": [
-    "canoe hull is a loose sheaf with no hollow seen"
+    "the bridge and raft tubes are one repeated strapped roll"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "a floating lamp on a ring, strapped reed rolls and tall sedge in the foreground",
-   "wrong": [
-    "the strapped roll raft in the sedge is a few parallel tubes with nothing on or tying them, reading as stray logs"
-   ],
+   "shows": "reed raft end, floating lamp, tall marsh grass",
+   "wrong": [],
    "small": [
-    "sedge blades are thin flat cards"
+    "the grass blades are flat straight cards"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "open water with lily pads and small flowers below the raft edge and a post",
-   "wrong": [
-    "lily pads are flat hard-edged polygons with notches, like cut paper"
-   ],
+   "shows": "water with lily pads and flowers, mooring post and a reed boat hull",
+   "wrong": [],
    "small": [
-    "spiky flowers are tiny flat cards"
+    "lily pads are flat hard-edged paper discs"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "lily pads and the corner of a planter raft of strapped rolls holding grass",
-   "wrong": [
-    "lily pads are flat angular card shapes scattered over the water"
-   ],
+   "shows": "floating planter bed edged with bound reed rolls, lily pads",
+   "wrong": [],
    "small": [
-    "roll end is a painted flat disc"
+    "the roll ends are flat discs with dotted holes",
+    "lily pads are flat paper discs"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "a planter raft of strapped reed rolls filled with grass, with orange sedge in front",
-   "wrong": [
-    "the planter holds only a grass mat with no soil bed to be seen"
-   ],
+   "shows": "floating planter with grass inside bound reed rolls",
+   "wrong": [],
    "small": [
-    "roll ends are flat painted discs"
+    "the roll end is a flat printed disc"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "the longhouse gable post of bound reed with shaggy thatch courses and a hung net with shells",
+   "shows": "thatched longhouse gable with hanging nets and shells under the eave",
    "wrong": [],
    "small": [
-    "thatch course hems are pale speckled cut-outs"
+    "thatch hems are speckled and torn looking"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "long thatched roof slope with battens, ribs and a ridge cap",
-   "wrong": [
-    "the ridge smoke cap is a tuft of flat spikes sitting on the roof like a nest"
-   ],
+   "shows": "thatch courses with a lashed pole and a tuft vent on the ridge",
+   "wrong": [],
    "small": [
-    "thatch hems are pale speckled cut-outs"
+    "the vent is a ragged lump"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "woven leaf vane on a pole above the thatch",
+   "shows": "woven leaf vane on a pole over the thatch ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "sky and tree tops",
+   "shows": "sky and tree crowns",
+   "wrong": [],
+   "small": [
+    "the tree leaves are flat painted cards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "reed wall inside the open gable, bound corner bundle, jars",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "B1",
-   "shows": "the inside of the gable end with wall ribs, the bound corner post and stored pots",
-   "wrong": [],
-   "small": [
-    "rope rings are flat dark bands standing off the post"
-   ]
-  },
-  {
-   "render": 2,
    "square": "B2",
-   "shows": "shaggy thatch wall in courses with a curved rib bound over it",
+   "shows": "close thatch courses and a bent rib",
    "wrong": [],
    "small": [
-    "every course repeats the same straw picture"
+    "thatch hem edges read as torn lace"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "thatched wall with two lit barred round windows and a patterned basket in front",
+   "shows": "thatched side wall with two barred round-cornered windows, basket lid",
    "wrong": [],
-   "small": [
-    "windows sit on top of the thatch with thin frames"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "a drying rack of fish and hides with cloths on a line, water beyond",
-   "wrong": [
-    "the dried fish are identical flat ovals in even rows like painted cards"
-   ],
+   "shows": "drying rack hung with fish, strips and cloths",
+   "wrong": [],
    "small": [
-    "cloths are stiff flat rectangles"
+    "the fish are identical and flat, hung in rows"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "red pot, stored jars, a bound thatch post, a ladder-like post and a patterned basket on straw matting",
+   "shows": "red jar, jars by the door, reed corner bundle, wooden stand, lidded basket",
    "wrong": [
-    "the red pot hangs in mid-air above the straw floor"
+    "the wooden stand by the basket is a pair of sticks with crooked stubs that holds nothing"
    ],
-   "small": [
-    "two bare posts end square and hold nothing"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "two patterned lidded baskets on straw matting beside the thatch wall",
+   "shows": "lidded patterned baskets and a red bowl on a reed deck",
    "wrong": [
-    "the small patterned basket hovers above the floor with no contact"
+    "the small lidded basket by the thatch wall hangs above the deck with no contact shadow"
    ],
-   "small": [
-    "straw floor is hard-edged angled blocks"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "tied sack, tall baskets, low mat table and mat",
-   "wrong": [
-    "low table is a flat mat slab hovering with no legs to be seen",
-    "a small handled basket hangs in mid-air beside the tall basket",
-    "floor mat surface is a smeared streaked yellow texture in blocks"
-   ],
+   "shows": "patterned baskets, a white sack-like flask, mats of grain",
+   "wrong": [],
    "small": [
-    "stand-in: sack and basket have no contact shadow"
+    "the white flask is a smooth faceted blank shape"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "tall baskets, sack, bundle rail and clay jar",
+   "shows": "large baskets, white flask, reed roll bench, red jar",
    "wrong": [],
    "small": [
-    "stand-in: sack hovers above the straw",
-    "short roll rail sits on thin pegs barely seen"
+    "the three big baskets are one copy repeated"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "thick bound reed post and mat vault of the cook-house",
-   "wrong": [],
-   "small": [
-    "rope rings are flat dark bands standing off the straw"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "A2",
-   "shows": "mat vault with bent pole ribs",
-   "wrong": [],
-   "small": [
-    "mat is one striped texture across the whole vault"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "A3",
-   "shows": "the other bound reed post of the arch",
-   "wrong": [
-    "a loose flat board sticks out beside the post, fixed to nothing"
-   ],
-   "small": [
-    "frayed straw edge is a speckled pixel spray"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "A4",
-   "shows": "sky and tree leaves",
+   "shows": "thatched arch end with rope ties and woven reed vault inside",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "B1",
-   "shows": "the bound reed arch post with a woven reed wall, a hung fish and a leaning frame",
+   "square": "A2",
+   "shows": "inside of the reed vault with bent ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "thatched arch bundle with rope bindings and vault ribs",
    "wrong": [],
    "small": [
-    "wall is one striped texture"
+    "the ragged fringe at the outer side reads as pixel noise"
    ]
   },
   {
    "render": 3,
-   "square": "B2",
-   "shows": "a low reed bench along the wall, the tripod, pot and fire pit",
-   "wrong": [
-    "the bench end is a torn ragged card of straw with see-through holes"
-   ],
+   "square": "A4",
+   "shows": "sky and leaves at the edge",
+   "wrong": [],
    "small": [
-    "bench legs are thin pegs"
+    "the tree leaves are flat painted cards"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "arch post bundle, reed wall, rack with a hung fish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "reed wall, roll bench, fire ring and tripod with a pot",
+   "wrong": [],
+   "small": [
+    "the bench roll ends are flat dotted discs"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "fire pit, a seat of tied reed rolls and the near bound arch post by the water",
-   "wrong": [
-    "the reed roll seat is a stack of short cylinders with flat disc ends and loose card straw, reading as a pile not a seat"
-   ],
+   "shows": "tripod and fire, table and roll bench, arch bundle",
+   "wrong": [],
    "small": [
-    "raft rim is a plain low tube"
+    "the table is a thin bare slab crowded behind the roll bench"
    ]
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "the raft rim, a basket of reed stalks and open water beyond",
+   "shows": "open deck to the water with a basket of reeds",
    "wrong": [],
    "small": [
-    "open deck holds very little besides the basket"
+    "the deck edge is a low flat strip"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "straw floor at the foot of the arch post and a post stub",
+   "shows": "reed-strewn floor under the arch",
    "wrong": [
-    "floor straw is laid as hard-edged slabs with straight seams crossing it"
+    "the floor is made of hard-edged straw rectangles laid over each other, like printed cards"
    ],
-   "small": [
-    "post foot sits in a flat dark twig patch"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "straw floor with two dark twig clumps",
+   "shows": "straw floor beside the fire ring",
    "wrong": [
-    "twig clumps read as flat dark stains or nests printed on the floor"
+    "a square slab of upright straw stands on the floor as a pasted panel with straight edges"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "straw floor, bench legs and post foot",
+   "shows": "straw floor and the arch post base",
    "wrong": [
-    "post foot stops in a blunt polygon stub on the floor",
-    "floor straw patches have straight hard edges"
+    "a straw patch with a saw-tooth edge sticks up out of the floor like a flat cutout"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "straw floor and basket bottoms",
-   "wrong": [
-    "floor is one straw texture in hard-edged triangles"
-   ],
+   "shows": "straw floor with basket bases",
+   "wrong": [],
+   "small": [
+    "the floor straw is one stretched pattern"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "sky and the tip of the woven vane",
+   "wrong": [],
    "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "mast top with stay rope, yard, net and shells",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "tufted mast head, stay, yard with net, cloths and shells",
+   "wrong": [],
+   "small": [
+    "the net reads as a printed dot screen"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "open sky, nothing built",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "woven leaf vane on its pole",
+   "wrong": [],
+   "small": [
+    "the vane pole is very thin for the plate"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "net hung with shell strings and a red cloth",
+   "wrong": [],
+   "small": [
+    "the shells are faceted and alike"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "mast pole, ochre cloth, net and shell strings",
+   "wrong": [],
+   "small": [
+    "the cloths are stiff flat boards"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "sky and a tree crown",
+   "wrong": [],
+   "small": [
+    "the tree leaves are flat painted cards"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "thatched longhouse roof with ribs and rope-tied rack poles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "pole rack with hung cloths and a long slanting beam",
+   "wrong": [],
+   "small": [
+    "the long top beam rests slantwise across the forks with no lashing"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "mast pole, rack posts and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "end of a reed vault house with a tufted cap",
+   "wrong": [],
+   "small": [
+    "the cap on the vault is a ragged lumpy mound"
+   ]
   }
  ],
- "enough": "these pictures show the whole of it"
+ "enough": "the village, the longhouse yard, the reed vault and the mast close show all of it"
 }

@@ -503,7 +503,37 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/02018ef474c0cf77",
+   "id": "show-woven-floating/b09ccfaca7232664",
+   "mesh": "ARGWfDressHuntershutroomrags00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/bf2bfd222328e874",
+   "mesh": "ARGWfDressHuntershutroomchaff00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/a46227953316cd1d",
    "mesh": "ARGWfDressHuntershutroomframe33",
    "type": "STAT",
    "slot": null,
@@ -518,7 +548,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/113a6d807733c5f2",
+   "id": "show-woven-floating/bf65cc6623773ee8",
    "mesh": "ARGWfDressBaskets02",
    "type": "STAT",
    "slot": null,
@@ -533,7 +563,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/caa802594a746c67",
+   "id": "show-woven-floating/473f562e96e7337f",
    "mesh": "ARGWfDressMats07",
    "type": "STAT",
    "slot": null,
@@ -548,7 +578,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/64933d87a0d0a9da",
+   "id": "show-woven-floating/4697038cdf62625b",
    "mesh": "ARGWfDressCoils10",
    "type": "STAT",
    "slot": null,
@@ -563,7 +593,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/d8f3b1e256e81b47",
+   "id": "show-woven-floating/e691915927b128c8",
    "mesh": "ARGWfDressRugs01",
    "type": "STAT",
    "slot": null,
@@ -578,7 +608,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/17aa7c526a9acf1a",
+   "id": "show-woven-floating/6e7d3e9fa007579f",
    "mesh": "ARGWfDressHuntershutroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -594,9 +624,9 @@
   }
  ],
  "cost": {
-  "triangles": 38663,
-  "draws": 11,
-  "placed": 21,
+  "triangles": 36893,
+  "draws": 10,
+  "placed": 23,
   "models": 2,
   "solids": 39
  }

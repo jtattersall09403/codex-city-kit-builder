@@ -3,41 +3,41 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "11574d29b278e2a1710825219572cb97843c9d193d8cf2643a67cf33ebecdd1b"
+  "1d121b6ce35e23da66b2f6808165e256c50bc116e6fb5e162d622b5e906dd7c5"
  ],
  "levels": [
   {
    "render": 1,
    "score": 89,
-   "says": "full, warm, well made hold; short in clean planks with no moss or stain, flat sacking patches, stiff bark-like hides, no gaff and oar on brackets and fewer tied goods"
+   "says": "full, warm and well made hold; short in clean dry timber with no moss or stain, flat sacking scraps, stiff bark-like hides and fewer tied and netted goods at the right"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "ceiling planks and ribs, poles in rope slings",
+   "shows": "deck planks overhead, curved ribs, poles held in rope loops, a hanging rope",
    "wrong": [
-    "the rope slings under the poles bend in hard square corners like braided hoops, not sagging rope"
+    "the rope loops holding the poles are stiff angular woven brackets with square corners, not rope tied round the poles"
    ],
-   "small": [
-    "dark gaps between planks are flat black"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "ceiling planks, ribs, three poles lashed with rope",
-   "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "A3",
-   "shows": "planked ceiling, ribs, tops of hung hides and a post",
+   "square": "A2",
+   "shows": "ceiling planks, ribs, long poles on lashings, lamp chain",
    "wrong": [],
    "small": [
-    "plank grain is smeared in places"
+    "the poles are smooth identical dowels"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ceiling planks and ribs, post head and top of the hung hides",
+   "wrong": [],
+   "small": [
+    "the wood grain is smeared along the ceiling beams"
    ]
   },
   {
@@ -63,66 +63,69 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "ropes and nets, lamp, heron screen, cask on a stand, jars",
-   "wrong": [],
-   "small": [
-    "the bottle and pots are smooth and plain"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "hides hung from a rail, screen, lamp, crate",
+   "shows": "hung coils and nets, lamp, painted hide screen, keg on a stand, jars, bench",
    "wrong": [
-    "the hung hides are stiff creased boards with spiky edges that read as bark or shredded wood, not skins"
+    "a bright pink disc and a green one lie on the bench like plastic counters"
    ],
    "small": []
   },
   {
    "render": 1,
+   "square": "B3",
+   "shows": "hung pale hides on a rail, crate, basket, lamp, rolled goods",
+   "wrong": [
+    "the hung hides are stiff ragged sheets that look like torn bark or paper, not leather"
+   ],
+   "small": [
+    "dark red shapes behind them read as flat cut-outs"
+   ]
+  },
+  {
+   "render": 1,
    "square": "B4",
-   "shows": "woven mat, rope coils on pegs, lantern on a rope",
+   "shows": "rope coils on the wall, woven mat, lamp hung on a rope, barrel of roots",
    "wrong": [],
    "small": [
-    "coils wound round pale hubs look like a pair of eyes"
+    "the block above the lamp reads as an odd hollow square on a thin rod",
+    "the sacking scrap overhead lies flat with a jagged cut edge"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "net, iron pot on the bench, two woven jars",
+   "shows": "fish net on the wall, big iron pot with handle on a bench, jars",
    "wrong": [],
    "small": [
-    "pot and its handle are straight faceted pieces"
+    "the pot and its handle are faceted with straight segments"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "benches, jars, plank floor",
+   "shows": "two slat benches with jars, plank floor",
    "wrong": [],
    "small": [
-    "a few straws lie on the floor as stiff thin lines"
+    "the jars carry a blurred ridged surface"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "floor planks, rolled goods, rice barrel, basket lid",
-   "wrong": [],
-   "small": [
-    "the rolls look like polished logs, not rolled hide or cloth"
-   ]
+   "shows": "plank floor, rolled mats, post, barrel of grain, patterned basket lid",
+   "wrong": [
+    "thin bright straight yellow lines lie across the floor boards like loose wires or a drawing fault"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "barrels of grain and roots, a net over a crate top",
+   "shows": "barrels of grain and roots, a net spread over a slat crate",
    "wrong": [
-    "the net at the lower right is a flat bright white grid with no sag or weight, laid like a decal"
+    "the net spread over the crate runs straight into the side of the grain barrel"
    ],
    "small": []
   }
  ],
- "enough": "these pictures show the whole of it"
+ "enough": "one wide view down the whole hold shows everything built in it"
 }

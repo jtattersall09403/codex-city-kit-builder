@@ -273,16 +273,21 @@ def broken(P):
     m = mesh.Mesh()
     T = W.Turn(2.6, 4.4, "dome")
     S, out = T.surface(0, TAU, 0, .30)
-    cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30, fine=True)
+    cover.skin(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.fibre, "mat", out, wide=.5, high=.3, col=P.age(.8)*.30, both=True)
     g = np.random.default_rng(21)                           # great shells among the small, some turned, some broken off short; and what grows in the wet between them
-    for i in range(38):
-        a_, z_ = g.uniform(0, TAU), g.uniform(.12, .95)
-        t_ = T.height(z_)
-        TH.valve(m, P, T.at(a_, t_, .16), T.out(a_, t_), (T.at(a_, max(.0, t_-.03))-T.at(a_, t_))+W.spin(a_+TAU/4)*g.uniform(-.06, .06), g.uniform(.08, .17), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
+    edge = lambda a_: T.height(1.42)*(.72+.28*math.sin(a_*2+1)*math.sin(a_*5))
+    for j in range(7):                                      # course over course from the foot up, each shell set by hand: its own size, lean and colour
+        z_ = .16+.19*j
+        k_ = round(TAU*T.radius(z_)/.265)
+        for i in range(k_):
+            a_ = TAU*(i+.5*(j % 2)+g.uniform(-.14, .14))/k_
+            t_ = T.height(z_+g.uniform(-.03, .03))
+            if t_ > edge(a_): continue
+            TH.valve(m, P, T.at(a_, t_, .07+.02*g.random()), T.out(a_, t_)+np.array([0, 0, .12]), (T.at(a_, max(.0, t_-.03))-T.at(a_, t_))+W.spin(a_+TAU/4)*g.uniform(-.06, .06), g.uniform(.085, .118), i*9+j, np.array((.86, .76, .66))*g.uniform(.45, 1.05), steps=11, back=False)
     for i in range(28):                                     # shell grown on the ring, and weed in it
         q_, e_ = i*TAU/28+g.uniform(-.06, .06), g.uniform(-.3, .9)
-        TH.barnacles(m, P, W.spin(q_)*(2.78+.17*math.cos(e_))+Z*(.38+.17*math.sin(e_)), W.spin(q_)*math.cos(e_)+Z*math.sin(e_), 9, .08, i)
-    TH.moss_on(m, P, [W.spin(q)*2.95+Z*.44 for q in np.linspace(0, TAU, 30)], 64, 4, (.12, .36))
+        TH.barnacles(m, P, W.spin(q_)*(2.78+.17*math.cos(e_))+Z*(.38+.17*math.sin(e_)), W.spin(q_)*math.cos(e_)+Z*math.sin(e_), 13, .12, i, (.010, .028))
+    TH.moss_on(m, P, [W.spin(q)*2.95+Z*.44 for q in np.linspace(0, TAU, 30)], 44, 4, (.10, .30))
     TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 26, 8, (.10, .30))
     for i in range(10):
         a = i*TAU/10
@@ -430,6 +435,7 @@ def basket_room():
         r.bed(f"bed{i+1}", P, ("teal", "ochre")[i % 2], 1.8, .80, .36, 7+i, long=.60)
         r.fur(f"bed{i+1}", P, t, i+2, .80, 1.0, h=.42, along=.45, over=.42)
     m.add(L_.smoker(P, 3), W.spin(2.18)*2.45, 2.18-TAU/4)
+    r.fires.append(dict(id="smoker-fire", kind="cook", at=r3((W.spin(2.18)*2.45+[0, 0, .16]).tolist()), width=.22, light=True, fixture="built in"))
     r.smoke("smoker", (W.spin(2.18)*2.45+[0, 0, .3]).tolist())
     L_.on_wall(m, P, T, 2.28, 1.80, 1.0, 1.30, (.62, .44, .28), 3, -.12)
     for i, (a, what) in enumerate(((3.66, ("gourd", "coil", "bag")), (3.22, ("coil", "net", "shell")))):
@@ -444,9 +450,9 @@ def basket_room():
     r.stores(P, 1.06, 2.60, 6, 2)
     r.litter(P, 95, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
     r.glow("well-glow", [*w, -.55], (.30, .95, .62), 1.6, .3, "the day that comes up through the ford")
-    L_.swag(m, P, T.at(.66, T.height(2.95), -.30), T.at(1.16, T.height(2.95), -.30), .62, .6, 6, on=.34)          # the casting net, hung where the heat of the smoker reaches it
+    L_.swag(m, P, T.at(.60, T.height(3.25), -.30), T.at(1.28, T.height(3.05), -.30), .40, .5, 6, on=.34)          # the casting net, hung where the heat of the smoker reaches it
     L_.across(m, P, T, 3.75, 2.95, 2.75, "both", 9, .42)
-    b_, a_ = L_.wall(T, 1.02, 1.95, .24)
+    b_, a_ = L_.wall(T, 1.06, 1.95, .24)
     r.add(F.hung_shelf(P, 1.0, .28, .85, 2, .40, 8), (b_[0], b_[1], 2.30), a_, id="shelf2")
     r.goods("shelf2-0", dict(on="shelf2.tier0"), "household", ITEMS["bowls"], "bowls for whoever eats there", "full")
     r.goods("shelf2-1", dict(on="shelf2.tier1"), "stores", ITEMS["dry"], "dried fish, rice, a crock of oil", "full")
@@ -505,13 +511,13 @@ def shell_room():
     for j in range(11):
         A_ = np.linspace(-1.08, TAU-2.02, 40)
         TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.13, .24, .19))*(.75+.3*(j % 3)/2), sides=3)
-    for i in range(12):
-        q_ = -.9+i*.44
-        for z_ in (.34, .50): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, (.30, .62, .30), g)
+    for i in range(8):
+        q_ = -.9+i*.66
+        for z_ in (.24, .34, .46, .58): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
-    for z_, n_, s_ in ((-.16, 12, 3),):          # what grows on the wall of the pool
+    for z_, n_, s_ in ((-.16, 7, 3),):          # what grows on the wall of the pool
         TH.moss_on(m, P, [W.spin(q)*R*1.005+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         p_, a_ = L_.wall(T, a, 1.86, .20)
@@ -528,7 +534,7 @@ def shell_room():
     r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")
-    r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.10, .52, .41], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
+    r.waters.append(dict(id="lagoon", at=[0, 0, -.92], radius=R, colour=[.10, .52, .41], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(F.ladder(P, 2.3, .46, .13, .35), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):
         r.add(F.low_table(P, l, .56, .66, 3+i), W.spin(q)*(R-.52), q-TAU/4, id=f"bench{i+1}")

@@ -5,10 +5,10 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "884461000a1e5c4caf0744f8a0a97f0b3808b7df916f3b349fb277b73df49c0e"
+  "8b25e387f4fb59c5446ae0b3b1fe631e180781c23d84a5cfda6830a43e72eb34"
  ],
  "whole": {
-  "says": "a handsome shell-diver room, level in weave, posts, windows and rim; short in the pool shaft, worked shell goods, jewellery, hung shell nets and floor wear",
+  "says": "Study richer in the pool shaft with weed and long ladder, thick pearly shell goods, knotted net bags and worn wet floor; ours is level in wall, windows, posts and rim.",
   "score": 86
  },
  "squares": [
@@ -22,9 +22,9 @@
     3.4
    ],
    "render": 1,
-   "there": "post, rail, window, lantern, coiled ropes",
-   "says": "level; ours adds rope coils with good depth",
-   "score": 97
+   "there": "post, rails, oval window, lamp, rope coils, bead loops",
+   "says": "Level: post, lashing, window and lamp are as made, and ours adds rope coils; the post bark is a little smoother.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, window, hung bag, net, small hung shells",
-   "says": "level in wall and window and more hung gear; study shells hung above are larger and clearer, ours nearly lost",
+   "there": "lamp, window, post, weave, hung bag, coil, net, shells",
+   "says": "Level: wall, post, window and lamp match in depth, with more hung on it; the flat net adds little.",
    "score": 95
   },
   {
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "hung basket of shells, shell strings, faint net, post",
-   "says": "hanging shell basket as rich; study richer in the rope swag and filled net bags, ours net is a faint flat sheet",
-   "score": 91
+   "there": "flat wall net, hanging shell basket, shell strings, post",
+   "says": "Study richer: knotted net bags with weight and a twisted rope swag; ours has a flat gauze sheet and thinner strings.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.8
    ],
    "render": 1,
-   "there": "barred oval window, rails, shell band",
-   "says": "window as good; study richer in the hung net bag and the shadowed depth of the reveal",
+   "there": "oval window, rail, post, bead loops, shells",
+   "says": "Window is level; study adds a full knotted net bag with floats in front, and ours has bead loops that hang from nothing.",
    "score": 93
   },
   {
@@ -78,9 +78,9 @@
     7.4
    ],
    "render": 1,
-   "there": "work table with white lumps and three discs, pebble basket, flat shell heap",
-   "says": "study far richer: a loaded jar shelf (left out by the note), open shells, dishes and a deep pile of loose shells; ours smooth lumps, discs and a flat sand patch",
-   "score": 73
+   "there": "work table with discs and lumps, basket, floor shells, post",
+   "says": "Study richer: thick dished shells with pearly insides heaped under the table and a shell-set band; ours has flat paper shells and plain lumps on the table.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "table end, mats, bed with roll, pool rim, short rail ladder",
-   "says": "mats and rim good; study richer in laid goods on the table, shells beneath, wet stains and a rope ladder",
-   "score": 86
+   "there": "table end, mats, bench with roll, pool rim with ladder head",
+   "says": "Study a little richer in wet wear, lashed matting and shell scatter; ours has smooth dark boards and a short stiff ladder head.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bed under a striped cloth bundle, baskets, reeds, pool rim",
-   "says": "baskets as rich as the study or more; bed reads as a capsule bundle against the study flat hide, no lamp or net bags",
-   "score": 90
+   "there": "bed roll on bench, stacked baskets, rim with lashings",
+   "says": "Near level: ours has more baskets and cloth; study boards show more wear and net bags hang above.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bench with pale lumps and green discs, basket of balls, shell band",
-   "says": "study clearly richer: dishes of pearls, strung necklaces, jug and lamp, iridescent shell inlay, bowls below",
-   "score": 72
+   "there": "table with lumps and discs, basket, shell band, bead loops",
+   "says": "Study richer: pearl strings on pegs, dished goods and a lamp against an inlaid band; ours shows plain faceted blobs and stuck-on shells.",
+   "score": 84
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, mats, basket, thatch rim with rope bindings",
-   "says": "rim level; study floor has laid reed mat, wet stains and more wear",
-   "score": 91
+   "there": "floor boards, mats, tipped basket, shells, thatched rim",
+   "says": "Study richer in split-cane matting, wet stain and wear; ours has good rim and basket but flat shells and stick lines on the boards.",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "pool piles and braces under flat green water, stiff blade weeds, faint ladder",
-   "says": "study far richer: hanging weed, textured shaft wall, rope ladder, lit rippled water and net traps",
-   "score": 70
+   "there": "pool rim, pilings, reed blades, dim water",
+   "says": "Study much richer: rope ladder going down, weed hanging on a shaft wall, banded piles, net traps; ours has flat green water and card blades.",
+   "score": 68
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "two hung baskets of balls over flat green water, piles, paper-like blades",
-   "says": "study richer in weed, shaft wall and water; ours baskets are well made",
+   "there": "pool rim, pilings, reed cards, two egg baskets on ropes",
+   "says": "Study richer: trailing weed, rock wall, knotted net traps on a line; ours has two round baskets, flat blades and no shaft wall.",
    "score": 74
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "planks, ragged mats, posts on rim, flat shell heap",
-   "says": "study richer in split-reed mat, wet splashes and worn boards; ours a flat sand polygon",
-   "score": 88
+   "there": "rim, two posts, boards, mats, shell heap",
+   "says": "Study richer in wet splashes, plank wear and cane mat; ours rim and posts are level, shells read as leaves.",
+   "score": 90
   }
  ],
- "whole_sha": "ef2edefa583be61281326ab6bb66f6c787557f2146a7cc6e3f99909162b536db"
+ "whole_sha": "458d84516154a9da5f6e6c11cda6400b2bcad86eb79c7b57d50aae9554cc312a"
 }

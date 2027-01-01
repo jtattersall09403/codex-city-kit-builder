@@ -545,8 +545,9 @@ def hut_room():
     m, ends = W.round_inside(P, 2.3, 2.9, "hump", doors=(-TAU/4,), age=.62, seed=5, windows=((2.5-TAU/4, 1.35),), ribs="pole", floor="earth", bays=8, hoops=2)
     for i, (x, y, a, w_, d_) in enumerate(((-.05, .10, .12, 1.4, .9), (.30, -.85, 1.35, 1.0, .75), (-.70, -.45, -.5, .9, .7))):
         W.torn_mat(m, P, (x, y), a, w_, d_, .012+.006*i, 3+i, (.8, .62, .72)[i])
+    r_rags = []
     for i, (x, y, a, w_, d_) in enumerate(((-.35, -.30, .5, 1.1, .8), (.55, .05, 1.9, .9, .7), (.15, .85, .2, 1.2, .6))):
-        L_.floor_rag(m, P, (x, y), a, w_, d_, .014+.002*i, 31+i, (.30, .38, .25)[i])
+        r_rags.append(lambda q, x=x, y=y, a=a, w_=w_, d_=d_, i=i: L_.floor_rag(q, P, (x, y), a, w_, d_, .026+.003*i, 31+i, (.50, .62, .42)[i]))
     W.rafters(m, P, W.Turn(2.06, 2.66, "hump"), 1.72, 2.50, 9, 4)
 
     r = Room("HuntersHutRoom", "Two hunters' hut", m, (1.6, 1.6), 2.6, "two hunters", "home", "two brothers sleep here with their bows and what they killed this week", "leviathan-camp")
@@ -561,9 +562,15 @@ def hut_room():
         m.add(L_.pegs(P, 1.0, what, i), *L_.wall(T, a, 1.60, .20))
     for i in range(2):
         r.bed(f"bed{i+1}", P, ("bark", "red")[i], 1.75, .74, .28, 3+i, long=.74, tone=np.array(L_.CLOTHS[("bark", "red")[i]])*.8)
-        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.40, .24, .13))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
+        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.33, .17, .08))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
     for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
         L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
+    def rags():                                             # sacking over the mats, and the chaff that gathers in its folds
+        q = mesh.Mesh()
+        for f in r_rags: f(q)
+        return q
+    r.apart("Rags", rags, (0, 0, 0))
+    r.apart("Chaff", lambda: L_.litter(mesh.Mesh(), P, 420, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.7*math.sqrt(g.uniform(.05, 1))), 16, .55, z=lambda x, y: .030), (0, 0, 0))
     r.apart("Frame", lambda: L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
     L_.on_wall(m, P, T, 2.42, 1.35, .55, .70, (.44, .30, .20), 3)
     r.smoke("pot-smoke", (0, .25, .42))

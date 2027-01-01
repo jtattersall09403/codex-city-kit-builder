@@ -41,19 +41,21 @@ def cut_end(m, P, at, way, r, seed=0, col=(1., .84, .58), dark=.16):
     x = unit(np.cross(Z, o)); y = np.cross(o, x)
     v = P.fibre.v("cane", .5)
     disc = lambda c, q, n, a=0.: [c+(x*math.cos(t)+y*math.sin(t))*q for t in np.linspace(0, TAU, n+1)[:-1]+a]
-    m.poly(P.fibre.mat, disc(at, r*.97, 12), [(.3, v)]*12, dark)
-    d = r*.36
+    m.poly(P.fibre.mat, disc(at+o*.035, r*.90, 12), [(.3, v)]*12, dark)
+    d, vr = r*.36, P.fibre.v("reed", .5)
     for i in range(-3, 4):
         for j in range(-3, 4):
             c = V((i+.5*(j % 2))*d, j*d*.87)+g.normal(0, d*.07, 2)
             if np.hypot(*c) > r*.90: continue
-            q, h = d*g.uniform(.40, .52), g.uniform(.002, .030)+(g.random() < .25)*g.uniform(.02, .07)
+            q, h = d*g.uniform(.42, .54), .045+g.uniform(.0, .035)+(g.random() < .25)*g.uniform(.02, .06)
             p, a, tone = at+x*c[0]+y*c[1]+o*h, g.uniform(0, 1), np.asarray(col)*g.uniform(.62, 1.1)
-            ring, pith = disc(p, q, 6, a), disc(p-o*.002, q*.45, 6, a)
-            for k in range(6):
-                l = (k+1) % 6
+            ring, pith, foot = disc(p, q, 5, a), disc(p-o*.002, q*.45, 5, a), disc(p-o*(h-.005), q, 5, a)
+            for k in range(5):
+                l = (k+1) % 5
+                n_ = unit(ring[k]+ring[l]-2*p)
+                m.tris(P.fibre.mat, np.array([foot[k], foot[l], ring[l], foot[k], ring[l], ring[k]]), [(.3, vr), (.31, vr), (.31, vr), (.3, vr), (.31, vr), (.3, vr)], np.array([tone*.25, tone*.25, tone*.8, tone*.25, tone*.8, tone*.8]), np.tile(n_, (6, 1)))
                 m.tris(P.fibre.mat, np.array([ring[k], ring[l], pith[l], ring[k], pith[l], pith[k]]), [(.3, v), (.31, v), (.31, v), (.3, v), (.31, v), (.3, v)], np.array([tone, tone, tone*.5, tone, tone*.5, tone*.5]), np.tile(o, (6, 1)))
-            m.poly(P.fibre.mat, pith, [(.3, v)]*6, tone*.26)
+            m.poly(P.fibre.mat, pith, [(.3, v)]*5, tone*.26)
     return m
 
 
@@ -164,7 +166,7 @@ def _loop(ring, z, step=.9):
     return np.column_stack((X, np.full(len(X), z)))
 
 
-def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(), roots=True, size=1.9, solid=True, below=True):
+def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(), roots=True, size=1.9, solid=True, below=True, near=True):
     """An island of cut reed. wells: (x, y) of each hole. horns: numbers of the outline's points where its edge is swept up. slips: outlines cut out of the edge for a
     boat. Its top is DECK over the water; the sides go down `deep` and rot black."""
     m, g = Mesh(), np.random.default_rng(seed+1)
@@ -186,8 +188,8 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         p = np.asarray(outline[h % len(outline)], float)
         d = np.linalg.norm(e[:, :2]-p, axis=1)
         lift = np.maximum(lift, .85*np.exp(-(d/2.1)**2))
-    bound(m, [p+n*(.0+.35*q)+Z*(DECK-.10+wave(i, 1)*.4+q*1.) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .27, P.fibre, tie=1.0, sides=9, seed=seed, col=P.age(max(0, age-.2))*1.06, rope=.022)
-    bound(m, [p+n*(.16+.2*q)+Z*(.13+wave(i, 2)*.4+.55*q) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .31, P.fibre, tie=1.1, sides=8, seed=seed+1, col=P.age(age+.15)*.86, rope=.022)
+    bound(m, [p+n*(.0+.35*q)+Z*(DECK-.10+wave(i, 1)*.4+q*1.) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .27, P.fibre, tie=1.0 if near else 1.35, sides=9 if near else 7, seed=seed, col=P.age(max(0, age-.2))*1.06, rope=.022)
+    bound(m, [p+n*(.16+.2*q)+Z*(.13+wave(i, 2)*.4+.55*q) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .31, P.fibre, tie=1.1 if near else 1.5, sides=8 if near else 6, seed=seed+1, col=P.age(age+.15)*.86, rope=.022)
     for h in horns:
         p = np.asarray(outline[h % len(outline)], float)
         i = int(np.argmin(np.linalg.norm(e[:, :2]-p, axis=1)))
@@ -195,8 +197,8 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         for k, (d, r, t) in enumerate(((-.42, .20, .86), (.42, .20, .90), (0, .27, 1.))):
             q = [e[i]-o*1.6+s*d*1.4+Z*(DECK-.18), e[i]-o*.5+s*d*1.1+Z*(DECK+.10), e[i]+o*.55*t+s*d*.8+Z*(DECK+.75*t), e[i]+o*1.05*t+s*d*.45+Z*(DECK+1.65*t), e[i]+o*1.05*t+s*d*.2+Z*(DECK+2.45*t), e[i]+o*.72*t+s*d*.1+Z*(DECK+2.95*t)]
             bound(m, _smooth(q, 3), [r, r, r, r*.8, r*.55, r*.3][0]*np.interp(np.linspace(0, 1, 16), [0, .5, 1], [1., .92, .28]), P.fibre, tie=.55, sides=7, seed=seed+h+k, col=P.age(max(0, age-.15)), rope=.018, brush=(True, True))
-    fray(m, P, e*[1, 1, 0]+n_*.10, n_, .20, seed, .66, .55)
-    tufts(m, P, e*[1, 1, 0]+n_*.26+Z*(DECK+.02), n_, 1.8, (.14, .34), seed+3, 8)          # the deck's own straw, hanging over its edge in bunches
+    fray(m, P, e*[1, 1, 0]+n_*.10, n_, .20, seed, .80 if near else 1.4, .55)
+    tufts(m, P, e*[1, 1, 0]+n_*.26+Z*(DECK+.02), n_, 1.8 if near else 3.2, (.14, .34), seed+3, 8)          # the deck's own straw, hanging over its edge in bunches
     if below:
         A = [e-Z*.0+n_*.30, e*[1, 1, 0]+n_*.05-Z*deep*.55, e+(c-e)*[.05, .05, 0]-Z*deep]
         N_ = len(e)-1
@@ -291,7 +293,7 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         A = np.linspace(0, TAU, 25)
         for k in range(depth+1):
             bound(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
-        fray(m, P, [spin(a)*(l/2+.02) for a in A], [spin(a) for a in A], .14, seed, .40)
+        fray(m, P, [spin(a)*(l/2+.02) for a in A], [spin(a) for a in A], .14, seed, .48)
         fray(m, P, [spin(a)*(l/2+.10) for a in A], [spin(a) for a in A], .16, seed+5, .85, .78, weed=False)          # and this year's ends, still gold
         tufts(m, P, [spin(a)*(l/2+.33)+Z*(RAFT-.16) for a in A], [spin(a) for a in A], .46, seed=seed)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
@@ -397,14 +399,18 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
     if P.straw:                                             # cut reed let rot between the ridges
         from sheets import strewn
         strewn.lay(m, P.straw, [(g.uniform(-l*.42, l*.42), g.uniform(-w*.36, w*.36), .19) for _ in range(round(l*3))], .55, .022, seed, kinds=("wisp", "scatter"), col=(.50, .46, .38))
-    if greens and P.hung:
-        from sheets import hung
-        for y_ in (-.4, 0., .4):
-            for x_ in np.arange(-l/2+.45, l/2-.35, .40):
-                if g.random() < .08:
-                    continue
-                q = V(x_+g.uniform(-.06, .06), y_*w*.80+g.uniform(-.04, .04), .20)
-                hung.sprig(m, P.hung, q, g.uniform(.34, .56), int(g.integers(999)), 2 if g.random() < .75 else 0, cards=3, col=np.array((.62, 1.0, .46) if g.random() < .8 else (.95, .95, .6))*g.uniform(.8, 1.1))
+    if greens:                                              # young rice set out in rows, a hand of blades to a plant, the black mud seen between them
+        vr = P.fibre.v("reed", .0565)
+        for y_ in (-.36, -.12, .12, .36):
+            for x_ in np.arange(-l/2+.42, l/2-.32, .36):
+                if g.random() < .07: continue
+                q, h = V(x_+g.uniform(-.05, .05), y_*w*.86+g.uniform(-.04, .04), .17), g.uniform(.30, .58)
+                for _ in range(int(g.integers(8, 13))):
+                    a = g.uniform(0, TAU)
+                    o, t, k_ = spin(a), spin(a+TAU/4)*g.uniform(.006, .011), h*g.uniform(.6, 1.1)
+                    b, e = q+o*(.03+.10*k_)+Z*k_*.62, q+o*(.05+g.uniform(.18, .55)*k_)+Z*k_*g.uniform(.78, 1.)
+                    C = V(.26, .56, .12)*g.uniform(.55, 1.35)
+                    for s_ in (1, -1): m.tris(P.fibre.mat, np.array([q-t*.6, q+t*.6, b+t, q-t*.6, b+t, b-t, b-t, b+t, e])[::s_], [(0, vr)]*9, np.array([C*.5, C*.5, C, C*.5, C, C, C, C, C*1.15])[::s_], np.tile(unit(Z+o*.3), (9, 1)))
     low = [p-Z*.22 for p in c]
     m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]*2))) for p in low[::-1]], .2)
     m.solid((0, 0, .05), (l+.4, w+.4, .40))
@@ -485,7 +491,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
     the game puts its held lilies here if it has them. where(x, y): False where none may lie."""
     m, g = Mesh(), np.random.default_rng(seed+13)
     st, done = P.skin, []
-    k, n = 0, round(n*1.9)
+    k, n = 0, round(n*1.5)
     nests = g.normal(0, .44, (max(3, n//9), 2))*spread*(1.35, .85)          # they grow in clumps, each from one root, small young leaves among the great ones
     while len(done) < n and k < 60*n:
         k += 1
@@ -519,7 +525,7 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
                 for d in (1, -1):
                     m.quad(st.mat, *(p if d > 0 else p[::-1]), [(0, st.v("bone", .3)), (.02, st.v("bone", .3)), (.02, st.v("bone", .5)), (0, st.v("bone", .5))], V(1.0, .78, .82)*(1 if d > 0 else .8))
     if duckweed:
-        for i in range(n*3):
+        for i in range(n*2):
             q = g.normal(0, .60, 2)*spread*(1.35, .85)
             if where and not where(*q):
                 continue

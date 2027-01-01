@@ -206,10 +206,10 @@
    "role": "top",
    "id": "shelf2.tier0",
    "position": [
-    1.799,
-    2.929,
+    1.68,
+    2.998,
     1.45,
-    -0.551
+    -0.511
    ],
    "extent": [
     0.92,
@@ -223,10 +223,10 @@
    "role": "top",
    "id": "shelf2.tier1",
    "position": [
-    1.799,
-    2.929,
+    1.68,
+    2.998,
     1.85,
-    -0.551
+    -0.511
    ],
    "extent": [
     0.92,
@@ -372,6 +372,18 @@
  "windows": [],
  "plants": [],
  "fires": [
+  {
+   "id": "smoker-fire",
+   "kind": "cook",
+   "at": [
+    -1.402,
+    2.009,
+    0.16
+   ],
+   "width": 0.22,
+   "light": true,
+   "fixture": "built in"
+  },
   {
    "id": "smoker",
    "kind": "smoke",
@@ -1130,7 +1142,7 @@
   }
  ],
  "cost": {
-  "triangles": 48485,
+  "triangles": 48543,
   "draws": 10,
   "placed": 35,
   "models": 2,

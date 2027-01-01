@@ -3,13 +3,13 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "752d0b15b85dbf0692f1feeeb52ac2ab774154f8f07b80335f4baa26e2d54484"
+  "d4d24f877979865fa9f6a1409e53a12866e2cb915bedd6a95f305b17fab99dbe"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "as full and warm a room; short in wear and litter at the floor and wall foot, thick lashed posts, draped net and layered cloths"
+   "score": 96,
+   "says": "Level: weave on beds and floor, lashed windows, pots and hung stores give as much as the study; floor lacks its straw litter and blankets their frayed edges."
   }
  ],
  "squares": [
@@ -26,20 +26,20 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "four hung fish, two hung cloths, rope lashing, reed sheaf and the lamp",
+   "shows": "four fish on a line, two hung cloths, reed bundle, rope post binding and the lantern",
    "wrong": [],
    "small": [
-    "hung cloths are flat stiff rectangles",
-    "lamp diamond is a flat dark decal"
+    "fish are smooth near-identical shapes with painted marks",
+    "hung cloths are flat stiff sheets"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "shelf with a candle and a dish, lashed post, three herb bunches",
+   "shows": "shelf with a lit candle and a pink dish, three herb bunches, roof",
    "wrong": [],
    "small": [
-    "pink dish on the shelf is a flat faceted cone with a white disc"
+    "pink dish with a white disc reads as an odd blank shape"
    ]
   },
   {
@@ -61,19 +61,19 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "hung net, gourd, slatted chest under a net, rolled mats, small bed",
+   "shows": "coil, net, gourd, chest draped in net, slung mat, low bed",
    "wrong": [],
    "small": [
-    "net over the chest and the hung net are flat stiff grids that do not drape"
+    "nets hang as flat stiff grids"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "small bed with fur, painted jars, leather bag and mat rolls",
+   "shows": "pelt bed, banded clay pots, pale jar, hung bag and shells, rolled mats",
    "wrong": [],
    "small": [
-    "bag carries a plain white peg"
+    "pots stand hard against one another and the post"
    ]
   },
   {
@@ -88,35 +88,38 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed end with rolled mat and cloth on a woven floor",
+   "shows": "slatted bed end with rolled mat and burlap over woven floor mats",
    "wrong": [],
-   "small": []
+   "small": [
+    "floor weave repeats at one scale over a wide area"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven floor and a low table with a pale round loaf",
+   "shows": "floor matting, low round table with a flat bread and a mug",
    "wrong": [],
    "small": [
-    "loaf is a plain smooth flat blob"
+    "flat bread is a smooth featureless disc",
+    "floor matting shows a repeating tile"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "table with two mugs, overlapping floor mats with a fringe, bed end",
+   "shows": "two mugs on the table, overlapping fringed floor mats, pot bases",
    "wrong": [],
    "small": [
-    "overlapping mats are flat cut shapes, the fringe a thin strip laid on"
+    "mat edges are a thick scalloped bead"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed under a green striped blanket beside the cane wall",
+   "shows": "striped blanket over the right bed",
    "wrong": [],
    "small": [
-    "blanket is one smooth hump with a thin flat flap at its head"
+    "blanket is a smooth faceted lump with no frayed edge"
    ]
   }
  ],

@@ -3,13 +3,13 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "597b2ab26810d3185a4b7006e297f058ffc437f477d81cb39875d75d3296d68a"
+  "d16f2cb2348c716ed9867b100acdfc295cd5e3bed8df768443c0dce7c79306ea"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 91,
-   "says": "rich round woven hall with beds, window, rack and well; short in slung nets and floats, pots and stores, a real fire, and well water with depth"
+   "score": 90,
+   "says": "rich round woven hall with ribs, windows, beds, table and well; short in slung nets with floats, a real fire under the rack, well depth and water, and clay pots and stores"
   }
  ],
  "squares": [
@@ -30,7 +30,7 @@
    "shows": "ribbed woven wall, lantern, hide, peg rail with gourd and teeth, herb bunches",
    "wrong": [],
    "small": [
-    "lantern top runs out of frame"
+    "the herb bunches are flat crossed cards in bright, even colours"
    ]
   },
   {
@@ -38,7 +38,7 @@
    "square": "A3",
    "shows": "barred window, herb string, slung net over a shelf with bowls",
    "wrong": [
-    "the wall net is a flat square-cornered sheet hung over the shelf, cutting across the bowls; no floats or sag ropes"
+    "the wall net is a flat sheet of mesh laid straight across the shelf and its bowls, cutting through them, with no floats or sag ropes"
    ],
    "small": []
   },
@@ -48,7 +48,7 @@
    "shows": "lantern, lashed rib, net edge, diamond weave",
    "wrong": [],
    "small": [
-    "net edge is cut dead straight"
+    "the net edge is cut dead straight"
    ]
   },
   {
@@ -63,69 +63,70 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "hide, drying rack over a pot, bed with fur throw",
+   "shows": "hide, rib, smoke rack with hung strips, bed with pale hide, tipped basket",
    "wrong": [
-    "smoke haze rises from the rack but there is no fire or embers under it, only a wooden pot"
+    "smoke rises over the drying rack but there is no fire, embers or hearth under it"
    ],
-   "small": []
+   "small": [
+    "the pale hide on the bed looks like a sheet of lint"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "bed with striped blanket, baskets, reeds, cup shelves, tall poles",
-   "wrong": [
-    "three bare thin poles stand behind the middle bed with no heads or rest, reading as loose rods through the herb line"
-   ],
+   "shows": "bed with striped cloth, jars and baskets, reed bundle, cup shelf behind the well frame",
+   "wrong": [],
    "small": [
-    "three identical cups in a row"
+    "the jars and baskets are piled into one another in a heap behind the ladder frame"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "lashed rib, rail, window edge, weave",
+   "shows": "diamond weave wall, lashed rib, rail, window edge, bed end",
    "wrong": [],
    "small": [
-    "plain bare wall"
+    "a broad stretch of wall here has nothing hung on it"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "baskets of reeds and roots, tipped basket, bed end, table edge",
+   "shows": "reed bundle in a basket, basket of roots, tipped basket, striped sack, mat, table edge",
    "wrong": [],
    "small": [
-    "very dark corner"
+    "the tipped basket is dark and featureless at its mouth"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "low round table on a woven round mat, straw mats",
+   "shows": "low round table with a fan disc, round mat, straw floor",
    "wrong": [
-    "straw floor patches are stiff needle cards with hard straight edges laid one on another",
-    "a flat grey faceted star disc lies on the table and reads as paper, not a thing"
+    "the floor straw is separate flat patches of stiff lines with hard straight edges between them"
    ],
-   "small": []
+   "small": [
+    "the grey disc on the table reads as nothing usable"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "well with bamboo rim, rope bindings, ladder, green shaft",
+   "shows": "rope-lashed well ring, ladder frame, rungs over a bamboo lining, dim water",
    "wrong": [
-    "the shaft is a flat green striped tube with a flat dull water face, reading as painted"
+    "the well ring and its lashings are plainly polygonal, with flat facets and hard corners"
    ],
    "small": [
-    "rim is visibly many-sided"
+    "the water is barely visible at the bottom and reads as a flat green floor"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with fur over dark green cloth, floor reed, well rim",
+   "shows": "bed with striped blanket and pale hide, well ring edge, reed floor",
    "wrong": [],
    "small": [
-    "floor reed is a stretched uniform streak texture"
+    "the hide fringe is a thin cut-out edge"
    ]
   }
  ],

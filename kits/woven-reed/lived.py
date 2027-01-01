@@ -405,7 +405,7 @@ def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
     for p, d in ((a, -f), (b, f)):
         loose_end(m, p+(o*on+Z*.18*on if on else 0), o if on else d)
     n = max(1, round(np.linalg.norm(b-a)/.9))
-    netting.slung(m, [a+(b-a)*i/n for i in range(n+1)], P.net, drop+.25*wide, P.fibre, slack=1.35, col=.70, seed=seed, corks=P.wood if floats else None, cell=.10)
+    netting.slung(m, [a+(b-a)*i/n for i in range(n+1)], P.net, drop+.25*wide, P.fibre, slack=1.35, col=.70, seed=seed, corks=P.wood if floats else None, cell=.10 if drop < .8 else .13)
     return m
 
 
@@ -576,7 +576,7 @@ def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1., frays=True)
     g = np.random.default_rng(seed)
     q = g.uniform(0, TAU, 6)
     U = np.linspace(0, 1, n+1)
-    bite = lambda t, k: .055*abs(math.sin(t*7+q[k]))**3+.030*math.sin(t*17+q[k])
+    bite = lambda t, k: .055*abs(math.sin(t*7+q[k]))**3+.030*math.sin(t*17+q[k])+(0 if frays else .05*abs(math.sin(t*11+2*q[k]))**5)
     P_, N_ = [], []
     for b in U:
         r, o = [], []
@@ -594,7 +594,7 @@ def rag(m, P, surface, out, seed=0, tone=.6, off=.012, n=9, deep=1., frays=True)
         if frays: drape._fray(m, e, d, P.weave, col*.9, g, .07, out=N[0, 0])
         else:                                                # on a floor one looks down on its edge: its own threads, let out a finger long
             from woven import fringe
-            fringe(m, P, e+V(0, 0, .004), lambda p, e=e, d=d: d[int(np.argmin(np.linalg.norm(e-p, axis=1)))], g.uniform(.03, .055), abs(int(seed+e[0][0]*50)), col*1.3, every=.024)
+            fringe(m, P, e+V(0, 0, .004), lambda p, e=e, d=d: d[int(np.argmin(np.linalg.norm(e-p, axis=1)))], g.uniform(.05, .10), abs(int(seed+e[0][0]*50)), col*1.3, every=.017)
     return m
 
 

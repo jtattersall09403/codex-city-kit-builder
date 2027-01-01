@@ -4,19 +4,19 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "ea5096554a3fbb07e04154f4fe9b510afe5a04ea9aa4e4b3ca68487536072431",
-  "0f98f866a98facad67c9285a4f9f749cdb480ec55d65906116d0021895b69c79"
+  "f725195b0bdf7e0e9c894818fcf776b9e6bf78635cd5acd068ae98871b40edb5",
+  "8b88959dad1b580c2d8b3fce1457524d98be2ddedc669d570804bc786c9c089c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "rich wicker dome, thatch tower, shell house, rack, boat and lamp; short in draped nets and weed, shell skirt, water dressing of hard-edged pads"
+   "score": 90,
+   "says": "rich wicker dome, thatch tower, shell house, rack, boat and lamp; short in draped nets and weed, water-line growth, flat angular lily pads"
   },
   {
    "render": 2,
-   "score": 88,
-   "says": "fine thatch courses, gallery, door frame and traps; short in the buried door, flat straw patch, card reed screen and stair to nowhere"
+   "score": 87,
+   "says": "fine thatch courses, gallery, door frame, stair and fish traps; short in the buried door, flat straw patch, card reed screen and a stair that leads into the wall"
   }
  ],
  "squares": [
@@ -62,28 +62,30 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "wicker dome with a round barred window, tower behind, net line",
+   "shows": "wicker dome flank with a lit window, floats ring, stilts, hung net, tower behind",
    "wrong": [],
    "small": [
-    "window sits flush with little reveal"
+    "the under-side of the dome house is a dark tangle of stilts and screens"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "fish drying rack, reed boat, shell house side and lamp post",
+   "shows": "drying rack with hides and fish, reed boat, floating lamp, posts, shell house edge",
    "wrong": [],
    "small": [
-    "rack goods read as flat strips at range"
+    "the rack goods are small flat pieces in even rows",
+    "the thatched annex beside the shell house is a plain block"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "shell-clad dome with a barred window behind a bent timber frame",
+   "shows": "shell dome with a barred window behind a bent pole frame",
    "wrong": [],
    "small": [
-    "the shells are laid in very even rows and look repeated"
+    "the window pane shows dark blotches behind the bars",
+    "the shells are one shell repeated in even rows"
    ]
   },
   {
@@ -98,9 +100,10 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "wattle fish fence with net in water, lily pads",
+   "shows": "wattle fence with net and weed, lily pads and small flowers on water",
    "wrong": [
-    "lily pads are flat angular polygons with straight cut edges laid on the water like paper"
+    "lily pads are flat angular cut-outs with straight sides",
+    "the weed on the fence is separate straight flat blades stuck across it"
    ],
    "small": []
   },
@@ -205,19 +208,21 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "post stumps, reed fence, sand",
-   "wrong": [],
+   "shows": "cut post stump, lantern post, reed screen, sandy ground, a dark striped scrap",
+   "wrong": [
+    "a dark striped flat shape lies on the ground and reads as a stray card"
+   ],
    "small": [
-    "near stump is a plain cylinder with a flat cut top"
+    "the near stump and post have a stretched bark picture with slanted seams"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "arched door, thatch skirt and a straw patch on the sand",
+   "shows": "thatch tower foot, door frame and woven door, flat straw patch on sand",
    "wrong": [
-    "the straw patch on the ground is a flat pale yellow decal with a hard outline",
-    "the door bottom is buried behind a thatch skirt, so it could not be opened"
+    "the straw patch on the ground is a flat hard-edged yellow decal with no height",
+    "the thatch skirt runs across the bottom of the door, burying it so it could not open"
    ],
    "small": []
   },

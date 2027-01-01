@@ -38,7 +38,9 @@ def _painted(name):
     face = np.abs(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])).argmax(1)
     ax = np.array([(1, 2), (1, 0), (1, 0)])[face]
     uv = np.stack([np.take_along_axis(T, ax[:, None, j:j+1].repeat(3, 1), 2)[..., 0] for j in (0, 1)], -1).reshape(-1, 2)/2.+np.repeat(np.array([.1, .43, .71])[face], 3)[:, None]
-    return np.asarray(Q), n_, uv, C/np.array([.533, .437, .258])          # over the sheet's own mean
+    C = C/np.array([.533, .437, .258])                      # over the sheet's own mean
+    L = C.mean(1, keepdims=True)/np.median(C.mean(1))
+    return np.asarray(Q), n_, uv, C*np.clip(L, .05, 1.15)**1.1          # what lies deep is darker still: a socket is read by its dark
 
 
 def _laid(m, P, name, R, at, k, col=1., wide=1.):
@@ -66,10 +68,10 @@ def rib(m, P, foot, top, bow=.5, r=.15, seed=0, broken=1., n=13):
     if broken < 1:
         R[-1] *= .62
         d_ = unit(L[-1]-L[-2])
-        for k_ in range(7):                                 # snapped, not sawn: long splinters, no two of a length
-            a_ = k_*TAU/7+g.uniform(-.3, .3)
+        for k_ in range(11):                                # snapped, not sawn: long splinters, no two of a length
+            a_ = k_*TAU/11+g.uniform(-.3, .3)
             e_ = V(math.cos(a_), math.sin(a_), 0)*R[-1]*.62
-            beasts.bone(m, [L[-1]-d_*.14+e_, L[-1]+d_*g.uniform(.05, .16)+e_*.85, L[-1]+d_*g.uniform(.14, .50)+e_*.5], [R[-1]*.46, R[-1]*.30, .004], P.bone, sides=4, flat=.6, col=tone*g.uniform(.55, .95), seed=seed+k_)
+            beasts.bone(m, [L[-1]-d_*.14+e_, L[-1]+d_*g.uniform(.05, .16)+e_*.85, L[-1]+d_*g.uniform(.10, .30)+e_*.7], [R[-1]*.40, R[-1]*.30, .012], P.bone, sides=5, flat=.7, col=tone*g.uniform(.55, .95), seed=seed+k_)
     for q in (.42, .60, .78):                                # lashed to what stands behind it, wherever there is that much of it
         i = int(q/broken*(n-1)) if q < broken*.95 else 0
         if i:

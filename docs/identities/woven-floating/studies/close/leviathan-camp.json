@@ -6,12 +6,12 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "4386101d9f508231dc97a3cb3a4a534fdce66b8461fd5dc7a1cc13c215bd5446",
-  "27f69461772b28160013276f95df457994e55bc9168fafce2aee970fe62e5345"
+  "97928ed8534aa25e1669dca7deade9c9c58115a71d89e29c10c9ab2c4c7df3d6",
+  "31afe33f14d413ea69a3bfa8f9dbfd04ae1b900aef49c4edca642b0fe83a94ec"
  ],
  "whole": {
-  "score": 85,
-  "says": "well composed and full; study richer in the skull and jaw, creased sewn hides and worked mud; ours skull is faceted and streaked"
+  "says": "Level in structure and goods; the study keeps richer hide, aged bone and worked mud.",
+  "score": 95
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.0
    ],
    "render": 1,
-   "there": "drying rack: lashed posts and poles, netted hams and strips, rope",
-   "says": "level: lashings as good or better; fish are goods",
-   "score": 98
+   "there": "lashed rack with netted hams, hanging strips, rope bands",
+   "says": "Level: heavier lashings and more hams; the study's split fish are finer, ours strips are flat cards.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     5.0
    ],
    "render": 1,
-   "there": "spiked rib over the roof, bundled arch, hide, spine pieces",
-   "says": "study richer in sculpted vertebrae and creased worn hide; ours plain cones on a smooth rim",
-   "score": 85
+   "there": "spine ridge, rib arch, reed hoop, hide roof and bone strings",
+   "says": "Level to richer in bone and reed; ours hide roof has less seam relief.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.0
    ],
    "render": 1,
-   "there": "spine crest on the bound arch, hung bone strings on a rail",
-   "says": "study richer in one clear jointed spine and thick straw; ours crest a jumble of cones",
-   "score": 86
+   "there": "spine with spikes on the reed hoop and rail of bone strings",
+   "says": "Level: spikes and hoop as rich; study bone strings have fish skeletons, ours are single pegs.",
+   "score": 95
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     4.1
    ],
    "render": 1,
-   "there": "far drying rack with netted hams and lashings",
-   "says": "ours richer than the study rack",
+   "there": "far drying rack with lashings and netted hams",
+   "says": "Ours is richer in hams and lashings.",
    "score": 100
   },
   {
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "rack of netted hams and strips, reeds, skull horn",
-   "says": "level in racks and hams; study has denser reeds and creased hams",
-   "score": 95
+   "there": "rack of netted hams and strips, reeds, skull horn, spine",
+   "says": "Study a little richer: creased, varied hams and a deep-socketed skull; ours hams are a few repeated smooth shapes with a printed net.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.9
    ],
    "render": 1,
-   "there": "skull top and horns, spine spikes, straw post, hide",
-   "says": "study far richer: eye sockets, teeth, jointed vertebrae, stitched creased hide; ours skull a faceted streaked lump",
-   "score": 70
+   "there": "skull, spine row, lashed reed post and stitched hide",
+   "says": "Study clearly richer: open sockets, aged bone and overlapping torn hide; ours skull is a streaked pale lump and the hide flat with painted stitches.",
+   "score": 82
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hide door in a bound double arch, patches, hung bone pegs",
-   "says": "study richer in creased torn patches, raised stitches, fishbone and tooth strings; ours patches flat with dash stitches",
-   "score": 82
+   "there": "hide door in a double lashed arch with tooth necklace and bone strings",
+   "says": "Study richer: torn overlapping patches with raised cord stitches and fish skeletons; ours patches are flat with dash stitches and plain pegs on strings.",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.0
    ],
    "render": 1,
-   "there": "straw post, tusk, rack of hams, hide, fish trap, baskets, jars",
-   "says": "ours fuller in wares; study richer in the hide laced on its frame and the fire",
-   "score": 94
+   "there": "rack, rope-banded tusk, fish trap, baskets, pots, smoke",
+   "says": "Level: as full, trap and pots finely made; the study hide frame is not in this square.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.9
    ],
    "render": 1,
-   "there": "lower jaw and teeth lying on earth",
-   "says": "study far richer in separate sharp teeth and weathered bone; ours jaw is faceted streaked wedges",
-   "score": 68
+   "there": "lower jaw with teeth on dirt under the rack",
+   "says": "Study richer in ground cover and wet mud; ours jaw is bigger but its teeth are plain cones with streaked texture.",
+   "score": 90
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.6
    ],
    "render": 1,
-   "there": "jaw end, bound straw post foot, banked earth, bones",
-   "says": "study richer in leaning ribs, bound reed sill and caked mud; ours little joinery there",
-   "score": 80
+   "there": "jaw, reed post, bound reed sill, bones on dirt",
+   "says": "Study richer: curved ribs leaning into churned mud; ours jaw and sill are smoother and the mud dry and even.",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     7.6
    ],
    "render": 1,
-   "there": "wall foot with posts, rail, patched hide, banked earth",
-   "says": "study richer in mud caked up the stitched hide and lashed rails; ours hide clean and flat",
-   "score": 83
+   "there": "door foot posts and hide in banked dirt",
+   "says": "Study richer: sculpted mud with footprints and splashed hide; ours dirt is a flat bank and the hide clean.",
+   "score": 87
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     7.8
    ],
    "render": 1,
-   "there": "post foot, tusk, fish trap, baskets, painted jars, bones",
-   "says": "ours richer in wares; ground and puddles not counted",
+   "there": "post foot, rope-banded tusk, fish trap, pots, bones",
+   "says": "Ours is richer in objects; the ground is flatter and the bones plainer.",
    "score": 100
   }
  ],
- "whole_sha": "68cc052e162d985ac16596ce4ad427cb627d58ba6a74d973ae92017ad0c17380"
+ "whole_sha": "69e2da5e549624a893070ed7b0cd73a410d1b07b653eeacda79b8f652ecb55c9"
 }

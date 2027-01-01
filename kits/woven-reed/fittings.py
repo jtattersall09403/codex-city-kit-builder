@@ -481,7 +481,7 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
         craft.rope(m, craft.sag(V(0, 0, h-.3), V(x, .12, y+.05+.08*np.sign(x)), .1, 5), .014, P.fibre, sides=4)
         m.add(strings(P, 3, 2.1, .60, seed+i, size=2.3), (x*.80, .13, y-.10+.09*np.sign(x)))
     import lived as L_
-    for i, (x0, x1, dz) in enumerate(((-1.35, -.12, 1.15), (.12, 1.35, .95), (-.80, .85, .55))):          # old nets in swags, with their floats
+    for i, (x0, x1, dz) in enumerate(((-1.35, -.12, 1.15), (.12, 1.35, .95))):          # old nets in swags, with their floats
         L_.swag(m, P, V(x0, .15, y-.06+.09*np.sign(x0)), V(x1, .15, y-.06+.09*np.sign(x1)), dz, .55, seed+i)
     for i, x in enumerate((-.95, -.45, .5, 1.0)):
         k = m.add(strings(P, 1, 1.5+.35*(i % 2), .02, seed+11+i), (x, .10, y-.12))
@@ -509,12 +509,12 @@ def float_lamp(P, seed=0):
     """A lamp on a raft a hand wide, moored low on the water: z = 0 is the water."""
     m = Mesh()
     for r_, z_, t_ in ((.40, .05, .105), (.23, .07, .085)):   # a ring of bound reed, another in it
-        cover.bundle(m, [spin(a)*r_+Z*z_ for a in np.linspace(0, TAU, 13)], t_, P.fibre, tie=.35, sides=7, seed=seed, col=P.age(.45)*.72, rope=0)
-        ring_ties(m, P, r_, z_, t_*1.03, 7, seed, .011, 3)
+        cover.bundle(m, [spin(a)*r_+Z*z_ for a in np.linspace(0, TAU, 13)], t_, P.fibre, tie=.35, sides=6, seed=seed, col=P.age(.45)*.72, rope=0)
+        ring_ties(m, P, r_, z_, t_*1.03, 7 if r_ > .3 else 3, seed, .012, 2)
     m.poly(P.fibre.mat, [spin(a)*.20+Z*.10 for a in np.linspace(0, TAU, 9)[:-1]], None, P.age(.5)*.3)
     from afloat import tufts
     A_ = np.linspace(0, TAU, 17)                            # its loose ends trail
-    tufts(m, P, [spin(a)*.485+Z*.10 for a in A_], [spin(a) for a in A_], .42, (.08, .15), seed, 8, (.86, .70, .44))
+    tufts(m, P, [spin(a)*.485+Z*.10 for a in A_], [spin(a) for a in A_], .50, (.08, .15), seed, 6, (.86, .70, .44))
     for a in range(4):
         q = spin(a*TAU/4+TAU/8)
         _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)

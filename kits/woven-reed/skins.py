@@ -274,7 +274,7 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     return sewn(m, P, at, way, q, c, seed, cell, stitch*.78, lap=.030, grow=1.75, thread=1.35, seams=seams, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
-def planks(m, S, out, P, seed=0, wide=.27, tone=.078, long=1.6, foot=0., slime=True, lift=.022):
+def planks(m, S, out, P, seed=0, wide=.27, tone=.052, long=1.6, foot=0., slime=True, lift=.022):
     """Strakes along u, each lapping the one below it a finger's breadth, tar in the seams, green where the bilge has stood."""
     st, g = P.wood, np.random.default_rng(seed+21)
     U, a, T, b = _measure(S, .3)

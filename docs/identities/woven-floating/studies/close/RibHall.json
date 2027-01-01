@@ -6,12 +6,12 @@
   "leviathan-camp-6.jpg"
  ],
  "renders_sha": [
-  "d3c462f80914bacd9f2a7f0a807c64022ed132437978e808c3c5d302ac06330e",
-  "3987d6cd61b92f49256ac6e261bc1e191e30b2ae1e9a07042018306ff4ff4607"
+  "d07ad88e3ae032a8927e21e1afa54f0d3ad64920be421399180ea0cc01738fea",
+  "56afc2b754df98691c4108e58944860837d167e9287cde50819c871dedb4d5c2"
  ],
  "whole": {
-  "score": 85,
-  "says": "long full hall, well lit and well furnished; study richer in wall and roof surface, lashed joints, pelts and worn floor"
+  "says": "Ours is as rich or richer: bone ribs, hide roof, many hung stores and a modelled hearth.",
+  "score": 100
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.0
    ],
    "render": 1,
-   "there": "rib, roof poles on hide, hung fish and herbs",
-   "says": "study richer in the built roof: close thatch and lashed joints; ours smooth patched hide and unlashed poles",
-   "score": 83
+   "there": "rib arch, roof poles, hide panels, hung fish and herbs",
+   "says": "Ours is richer in depth and hung stores than the bare reed roof and post.",
+   "score": 100
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 2,
-   "there": "roof poles, ribs, ham, fish, herbs, lamps",
-   "says": "about as full and deep; roof skin smoother than thatch, herbs flat cards",
-   "score": 93
+   "there": "lamps, ribs, spine, poles, fish, herbs and gourd",
+   "says": "Ours is richer in form; only the gourd and near lamp are smoother than the study's.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rib arches, roof poles, cord of fish and herbs, hung ham",
-   "says": "study richer in rafters, lashings and window head; ours flat polygon patches, faceted ribs",
-   "score": 85
+   "there": "rib, roof poles, hide roof, fish and herb line",
+   "says": "Level: as full, with ribs and lashed line; hide surface is more blurred than the study's reed.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "rib, cord of fish and herbs, sheaf, hide wall with poles",
-   "says": "study richer in lashed post head and thatch; ours rib through smooth hide with no joint",
-   "score": 82
+   "there": "rib post, rail, fish and grain bunches, hide and woven wall",
+   "says": "Ours is as rich or richer in bunches and wall weave.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.6
    ],
    "render": 1,
-   "there": "rib post, hide wall, large fur, bag cords",
-   "says": "study richer: wall reed by reed with rail and lashed post; ours blotchy hide, flat patches, comb-patterned fur",
-   "score": 75
+   "there": "large pegged hide on the woven wall beside a post, rail",
+   "says": "Ours is richer than the study's plain reed wall and rail.",
+   "score": 100
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.0
    ],
    "render": 2,
-   "there": "net, rope coil, slung mat, window, basket, reeds",
-   "says": "level in gear and make; wall behind weaker than the reed wall",
-   "score": 93
+   "there": "net, rope coil, rolled mat, post, basket and sticks",
+   "says": "Ours matches the study in variety and depth: coil, net, basket, mat.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     9.4
    ],
    "render": 1,
-   "there": "hide on a pole frame, hanging bag, fur",
-   "says": "study richer: laced hide with shape and a buckled satchel; ours flat toothed sheet and a block bag",
-   "score": 76
+   "there": "hide laced on a frame, hung bag, wall hide, woven wall",
+   "says": "Study richer: buckled bag, taut laced hide, arrow basket and rolled mat against our faceted bag and plain frame.",
+   "score": 89
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.0
    ],
    "render": 1,
-   "there": "round bound window in a hide wall between ribs, mat roll",
-   "says": "window frame nearly as good; wall smeared flat patches with dash stitches",
-   "score": 86
+   "there": "lashed arched window, peg rail, rolled mat, post, sewn hide wall",
+   "says": "Level: window rim and lashings as good; the painted sewn hide is flatter than the study's reed.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 2,
-   "there": "bed with frayed fur and cloth, basket, net, reeds",
-   "says": "close in richness; study roll and draped cloth fold better; ours flap stiff, floor clean",
-   "score": 90
+   "there": "low bed with pelt throw, basket, net and mat roll",
+   "says": "Level to richer in objects; the study's bed joinery shows more clearly.",
+   "score": 97
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "bench, reed and mat floor, hearth ring",
-   "says": "study richer in worn frayed mats, mud and litter; ours clean flat sheets",
-   "score": 85
+   "there": "low bench, floor mats, tripod leg, fire bowl, jar",
+   "says": "Level: fire and bench add form; floor has less fray and litter than the study's.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     8.8
    ],
    "render": 1,
-   "there": "bed with fur, mat floor, jar, hearth edge",
-   "says": "well made; study floor richer in layers, straw and wear",
-   "score": 87
+   "there": "bed with pelt, pot, floor mats, fire bowl edge",
+   "says": "Study richer in the floor, with frayed cloth and straw litter; ours floor is flat even weave and stripes.",
+   "score": 91
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     8.0
    ],
    "render": 2,
-   "there": "beds with fur pelts, rolled mat, jar, basket",
-   "says": "study pelt has colour, thickness and curled edges; ours one-tone thin sheets with torn comb edges",
-   "score": 85
+   "there": "pelts, rolled mat on bed, large clay pot",
+   "says": "Level: ours has mat, pot and joinery; the pelts are one pale colour beside the study's two-tone fur.",
+   "score": 95
   }
  ],
- "whole_sha": "7e0c191eb11b21efeabc904d24d15e64c4f9769fb947e85ed28ef1338b8303b5"
+ "whole_sha": "8150730eb207606a48aafd7ca222096e0ae8e8e5417340480fd06770a8daa2b9"
 }

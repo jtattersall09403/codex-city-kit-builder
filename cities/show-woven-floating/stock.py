@@ -39,7 +39,7 @@ def _five(q): return q if len(q) > 4 else (*q, None)
 def _lit(q): return (*q[:4], None, q[4])          # glass gives its light where the others give their cut-out
 
 
-LAMPLIT = hide.Hide(base=(196, 142, 84), smoke=.75, seed=3, sewn=4., laced=True, stitch=.72, tall=1.15, lamp=(240, 140, 40), power=.25)          # a panel of the lantern is four and a half times as tall as it is wide
+LAMPLIT = hide.Hide(base=(196, 142, 84), smoke=.95, seed=3, sewn=4., laced=True, stitch=.50, tall=1.15, lamp=(240, 140, 40), power=.20)          # a panel of the lantern is four and a half times as tall as it is wide
 PAINT = {
     FIBRE: _straw,
     WOOD: lambda: _five(wood.timber(wood.Wood(base=(112, 86, 60), grey=.42, tool="hewn", rings=95, checks=.8, joints=False, seed=4), 2048)),

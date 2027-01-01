@@ -66,7 +66,7 @@ def build():
     sc.put("Stook", D.stook(P, 1.9, 3), (-8.4, .2, DECK), .3, "reed stood up to dry")
     sc.put("Stook", None, (-9.4, 1.9, DECK), 1.6)
     sc.put("NetDry", F.net(P, 2.8, 1.7, 2), (-5.4, -6.6, DECK), .35, "a net hung to dry")
-    sc.put("BenchLong", F.bench(P, 2.0, seed=3)[0], (3.1, -5.9, DECK), .15, "a bench of bundled reed")
+    sc.put("BenchLong", F.bench(P, 2.0, seed=3, near=False)[0], (3.1, -5.9, DECK), .15, "a bench of bundled reed")
     sc.put("BenchLong", None, (6.0, 1.7, DECK), 2.4)
     sc.put("Creel", F.creel(P, 1.05, .34, 1), (6.9, -7.0, DECK), 0., "an eel trap")
     sc.put("CreelLying", F.creel(P, 1.05, .34, 2, lie=True), (7.9, -6.2, DECK), .9, "an eel trap on its side")
@@ -81,7 +81,7 @@ def build():
     sc.put("StallShade", F.shade(P, 2.9, 2.2, 2.5, 3), (3.8, -8.0, DECK), 2.75, "a mat on four poles over the counter")
     sc.stall = S
     sc.put("Strings", F.strings(P, 7, 1.2, 1.6, 4), spin(2.75) @ np.array([0, -.95, 2.28])+[3.8, -8.0, DECK], 2.75, "shells on cords under the shade")
-    sc.put("Under", A.under(P, main, 5.0, 4, 3, 4), (0, 0, 0), 0., "ropes to the anchors, and what hangs in the cool under the island", big=True)
+    sc.put("Under", A.under(P, main, 5.0, 4, 2, 3), (0, 0, 0), 0., "ropes to the anchors, and what hangs in the cool under the island", big=True)
     # posts along its near edge with a slack rope between them, and what is tied there for the day
 
     e_ = A._smooth([np.array([*p, 0.]) for p in main], 1) if False else [np.array([*p, 0.]) for p in main]
@@ -105,19 +105,19 @@ def build():
     sc.put("EdgeRope", R_, (0, 0, 0), 0., "posts and a slack rope along the island's edge", big=True)
     # ---- the family's island
     ho = np.array([19.6, -7.4, 0])
-    sc.put("IslandHome", A.ground(P, home, wells=[(-3.4, -2.9)], horns=[3, 10], age=.35, seed=6, size=1.8), ho, 0., "an island of cut reed", big=True)
+    sc.put("IslandHome", A.ground(P, home, wells=[(-3.4, -2.9)], horns=[3, 10], age=.35, seed=6, size=1.8, near=False), ho, 0., "an island of cut reed", big=True)
     look = 3.55
     hp = ho+[1.0, .5, DECK]
     sc.put("FamilyHome", W.round_(P, HOME["r"], HOME["h"], HOME["kind"], doors=(0.,), windows=((2.2, 1.5), (-2.0, 1.5)), age=.12, seed=7, hoops=3), hp, look, "a family's house: a dome of thatch", big=True)
     at, _ = W.door_at(HOME["r"], HOME["h"], HOME["kind"], 0.)
     hd = spin(look) @ at+hp
     sc.put("RackHome", F.rack(P, 2.2, 1.6, 3, seed=9), ho+[-1.4, 4.2, DECK], 2.9, "a rack of split fish")
-    sc.put("BenchShort", F.bench(P, 1.4, seed=5)[0], ho+[-2.2, 2.6, DECK], 1.4, "a bench of bundled reed")
+    sc.put("BenchShort", F.bench(P, 1.4, seed=5, near=False)[0], ho+[-2.2, 2.6, DECK], 1.4, "a bench of bundled reed")
     sc.put("Stook", None, ho+[4.9, -2.6, DECK], .8)
     # ---- the cook-house
     co = np.array([13.0, 10.4, 0])
     ca = -.55
-    sc.put("IslandCook", A.ground(P, cook, horns=[5, 12], age=.45, seed=9, size=1.7), co, 0., "an island of cut reed", big=True)
+    sc.put("IslandCook", A.ground(P, cook, horns=[5, 12], age=.45, seed=9, size=1.7, near=False), co, 0., "an island of cut reed", big=True)
     c = co+[-.2, .2, DECK]
     sc.put("CookHouse", W.run(P, [(0, -2.4), (0, 2.4)], 4.4, 3.3, ends=("open", "open"), hole=.5, age=.42, seed=11), c, ca, "the cook-house, open at both ends", big=True)
     sc.put("Hearth", F.hearth(P, .62, 3), c, .4, "a clay hearth in the reed, a pole crane over it")
@@ -126,6 +126,11 @@ def build():
         sc.put("BenchShort", None, spin(ca) @ np.array([x, y, 0])+c, ca+a)
     sc.put("CookTable", F.low_table(P, 1.5, .7, .40, 4)[0], spin(ca) @ np.array([1.35, 1.75, 0])+c, ca+1.45, "a low table to gut fish on")
     sc.put("RackLow", F.rack(P, 2.2, 1.6, 3, seed=9), co+[-4.0, -1.4, DECK], 1.7, "a rack of split fish")
+    straw = mesh.Mesh()                                     # the yard's last lay hangs over its edge, thick, as it was thrown down
+    e_s = A._loop(main, 0, .8)
+    n_s = [np.array([*(q[:2]/np.hypot(*q[:2])), 0.]) for q in e_s]
+    A.tufts(straw, P, [q*[1, 1, 0]+n*.10+[0, 0, DECK+.10] for q, n in zip(e_s, n_s)], n_s, .34, (.20, .46), 9, 13, (1.05, .88, .56), .12)
+    sc.put("DeckStraw", straw, (0, 0, 0), 0., "straw that hangs over the island's edge", big=True)
     # ---- bridges, planks, gardens
     link(sc, "BridgeWest", main, (0, 0), home, ho[:2], 21)
     link(sc, "BridgeNorth", main, (0, 0), cook, co[:2], 22)
@@ -134,13 +139,13 @@ def build():
         l = (5.0, 3.8)[k]
         sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=True) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed", big=True)
         for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=1.15, kind="rice", high=.55, z=.16):
-            if k == 1:
+            if k == 1 or i in (0, 4):                       # those a player sees first carry their own shoots
                 break
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
     # ---- boats and their stakes
-    for i, (x, y, a) in enumerate(((-3.4, -13.8, .10), (2.1, -13.7, -.16), (11.3, -12.0, .95))):
+    for i, (x, y, a) in enumerate(((-7.6, -12.6, .42), (9.6, -12.4, .62), (12.9, -9.4, 1.10))):
         sc.put("BoatNew" if i != 1 else "BoatOld", A.boat(P, 5.4, 1.2, 2) if i == 0 else A.boat(P, 4.6, 1.1, 6, age=.6) if i == 1 else None, (x, y, 0), a, "a boat of bundled reed")
-    sc.put("PoleRest", A.pole_rest(P), (-3.4, -13.8, 0), .10, "a pole and a paddle laid in a boat")
+    sc.put("PoleRest", A.pole_rest(P), (-7.6, -12.6, 0), .42, "a pole and a paddle laid in a boat")
     for i, (x, y, tx, ty) in enumerate(((-5.9, -12.0, 2.0, .3), (4.4, -11.8, -1.6, -.6), (12.2, -8.6, -.8, -1.6), (-14.4, 11.2, 1.4, -3), (27.6, -9.6, -2.6, .6), (17.2, 17.6, -.8, -2.4))):
         sc.put(f"Moor{i}", A.moor(P, 4.6, 1.3, i, to=(tx, ty, .5)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]

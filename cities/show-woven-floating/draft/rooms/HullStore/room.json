@@ -517,7 +517,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/53db9d6d72232173",
+   "id": "show-woven-floating/3181d65f5ef1e39e",
+   "mesh": "ARGWfDressHullstoresacking00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/1eceedc8163dad8a",
    "mesh": "ARGWfDressHullstorestraw00",
    "type": "STAT",
    "slot": null,
@@ -533,9 +548,9 @@
   }
  ],
  "cost": {
-  "triangles": 36168,
-  "draws": 10,
-  "placed": 17,
+  "triangles": 33008,
+  "draws": 9,
+  "placed": 18,
   "models": 2,
   "solids": 83
  }
