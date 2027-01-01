@@ -16,7 +16,7 @@ The clean build and full test suite passed at 612cf7b2f after the ledge name cor
 
 **1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
-**14:01 UTC.** All 211 stock tests passed on the new source. The published pair has five physical findings addressed in this source, plus two underwater BathHalls route reports under investigation. On the updated checker the two inaccessible vault backs in BookTunnels no longer register as stair crossings.
+**14:01 UTC.** All 211 stock tests passed on the new source. The published pair has five physical findings addressed in this source, and two underwater reports now cleared by the shared diving check. On the updated checker the two inaccessible vault backs in BookTunnels no longer register as stair crossings.
 
 ## Independent readings
 
