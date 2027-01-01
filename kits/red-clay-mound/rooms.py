@@ -61,7 +61,6 @@ class Room(earth.Site):
     def _solid(self, m, step):
         """Upright solids along the walls as they are drawn, a course at a time, and the floors: what is a hole is a hole."""
         T = np.concatenate([r[0] for k, rows in m.parts.items() for r in rows if k != 'RcEdges']); q = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T[np.abs(q[:, 2]) < .80*np.maximum(np.linalg.norm(q, axis=1), 1e-9)]          # walls alone: a floor or a crown that slopes through a course's middle would stand across its own way
-        if any(np.ptp(L[:, 2]) > .3 for L, *_ in self.ways): step = min(step, .5)
         lo, hi = T[..., 2].min(), T[..., 2].max(); Z = sorted({round(v, 3) for v in self.levels if lo < v < hi} | {lo}); E = [Z[0]]
         for a, b in zip(Z, [*Z[1:], hi]): n = max(1, round((b-a)/step)); E += [a+(b-a)*(i+1)/n for i in range(n)]
         for a, b in zip(E, E[1:]):
@@ -79,7 +78,12 @@ class Room(earth.Site):
                     if n < .10: continue
                     o = np.array([-d[1], d[0]])/n; mid = (p0+p1)/2; probe = np.r_[mid+o*.2, c][None].astype('f4'); o = o if self.b.field(probe)[0] > 0 else -o; m.solid((*(mid+o*.15), c), (n+.10, .30, b-a), math.atan2(d[1], d[0]))
         for L, w, h in [*self.ways, *self.passes]: ways.clear(m, L, max(.8, min(w-.3, 1.2)), min(h-.06, 2.05), upright=.35)          # what the courses still hold of a way's own room
-        for c, r, z, poly in self.chambers: g = Polygon(poly) if poly is not None else shapely.Point(c).buffer(r+.1, quad_segs=5); collide.slab(m, g, lambda x, y, h=z: np.full(len(x), h))
+        low = []          # a hollow's floor ends where a way begins to fall from it: over the stair it would be a sill as high as a knee
+        for L, w, _ in self.ways:
+            for a, b in zip(L, L[1:]):
+                n = max(1, math.ceil(math.dist(a[:2], b[:2])/.25)) if abs(a[2]-b[2]) > .05 else 1
+                for i in range(n): p, q = a+(b-a)*i/n, a+(b-a)*(i+1)/n; low.append((max(p[2], q[2]), LineString([p[:2], q[:2]]).buffer(w/2+.1, cap_style='flat') if math.dist(p[:2], q[:2]) > .01 else Polygon()))
+        for c, r, z, poly in self.chambers: g = (Polygon(poly) if poly is not None else shapely.Point(c).buffer(r+.1, quad_segs=5))-shapely.union_all([q for h, q in low if h < z-.02]); collide.slab(m, g, lambda x, y, h=z: np.full(len(x), h))
         for L, w, _ in self.ways:
             for a, b in zip(L, L[1:]):
                 d = b-a; n = math.hypot(d[0], d[1])
@@ -234,7 +238,7 @@ def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doo
     s.b.chart(clay.Along([a-o*.6, b-o*.6], 1.4, first=True)); way = math.atan2(o[1], o[0]); g = np.random.default_rng(seed)          # its line runs behind the face: on the face the sheet would turn over at every bump
     for q, sink in doors:
         p = at(q, -sink); w = 1.12; s.b.put(clay.door(p+np.r_[o, 0]*.02, yaw, w+.44, 2.24, .20, low=.3), k=.10); s.b.dig(clay.door(p-np.r_[o, 0]*.5, yaw, w, 2.02, 1.8), k=.05); from houses import rim; s.late.append(lambda p=p, q=q: rim(s.m, p, way, w+.24, 2.13, .165, SLIP, .92, False, int(q*17) % 90, down=.7, on=s.b)); s.b.rules.insert(0, (lambda C, n, p=p: (np.abs((C[:, :2]-p[:2]) @ u) < w/2+.03) & (C[:, 2] < z+2.) & (C[:, 2] > z+.05) & (((C[:, :2]-p[:2]) @ o) < -.12) & (((C[:, :2]-p[:2]) @ o) > -1.5), TROD, .20))
-    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); from houses import rim; s.b.rules.insert(0, (lambda C, n, p=p, r=r: (np.hypot((C[:, :2]-p[:2]) @ u, C[:, 2]-p[2]) < r+.02) & (((C[:, :2]-p[:2]) @ o) < -.10) & (((C[:, :2]-p[:2]) @ o) > -.8), TROD, .16)); s.late.append(lambda p=p, r=r, q=q: rim(s.m, p-[0, 0, r]-np.r_[o, 0]*.015, way, 2*r+.07, 2*r+.07, .055, tint=.85, seed=int(q*31) % 90, on=s.b)); s.soot.append((*(p-np.r_[o, 0]*.25), .22))
+    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); from houses import rim; s.b.rules.insert(0, (lambda C, n, p=p, r=r: (np.hypot((C[:, :2]-p[:2]) @ u, C[:, 2]-p[2]) < r+.02) & (((C[:, :2]-p[:2]) @ o) < -.10) & (((C[:, :2]-p[:2]) @ o) > -.8), TROD, .16)); rim(s.framed(np.r_[o, 0]), p-[0, 0, r]-np.r_[o, 0]*.015, way, 2*r+.07, 2*r+.07, .055, tint=.85, seed=int(q*31) % 90); s.soot.append((*(p-np.r_[o, 0]*.25), .22))
     from lite.rock import _noise          # where the upper earth has dropped off, the lower one shows
     s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line-.3) & (_noise(np.asarray(C, float)*[1, 1, 1.3], seed+5, 1.5, 3) > .85), low, (.92, .86, .80))
     s.b.band(clay.Along([a+o*out, b+o*out], .55), z+.70, .42, BANDS['stripes' if seed % 2 else 'teeth'], BAND, (.80, .74, .70), where=lambda C, n: near(C) & (np.abs((C[:, :2]-mid) @ u) < L/2-.16) & ((n[:, :2] @ o) > .72) & (_noise(np.asarray(C, float), seed+9, .8, 2) > -.55) & np.all([np.abs((C[:, :2]-a) @ u-q) > .95 for q, _ in doors] or [np.ones(len(C), bool)], 0))

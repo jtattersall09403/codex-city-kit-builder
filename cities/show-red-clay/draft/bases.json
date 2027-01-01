@@ -716,7 +716,7 @@
    -41,
    -1230,
    -89,
-   45
+   43
   ]
  },
  "ARGRcBench": {
@@ -1151,12 +1151,36 @@
    99
   ]
  },
+ "ARGRcWallE": {
+  "model": "Argonia\\RedClay\\ARGRcWallE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -309,
+   -66,
+   571,
+   98,
+   871
+  ]
+ },
+ "ARGRcWallA": {
+  "model": "Argonia\\RedClay\\ARGRcWallA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1005,
+   -228,
+   -68,
+   -583,
+   84,
+   936
+  ]
+ },
  "ARGRcWallB": {
   "model": "Argonia\\RedClay\\ARGRcWallB.nif",
   "sig": "STAT",
   "obnd": [
    -1186,
-   43,
+   41,
    -63,
    -579,
    439,
@@ -1175,16 +1199,16 @@
    898
   ]
  },
- "ARGRcWallA": {
-  "model": "Argonia\\RedClay\\ARGRcWallA.nif",
+ "ARGRcWallH": {
+  "model": "Argonia\\RedClay\\ARGRcWallH.nif",
   "sig": "STAT",
   "obnd": [
-   -1005,
-   -228,
-   -68,
-   -583,
-   84,
-   936
+   524,
+   40,
+   -65,
+   1127,
+   402,
+   615
   ]
  },
  "ARGRcWallD": {
@@ -1199,18 +1223,6 @@
    900
   ]
  },
- "ARGRcWallE": {
-  "model": "Argonia\\RedClay\\ARGRcWallE.nif",
-  "sig": "STAT",
-  "obnd": [
-   -55,
-   -309,
-   -66,
-   571,
-   98,
-   871
-  ]
- },
  "ARGRcWallG": {
   "model": "Argonia\\RedClay\\ARGRcWallG.nif",
   "sig": "STAT",
@@ -1219,7 +1231,7 @@
    -210,
    -63,
    1024,
-   86,
+   88,
    761
   ]
  },
@@ -1233,18 +1245,6 @@
    -11,
    85,
    937
-  ]
- },
- "ARGRcWallH": {
-  "model": "Argonia\\RedClay\\ARGRcWallH.nif",
-  "sig": "STAT",
-  "obnd": [
-   524,
-   40,
-   -65,
-   1127,
-   402,
-   615
   ]
  },
  "ARGRcShoreOven0": {

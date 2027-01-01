@@ -77,7 +77,8 @@ def clear(m, line, wide=.9, high=2., low=.06, upright=None):
     if upright:
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; slope = np.ptp(L[:, 2])/max(run[-1], 1e-6); q = np.unique(np.r_[run, np.linspace(0, run[-1], max(1, math.ceil(run[-1]/upright))+1)]) if slope > .04 else run; L = np.column_stack([np.interp(q, run, L[:, j]) for j in range(3)])
         rooms = [prism([*a[:2], 0], [*b[:2], 0], wide, min(a[2], b[2])+(low if slope <= .04 else 0), max(a[2], b[2])+high, .05, .05) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]
-    else: rooms = [prism(a, b, wide, low, high, .1, .1) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]; lo, hi = np.min([r.min(0) for r in rooms], 0), np.max([r.max(0) for r in rooms], 0); nb = len(m.boxes); keep = [True]*nb; hulls = []; n = 0
+    else: rooms = [prism(a, b, wide, low, high, .1, .1) for a, b in zip(L, L[1:]) if math.dist(a[:2], b[:2]) > .02]
+    lo, hi = np.min([r.min(0) for r in rooms], 0), np.max([r.max(0) for r in rooms], 0); nb = len(m.boxes); keep = [True]*nb; hulls = []; n = 0
     for i, P in enumerate(bodies(m)):
         R = [] if (P.max(0) < lo).any() or (P.min(0) > hi).any() else [r for r in rooms if (P.max(0) > r.min(0)).all() and (P.min(0) < r.max(0)).all() and common(P, r) is not None]; parts = [P]
         for r in R: parts = [q for p in parts for q in less(p, r)]

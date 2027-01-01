@@ -52,3 +52,16 @@ def frame(m, made, wall, out, sink=.02, before=.6, behind=.5, broad=.06):
 def flat(made, wall, out, sink=.01, **k):
     """For what cannot bend: (how far to move it along `out`, how much of the wall then stands before its back). Cut the wall back by the second, or set it in a reveal."""
     o = unit(out); V = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for R in made.parts.values() for r in R]); back = (V@o).min(); d = depths(V-np.outer(V@o-back, o), wall, o, **k); d = d[np.isfinite(d)]; d = d[d > np.median(d)-.30]; return float(d.min()-sink), float(np.ptp(d))
+
+
+def crumbs(m, least=2.5):
+    """Takes out of a skinned body (Clay.skin, Hollow.skin) the small islands that hang in the air beside it: what is left where two hollows nearly met. Call it on the skin alone,
+    before anything is added. Returns how many went."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    rows = [(k, i, r) for k, R in m.parts.items() for i, r in enumerate(R) if len(r[0])]
+    if not rows: return 0
+    T = np.concatenate([np.asarray(r[0], float).reshape(-1, 3, 3) for *_, r in rows]); n = len(T); v = np.unique(np.round(T.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].ravel(); c = connected_components(coo_matrix((np.ones(3*n), (np.repeat(np.arange(n), 3), n+v)), (n+v.max()+1,)*2), directed=False)[1][:n]; q = c.max()+1; lo, hi = np.full((q, 3), np.inf), np.full((q, 3), -np.inf)
+    i = np.repeat(c, 3); np.minimum.at(lo, i, T.reshape(-1, 3)); np.maximum.at(hi, i, T.reshape(-1, 3)); used = np.unique(c); size = np.linalg.norm(hi-lo, axis=1); small = (size < least) & (np.arange(q) != used[np.argmax(size[used])]); keep = ~small[c]; a = 0
+    for k, j, r in rows: w = keep[a:a+len(r[0])]; a += len(r[0]); m.parts[k][j] = r if w.all() else tuple(np.asarray(x)[w] if x is not None and np.ndim(x) and len(x) == len(w) else x for x in r)
+    return int(small[used].sum())

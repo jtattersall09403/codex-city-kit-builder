@@ -50,12 +50,12 @@ def make():
     for q, z in ((25.2, 0.), (21.1, 2.8), (17.8, 2.8), (13.6, 5.6), (11.8, 5.6), (7.6, 8.4), (6.3, 8.4)): v = way(q); P.append((*(at(q)+np.array([-v[1], v[0]])*(T/2+.85)), z))
     L = [P[0]]
     for a, b in zip(P, P[1:]): n = max(1, round(math.dist(a[:2], b[:2])/1.1)); L += [tuple(np.array(a)+(np.array(b)-a)*(i+1)/n) for i in range(n)]
-    seg = [i for i, p in enumerate(L)]; del seg; earth.stair(s, L, 1.5, z0=-.8, fall=.0, kerb=.2); yard.rail(s, L, 1, 1.5)
+    seg = [i for i, p in enumerate(L)]; del seg; earth.stair(s, L, 1.5, z0=-.8, fall=.0, kerb=.2); yard.rail(s, L, -1, 1.5)          # on the open side: on the wall side it stood across the door
     houses.opening(s, face(19.5, 2.8, -1), out(19.5, -1), id='red-clay/wall/out'); d = houses.opening(s, face(13.5, 0.05), out(13.5), 1.3, 2.05, .45, leaf='LeafLow', id='red-clay/street/out', trim=OCHRE); del d
     earth.broken(s, clay.blob(face(13.5, 1.6)+[1.35, -.15, .4], (.8, .30, 1.0)), 3, .5, .16)
     for q, z in ((5.1, 3.62), (17.7, 6.42), (9.3, 9.22)): b = face(q, z); yard.balcony(s, b, out(q), z, 1.9, cloth='red' if z < 9 else 'yellow')
     for q in (2., 14.5, 22.): kilns.chimney(s, at(q)+np.array([-way(q)[1], way(q)[0]])*1.2, float(top(np.float64(q)))-.1, 1.5, .34, smoke=q > 10)
-    s.doors[0]['roof'] = True; yard.log_ends(s, at, way, face, 5.35, ((.6, 4.0), (25., 28.))); yard.log_ends(s, at, way, face, 8.15, ((18.9, 24.2),)); yard.log_ends(s, at, way, face, 10.95, ((6.2, 8.1), (10.5, 18.4))); yard.log_ends(s, at, way, lambda q, z: face(q, z, -1), 10.95, ((9.2, 18.4),)); yard.log_ends(s, at, way, lambda q, z: face(q, z, -1), 5.35, ((20.8, 24.),))
+    s.doors[0]['roof'] = True; yard.log_ends(s, at, way, face, 5.35, ((2.8, 4.0), (25., 28.))); yard.log_ends(s, at, way, face, 8.15, ((18.9, 24.2),)); yard.log_ends(s, at, way, face, 10.95, ((7.3, 8.1), (10.5, 18.4))); yard.log_ends(s, at, way, lambda q, z: face(q, z, -1), 10.95, ((9.2, 18.4),)); yard.log_ends(s, at, way, lambda q, z: face(q, z, -1), 5.35, ((20.8, 24.),))
     for q, z in ((4., 4.4), (23.3, 4.4), (11.6, 7.15), (16.8, 7.6), (16.6, 9.9), (11., 9.9), (4.4, 1.5), (7.4, 4.4), (1.8, 4.2), (7.6, 1.6), (14., 8.2), (13.6, 9.9)): houses.window(s, face(q, z, -1), out(q, -1), .37, tall=0. if z < 2 else .95)
     for q in (10.2, 12.4, 14.6, 16.8):          # stores under the stair, each with a limed arch pressed on before it
         e_ = np.array([-way(q)[1], way(q)[0]]); p = lambda o, z=.05: np.r_[at(q)+e_*(T/2+o), z]; y_ = out(q)+90*DEG; f = clay.door(p(1.66, 0.), y_, 1.95, 1.98, .60, low=.3); s.b.put(f, k=.05); g_ = clay.door(p(1.70, 0.), y_, 2.0, 2.02, .78, low=.3); s.b.rule(lambda C, n, g_=g_: g_(C.astype('f4')) < 0, SLIP, (.90, .80, .72), g_); s.b.dig(clay.door(p(1.2), y_, 1.4, 1.68, 2.2), k=.05); s.soot.append((*p(.6)[:2], 1.5, .4))

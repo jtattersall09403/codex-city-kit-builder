@@ -1,7 +1,7 @@
 """Every way of a place walked with the body of Skyrim's player, and every fitting held against its wall. Metres; only real solids and real triangles in their real pose.
 
     python kits/core/lite/layout.py show-<lane> [space ...] [--again]      what is wrong, each line with its cure; `tools/handover.py check` runs the same
-    from lite import layout; layout.space(placed, doors, start)            the same for a builder's own rows, before anything is written
+    layout.looked(layout.space(name, [layout.piece(name, mesh)], doors))['found']      the same for a room in your hand, before anything is written
 
 The body is measured, not chosen (skyrim-argonia, tools/places/reach.py and docs/research/skyrim/minor-place-promises.md): Skyrim's walking solid is a capsule
 41.2 units wide, and 116 units high times the height of the race: 125 for a High Elf, the tallest. It steps up 32 units, what the game's walking mesh climbs
@@ -228,6 +228,20 @@ def rows(models, refs, gone):
         for P, E in solids: Q = P@R.T+t; n = E[:, :3]@I.T; k = np.linalg.norm(n, axis=1); n = n/k[:, None]; S.append((Q, np.column_stack((n, -(Q@n.T).max(0)))))
         out.append(dict(name=key, leaf=opens(models, key), drawn=[(m, T@R.T+t) for m, T in drawn], solids=S, members=w, climbs=[(R@a+t, R@b+t, R@d) for a, b, d in climbs]))
     return out
+
+
+def piece(name, m, at=(0, 0, 0), yaw=0., held=False):
+    """A builder's own Mesh as a row of `space`, before anything is written."""
+    from lite import ways as own
+    R, t = moved(yaw, at); drawn = [(k, np.asarray(v[0], float)) for k, v in m.merged().items() if len(v[0])]; T, w, _ = members(drawn); S = []
+    for P in own.bodies(m): Q = P@R.T+t; S.append((Q, planes(Q)))
+    return dict(name=name, held=held, drawn=[(k, v@R.T+t) for k, v in drawn], solids=S, members=w, climbs=[(R@a+t, R@b+t, R@d) for a, b, d in rungs(T, w)])
+
+
+def space(name, rows, doors=(), start=None, water=None, earth=None, pad=.6):
+    """A room or a yard of your own in hand, for looked(): rows from piece() and furniture(), doors [dict(name, at, arrival)], earth(x, y) the ground's height, water a level."""
+    V = np.concatenate([P for r in rows for P, _ in r['solids']]); D = [dict(also=[d['name']], partner=None, key=None, **{k: np.asarray(v, float) if k in ('at', 'arrival') else v for k, v in d.items()}) for d in doors]
+    return dict(name=name, inside=earth is None, rows=list(rows), doors=D, start=[np.asarray(start if start is not None else D[0]['arrival'], float)], water=(lambda x, y: np.full(len(x), float(water))) if water is not None else None, earth=earth, lo=V.min(0)-pad, hi=V.max(0)+pad, gone=set(), flats=[])
 
 
 def furniture(things, table):

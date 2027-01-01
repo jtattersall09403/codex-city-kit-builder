@@ -1422,7 +1422,7 @@
      "role": "seat",
      "put": {
       "at": "fire",
-      "side": "right",
+      "side": "front",
       "gap": 0.35
      },
      "user": "his daughter",
@@ -1434,7 +1434,7 @@
      "role": "seat",
      "put": {
       "at": "fire",
-      "side": "back",
+      "side": "left",
       "gap": 0.35
      },
      "user": "the old hunter",
@@ -1586,7 +1586,7 @@
       "dried frogs"
      ],
      [
-      "narrow herb drying frame",
+      "deep basket",
       "marsh herbs"
      ],
      [

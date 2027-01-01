@@ -261,7 +261,7 @@ def rail(s, line, side, w, z=.95, every=1.3, coping=True, posts=True, r=.15, mat
 def log_ends(s, at, way, face, z, spans, out=.42, r=.085, every=1.1):
     """A row of beam ends that stand out of a clay wall under a floor or a roof. at, way: a wall's own (earth.long_wall). face(q, z): a point on its skin. spans: (from, to) metres along."""
     for a, b in spans:
-        for i, q in enumerate(np.arange(a, b, every)): p = np.asarray(face(q, z), float); o = np.array([way(q)[1], -way(q)[0], 0]); o = o if (p[:2]-at(q)) @ o[:2] > 0 else -o; works.pole(s.m, p-o*.5+[0, 0, .05], p+o*(out+.14*math.sin(i*2.7))-[0, 0, .02], r*(1+.15*math.sin(i*1.9)), WOOD, sides=8, seed=i+int(z*7), taper=1.)
+        for i, q in enumerate(np.arange(a, b, every)): p = np.asarray(face(q, z), float); o = np.array([way(q)[1], -way(q)[0], 0]); o = o if (p[:2]-at(q)) @ o[:2] > 0 else -o; works.pole(s.m, p-o*.95+[0, 0, .05], p+o*(out+.14*math.sin(i*2.7))-[0, 0, .02], r*(1+.15*math.sin(i*1.9)), WOOD, sides=8, seed=i+int(z*7), taper=1.)
 
 
 def sunk_jar(s, at, tilt, turn, h=.7, r=.24, ware='ware0'):

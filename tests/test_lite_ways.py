@@ -83,6 +83,10 @@ def test_a_way_is_cut_out_of_coarse_solids():
     assert all(ways.common(P, ways.prism((0, 0, 0), (6, 0, 1.2), .88, .08, 1.88)) is None for P in ways.bodies(m))
 
 
+def test_upright_solids_stay_upright():
+    m = Mesh(); m.solid((3, 0, 1.), (.3, 3, 2.), 0.); assert ways.clear(m, [(0, 0, 0), (6, 0, 1.2)], .9, 1.9, upright=.3) == 1 and m.hulls and all(len(np.unique(np.round(h[:, 2], 4))) == 2 for h in m.hulls)
+
+
 def ring(r=.5, n=24, x=0.):
     m = Mesh(); A = np.linspace(0, math.tau, n+1); G = np.array([[(x+d, q*math.cos(a), 1.5+q*math.sin(a)) for d, q in ((0, r), (.06, r), (.06, r+.1), (0, r+.1))] for a in A]); m.grid('wood', G, np.zeros((*G.shape[:2], 2))); return m
 
@@ -103,3 +107,12 @@ def test_a_flat_frame_on_a_round_wall_is_seen_and_a_bent_one_is_not():
     assert see(tris(flat)) == ['off its wall'] and see(tris(bent)) == [] and see(tris(flat)+[.5, 0, 0]) == ['floats']
     with pytest.raises(ValueError): seat.on((0, 0, 9), wall, out)
     p, n = seat.on((0, 1.2, 1.), wall, out); assert abs(math.hypot(p[0]+2, p[1])-2) < .02 and n[1] > .4
+
+
+def test_islands_of_a_skin_go_and_the_body_stays():
+    m = Mesh(); b = skin(block(0, 0, 0, 5, 5, 3)); i = skin(block(7, 0, 1, 7.4, .4, 1.4)); m.tris('clay', np.concatenate((b, i)), np.zeros((24, 3, 2))); assert seat.crumbs(m) == 1 and m.count == 12 and m.bounds()[1][0] == 5
+
+
+def test_a_room_in_hand_is_looked_at_before_it_is_written():
+    m = Mesh(); [m.box('stone', c, size) for c, size in (((6, 3, -.15), (12, 6, .3)),)]; m.solid((6, 3, -.15), (12, 6, .3)); d = dict(name='in', at=(0, 3, 0), arrival=(1.2, 3, 0)); got = lambda: [f['kind'] for f in layout.looked(layout.space('hall', [layout.piece('hall', m)], [d]))['found']]; assert got() == []
+    m.box('stone', (1.0, 3, 1.), (.2, .2, 2.)); m.solid((1.0, 3, 1.), (.2, .2, 2.)); assert 'in the door' in got() or 'door shut in' in got()

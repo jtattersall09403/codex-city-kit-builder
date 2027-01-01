@@ -32,7 +32,9 @@ class Site:
     def press(self, m):
         """Bends each kept frame to the finished skin m, its back in the clay."""
         T = np.concatenate([r[0] for rows in m.parts.values() for r in rows])
-        for F, o in self.frames: seat.frame(self.m, F, T, o, sink=.03)
+        for F, o in self.frames:
+            try: seat.frame(self.m, F, T, o, sink=.03, behind=.8)
+            except ValueError: self.m.add(F)          # its wall is another body's: it stays where it was put, and the check looks at it there
         self.frames = []
 
     def foot(self, x, y):
@@ -49,7 +51,7 @@ class Site:
     def finish(self, tris, h=.13, run=18., tint=1., part=True, sills=(), keep=None, reach=5., flood=None, **k):
         """Skin the mass, weather it, shade its corners, and cut it into models no wider than `run`."""
         m = self.b.skin(Mesh(), tris, self.wall, self.tint or tint, h=h, keep=keep, **k)
-        self.press(m)
+        seat.crumbs(m); self.press(m)
         import age; age.wear(m, self.seed, self.foot, self.soot, **{'damp': .55, 'high': .5, 'stain': .4, **self.age})
         weather.apply(m, self.climate, KIND, foot=self.foot, fires=self.soot, sills=sills)
         weather.apply(self.m, self.climate, KIND, foot=lambda x, y: self.foot(x, y)-2., fires=self.soot); m.add(self.m)

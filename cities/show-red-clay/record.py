@@ -26,7 +26,9 @@ def solids_of(meshes):
             if len(zs) <= 2 and len(h) >= 8:          # a prism or a leaned one: a few squares of its plan
                 from scipy.spatial import ConvexHull
                 import shapely
-                g = shapely.Polygon(h[ConvexHull(h[:, :2]).vertices, :2]); n = max(1, int(max(hi[:2]-lo[:2])/.8)); X = np.linspace(lo[0], hi[0], n+1); Y = np.linspace(lo[1], hi[1], n+1)
+                g = shapely.Polygon(h[ConvexHull(h[:, :2]).vertices, :2]); q = np.array(g.minimum_rotated_rectangle.exterior.coords)[:4]; e = q[1]-q[0], q[2]-q[1]; w = [float(np.hypot(*v)) for v in e]
+                if min(w) < .7: out.append(((*q.mean(0), (lo[2]+hi[2])/2), (w[0], w[1], hi[2]-lo[2]), spin(math.atan2(e[0][1], e[0][0])))); continue          # a piece of a wall, as it stands turned
+                n = max(1, int(max(hi[:2]-lo[:2])/.8)); X = np.linspace(lo[0], hi[0], n+1); Y = np.linspace(lo[1], hi[1], n+1)
                 for a, b in zip(X, X[1:]):
                     for c, d in zip(Y, Y[1:]):
                         q = g & shapely.box(a, c, b, d)
