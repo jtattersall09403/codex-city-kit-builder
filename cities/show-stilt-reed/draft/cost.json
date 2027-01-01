@@ -3308,18 +3308,19 @@
 "radius": 38.6
 },
 "ARGSrdDRoseHouseFrame": {
-"triangles": 1646,
+"triangles": 1966,
 "sheets": [
 "SrFine",
 "SrMetal",
-"SrOak"
+"SrOak",
+"SrReed"
 ],
 "middle": [
 0.0,
-0.0,
+-0.0,
 86.1
 ],
-"radius": 162.9
+"radius": 163.1
 },
 "ARGSrdDRoseHouseFrames": {
 "triangles": 1000,
@@ -3891,9 +3892,9 @@
 "middle": [
 -0.0,
 -0.1,
-5.0
+4.0
 ],
-"radius": 75.3
+"radius": 75.2
 },
 "ARGSrdDStiltHallBlankM1": {
 "triangles": 1396,
@@ -3903,9 +3904,9 @@
 "middle": [
 -0.0,
 -0.1,
-5.0
+4.0
 ],
-"radius": 75.3
+"radius": 75.2
 },
 "ARGSrdDStiltHallBlankP0": {
 "triangles": 468,
@@ -3915,9 +3916,9 @@
 "middle": [
 -0.1,
 -0.1,
-4.3
+4.4
 ],
-"radius": 25.9
+"radius": 26.0
 },
 "ARGSrdDStiltHallBlankP1": {
 "triangles": 468,
