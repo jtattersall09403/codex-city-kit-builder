@@ -1,0 +1,199 @@
+{
+ "leave": "The windows must match the cuts in the outside. Keep the bare space under lock.",
+ "study_sha": "d8df3e762273e7e0176064e199e6d641a70a7a6049f931a257dfc5b07b7c6d48",
+ "renders": [
+  "yard254netch-farm-1.jpg",
+  "yard254netch-farm-2.jpg",
+  "yard254netch-farm-3.jpg",
+  "yard254netch-farm-4.jpg",
+  "yard254netch-farm-5.jpg",
+  "yard254netch-farm-6.jpg",
+  "yard254netch-farm-7.jpg",
+  "yard254netch-farm-8.jpg"
+ ],
+ "renders_sha": [
+  "0e8ea93956d467b65d3bd3e105a60ffd5029544b921058fa046824a9a5be687b",
+  "00057a45571d62e58c4fb43fdc2d6d87c04f47a1068ca6e2407b7d94a6c0c8c3",
+  "4b29c93b47dd9eb0aaaccbc27395c44d573587895dc8f6f4419f343b47c42197",
+  "22a24f215ff5a82fc2b9ef30006bc22c5dd2c0e879737fb53c2af0a08060f104",
+  "cacc202b588b89770a4e091c5b7a3f1e0d3fee05c168499463b73451b904ef6f",
+  "6bbc5c9ec11544093f043ef79e3f46d1c16b92103819cc3cddc7712c52efc549",
+  "2b354e0ce7fcca11420fc08ee1b640e0fa1d10f589d3c6ce43de1faf4eae8f16",
+  "1364af34464a6be7f8e2c4a79409b6f8c28395aaeeb3d295780ca898ae7ffc5a"
+ ],
+ "whole": {
+  "score": 95,
+  "says": "The layered ties, deep-jointed roof slabs, raised stone footings and individual flags give the open barn comparable substance. Wear varies less along the aisle and timber edges."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Left eaves joint with weathered post, strapped tie, pegged brace and rough stone soffit.",
+   "ours": [
+    1.5,
+    0.7,
+    3.7,
+    4.6
+   ],
+   "render": 1,
+   "there": "Post, plated knee and several pegged straps beneath deeply separated slabs.",
+   "says": "Extra layers of joinery and broken roof edges balance cleaner timber edges.",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "Left span, split and pegged tie beam below layered stone courses and sloping timbers.",
+   "ours": [
+    0.4,
+    0,
+    5.2,
+    6.3
+   ],
+   "render": 2,
+   "there": "Smooth long face of tie under a spliced brace with slotted peg and metal wrap.",
+   "says": "Study has more splintering, scoring and chipped grain along the length of the tie.",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "Right span, riveted wrap below king post, knee and worn timber edges.",
+   "ours": [
+    4,
+    0,
+    9,
+    7
+   ],
+   "render": 3,
+   "there": "Split tie with pegged cheek, oxidized bracket and paired reinforcement at the king post.",
+   "says": "Peg ends, checking and overlapping members carry at least as much construction detail.",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "Right roof corner with separate wall plate, folded tie and brace above a post.",
+   "ours": [
+    6.6,
+    0.7,
+    8.8,
+    4.6
+   ],
+   "render": 1,
+   "there": "Paired brace boards, raised bolts and cracked tie end under a seated rafter.",
+   "says": "Comparable depth through the brace plates and fastening points.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Entrance leaf with ring handle, mottled bronze strap and studs across worn boards.",
+   "ours": [
+    4.1,
+    3.1,
+    6.3,
+    6.8
+   ],
+   "render": 8,
+   "there": "Banded pull, patinated boss, crossed straps and rivets inside moulded frame.",
+   "says": "Metalwork has enough layering and variation to balance the quieter board faces.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Left rear wall with recessed vent, ledge and stained base.",
+   "ours": [
+    7,
+    3.6,
+    10,
+    10
+   ],
+   "render": 5,
+   "there": "Stone-lined vent with inset throat, jointed jambs and layered projecting sill.",
+   "says": "The visible return and weathered sill edges give the opening ample relief.",
+   "score": 98
+  },
+  {
+   "square": "B3",
+   "shows": "Right rear wall with vent, projecting pier and damp lower courses.",
+   "ours": [
+    4,
+    0,
+    7.7,
+    9.6
+   ],
+   "render": 4,
+   "there": "Stepped stone pier under brace beside inset window sill and uneven courses.",
+   "says": "The staggered cut faces and stained block edges give comparable depth at the corner.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Right inner wall beside entry with hanging cage lantern, curved bracket and raised stone band.",
+   "ours": [
+    4.5,
+    2.7,
+    7.4,
+    8.9
+   ],
+   "render": 6,
+   "there": "Scrolled bracket, linked hanger, capped faceted lamp and tracery against masonry.",
+   "says": "Open scroll and intricate pane dividers give the fixture comparable workmanship.",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "Lower left door leaf with individual planks, thick edge and corroded studded strap.",
+   "ours": [
+    3.6,
+    4,
+    5.3,
+    8.9
+   ],
+   "render": 8,
+   "there": "Lower door web crosses smooth vertical boards beneath a stepped surround.",
+   "says": "Study shows deeper plank seams and rubbed corners at the foot. Ours loses the individual board edges behind the web.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "Left paving with worn wet surfaces, broken seams and raised sill.",
+   "ours": [
+    0,
+    4,
+    5.7,
+    10
+   ],
+   "render": 7,
+   "there": "Uneven flags with raised rims, fine pits and debris at the joints.",
+   "says": "Study distinguishes worn travel surfaces from rough margins more clearly. Mottling covers the centre and edges alike here.",
+   "score": 94
+  },
+  {
+   "square": "C3",
+   "shows": "Right paving, pitted flags with glints in the hollows and chipped front edge.",
+   "ours": [
+    4.5,
+    3.7,
+    10,
+    10
+   ],
+   "render": 7,
+   "there": "Flags with bowed edges, scattered chips and wide joints.",
+   "says": "Study has more local wear across the slab faces. Ours repeat the same rounded crown and streaked edge through the aisle.",
+   "score": 93
+  },
+  {
+   "square": "C4",
+   "shows": "Right entrance paving meeting mottled foot of wall with weathered threshold.",
+   "ours": [
+    5.5,
+    5.3,
+    9.4,
+    10
+   ],
+   "render": 8,
+   "there": "Pitted flags against salt-marked stepped footing and banded pier base.",
+   "says": "Layered footing and discoloured masonry at the floor junction match the detail of the study.",
+   "score": 97
+  }
+ ],
+ "whole_sha": "0b05b17a044d02be7e44597021743d6d5b4ea82c37d29c8a90e5f3426a6917f0"
+}

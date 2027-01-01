@@ -1,0 +1,217 @@
+{
+ "shell": "Catchers",
+ "title": "The catchers\u2019 fire",
+ "outdoors": true,
+ "about": "a wait for the birds to settle, beneath the fallen house",
+ "world": [
+  17967.2,
+  -1163.8,
+  114.8
+ ],
+ "turn": 0,
+ "operator": "the hackwing catchers",
+ "arrival": [
+  0.725,
+  -3.175,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.725,
+    -3.175,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.725,
+    -3.175,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "catchers",
+   "kind": "brazier",
+   "at": [
+    1.225,
+    -1.675,
+    0.8
+   ],
+   "light": true,
+   "fixture": "ARGVsFireBowl",
+   "width": 0.85,
+   "reach": 3.7,
+   "colour": [
+    0.77,
+    0.61,
+    0.44
+   ],
+   "strength": 1.0,
+   "shadow": false
+  }
+ ],
+ "reserves": [
+  {
+   "id": "nets.spot",
+   "role": "store",
+   "position": [
+    -2.025,
+    -2.525,
+    -0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "twine.spot",
+   "role": "store",
+   "position": [
+    -0.875,
+    -2.675,
+    -0.0,
+    -0.2
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "wash.spot",
+   "role": "store",
+   "position": [
+    2.025,
+    2.525,
+    -0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "id": "bait.spot",
+   "role": "store",
+   "position": [
+    -0.975,
+    2.775,
+    -0.0,
+    0.2
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "strap.spot",
+   "role": "store",
+   "position": [
+    -1.625,
+    1.475,
+    -0.0,
+    -0.55
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "board.spot",
+   "role": "table",
+   "position": [
+    -1.995,
+    -0.275,
+    -0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.987,
+    0.927,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "id": "watch.spot",
+   "role": "seat",
+   "position": [
+    1.855,
+    0.275,
+    -0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "box.spot",
+   "role": "chest",
+   "position": [
+    0.675,
+    2.765,
+    -0.0,
+    -3.1416
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.825,
+    -3.475,
+    0.0
+   ],
+   "hi": [
+    2.825,
+    3.475,
+    3.6
+   ],
+   "floor": 39.3,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Dunmer"
+ },
+ "held": []
+}

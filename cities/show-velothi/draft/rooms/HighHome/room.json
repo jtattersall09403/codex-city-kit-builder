@@ -1,0 +1,727 @@
+{
+ "shell": "HighHome",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/HighHome",
+ "title": "The driver's house",
+ "turn": 0,
+ "about": "two floors entered from the air: a strider driver's house, where a hired archer sleeps now",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.3377,
+   0.3135,
+   0.27940000000000004
+  ],
+  "down": [
+   0.2456,
+   0.22799999999999998,
+   0.20320000000000002
+  ],
+  "sides": [
+   0.307,
+   0.285,
+   0.254
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the archer",
+  "for": "the archer"
+ },
+ "gives": {
+  "who": "the archer",
+  "before": "a walk along a plank",
+  "use": "home",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the driver's boots and his chest",
+    "new": false,
+    "at": [
+     "b-west",
+     "chest"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the archer"
+ ],
+ "operator": "the archer",
+ "arrival": [
+  2.13,
+  -1.45,
+  0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "slot": "velothi/high-home/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/high-home",
+   "position": [
+    3.38,
+    -1.45,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    2.13,
+    -1.45,
+    0.0,
+    1.5708
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "out on the stone lip, over the street"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.9,
+   -2.9,
+   0.0
+  ],
+  "hi": [
+   2.9,
+   2.9,
+   7.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.9,
+    -2.9,
+    0.0
+   ],
+   "hi": [
+    2.9,
+    2.9,
+    3.4
+   ],
+   "floor": 33.6,
+   "headroom": 3.0
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.9,
+    -2.9,
+    4.0
+   ],
+   "hi": [
+    2.9,
+    2.9,
+    7.4
+   ],
+   "floor": 33.6,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "driver-urn.spot",
+   "role": "store",
+   "position": [
+    -3.38,
+    1.99,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "urns-low",
+   "role": "top",
+   "position": [
+    -3.38,
+    0.94,
+    0.16,
+    -1.5708
+   ],
+   "extent": [
+    0.96,
+    0.8,
+    0.12
+   ],
+   "head": 1.0,
+   "built": true
+  },
+  {
+   "id": "urns-high",
+   "role": "top",
+   "position": [
+    -3.38,
+    1.45,
+    1.34,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "low-low",
+   "role": "top",
+   "position": [
+    -3.38,
+    -1.45,
+    0.16,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.12
+   ],
+   "head": 1.0,
+   "built": true
+  },
+  {
+   "id": "low-high",
+   "role": "top",
+   "position": [
+    -3.38,
+    -1.45,
+    1.34,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.12
+   ],
+   "head": 0.72,
+   "built": true
+  },
+  {
+   "id": "table.spot",
+   "role": "table",
+   "position": [
+    0.35,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "chair.spot",
+   "role": "seat",
+   "position": [
+    0.35,
+    -2.05,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "chair2.spot",
+   "role": "seat",
+   "position": [
+    -0.7,
+    -1.0,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "rug.spot",
+   "role": "dressing",
+   "position": [
+    0.1,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "k-jar.spot",
+   "role": "store",
+   "position": [
+    -2.553,
+    -2.221,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "k-basket.spot",
+   "role": "store",
+   "position": [
+    -2.429,
+    -1.438,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "k-urn.spot",
+   "role": "store",
+   "position": [
+    -2.443,
+    -0.498,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "k-sack.spot",
+   "role": "store",
+   "position": [
+    -2.593,
+    0.219,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "k-crate.spot",
+   "role": "store",
+   "position": [
+    2.45,
+    0.62,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    1.75,
+    -1.35,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.744,
+    2.7,
+    1.502
+   ],
+   "built": false
+  },
+  {
+   "id": "chest.spot",
+   "role": "chest",
+   "position": [
+    -2.45,
+    -1.752,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    1.456,
+    0.78,
+    0.698
+   ],
+   "built": false
+  },
+  {
+   "id": "shelf.spot",
+   "role": "store",
+   "position": [
+    -2.393,
+    -0.232,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "night.spot",
+   "role": "table",
+   "position": [
+    0.25,
+    -2.1,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "rug2.spot",
+   "role": "dressing",
+   "position": [
+    -0.6,
+    -0.4,
+    4.0,
+    1.5708
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "stitching.spot",
+   "role": "store",
+   "position": [
+    -1.348,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "strap-oil.spot",
+   "role": "store",
+   "position": [
+    -0.95,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "remnants.spot",
+   "role": "store",
+   "position": [
+    -0.509,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "b-basket.spot",
+   "role": "store",
+   "position": [
+    -1.0,
+    -2.35,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "b-jar.spot",
+   "role": "store",
+   "position": [
+    2.55,
+    0.55,
+    4.0,
+    1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "home-lamp",
+   "kind": "lantern",
+   "at": [
+    0.63,
+    -0.74,
+    2.61
+   ],
+   "light": true,
+   "fixture": "ARGVsDriverLamp",
+   "light_at": [
+    0.63,
+    -0.74,
+    2.03
+   ],
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "bed-lamp",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    -0.7,
+    6.71
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage14",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "driver-south",
+   "kind": "daylight",
+   "at": [
+    -1.45,
+    -2.75,
+    1.9
+   ],
+   "reach": 1.99,
+   "strength": 1.7,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  },
+  {
+   "id": "bed--1",
+   "kind": "daylight",
+   "at": [
+    -2.75,
+    -1.45,
+    5.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  },
+  {
+   "id": "bed-1",
+   "kind": "daylight",
+   "at": [
+    2.75,
+    -1.45,
+    5.9
+   ],
+   "reach": 1.79,
+   "strength": 1.55,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/f42c10428494816f",
+   "mesh": "ARGVsDriverCheek",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    2.28,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/354dc6b2b8ca6fb3",
+   "mesh": "ARGVsHome0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/288844e0d64aad7f",
+   "mesh": "ARGVsHome1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/21c7566f0a050688",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/high-home/in",
+   "position": [
+    3.38,
+    -1.45,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/ca94cae6b9cd4e8a",
+   "mesh": "ARGVsDriverRings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -2.9,
+    1.54
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/0ea8195fba3d3658",
+   "mesh": "ARGVsDriverLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.63,
+    -0.74,
+    3.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/ab7b1b06d8604d6f",
+   "mesh": "ARGVsLampCage14",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3,
+    -0.7,
+    7.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  }
+ ]
+}

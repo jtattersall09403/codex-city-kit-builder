@@ -702,10 +702,12 @@
    "id": "velothi-stone",
    "name": "Velothi stone",
    "kind": "family",
-   "state": "planned",
+   "state": "exported",
    "look": "Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen",
    "own": [
-    "twelve black ruins of twelve plans"
+    "the claws that close over a roof",
+    "the egg-headed way",
+    "the carved web, ship and names"
    ],
    "picture": "images/kits/velothi-stone.jpg",
    "styles": [
@@ -716,20 +718,50 @@
    "places": [
     "bala-karag",
     "balormaak",
+    "farm-m1-m64",
     "kaochalit",
     "kharraluhl",
     "kornakim",
+    "luntoc",
     "ovezza",
+    "tenmal",
+    "tselan",
     "velothi-ruin-23-m73",
     "velothi-ruin-23-m97",
     "velothi-ruin-24-m84",
     "velothi-ruin-28-m82",
     "velothi-ruin-28-m92",
-    "virtluush"
+    "virtluush",
+    "yina"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "the velothi lane, pull request 28",
+   "updated": "2027-01-01",
+   "evidence": "docs/identities/velothi/requirements.md, cities/show-velothi/scenes.json and progress/pairs",
+   "branch": "kits/id-velothi",
+   "folders": [
+    "kits/velothi-stone",
+    "cities/show-velothi"
+   ],
+   "models": [
+    "velothi:"
+   ],
+   "repo": "kits",
+   "held": [
+    "Dunmer furniture and every loose thing a player can take"
+   ],
+   "pieces": "875 models from adjustable towers, vaulted halls, domes, arches, stairs, burial fronts, working farms, broken courts and their fittings. 17 furnishing sets with 86 measured loose and held items.",
+   "take": "Use kits/velothi-stone/USE.md for snap rules and examples. Start from a storey or a bay. Choose furnishings by space and seed with vs_furnish.furnish. The five assemblies in cities/show-velothi join each outer door to an interior. The review build is at export/show-velothi. Match the source commit to made_at in its manifest.",
+   "cost": "The heaviest block contains 401,815 triangles, 22 joined draws, 14 sheets and 4 lights across 25 squares. The heaviest scene view has 401,815 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.",
+   "parts": [
+    "kits/velothi-stone"
+   ],
+   "lends": [
+    "Towers, halls, stair runs, arched ways and carved stone for Velothi households and streets at Balormaak and Kornakim",
+    "Tidal bays, shafts, tomb shells, ash banks and broken walls for burial grounds at Dralas and Kharraluhl",
+    "Hide domes, hoods, barn roofs, threshing floors, lofts, pens, curing racks and vats for the farms of Luntoc and Thornmarsh",
+    "Webs, suspended walks, gates and feeding wells for silk yards at Virtluush",
+    "Riding fittings, lamps, reliefs and measured furnishing sets for Dunmer camps, occupied ruins, tomb keepers and caravan stops"
+   ]
   },
   {
    "id": "ayleid-white",
