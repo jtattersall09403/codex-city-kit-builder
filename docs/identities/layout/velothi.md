@@ -1,10 +1,10 @@
 # velothi: what stops a player, and what hangs off its wall
 
-12 findings, 1 January 2027, on the export made at `cf2e1dad6`. They come from `python kits/core/lite/layout.py show-velothi`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
+13 findings, 1 January 2027, on the export made at `cf2e1dad6`. They come from `python kits/core/lite/layout.py show-velothi`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
 
 This kit is built in Codex: the list is for its builder there, and nothing was changed on its branch. A stair or a drop that a ruin has on purpose is answered in `layout.json` ([how](../../materials-and-methods.md)); a low head, a narrow way and a loose frame never are.
 
-Nothing was found in: ash-street, netch-farm, silk-courts, BarredHall, CalfShed, FarmHouse, FeedingPit, Founders, HighHome, StoneBarn.
+Nothing was found in: ash-street, netch-farm, silk-courts, CalfShed, FarmHouse, FeedingPit, Founders, HighHome, StoneBarn.
 
 ## Doors
 
@@ -21,6 +21,7 @@ Nothing was found in: ash-street, netch-farm, silk-courts, BarredHall, CalfShed,
 |---|---|---|---|
 | high-doors | (-7.2, -0.3, 1.4) | 7.8 m2 of floor about (-6.2, 4.0, 1.5) cannot be reached: ARGVsStorey80AAAAFr1 leaves a way 0.3 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
 | AshWalk | (1.6, 22.2, -0.0) | 4.9 m2 of floor about (3.1, 22.3, -0.0) cannot be reached: ARGVsStreetTomb8 leaves a way 0.3 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
+| BarredHall | (0.0, 4.5, -2.4) | 3.3 m2 of floor at (0.0, 4.5, -2.4) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | CuringHouse | (-3.5, 1.0, -0.0) | 6.8 m2 of floor about (1.2, 0.8, 0.9) cannot be reached: tied sack (lime) leaves a way 0.5 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
 | FirstTomb | (2.2, 1.7, 4.0) | 20.4 m2 of floor about (-0.2, -0.6, 4.0) cannot be reached: ARGVsRockLoft leaves a way 0.1 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
 | HarnessHall | (-0.5, -21.1, 1.9) | 4.4 m2 of floor at (-0.5, -21.1, 1.9) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |

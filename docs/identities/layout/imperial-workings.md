@@ -31,7 +31,7 @@ Nothing was found in: sunken-watchtower, CutBarracks, WinchHouse.
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
 | PrisonWard | (10.8, 12.0, 0.0) | 278.0 m2 of floor at (10.8, 12.0, 0.0) are seen and only a drop of 3.8 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
-| PrisonWard | (10.5, 10.5, -0.9) | 111.0 m2 of floor at (10.5, 10.5, -0.9) are seen and only a drop of 5.1 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
+| PrisonWard | (10.5, 10.5, -1.7) | 225.7 m2 of floor at (10.5, 10.5, -1.7) are seen and only a drop of 5.1 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | PrisonWard | (0.3, 20.9, 4.2) | 10.2 m2 of floor at (0.3, 20.9, 4.2) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | PrisonWard | (8.5, 20.6, 4.2) | 10.1 m2 of floor at (8.5, 20.6, 4.2) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | PrisonWard | (12.9, 20.9, 4.2) | 10.0 m2 of floor at (12.9, 20.9, 4.2) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |

@@ -1,6 +1,6 @@
 # root-canopy: what stops a player, and what hangs off its wall
 
-25 findings, 1 January 2027, on models built from the branch at `4c1521d61`, which has no export yet. They come from `python kits/core/lite/layout.py show-root-canopy`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
+26 findings, 1 January 2027, on models built from the branch at `4c1521d61`, which has no export yet. They come from `python kits/core/lite/layout.py show-root-canopy`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
 
  A stair or a drop that a ruin has on purpose is answered in `layout.json` ([how](../../materials-and-methods.md)); a low head, a narrow way and a loose frame never are.
 
@@ -25,6 +25,12 @@ Nothing was found in: three-caps, EggGallery, GillHall, SedgeLodge.
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
 | egg-bank | (13.3, 227.2, 0.6) | 35.5 m2 of floor about (14.5, 229.5, 0.6) cannot be reached: ARGRcnEggWardenLodge leaves a way 0.3 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
+
+## Frames off their wall
+
+| Where | Spot | What is wrong | Cure |
+|---|---|---|---|
+| crown-village | (-6.6, -5.4, 0.4) | 1 frame of ARGRcnVilReeds stands off the wall behind: one 0.5 by 1.6 m, along 64 in 100 of its edge, by up to 32 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
 
 ## What touches nothing
 

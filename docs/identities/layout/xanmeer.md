@@ -1,8 +1,8 @@
 # xanmeer: what stops a player, and what hangs off its wall
 
-21 findings, 1 January 2027, on the export made at `6ff152122`. They come from `python kits/core/lite/layout.py show-xanmeer`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
+23 findings, 1 January 2027, on the export made at `6ff152122`. They come from `python kits/core/lite/layout.py show-xanmeer`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
 
- A stair or a drop that a ruin has on purpose is answered in `layout.json` ([how](../../materials-and-methods.md)); a low head, a narrow way and a loose frame never are.
+Every stair here named `Flight` was written with a shelf's solids, because the name holds the word light: main cures that (399b62f4b), so build again before you take up a stair. A stair or a drop that a ruin has on purpose is answered in `layout.json` ([how](../../materials-and-methods.md)); a low head, a narrow way and a loose frame never are.
 
 Nothing was found in: CarverShop, ElderHouse, QuarryCave, SleepersHouse.
 
@@ -12,6 +12,8 @@ Nothing was found in: CarverShop, ElderHouse, QuarryCave, SleepersHouse.
 |---|---|---|---|
 | idol-pit | (663.5, 11.4, -2.7) | The ladder of ARGXanWorksLadder1F60 from (663.5, 11.2, -2.8) to (663.5, 11.6, -0.0) cannot be climbed: ARGXanShade638F stands in front of its rungs from -2.7 m up | Keep 0.7 m clear before the rungs from foot to head, and open the hatch 0.8 by 0.9 m |
 | LampRooms | (2.2, 4.3, -4.9) | The ladder of ARGXanWorksLadder05EC from (2.5, 4.5, -7.6) to (2.2, 4.4, -4.9) has no floor to stand on at its head | End it at a floor: its poles stand a pace over the edge, its foot on the ground |
+| LampRooms | (0.6, 1.2, -7.9) | A flight of ARGXanFlightF344, 5 steps from (0.6, 1.2, -7.9) to (0.6, 2.2, -7.1): nobody gets to either end of it | Join its foot to the floor below and its head to the floor above, or take it away |
+| LampRooms | (6.7, 1.2, -4.0) | A flight of ARGXanFlightB1DA, 5 steps from (6.7, 1.2, -4.0) to (6.8, 2.2, -3.1): nobody gets to either end of it | Join its foot to the floor below and its head to the floor above, or take it away |
 
 ## Floors nobody gets to
 

@@ -25,7 +25,7 @@ Nothing was found in: reed-island, lantern-inn, HomeRoom, RiderRoom.
 
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
-| book-bells | (207.6, 0.1, 0.0) | 2 frames of ARGWfRaftSmall stand off the wall behind: one 0.6 by 0.5 m, along 34 in 100 of its edge, by up to 21 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
+| book-bells | (207.6, 0.1, 0.0) | 2 frames of ARGWfRaftSmall stand off the wall behind: one 0.6 by 0.5 m, along 31 in 100 of its edge, by up to 21 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
 
 ## What touches nothing
 

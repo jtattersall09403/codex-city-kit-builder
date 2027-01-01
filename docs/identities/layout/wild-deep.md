@@ -16,7 +16,7 @@
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
 | stacks-by-the-fall | (340.1, -2.5, 1.5) | 19.0 m2 of floor about (326.6, 0.0, 3.5) cannot be reached: ARGWilWalkRight leaves a way 0.4 m wide; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
-| EarCave | (20.0, 2.4, 0.5) | 17.0 m2 of floor at (20.0, 2.4, 0.5) are seen and no way leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
+| EarCave | (14.1, 3.6, -1.3) | 34.8 m2 of floor at (14.1, 3.6, -1.3) are seen and only a drop of 1.9 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | NestShaft | (7.3, 4.2, 10.1) | 16.0 m2 of floor at (7.3, 4.1, 10.1) are seen and only a drop of 3.4 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 | NestShaft | (4.9, 1.6, 0.1) | 3.9 m2 of floor about (7.3, -0.1, 0.1) cannot be reached: ARGWilShaftRockA0 leaves no way; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
 | StormPool | (9.1, 9.3, 0.4) | 15.0 m2 of floor about (14.5, 4.6, 0.5) cannot be reached: ARGWilStormRockB1 hangs 1.05 m over the floor; a body needs 1.85 | Lift it, lower the floor, or open what is over it to 1.85 m |
@@ -35,7 +35,7 @@
 | great-wheel | (1.0, -19.1, 0.3) | 2 parts of ARGWilGlassHeap touch nothing, the largest 0.24 m long and 0.09 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
 | stacks-by-the-fall | (326.6, -6.0, 16.1) | 1 part of ARGWilSternRigging touch nothing, the largest 3.27 m long and 0.24 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
 | stacks-by-the-fall | (340.9, -3.4, 5.1) | 1 part of ARGWilSprayWeed touch nothing, the largest 2.83 m long and 0.28 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
-| stacks-by-the-fall | (307.3, -8.7, 1.3) | 19 parts of ARGWilShoreStones touch nothing, the largest 0.88 m long and 0.10 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
+| stacks-by-the-fall | (307.3, -8.7, 1.3) | 24 parts of ARGWilShoreStones touch nothing, the largest 0.88 m long and 0.10 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
 | rock-of-wings | (4.2, 316.8, 2.0) | 4 parts of ARGWilFeatherPole touch nothing, the largest 0.91 m long and 0.08 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
 | rock-of-wings | (29.1, 335.3, 3.9) | 14 parts of ARGWilCliffStones touch nothing, the largest 0.47 m long and 0.20 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |
 | wood-under-the-ground | (290.4, 324.0, -0.9) | 1 part of ARGWilDellRockA1 touch nothing, the largest 2.39 m long and 0.14 m from anything | Hang it from a hook, a bracket or a cord that is drawn, or move it until its back is on the wall |

@@ -1,6 +1,6 @@
 # stilt-reed: what stops a player, and what hangs off its wall
 
-57 findings, 1 January 2027, on the export made at `64825b25a`. They come from `python kits/core/lite/layout.py show-stilt-reed`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
+62 findings, 1 January 2027, on the export made at `64825b25a`. They come from `python kits/core/lite/layout.py show-stilt-reed`, which `tools/handover.py check` runs: run it again after each cure, with the space's name for one room in seconds. Spots are metres, a room's in the room's own. The worst is first in each part. How to cure: [the stair, the clear way and the seat](../../light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again).
 
  A stair or a drop that a ruin has on purpose is answered in `layout.json` ([how](../../materials-and-methods.md)); a low head, a narrow way and a loose frame never are.
 
@@ -19,7 +19,10 @@ Nothing was found in: BurntRoom, PostHouse, RoofHouse, SkullRoom, Vault.
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
 | weir-house | (5.2, 1.4, 0.1) | The ladder of ARGSrdMaze7 from (5.1, 1.4, 0.0) to (5.2, 1.4, 1.2) cannot be climbed: ARGSrdMazeWay7 stands in front of its rungs from 0.1 m up | Keep 0.7 m clear before the rungs from foot to head, and open the hatch 0.8 by 0.9 m |
+| weir-house | (-7.2, -7.8, 1.2) | A flight of ARGSrdStair12, 4 steps from (-7.1, -7.8, 1.2) to (-7.1, -7.1, 2.0): nobody gets to either end of it | Join its foot to the floor below and its head to the floor above, or take it away |
 | bone-post | (179.5, 0.3, 5.5) | A flight of ARGSrdMastStair, 17 steps from (179.8, 0.3, 1.7) to (179.6, 0.4, 5.5): ARGSrdMastRing leaves no way; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it: `rooms.stairs` finds a place for a flight with its well, headroom and landings |
+| drowned-steps | (0.9, 217.6, 8.2) | A flight of ARGSrdY_StairHigh, 9 steps from (-1.0, 217.6, 6.2) to (0.9, 217.6, 8.2): beyond its head there is no floor and no door | End it on a floor or at a door, or take it away |
+| drowned-steps | (-1.1, 217.6, 6.2) | A flight of ARGSrdY_StairHigh, 9 steps from (-1.0, 217.6, 6.2) to (0.9, 217.6, 8.2): beyond its foot there is no floor and no door | End it on a floor or at a door, or take it away |
 | two-harbours | (173.5, 198.8, 4.2) | A flight of ARGSrdStairRoof, 13 steps from (170.5, 198.8, 1.2) to (173.5, 198.8, 4.2): beyond its head there is no floor and no door | End it on a floor or at a door, or take it away |
 | burnt-gallery | (407.6, -2.0, 8.3) | The ladder of ARGSrdY_LadB from (407.6, -2.2, 6.4) to (407.6, -1.8, 9.5) cannot be climbed: ARGSrdGal3 stands in front of its rungs from 8.3 m up | Keep 0.7 m clear before the rungs from foot to head, and open the hatch 0.8 by 0.9 m |
 | burnt-gallery | (407.9, -2.1, 3.8) | The ladder of ARGSrdY_LadA from (407.9, -2.1, 3.8) to (407.9, -1.8, 6.1) has no floor to stand on at its foot | End it at a floor: its poles stand a pace over the edge, its foot on the ground |
@@ -33,8 +36,10 @@ Nothing was found in: BurntRoom, PostHouse, RoofHouse, SkullRoom, Vault.
 | weir-house | (9.6, -3.9, 2.2) | 16.6 m2 of floor about (11.8, -1.5, 2.2) cannot be reached: ARGSrdMendRoof hangs 1.80 m over the floor; a body needs 1.85 | Lift it, lower the floor, or open what is over it to 1.85 m |
 | weir-house | (1.4, 0.1, 4.6) | 3.0 m2 of floor about (3.9, 1.9, 4.6) cannot be reached: ARGSrdPostHouse hangs 1.80 m over the floor; a body needs 1.85 | Lift it, lower the floor, or open what is over it to 1.85 m |
 | bone-post | (224.5, -17.4, 0.5) | 19.2 m2 of floor about (224.0, -12.0, 0.5) cannot be reached: ARGSrdSkull hangs 1.05 m over the floor; a body needs 1.85 | Lift it, lower the floor, or open what is over it to 1.85 m |
+| drowned-steps | (13.7, 205.0, -1.9) | 94.5 m2 of floor about (12.2, 208.4, -3.2) cannot be reached: ARGSrdVillaDry leaves no way; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
 | drowned-steps | (-3.4, 201.8, -0.6) | 55.4 m2 of floor about (0.0, 199.9, -0.6) cannot be reached: ARGSrdVilla leaves no way; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
-| WeirHouse | (0.2, -0.0, -3.4) | 23.1 m2 of floor at (0.2, -0.0, -3.4) are seen and only a drop of 3.4 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
+| two-harbours | (189.6, 200.9, -2.4) | 147.2 m2 of floor about (185.8, 202.9, -1.1) cannot be reached: ARGSrdBayW1 leaves no way; a body needs 0.59 | Make the way 0.9 m wide, or move what stands in it |
+| WeirHouse | (0.1, -0.0, -3.7) | 67.1 m2 of floor at (0.1, -0.0, -3.7) are seen and only a drop of 2.2 m leads to them | Give it a stair (`rooms.stairs`), a ladder with a clear hatch, or make it no floor |
 
 ## What touches nothing
 

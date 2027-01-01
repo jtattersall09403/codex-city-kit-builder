@@ -25,8 +25,8 @@ Nothing was found in: CaskShop, SternHouse.
 
 | Where | Spot | What is wrong | Cure |
 |---|---|---|---|
-| hung-boats | (354.1, 8.0, 7.4) | 1 frame of ARGWtBoatSlings0 stands off the wall behind: one 0.6 by 0.6 m, along 56 in 100 of its edge, by up to 13 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
-| sawn-street | (552.0, -2.0, 2.3) | 1 frame of ARGWtBowForge stands off the wall behind: one 1.4 by 1.1 m, along 34 in 100 of its edge, by up to 8 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
+| hung-boats | (354.1, 8.0, 7.4) | 1 frame of ARGWtBoatSlings0 stands off the wall behind: one 0.6 by 0.6 m, along 44 in 100 of its edge, by up to 13 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
+| sawn-street | (552.0, -2.0, 2.3) | 1 frame of ARGWtBowForge stands off the wall behind: one 1.4 by 1.1 m, along 28 in 100 of its edge, by up to 8 cm | Bend the frame to the wall or cut a flat seat for it: `seat.frame` does either |
 
 ## What touches nothing
 
