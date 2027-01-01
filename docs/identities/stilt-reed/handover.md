@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The indoor build from 9b4187c6b wrote 1325 models. The 4 weir and 8 bone crossings have no findings. Reading six interiors while incorporating exterior updates from 9ace71401. Next verify remaining doors, outdoor costs, corrected lake-table renders and new inventory.
+In hand, The actual browser reported 0.01 m at the start and 0.25 m at the upper warehouse door. Replaying the viewer collision code put the start at x minus 26 and the exit 1.2 m off its leaf. Updated scenes.py, harbour.py and corresponding records. Next repack Two Harbours and walk it again with lake-table.
 
 ## For the lead
 

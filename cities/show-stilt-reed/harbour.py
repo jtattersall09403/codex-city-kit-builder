@@ -81,7 +81,7 @@ def build():
     for i in range(NB):          # one door leads in; the others are stores that another place opens: here each has its leaf, and only these two are used
         x = X0+BAYW*i+2.4
         if i == 2:
-            s.door("harbour/vault", "Vault", "LeafVault", lambda: leaf(ARCHON, 1.3, 2.12, "plank", 3), (x, .87, QZ+.01), 0., "the warehouse's upper door", out=1.7)
+            s.door("harbour/vault", "Vault", "LeafVault", lambda: leaf(ARCHON, 1.3, 2.12, "plank", 3), (x, .87, QZ+.01), 0., "the warehouse's upper door", out=1.2)
         else:
             k = (1, 0, None, 0, 1)[i]
             s.put(f"Shut{k}", lambda k=k: shut(k), (x, .84, QZ), 0, f"a store's shut door {i}")
