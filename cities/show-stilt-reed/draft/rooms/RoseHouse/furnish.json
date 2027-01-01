@@ -392,96 +392,226 @@
    "why": "vases with the weed still on"
   },
   {
-   "id": "on-rack-1-goods",
+   "id": "on-rack-1a-goods",
    "role": "goods",
    "put": {
-    "on": "on-rack-1"
+    "on": "on-rack-1a"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "_ResourcePack.esl:000118"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-1b-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-1b"
    },
    "goods": "for sale",
    "owner": "the antiquary",
    "amount": "full",
    "items": [
     "Skyrim.esm:0B9BCC",
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:0318FA",
+    "Skyrim.esm:098620"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-1c-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-1c"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
     "_ResourcePack.esl:00011A"
    ],
    "why": "what the water gave back, for sale"
   },
   {
-   "id": "on-rack-2-goods",
+   "id": "on-rack-2a-goods",
    "role": "goods",
    "put": {
-    "on": "on-rack-2"
+    "on": "on-rack-2a"
    },
    "goods": "for sale",
    "owner": "the antiquary",
    "amount": "full",
    "items": [
     "Skyrim.esm:01ACB9",
-    "Skyrim.esm:01ACB9",
-    "King of the Murkmire.esp:0B7A9B",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:01ACB9",
-    "Skyrim.esm:05ACE3",
-    "King of the Murkmire.esp:19DFC9"
+    "Journey to Baan Malur.esp:0D0B68"
    ],
    "why": "what the water gave back, for sale"
   },
   {
-   "id": "on-rack-3-goods",
+   "id": "on-rack-2b-goods",
    "role": "goods",
    "put": {
-    "on": "on-rack-3"
+    "on": "on-rack-2b"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0319E3"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-2c-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-2c"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0F2013",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-3a-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-3a"
    },
    "goods": "for sale",
    "owner": "the antiquary",
    "amount": "full",
    "items": [
     "Skyrim.esm:0F2012",
-    "ArgonianLakeHouse.esl:000009",
-    "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0B9BCC"
+    "Dwarfsphere.esp:501865"
    ],
    "why": "what the water gave back, for sale"
   },
   {
-   "id": "on-rack-4-goods",
+   "id": "on-rack-3b-goods",
    "role": "goods",
    "put": {
-    "on": "on-rack-4"
+    "on": "on-rack-3b"
    },
    "goods": "for sale",
    "owner": "the antiquary",
    "amount": "full",
    "items": [
-    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:0B9BE0",
     "Skyrim.esm:098620",
-    "Skyrim.esm:01ACB9",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "Skyrim.esm:0F2013",
-    "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:06BC02"
+    "Dwarfsphere.esp:501866"
    ],
    "why": "what the water gave back, for sale"
   },
   {
-   "id": "on-rack-5-goods",
+   "id": "on-rack-3c-goods",
    "role": "goods",
    "put": {
-    "on": "on-rack-5"
+    "on": "on-rack-3c"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-4a-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-4a"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "Journey to Baan Malur.esp:0D0B68"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-4b-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-4b"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-4c-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-4c"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:063B45"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-5a-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-5a"
    },
    "goods": "for sale",
    "owner": "the antiquary",
    "amount": "full",
    "items": [
     "Skyrim.esm:0C5348",
-    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:098620"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-5b-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-5b"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
     "Skyrim.esm:0C5348",
-    "_ResourcePack.esl:000119",
     "Skyrim.esm:0F2014"
+   ],
+   "why": "what the water gave back, for sale"
+  },
+  {
+   "id": "on-rack-5c-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-rack-5c"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "_ResourcePack.esl:000119"
    ],
    "why": "what the water gave back, for sale"
   },

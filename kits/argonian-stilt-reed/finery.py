@@ -198,8 +198,8 @@ def _velvet():
     nap = sm(nz(61, 1, 7)+.45*nz(62, 6, 30), -1.2, 1.4)
     edge = np.exp(-((np.minimum(np.abs(y-.352), np.abs(y-.648)))/.016)**2)
     bald = np.clip(sm(nz(63, 2, 12)+.6*nz(64, 20, 110, .9), .7, 2.2)*.8+edge*sm(nz(69, 3, 30), -.6, 1.)*.75, 0, 1)
-    C = lin((86, 17, 19))*(1-nap[..., None])+lin((146, 34, 32))*nap[..., None]
-    C = C*(1-bald[..., None]*.42)+lin((150, 92, 70))*bald[..., None]*.42
+    C = lin((108, 22, 22))*(1-nap[..., None])+lin((138, 32, 30))*nap[..., None]
+    C = C*(1-bald[..., None]*.30)+lin((140, 78, 60))*bald[..., None]*.30
     C *= (1+.16*nz(65, 90, 250, .3)+.05*np.sin((y*190+1.5*nz(68, 2, 9))*math.pi*2))[..., None]
     d = np.minimum(np.abs(y-.345), np.abs(y-.655))
     pull = np.sin((x*34+.9*nz(70, 2, 12))*math.pi*2)*np.exp(-d/.035)          # drawn in by the thread all along the welt
@@ -490,7 +490,7 @@ def bench(l=1.25, d=.42, h=.46, seed=0, W=WOOD):
             joinery.peg(m, V(x*(l/2-.035), y*(d/2-.004), top-.03), (0, y, 0), .008, W)
     joinery.beam(m, V(-l/2+.03, 0, .13), V(l/2-.03, 0, .13), .036, .044, W, "beam1", col=.70, seed=seed+40, hewn=.7)
     joinery.plank(m, V(-l/2+.04, 0, top+.008), V(l/2-.04, 0, top+.008), d-.07, .02, W, col=.5, seed=seed, nails=0, split=0)
-    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, .80, seed=seed, sag=.34)
+    cushion(m, V(0, 0, top+.008), l-.135, d-.045, .125, (.34, .44, .46), seed=seed, sag=.34)
     m.solid((0, 0, h/2), (l, d, h))
     return m
 

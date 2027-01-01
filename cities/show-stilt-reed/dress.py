@@ -469,10 +469,12 @@ def RoseHouse(r):
     d = D(r, h)
     d("Bust", lambda: carved.bust(base.Mesh(), tall=.80, col=(.80, .74, .62)), (-1.80, -.28, 1.052), W*.62, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
-    d("Rack", lambda: trove.case(1.30, .36, 1.84, 5, 6), (-.60, 2.60, 0), N, "a dealer's bookcase: what the water gave back, for sale")
-    for i, (z, kind, items) in enumerate(zip(trove.levels(1.84, 5), ("for sale",)*5, (["glazed bowl", "crock", "pot", "crock#3"], ["book", "book", "shell", "beaker#3", "book", "ingot silver", "doll turtle"], ["bottle", "dish", "candle", "bottle#3", "beaker#2", "glazed bowl"],
-                                                  ["book", "beaker#3", "book", "turtle shell", "bottle#2", "candle", "claw"], ["ewer", "glazed pot", "ewer", "crock#2", "bottle#3"]))):
-        d.lay(f"on-rack-{i+1}", (-.60, 2.60-.18, z), N, 1.20, .30, kind, items, "what the water gave back, for sale", "full")
+    d("Rack", lambda: trove.case(1.30, .42, 1.84, 5, 6), (-.60, 2.60, 0), N, "a dealer's bookcase: what the water gave back, for sale")
+    SHELVES = ((("crock",), ("glazed bowl", "beaker#3"), ("crock#3",)), (("book", "ink"), ("doll turtle", "beaker#2"), ("bottle#2", "beaker")), (("bottle", "dye"), ("candle", "beaker#3", "dye#2"), ("book", "beaker")),
+               (("book", "ink"), ("bottle#3", "beaker#2"), ("shell", "dye", "gem garnet")), (("ewer", "beaker#3"), ("ewer", "bottle#3"), ("crock#2",)))          # each shelf in three reaches, so that none stands bare behind one big jar
+    for i, (z, row) in enumerate(zip(trove.levels(1.84, 5), SHELVES)):
+        for k, items in enumerate(row):
+            d.lay(f"on-rack-{i+1}{'abc'[k]}", (-.60+(k-1)*.41, 2.60-.205, z), N, .44, .42, "for sale", list(items), "what the water gave back, for sale", "full")
     d("HooksB", lambda: hang.line(2.2, ["gourd", "skull", "float", "feather", "joint"], 9, 14), (-.55, .02, 2.40), .05, "what hangs from her beams")
 
     for q in r.site.made["InRose"].parts["SrRose"]:          # a dry room keeps its rose: the street's has bleached
@@ -495,13 +497,13 @@ def RoseHouse(r):
 
     d("StringsB", lambda: finery.strings(1.3, 4, 3), (-.60, -.80, 2.285), 0, "shells on their strings, from the beam over the shop")
     d("Niche", lambda: mason.aedicule(.60, 1.12, 1.05, .27, 0, .12), (-1.98, -.28, 0), W, "a niche off a villa's wall")
-    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), W*.8, "a small god that lost its head")
+    d("Torso", lambda: carved.figure(base.Mesh(), tall=.80, col=(.86, .82, .70)), (1.46, -.52, 0), -.05, "a small god that lost its head")
     d("CarpetE", lambda: finery.leant(1.45, .095), (1.72, -1.06, 0), E, "a carpet, rolled, by the post")
 
     def frames():
         m = Mesh()
         for k, (w, q) in enumerate(((.56, .88), (.48, .70), (.36, .50))):
-            f, t = finery.gilt(w, q, ((.74, .66, .60), (.86, .74, .66), (.62, .54, .48))[k], k), (.05, .15, .25)[k]
+            f, t = finery.gilt(w, q, ((.58, .50, .46), (.68, .57, .50), (.50, .42, .38))[k], k), (.05, .15, .25)[k]
             M = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
             for g, L in f.parts.items():
                 for P, U, C, N_ in L:

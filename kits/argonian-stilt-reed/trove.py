@@ -419,7 +419,7 @@ def straw(m, w, d, z, swell=.07, seed=0, n=250, col=(1., .84, .50)):
     u, v = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 7))
     bump = lambda x, y: z+swell*max(0., 1-abs(2*x/w)**2.6)*max(0., 1-abs(2*y/d)**2.6)+.012*math.sin(17*x+seed)*math.sin(19*y)
     G = np.array([[(x, y, bump(x, y)-.022) for x in np.linspace(-w/2, w/2, 9)] for y in np.linspace(-d/2, d/2, 7)])
-    _faced(m, "SrFine", G, _fine("straw", .2+.6*u, .2+.6*v), (.44, .34, .19), Z)
+    _faced(m, "SrFine", G, _fine("straw", .2+.6*u, .2+.6*v), (.62, .48, .28), Z)
     for k in range(n):
         q = k/n
         x, y, a, L = R.uniform(-.47, .47)*w, R.uniform(-.47, .47)*d, R.uniform(0, math.tau), R.uniform(.10, .26)
@@ -431,7 +431,7 @@ def straw(m, w, d, z, swell=.07, seed=0, n=250, col=(1., .84, .50)):
             if not out:
                 p[0], p[1] = np.clip(p[0], -w*.49, w*.49), np.clip(p[1], -d*.49, d*.49)
             p[2] = bump(np.clip(p[0], -w/2, w/2), np.clip(p[1], -d/2, d/2))+lift+R.uniform(-.006, .010)+(.045*R.random() if out and i == 2 else 0)
-        craft.rope(m, P, R.uniform(.0017, .0029), REED, "cane", sides=3, tail=False, col=np.array(col)*(.60+.62*q)*R.uniform(.8, 1.15))
+        craft.rope(m, P, R.uniform(.0017, .0029), REED, "cane", sides=3, tail=False, col=np.array(col)*(.95+.60*q)*R.uniform(.8, 1.15))
 
 
 def _fine(cell, a, b):
@@ -450,7 +450,7 @@ def case(w=1.30, d=.36, h=1.66, n=5, seed=0, W=WOOD, col=.80):
         for k, (y0, y1) in enumerate(((-.004, -d*.52), (-d*.52-.003, -d+.012))):
             joinery.plank(m, V(s*(w/2-.016), (y0+y1)/2, .0), V(s*(w/2-.016), (y0+y1)/2, h-.03), abs(y1-y0), .030, W, up=(s, 0, 0), col=col*R.uniform(.86, 1.02), seed=seed+k+5*s, nails=0, split=0)
         joinery.beam(m, V(s*(w/2-.020), -d+.004, 0), V(s*(w/2-.020), -d+.004, h-.03), .054, .026, W, "beam1", up=(0, -1, 0), col=col*1.08, seed=seed+40+s, hewn=.3)          # a stile on its edge
-    house.facing(m, (-w/2+.03, -.012), (w/2-.03, -.012), .10, h-.19, "mat", stock.COAST, seed=seed)
+    house.facing(m, (-w/2+.03, -.012), (w/2-.03, -.012), .10, h-.14, "mat", stock.COAST, seed=seed)
     for i, z in enumerate(Ls[:-1]):
         for k in range(2):
             joinery.plank(m, V(-w/2+.03, -d*(.25+.48*k)-.012, z-.014), V(w/2-.03, -d*(.25+.48*k)-.012, z-.014), d*.48-.006, .028, W, col=col*R.uniform(.9, 1.12), seed=seed+i*2+k+60, nails=0, split=0)

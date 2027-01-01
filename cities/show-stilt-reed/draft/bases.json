@@ -3411,11 +3411,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moss00.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
-   -18,
-   -87,
-   46,
-   327,
+   -34,
+   -13,
+   -76,
+   33,
+   323,
    -57
   ]
  },
@@ -3435,11 +3435,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moss01.nif",
   "sig": "STAT",
   "obnd": [
-   26,
-   -47,
-   -88,
-   434,
-   42,
+   16,
+   -34,
+   -76,
+   513,
+   34,
    -57
   ]
  },
@@ -3471,11 +3471,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moss10.nif",
   "sig": "STAT",
   "obnd": [
-   13,
-   -47,
-   -92,
-   226,
-   46,
+   0,
+   -34,
+   -80,
+   229,
+   34,
    -61
   ]
  },
@@ -3495,11 +3495,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moss11.nif",
   "sig": "STAT",
   "obnd": [
-   180,
-   -11,
-   -93,
-   267,
-   170,
+   191,
+   -8,
+   -80,
+   256,
+   167,
    -61
   ]
  },
@@ -3531,11 +3531,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Moss20.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
-   -13,
-   -89,
-   44,
-   157,
+   -33,
+   -7,
+   -78,
+   33,
+   171,
    -58
   ]
  },
@@ -3556,10 +3556,10 @@
   "sig": "STAT",
   "obnd": [
    -3,
-   -47,
-   -90,
+   -34,
+   -78,
    258,
-   46,
+   33,
    -58
   ]
  },
@@ -8643,12 +8643,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDStiltHallNetA.nif",
   "sig": "STAT",
   "obnd": [
-   -93,
-   -65,
-   -47,
-   93,
+   -92,
+   -61,
+   -67,
+   92,
    61,
-   2
+   13
   ]
  },
  "ARGSrdDStiltHallNetACords": {
@@ -8660,19 +8660,19 @@
    0,
    85,
    1,
-   137
+   116
   ]
  },
  "ARGSrdDStiltHallNetB": {
   "model": "Argonia\\StiltReed\\ARGSrdDStiltHallNetB.nif",
   "sig": "STAT",
   "obnd": [
-   -72,
-   -55,
-   -51,
-   72,
-   51,
-   2
+   -74,
+   -53,
+   -56,
+   74,
+   54,
+   13
   ]
  },
  "ARGSrdDStiltHallNetBCords": {
@@ -8843,18 +8843,6 @@
    2
   ]
  },
- "ARGSrdHungGarlic1": {
-  "model": "Argonia\\StiltReed\\ARGSrdHungGarlic1.nif",
-  "sig": "STAT",
-  "obnd": [
-   -5,
-   -5,
-   -35,
-   5,
-   4,
-   0
-  ]
- },
  "ARGSrdDStiltHallFishCords": {
   "model": "Argonia\\StiltReed\\ARGSrdDStiltHallFishCords.nif",
   "sig": "STAT",
@@ -8888,6 +8876,18 @@
    -34,
    9,
    9,
+   0
+  ]
+ },
+ "ARGSrdHungGarlic1": {
+  "model": "Argonia\\StiltReed\\ARGSrdHungGarlic1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -5,
+   -35,
+   5,
+   4,
    0
   ]
  },
@@ -9435,12 +9435,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseRack.nif",
   "sig": "STAT",
   "obnd": [
-   -54,
-   -27,
+   -49,
+   -33,
    -1,
-   54,
-   0,
-   134
+   49,
+   2,
+   129
   ]
  },
  "ARGSrdDRoseHouseHooksB": {
@@ -9499,7 +9499,7 @@
    -28,
    65,
    35,
-   0,
+   1,
    152
   ]
  },
@@ -9519,10 +9519,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseCarpetE.nif",
   "sig": "STAT",
   "obnd": [
-   -9,
+   -8,
    -7,
    0,
-   10,
+   9,
    17,
    104
   ]
@@ -9532,35 +9532,35 @@
   "sig": "STAT",
   "obnd": [
    -24,
-   -16,
+   -21,
    0,
-   17,
+   19,
    0,
-   60
+   63
   ]
  },
  "ARGSrdDRoseHouseCarpetsN": {
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseCarpetsN.nif",
   "sig": "STAT",
   "obnd": [
-   -23,
+   -22,
    -8,
    0,
-   10,
+   9,
    16,
-   100
+   101
   ]
  },
  "ARGSrdDRoseHouseCrate": {
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseCrate.nif",
   "sig": "STAT",
   "obnd": [
-   -30,
-   -24,
+   -26,
+   -18,
    0,
-   26,
+   24,
    22,
-   34
+   29
   ]
  },
  "ARGSrdDRoseHouseTrunk": {
@@ -9572,7 +9572,7 @@
    0,
    33,
    19,
-   36
+   37
   ]
  },
  "ARGSrdDRoseHouseMatRug": {
@@ -9645,6 +9645,18 @@
    23,
    8,
    44
+  ]
+ },
+ "ARGSrdDRoseHouseTray": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseTray.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -10,
+   -1,
+   14,
+   10,
+   3
   ]
  },
  "ARGSrdDRoseHouseHangB": {
@@ -9808,9 +9820,9 @@
   "sig": "STAT",
   "obnd": [
    -67,
-   -22,
+   -24,
    -1,
-   70,
+   66,
    20,
    52
   ]
@@ -9819,12 +9831,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDVaultNetHeap.nif",
   "sig": "STAT",
   "obnd": [
-   -36,
-   -26,
-   -1,
-   33,
-   30,
-   21
+   -39,
+   -34,
+   0,
+   31,
+   39,
+   20
   ]
  },
  "ARGSrdDVaultCoilF": {
