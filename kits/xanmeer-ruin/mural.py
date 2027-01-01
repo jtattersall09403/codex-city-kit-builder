@@ -1,0 +1,91 @@
+"""Deep stone relief. The field is in a unit square, the cutter works in metres."""
+import math
+import random
+
+import numpy as np
+from stones import SLAB, block, noise
+from lite.mesh import Mesh
+
+
+def grove(x,z,seed):
+    """Round gouges on a hundred-square grid. Branches share wood at a fork."""
+    rng = random.Random(seed)
+    X,Z = x*100,z*100
+    level = np.zeros_like(X)
+
+    def bough(points,r,t,height):
+        for i,((a,b),(c,d)) in enumerate(zip(points,points[1:])):
+            u,v = c-a,d-b
+            f = np.clip(((X-a)*u+(Z-b)*v)/(u*u+v*v),0,1)
+            along = (i+f)/(len(points)-1)
+            R = r+(t-r)*along
+            p = np.hypot(X-a-u*f,Z-b-v*f)/R
+            flute = .84+.16*np.cos(8*p+along*5)
+            h = height*np.clip(1-p*p,0,1)**.42*flute*(1-.32*along)
+            np.maximum(level,h,out=level)
+
+    def leaf(a,b,angle,length):
+        c,s = math.cos(angle),math.sin(angle)
+        u = ((X-a)*c+(Z-b)*s)/length
+        v = ((Z-b)*c-(X-a)*s)/length
+        leaf = np.maximum(0,np.sin(np.clip(u,0,1)*math.pi)-7*v*v)
+        cut = .36*np.exp(-220*v*v)+.11*np.cos((u-abs(v)*.74)*22)
+        np.maximum(level,.119*leaf**.52*(1-cut),out=level)
+
+    bough([(50,16),(49,22),(51,29),(49,38),(51,48),(50,61),(49,75),(52,91)],6,1.4,.21)
+    for s in (-1,1):
+        def p(x,y):
+            return 50+s*x,y
+        for j in range(5):
+            a = 4+j*8.7
+            y = 10+j*1.85+rng.uniform(-1,1)
+            bough([p(0,22+j*1.42),p(a*.39,y+5),p(a-1,y),p(a,y-4),
+                   p(a+3,y-5),p(a+4,rng.uniform(2.,5.))],2.86,1.03,.167)
+            bough([p(a-1,y),p(a-3,y-3),p(a-3,y-6),p(a-1,3.)],1.12,.73,.092)
+            if j>1:
+                bough([p(a*.62,y+3),p(a-4,y+5),p(a+3,y+4),p(a+7,y+1)],1.38,.82,.114)
+        for j,(y,w) in enumerate(((29,42),(49,41),(67,39),(80,28))):
+            y += rng.uniform(-1.6,1.6)
+            z1 = y+rng.uniform(6,9)
+            bough([p(0,y),p(6,y+4),p(14,z1),p(w*.65,z1+1),
+                   p(w-4,z1),p(w,z1+4)],3.36,1.14,.17)
+            for i in range(3):
+                a = 12+i*(w-14)*.5
+                for direction in (1,-1):
+                    if j==3 and direction<0: continue
+                    z2 = z1+direction*rng.uniform(3.,6.)
+                    x2 = a+rng.uniform(-4.,3.)
+                    bough([p(a,z1),p(x2,z2),p(x2+2,z2+direction)],1.47,.8,.105)
+                    for sign in (-1,1):
+                        angle = direction*math.pi/2+sign*rng.uniform(.44,1.16)
+                        leaf(*p(x2,z2),angle,rng.uniform(5.3,8.35))
+        leaf(50,89,math.pi/2+s*.55,9.)
+    return level
+
+
+def panel(row=0,column=0,rows=4,columns=3,w=6.7,h=6.83,seed=4,field=grove):
+    """Tile the face of an upright backing stone. The seam is cut only between rows."""
+    m = Mesh()
+    X,Z = np.meshgrid(np.linspace(column,column+1,54)/columns,
+                      np.linspace(row,row+1,53)/rows)
+    D = field(X,Z,seed)
+    x,z = (X-.5)*w,Z*h
+    edge = np.minimum(np.minimum(X,1-X)*w,np.minimum(Z-row/rows,(row+1)/rows-Z)*h)
+    P = np.stack((x,0*x,z),-1)
+    n = noise(P.reshape(-1,3),2.35,seed).reshape(X.shape)
+    k = noise(P.reshape(-1,3),.43,seed+2).reshape(X.shape)
+    D += .012*n+.005*k
+    D *= np.clip((edge-.023)/.094,0,1)
+    D += .034*np.clip(1-abs(edge-.08)/.039,0,1)
+    D += .047*np.clip(edge/.045,0,1)
+    P[...,1] = .009-D
+    tone = np.clip(.46+2.5*D+.18*n+.12*k,.22,1.08)
+    m.grid(SLAB,P,P[...,[0,2]]/2.,tone[...,None]*np.array([1.,.95,.81]))
+    return m
+
+
+def backing(w=6.7,h=1.7075,t=.19):
+    m = Mesh()
+    block(m,(0,t/2,0),(w,t,h-.008),ch=.021,tone=.34)
+    m.solid((0,t/2,h/2),(w,t,h))
+    return m

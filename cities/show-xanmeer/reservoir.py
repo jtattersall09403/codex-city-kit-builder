@@ -9,6 +9,7 @@ import halls
 import hydraulics as water
 import outside
 import pictures
+import mural
 import ruins
 import wells
 from lite import craft
@@ -172,7 +173,7 @@ def well():
     for z in (0.,2*H): landing(P,-8,0,z,16,5.)
     landing(P,-8,10.4,H,16,5.)
     for j in range(4):
-        P.put(outside.flags,(-8+j*4,10.4,H+.024),w=4.,d=5.,seed=12+j,worn=1.3)
+        P.put(outside.flags,(-8+j*4,10.4,H+.024),w=4.,d=5.,seed=12+j,worn=1.4,size=.83+.09*j)
     for x in (-3.19,1.73):
         P.put(ruins.grit,(x,14.72,H+.029),n=31,w=1.46,d=.55)
     P.put(ruins.moss_skin,(-2.96,10.43,H+.019),L=2.4,way=((.64,0),(.02,0),(0,-.43)),ragged=True)
@@ -190,8 +191,12 @@ def well():
     P.door('sky',(0,0,2*H),PI,'to the mooring')
     P.door('tank',(0,0,0.),PI,'to the sluice')
     for i in range(4):
-        P.put(pictures.tablet,(0,15.19,.24+i*2.62),subject='tree',w=6.7,h=10.48,
-              count=4,course=i,wet=False,seed=22)
+        P.put(mural.backing,(0,15.19,H+.12+i*6.83/4),t=.25)
+        for j in range(3):
+            P.put(mural.panel,(0,15.19,H+.12),row=i,column=j)
+    for s in (-1,1):
+        P.put(outside.pier,(s*3.62,15.08,H),h=2*H-.4,w=.51,core=True)
+    P.put(halls.architrave,(-3.95,15.,3*H-.48),L=7.9,h=.46)
     for s in (-1,1):
         for z in (1.04,H+1.46,2*H+1.05):
             P.put(wells.ribbon,(-7.98 if s<0 else 3.4,15.32,z),L=4.58)

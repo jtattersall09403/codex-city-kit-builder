@@ -61,6 +61,7 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
     pitch = math.atan2(rise,L)
     A = rot(pitch=pitch)
     n = max(1,round(L/2.25))
+    rng = random.Random(seed)
     for i in range(n+1):
         x = L*i/n
         z = rise*i/n
@@ -71,7 +72,10 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
     for i in range(n):
         v = (i+.5)/n
         for z in (.008,h-.192):
-            block(m,(L*v,0,rise*v+z),(math.hypot(L,rise)/n,.245,.19),A,.032)
+            for half in (-1,1):
+                u = v+.25*half/n
+                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/2-.008,.257,.19),
+                      A,.034,R=rng,rough=.066,tone=rng.uniform(.74,1.01))
         for j in range(1,5):
             x = L*(i+j/5)/n
             block(m,(x,0,x*rise/L+.139),(.14,.175,h-.294),ch=.023)

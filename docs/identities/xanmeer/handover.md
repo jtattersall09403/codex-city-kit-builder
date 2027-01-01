@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Upper rail now 87 after three attempts. Replace the outline tree with a sculpted field in the ruin kit. GateRoom air well and cistern under review. Build R6 in progress. Camp and quarry repairs remain.
+**In hand** — New sculpted wall in mural.py and jointed rails in wells.py pass the model writer. Full build R6 records the preceding wall. Read the new pictures and rebuild before export. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

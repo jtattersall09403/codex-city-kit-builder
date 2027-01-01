@@ -168,6 +168,45 @@
   ],
   "piece": "architrave"
  },
+ "ARGXanArchitrave1B16": {
+  "model": "Argonia\\Xanmeer\\ARGXanArchitrave1B16.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -28,
+   0,
+   299,
+   28,
+   30
+  ],
+  "piece": "architrave"
+ },
+ "ARGXanArchitrave74FA": {
+  "model": "Argonia\\Xanmeer\\ARGXanArchitrave74FA.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -19,
+   0,
+   227,
+   19,
+   34
+  ],
+  "piece": "architrave"
+ },
+ "ARGXanArchitrave8446": {
+  "model": "Argonia\\Xanmeer\\ARGXanArchitrave8446.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -28,
+   0,
+   980,
+   28,
+   41
+  ],
+  "piece": "architrave"
+ },
  "ARGXanArchitraveAD32": {
   "model": "Argonia\\Xanmeer\\ARGXanArchitraveAD32.nif",
   "sig": "STAT",
@@ -178,6 +217,19 @@
    909,
    28,
    47
+  ],
+  "piece": "architrave"
+ },
+ "ARGXanArchitraveCAE6": {
+  "model": "Argonia\\Xanmeer\\ARGXanArchitraveCAE6.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -16,
+   0,
+   322,
+   17,
+   42
   ],
   "piece": "architrave"
  },
@@ -285,15 +337,15 @@
   ],
   "piece": "bearing"
  },
- "ARGXanBearingB913": {
-  "model": "Argonia\\Xanmeer\\ARGXanBearingB913.nif",
+ "ARGXanBearingBF3E": {
+  "model": "Argonia\\Xanmeer\\ARGXanBearingBF3E.nif",
   "sig": "STAT",
   "obnd": [
    -26,
    -12,
    -28,
-   25,
-   128,
+   26,
+   37,
    28
   ],
   "piece": "bearing"
@@ -1000,6 +1052,19 @@
   ],
   "piece": "boat"
  },
+ "ARGXanBollard3288": {
+  "model": "Argonia\\Xanmeer\\ARGXanBollard3288.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -18,
+   -15,
+   18,
+   18,
+   59
+  ],
+  "piece": "bollard"
+ },
  "ARGXanBreach3B5E": {
   "model": "Argonia\\Xanmeer\\ARGXanBreach3B5E.nif",
   "sig": "STAT",
@@ -1221,6 +1286,19 @@
   ],
   "piece": "ceiling"
  },
+ "ARGXanChainRun1250": {
+  "model": "Argonia\\Xanmeer\\ARGXanChainRun1250.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -97,
+   4,
+   4,
+   2
+  ],
+  "piece": "chain_run"
+ },
  "ARGXanChainRun2121": {
   "model": "Argonia\\Xanmeer\\ARGXanChainRun2121.nif",
   "sig": "STAT",
@@ -1231,6 +1309,19 @@
    4,
    4,
    2
+  ],
+  "piece": "chain_run"
+ },
+ "ARGXanChainRun4E2A": {
+  "model": "Argonia\\Xanmeer\\ARGXanChainRun4E2A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -24,
+   4,
+   4,
+   3
   ],
   "piece": "chain_run"
  },
@@ -1290,12 +1381,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern38B2.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   307
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1303,12 +1394,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern3DD6.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   228
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1316,12 +1407,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern44C6.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   307
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1329,12 +1420,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern45BE.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   307
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1342,12 +1433,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern5FBB.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   307
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1355,12 +1446,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern629A.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   307
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1368,12 +1459,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCistern7350.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   228
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1381,12 +1472,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternA8CE.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   307
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1394,12 +1485,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternAFBC.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   228
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1407,12 +1498,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternB284.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   228
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1420,12 +1511,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternBB3F.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
-   151,
-   0,
-   67,
-   207,
-   228
+   -88,
+   150,
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1433,12 +1524,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternC2D8.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   228
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1446,12 +1537,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternD8A2.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
    177,
-   67,
-   207,
-   307
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1459,12 +1550,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternDF0E.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   307
+   -1,
+   88,
+   210,
+   308
   ],
   "piece": "cistern"
  },
@@ -1472,12 +1563,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternF6CA.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   228
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1485,12 +1576,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanCisternFB4B.nif",
   "sig": "STAT",
   "obnd": [
-   -67,
+   -88,
    151,
-   0,
-   67,
-   207,
-   228
+   -1,
+   88,
+   210,
+   229
   ],
   "piece": "cistern"
  },
@@ -1506,6 +1597,19 @@
    69
   ],
   "piece": "cold_brazier"
+ },
+ "ARGXanCollar7E38": {
+  "model": "Argonia\\Xanmeer\\ARGXanCollar7E38.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -22,
+   0,
+   22,
+   22,
+   4
+  ],
+  "piece": "collar"
  },
  "ARGXanCollector2A92": {
   "model": "Argonia\\Xanmeer\\ARGXanCollector2A92.nif",
@@ -1556,6 +1660,32 @@
    71,
    10,
    39
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRoots79F6": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRoots79F6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   -51,
+   -104,
+   61,
+   8,
+   32
+  ],
+  "piece": "coping_roots"
+ },
+ "ARGXanCopingRootsD9A6": {
+  "model": "Argonia\\Xanmeer\\ARGXanCopingRootsD9A6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -17,
+   -51,
+   -86,
+   44,
+   8,
+   31
   ],
   "piece": "coping_roots"
  },
@@ -1806,19 +1936,6 @@
   ],
   "piece": "deck"
  },
- "ARGXanDeck0EED": {
-  "model": "Argonia\\Xanmeer\\ARGXanDeck0EED.nif",
-  "sig": "STAT",
-  "obnd": [
-   -4,
-   -4,
-   -34,
-   494,
-   424,
-   1
-  ],
-  "piece": "deck"
- },
  "ARGXanDeck1263": {
   "model": "Argonia\\Xanmeer\\ARGXanDeck1263.nif",
   "sig": "STAT",
@@ -1868,6 +1985,19 @@
    136,
    118,
    0
+  ],
+  "piece": "deck"
+ },
+ "ARGXanDeck29A6": {
+  "model": "Argonia\\Xanmeer\\ARGXanDeck29A6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -41,
+   178,
+   244,
+   1
   ],
   "piece": "deck"
  },
@@ -1958,6 +2088,19 @@
    -34,
    331,
    228,
+   1
+  ],
+  "piece": "deck"
+ },
+ "ARGXanDeck7C2F": {
+  "model": "Argonia\\Xanmeer\\ARGXanDeck7C2F.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -34,
+   494,
+   424,
    1
   ],
   "piece": "deck"
@@ -4159,6 +4302,19 @@
   ],
   "piece": "flags"
  },
+ "ARGXanFlags3A17": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags3A17.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   248,
+   423,
+   1
+  ],
+  "piece": "flags"
+ },
  "ARGXanFlags41E0": {
   "model": "Argonia\\Xanmeer\\ARGXanFlags41E0.nif",
   "sig": "STAT",
@@ -4172,6 +4328,32 @@
   ],
   "piece": "flags"
  },
+ "ARGXanFlags4BC6": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags4BC6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   283,
+   353,
+   1
+  ],
+  "piece": "flags"
+ },
+ "ARGXanFlags57F8": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags57F8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   248,
+   423,
+   1
+  ],
+  "piece": "flags"
+ },
  "ARGXanFlags6DDA": {
   "model": "Argonia\\Xanmeer\\ARGXanFlags6DDA.nif",
   "sig": "STAT",
@@ -4181,6 +4363,32 @@
    -4,
    330,
    257,
+   1
+  ],
+  "piece": "flags"
+ },
+ "ARGXanFlags6F3D": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags6F3D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   131,
+   158,
+   1
+  ],
+  "piece": "flags"
+ },
+ "ARGXanFlags9A6C": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlags9A6C.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   283,
+   353,
    1
   ],
   "piece": "flags"
@@ -4211,6 +4419,32 @@
   ],
   "piece": "flags"
  },
+ "ARGXanFlagsD14B": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlagsD14B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   217,
+   353,
+   1
+  ],
+  "piece": "flags"
+ },
+ "ARGXanFlagsDA38": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlagsDA38.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   283,
+   353,
+   1
+  ],
+  "piece": "flags"
+ },
  "ARGXanFlagsDCA4": {
   "model": "Argonia\\Xanmeer\\ARGXanFlagsDCA4.nif",
   "sig": "STAT",
@@ -4220,6 +4454,19 @@
    -4,
    643,
    515,
+   1
+  ],
+  "piece": "flags"
+ },
+ "ARGXanFlagsE5F8": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlagsE5F8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   283,
+   353,
    1
   ],
   "piece": "flags"
@@ -4299,6 +4546,32 @@
    176,
    7,
    595
+  ],
+  "piece": "flight"
+ },
+ "ARGXanFlight3A8B": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight3A8B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -299,
+   -4,
+   97,
+   7,
+   227
+  ],
+  "piece": "flight"
+ },
+ "ARGXanFlight42DF": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight42DF.nif",
+  "sig": "STAT",
+  "obnd": [
+   -72,
+   -189,
+   -44,
+   72,
+   3,
+   84
   ],
   "piece": "flight"
  },
@@ -4484,19 +4757,6 @@
   ],
   "piece": "flight"
  },
- "ARGXanFlightD323": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlightD323.nif",
-  "sig": "STAT",
-  "obnd": [
-   -97,
-   -299,
-   -2,
-   97,
-   7,
-   229
-  ],
-  "piece": "flight"
- },
  "ARGXanFlightDamp125D": {
   "model": "Argonia\\Xanmeer\\ARGXanFlightDamp125D.nif",
   "sig": "STAT",
@@ -4522,19 +4782,6 @@
    273
   ],
   "piece": "flight_damp"
- },
- "ARGXanFlightF153": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlightF153.nif",
-  "sig": "STAT",
-  "obnd": [
-   -112,
-   -204,
-   -44,
-   112,
-   7,
-   105
-  ],
-  "piece": "flight"
  },
  "ARGXanFlightF344": {
   "model": "Argonia\\Xanmeer\\ARGXanFlightF344.nif",
@@ -4637,6 +4884,19 @@
    570,
    1,
    34
+  ],
+  "piece": "frieze"
+ },
+ "ARGXanFrieze9B09": {
+  "model": "Argonia\\Xanmeer\\ARGXanFrieze9B09.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -13,
+   -1,
+   195,
+   1,
+   29
   ],
   "piece": "frieze"
  },
@@ -4983,7 +5243,7 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -4,
+   -5,
    0,
    22,
    16,
@@ -4996,11 +5256,24 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -4,
+   -5,
    0,
    22,
    16,
    406
+  ],
+  "piece": "gauge"
+ },
+ "ARGXanGauge84D6": {
+  "model": "Argonia\\Xanmeer\\ARGXanGauge84D6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -5,
+   0,
+   22,
+   16,
+   133
   ],
   "piece": "gauge"
  },
@@ -5009,7 +5282,7 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -4,
+   -5,
    0,
    22,
    16,
@@ -5055,6 +5328,19 @@
    140
   ],
   "piece": "grille"
+ },
+ "ARGXanGrit12B3": {
+  "model": "Argonia\\Xanmeer\\ARGXanGrit12B3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -22,
+   -2,
+   60,
+   26,
+   6
+  ],
+  "piece": "grit"
  },
  "ARGXanGrit39CD": {
   "model": "Argonia\\Xanmeer\\ARGXanGrit39CD.nif",
@@ -5144,6 +5430,19 @@
    40,
    39,
    6
+  ],
+  "piece": "grit"
+ },
+ "ARGXanGrit92A5": {
+  "model": "Argonia\\Xanmeer\\ARGXanGrit92A5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -24,
+   -3,
+   41,
+   21,
+   8
   ],
   "piece": "grit"
  },
@@ -5303,8 +5602,8 @@
   ],
   "piece": "gutter"
  },
- "ARGXanGutterF065": {
-  "model": "Argonia\\Xanmeer\\ARGXanGutterF065.nif",
+ "ARGXanGutter6A9F": {
+  "model": "Argonia\\Xanmeer\\ARGXanGutter6A9F.nif",
   "sig": "STAT",
   "obnd": [
    -23,
@@ -6213,6 +6512,19 @@
   ],
   "piece": "lamp_hook"
  },
+ "ARGXanLeafBossedBAE5": {
+  "model": "Argonia\\Xanmeer\\ARGXanLeafBossedBAE5.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   -19,
+   0,
+   84,
+   19,
+   163
+  ],
+  "piece": "leaf_bossed"
+ },
  "ARGXanLeafC9EB": {
   "model": "Argonia\\Xanmeer\\ARGXanLeafC9EB.nif",
   "sig": "DOOR",
@@ -6330,6 +6642,19 @@
   ],
   "piece": "lianas"
  },
+ "ARGXanLianas3D71": {
+  "model": "Argonia\\Xanmeer\\ARGXanLianas3D71.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -14,
+   -166,
+   172,
+   28,
+   13
+  ],
+  "piece": "lianas"
+ },
  "ARGXanLianas46B0": {
   "model": "Argonia\\Xanmeer\\ARGXanLianas46B0.nif",
   "sig": "STAT",
@@ -6339,6 +6664,32 @@
    -104,
    52,
    31,
+   13
+  ],
+  "piece": "lianas"
+ },
+ "ARGXanLianas4F15": {
+  "model": "Argonia\\Xanmeer\\ARGXanLianas4F15.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -30,
+   -102,
+   157,
+   17,
+   23
+  ],
+  "piece": "lianas"
+ },
+ "ARGXanLianas6C13": {
+  "model": "Argonia\\Xanmeer\\ARGXanLianas6C13.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -16,
+   -161,
+   172,
+   21,
    13
   ],
   "piece": "lianas"
@@ -6355,6 +6706,19 @@
    13
   ],
   "piece": "lianas"
+ },
+ "ARGXanLining3C4E": {
+  "model": "Argonia\\Xanmeer\\ARGXanLining3C4E.nif",
+  "sig": "STAT",
+  "obnd": [
+   -125,
+   -18,
+   -126,
+   125,
+   82,
+   126
+  ],
+  "piece": "lining"
  },
  "ARGXanLittle0203": {
   "model": "Argonia\\Xanmeer\\ARGXanLittle0203.nif",
@@ -6880,11 +7244,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanMarker8984.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -28,
+   -29,
+   -29,
    0,
-   28,
-   28,
+   29,
+   29,
    77
   ],
   "piece": "marker"
@@ -6893,27 +7257,14 @@
   "model": "Argonia\\Xanmeer\\ARGXanMarkerF5AD.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -28,
+   -29,
+   -29,
    0,
-   28,
-   28,
+   29,
+   29,
    77
   ],
   "piece": "marker"
- },
- "ARGXanMooring6D88": {
-  "model": "Argonia\\Xanmeer\\ARGXanMooring6D88.nif",
-  "sig": "STAT",
-  "obnd": [
-   -17,
-   -17,
-   -21,
-   17,
-   17,
-   56
-  ],
-  "piece": "mooring"
  },
  "ARGXanMooring9F03": {
   "model": "Argonia\\Xanmeer\\ARGXanMooring9F03.nif",
@@ -7032,6 +7383,19 @@
   ],
   "piece": "moss_skin"
  },
+ "ARGXanMossSkin0D5A": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin0D5A.nif",
+  "sig": "STAT",
+  "obnd": [
+   4,
+   3,
+   -2,
+   118,
+   38,
+   2
+  ],
+  "piece": "moss_skin"
+ },
  "ARGXanMossSkin0D6C": {
   "model": "Argonia\\Xanmeer\\ARGXanMossSkin0D6C.nif",
   "sig": "STAT",
@@ -7110,6 +7474,19 @@
   ],
   "piece": "moss_skin"
  },
+ "ARGXanMossSkin218D": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin218D.nif",
+  "sig": "STAT",
+  "obnd": [
+   11,
+   -2,
+   -26,
+   99,
+   26,
+   2
+  ],
+  "piece": "moss_skin"
+ },
  "ARGXanMossSkin2552": {
   "model": "Argonia\\Xanmeer\\ARGXanMossSkin2552.nif",
   "sig": "STAT",
@@ -7185,6 +7562,32 @@
    173,
    2,
    25
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkin38C3": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin38C3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -7,
+   -18,
+   252,
+   1,
+   2
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkin44C3": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin44C3.nif",
+  "sig": "STAT",
+  "obnd": [
+   4,
+   -2,
+   -12,
+   105,
+   26,
+   2
   ],
   "piece": "moss_skin"
  },
@@ -7318,6 +7721,19 @@
   ],
   "piece": "moss_skin"
  },
+ "ARGXanMossSkin8F7C": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin8F7C.nif",
+  "sig": "STAT",
+  "obnd": [
+   40,
+   -6,
+   -14,
+   252,
+   1,
+   1
+  ],
+  "piece": "moss_skin"
+ },
  "ARGXanMossSkin9503": {
   "model": "Argonia\\Xanmeer\\ARGXanMossSkin9503.nif",
   "sig": "STAT",
@@ -7328,6 +7744,19 @@
    115,
    24,
    3
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkin9C93": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin9C93.nif",
+  "sig": "STAT",
+  "obnd": [
+   4,
+   -6,
+   -14,
+   222,
+   1,
+   2
   ],
   "piece": "moss_skin"
  },
@@ -7392,6 +7821,19 @@
    -2,
    112,
    30,
+   2
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkinB83D": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkinB83D.nif",
+  "sig": "STAT",
+  "obnd": [
+   4,
+   8,
+   -2,
+   158,
+   45,
    2
   ],
   "piece": "moss_skin"
@@ -7512,6 +7954,32 @@
    2
   ],
   "piece": "moss_skin"
+ },
+ "ARGXanNest9065": {
+  "model": "Argonia\\Xanmeer\\ARGXanNest9065.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -18,
+   -2,
+   17,
+   18,
+   11
+  ],
+  "piece": "nest"
+ },
+ "ARGXanNewel027E": {
+  "model": "Argonia\\Xanmeer\\ARGXanNewel027E.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -22,
+   0,
+   22,
+   22,
+   41
+  ],
+  "piece": "newel"
  },
  "ARGXanNewel038F": {
   "model": "Argonia\\Xanmeer\\ARGXanNewel038F.nif",
@@ -8228,16 +8696,16 @@
   ],
   "piece": "oven"
  },
- "ARGXanPainter17CA": {
-  "model": "Argonia\\Xanmeer\\ARGXanPainter17CA.nif",
+ "ARGXanPainterE9CC": {
+  "model": "Argonia\\Xanmeer\\ARGXanPainterE9CC.nif",
   "sig": "STAT",
   "obnd": [
-   -2,
-   -2,
-   -58,
-   28,
-   72,
-   2
+   -16,
+   -16,
+   -44,
+   118,
+   79,
+   3
   ],
   "piece": "painter"
  },
@@ -8332,16 +8800,16 @@
   ],
   "piece": "passage"
  },
- "ARGXanPassage438C": {
-  "model": "Argonia\\Xanmeer\\ARGXanPassage438C.nif",
+ "ARGXanPassage7DEC": {
+  "model": "Argonia\\Xanmeer\\ARGXanPassage7DEC.nif",
   "sig": "STAT",
   "obnd": [
-   -119,
-   0,
-   -4,
-   119,
-   350,
-   173
+   -120,
+   -9,
+   -7,
+   120,
+   359,
+   175
   ],
   "piece": "passage"
  },
@@ -8367,6 +8835,19 @@
    0,
    513,
    63,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving040A791": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving040A791.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
    0
   ],
   "piece": "paving"
@@ -8410,8 +8891,8 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving0AA4739": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving0AA4739.nif",
+ "ARGXanPaving0C3788D": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving0C3788D.nif",
   "sig": "STAT",
   "obnd": [
    0,
@@ -8419,19 +8900,6 @@
    0,
    513,
    63,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving0B50774": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving0B50774.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   111,
-   185,
    0
   ],
   "piece": "paving"
@@ -8475,6 +8943,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPaving0F42816": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving0F42816.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPaving0FD3458": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving0FD3458.nif",
   "sig": "STAT",
@@ -8511,6 +8992,58 @@
    564,
    329,
    1
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving115A1CB": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving115A1CB.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   63,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving121E7AA": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving121E7AA.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   257,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving13DADDF": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving13DADDF.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving14CB766": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving14CB766.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
+   0
   ],
   "piece": "paving"
  },
@@ -8579,19 +9112,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving1CBAF27": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving1CBAF27.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   63,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPaving1D65F6E": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving1D65F6E.nif",
   "sig": "STAT",
@@ -8601,6 +9121,19 @@
    -1,
    794,
    256,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving1E8FC6B": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving1E8FC6B.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   385,
+   63,
    0
   ],
   "piece": "paving"
@@ -8644,15 +9177,15 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving2259CDB": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving2259CDB.nif",
+ "ARGXanPaving261BDEC": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving261BDEC.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
    0,
-   513,
-   63,
+   385,
+   185,
    0
   ],
   "piece": "paving"
@@ -8683,6 +9216,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPaving2BF788D": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving2BF788D.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   63,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPaving2E2AF7E": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving2E2AF7E.nif",
   "sig": "STAT",
@@ -8692,6 +9238,19 @@
    0,
    47,
    381,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving2E3279D": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving2E3279D.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
    0
   ],
   "piece": "paving"
@@ -8758,6 +9317,19 @@
    1153,
    769,
    1
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving3630B9A": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving3630B9A.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   111,
+   185,
+   0
   ],
   "piece": "paving"
  },
@@ -8839,19 +9411,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving3F11772": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving3F11772.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   63,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPaving3F1B": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving3F1B.nif",
   "sig": "STAT",
@@ -8891,6 +9450,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPaving42B2129": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving42B2129.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   111,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPaving4336": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving4336.nif",
   "sig": "STAT",
@@ -8925,32 +9497,6 @@
    0,
    0,
    111,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving453CE10": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving453CE10.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving49DFBE3": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving49DFBE3.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
    185,
    0
   ],
@@ -9177,19 +9723,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving6B0BF8E": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving6B0BF8E.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   111,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPaving6B0E689": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving6B0E689.nif",
   "sig": "STAT",
@@ -9229,19 +9762,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving6FDD35A": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving6FDD35A.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   257,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPaving70BF9F5": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving70BF9F5.nif",
   "sig": "STAT",
@@ -9255,14 +9775,14 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving74161F0": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving74161F0.nif",
+ "ARGXanPaving710278F": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving710278F.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
    0,
-   513,
+   257,
    63,
    0
   ],
@@ -9294,6 +9814,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPaving77FDC01": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving77FDC01.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   385,
+   63,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPaving7905369": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving7905369.nif",
   "sig": "STAT",
@@ -9316,45 +9849,6 @@
    0,
    513,
    185,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving7990778": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving7990778.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving79EEC0F": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving79EEC0F.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving7B77EE5": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving7B77EE5.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   385,
-   63,
    0
   ],
   "piece": "paving"
@@ -9385,6 +9879,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPaving851F6EA": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving851F6EA.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPaving8526": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving8526.nif",
   "sig": "STAT",
@@ -9407,6 +9914,19 @@
    -1,
    252,
    238,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving871BACB": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving871BACB.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   111,
+   185,
    0
   ],
   "piece": "paving"
@@ -9476,19 +9996,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving8CD36BE": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving8CD36BE.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   63,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPaving8E6C9F5": {
   "model": "Argonia\\Xanmeer\\ARGXanPaving8E6C9F5.nif",
   "sig": "STAT",
@@ -9512,19 +10019,6 @@
    1601,
    225,
    1
-  ],
-  "piece": "paving"
- },
- "ARGXanPaving91CA226": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving91CA226.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   257,
-   63,
-   0
   ],
   "piece": "paving"
  },
@@ -9580,8 +10074,8 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving9ADEF96": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving9ADEF96.nif",
+ "ARGXanPaving9AE3CA4": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving9AE3CA4.nif",
   "sig": "STAT",
   "obnd": [
    0,
@@ -9593,15 +10087,28 @@
   ],
   "piece": "paving"
  },
- "ARGXanPaving9AE3CA4": {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving9AE3CA4.nif",
+ "ARGXanPaving9B91016": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving9B91016.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
    0,
-   111,
-   185,
+   385,
+   63,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPaving9CBF667": {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving9CBF667.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   63,
    0
   ],
   "piece": "paving"
@@ -9645,6 +10152,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPavingA0B9591": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingA0B9591.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   63,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPavingA260680": {
   "model": "Argonia\\Xanmeer\\ARGXanPavingA260680.nif",
   "sig": "STAT",
@@ -9655,6 +10175,19 @@
    768,
    329,
    1
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPavingA261858": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingA261858.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   185,
+   0
   ],
   "piece": "paving"
  },
@@ -9671,21 +10204,21 @@
   ],
   "piece": "paving"
  },
- "ARGXanPavingA7D9F43": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingA7D9F43.nif",
+ "ARGXanPavingAA53": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingAA53.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
    0,
-   111,
-   185,
+   513,
+   63,
    0
   ],
   "piece": "paving"
  },
- "ARGXanPavingAA53": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingAA53.nif",
+ "ARGXanPavingAC13F07": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingAC13F07.nif",
   "sig": "STAT",
   "obnd": [
    0,
@@ -9706,6 +10239,19 @@
    0,
    513,
    63,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPavingB322AA5": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingB322AA5.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   385,
+   185,
    0
   ],
   "piece": "paving"
@@ -9732,6 +10278,19 @@
    0,
    683,
    64,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPavingB6FA854": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingB6FA854.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   513,
+   63,
    0
   ],
   "piece": "paving"
@@ -9788,19 +10347,6 @@
   ],
   "piece": "paving"
  },
- "ARGXanPavingBD521B2": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingBD521B2.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   385,
-   185,
-   0
-  ],
-  "piece": "paving"
- },
  "ARGXanPavingBE3EF4A": {
   "model": "Argonia\\Xanmeer\\ARGXanPavingBE3EF4A.nif",
   "sig": "STAT",
@@ -9810,6 +10356,19 @@
    0,
    112,
    44,
+   0
+  ],
+  "piece": "paving"
+ },
+ "ARGXanPavingBF6B959": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingBF6B959.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   111,
+   185,
    0
   ],
   "piece": "paving"
@@ -9918,16 +10477,16 @@
   ],
   "piece": "paving"
  },
- "ARGXanPavingD3D75D6": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingD3D75D6.nif",
+ "ARGXanPavingCF8B431": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingCF8B431.nif",
   "sig": "STAT",
   "obnd": [
    0,
    0,
-   0,
-   513,
-   185,
-   0
+   -1,
+   2131,
+   979,
+   1
   ],
   "piece": "paving"
  },
@@ -10005,19 +10564,6 @@
    0,
    63,
    384,
-   0
-  ],
-  "piece": "paving"
- },
- "ARGXanPavingDB7B2E7": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingDB7B2E7.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   0,
-   513,
-   185,
    0
   ],
   "piece": "paving"
@@ -10100,6 +10646,19 @@
   ],
   "piece": "paving"
  },
+ "ARGXanPavingE40E177": {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingE40E177.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   385,
+   185,
+   0
+  ],
+  "piece": "paving"
+ },
  "ARGXanPavingE430EF8": {
   "model": "Argonia\\Xanmeer\\ARGXanPavingE430EF8.nif",
   "sig": "STAT",
@@ -10110,19 +10669,6 @@
    257,
    49,
    0
-  ],
-  "piece": "paving"
- },
- "ARGXanPavingE43B80D": {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingE43B80D.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   0,
-   -1,
-   1491,
-   979,
-   1
   ],
   "piece": "paving"
  },
@@ -10321,6 +10867,19 @@
   ],
   "piece": "pier"
  },
+ "ARGXanPier0E49": {
+  "model": "Argonia\\Xanmeer\\ARGXanPier0E49.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -30,
+   0,
+   30,
+   30,
+   308
+  ],
+  "piece": "pier"
+ },
  "ARGXanPier194E": {
   "model": "Argonia\\Xanmeer\\ARGXanPier194E.nif",
   "sig": "STAT",
@@ -10331,6 +10890,19 @@
    42,
    42,
    241
+  ],
+  "piece": "pier"
+ },
+ "ARGXanPier2483": {
+  "model": "Argonia\\Xanmeer\\ARGXanPier2483.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -31,
+   0,
+   31,
+   31,
+   154
   ],
   "piece": "pier"
  },
@@ -10347,6 +10919,32 @@
   ],
   "piece": "pier"
  },
+ "ARGXanPier28AE": {
+  "model": "Argonia\\Xanmeer\\ARGXanPier28AE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -57,
+   0,
+   57,
+   57,
+   180
+  ],
+  "piece": "pier"
+ },
+ "ARGXanPier2DDD": {
+  "model": "Argonia\\Xanmeer\\ARGXanPier2DDD.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -34,
+   0,
+   34,
+   34,
+   202
+  ],
+  "piece": "pier"
+ },
  "ARGXanPier3F7C": {
   "model": "Argonia\\Xanmeer\\ARGXanPier3F7C.nif",
   "sig": "STAT",
@@ -10357,6 +10955,19 @@
    46,
    46,
    556
+  ],
+  "piece": "pier"
+ },
+ "ARGXanPier524C": {
+  "model": "Argonia\\Xanmeer\\ARGXanPier524C.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -77,
+   0,
+   77,
+   77,
+   451
   ],
   "piece": "pier"
  },
@@ -10464,6 +11075,19 @@
   ],
   "piece": "pier"
  },
+ "ARGXanPierBF0B": {
+  "model": "Argonia\\Xanmeer\\ARGXanPierBF0B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -29,
+   0,
+   29,
+   29,
+   204
+  ],
+  "piece": "pier"
+ },
  "ARGXanPierD631": {
   "model": "Argonia\\Xanmeer\\ARGXanPierD631.nif",
   "sig": "STAT",
@@ -10542,6 +11166,19 @@
   ],
   "piece": "pier"
  },
+ "ARGXanPierEE98": {
+  "model": "Argonia\\Xanmeer\\ARGXanPierEE98.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -32,
+   0,
+   32,
+   32,
+   401
+  ],
+  "piece": "pier"
+ },
  "ARGXanPierFB73": {
   "model": "Argonia\\Xanmeer\\ARGXanPierFB73.nif",
   "sig": "STAT",
@@ -10568,6 +11205,19 @@
   ],
   "piece": "pier_rope"
  },
+ "ARGXanPlate69AA": {
+  "model": "Argonia\\Xanmeer\\ARGXanPlate69AA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -59,
+   0,
+   -61,
+   59,
+   55,
+   0
+  ],
+  "piece": "plate"
+ },
  "ARGXanPlate8B07": {
   "model": "Argonia\\Xanmeer\\ARGXanPlate8B07.nif",
   "sig": "STAT",
@@ -10577,7 +11227,7 @@
    -14,
    101,
    58,
-   1
+   2
   ],
   "piece": "plate"
  },
@@ -10590,7 +11240,7 @@
    -14,
    101,
    58,
-   1
+   2
   ],
   "piece": "plate"
  },
@@ -10616,9 +11266,22 @@
    -14,
    101,
    58,
-   1
+   2
   ],
   "piece": "plate"
+ },
+ "ARGXanPort6915": {
+  "model": "Argonia\\Xanmeer\\ARGXanPort6915.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -8,
+   -14,
+   14,
+   8,
+   14
+  ],
+  "piece": "port"
  },
  "ARGXanPortBDD3": {
   "model": "Argonia\\Xanmeer\\ARGXanPortBDD3.nif",
@@ -10658,6 +11321,19 @@
    200
   ],
   "piece": "portal_in"
+ },
+ "ARGXanPrintMark1535": {
+  "model": "Argonia\\Xanmeer\\ARGXanPrintMark1535.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   1,
+   -1,
+   4,
+   23,
+   1
+  ],
+  "piece": "print_mark"
  },
  "ARGXanPulley0DFB": {
   "model": "Argonia\\Xanmeer\\ARGXanPulley0DFB.nif",
@@ -11425,6 +12101,227 @@
    5
   ],
   "piece": "reed_mat"
+ },
+ "ARGXanRevetment4770": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetment4770.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   -1,
+   365,
+   8,
+   105
+  ],
+  "piece": "revetment"
+ },
+ "ARGXanRevetmentE88A": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetmentE88A.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   -1,
+   362,
+   8,
+   152
+  ],
+  "piece": "revetment"
+ },
+ "ARGXanRevetmentEFA6": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetmentEFA6.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   0,
+   25,
+   7,
+   104
+  ],
+  "piece": "revetment"
+ },
+ "ARGXanRevetmentF89E": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetmentF89E.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   -1,
+   156,
+   7,
+   105
+  ],
+  "piece": "revetment"
+ },
+ "ARGXanRibbon00CD": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon00CD.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   279,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon299E": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon299E.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   0,
+   88,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon4563": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon4563.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   976,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon4C71": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon4C71.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   321,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon554B": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon554B.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   564,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon6360": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon6360.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   980,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon6BBB": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon6BBB.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   0,
+   174,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon7710": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon7710.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   1078,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon8BF3": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon8BF3.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   459,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbon9C7D": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbon9C7D.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   0,
+   37,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbonA6C8": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbonA6C8.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   0,
+   62,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbonC123": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbonC123.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   0,
+   94,
+   4,
+   18
+  ],
+  "piece": "ribbon"
+ },
+ "ARGXanRibbonF7F5": {
+  "model": "Argonia\\Xanmeer\\ARGXanRibbonF7F5.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -4,
+   -1,
+   243,
+   4,
+   18
+  ],
+  "piece": "ribbon"
  },
  "ARGXanRidge4F24": {
   "model": "Argonia\\Xanmeer\\ARGXanRidge4F24.nif",
@@ -12453,6 +13350,19 @@
   ],
   "piece": "socket"
  },
+ "ARGXanSpikes4A0B": {
+  "model": "Argonia\\Xanmeer\\ARGXanSpikes4A0B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -8,
+   -7,
+   55,
+   8,
+   58
+  ],
+  "piece": "spikes"
+ },
  "ARGXanSplitFlags1833": {
   "model": "Argonia\\Xanmeer\\ARGXanSplitFlags1833.nif",
   "sig": "STAT",
@@ -12505,8 +13415,21 @@
   ],
   "piece": "split_flags"
  },
- "ARGXanStair8CEF": {
-  "model": "Argonia\\Xanmeer\\ARGXanStair8CEF.nif",
+ "ARGXanStair09A5": {
+  "model": "Argonia\\Xanmeer\\ARGXanStair09A5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   0,
+   -4,
+   97,
+   381,
+   257
+  ],
+  "piece": "stair"
+ },
+ "ARGXanStair8018": {
+  "model": "Argonia\\Xanmeer\\ARGXanStair8018.nif",
   "sig": "STAT",
   "obnd": [
    -97,
@@ -12528,19 +13451,6 @@
    77,
    381,
    257
-  ],
-  "piece": "stair"
- },
- "ARGXanStairF8A8": {
-  "model": "Argonia\\Xanmeer\\ARGXanStairF8A8.nif",
-  "sig": "STAT",
-  "obnd": [
-   -97,
-   0,
-   -4,
-   97,
-   381,
-   256
   ],
   "piece": "stair"
  },
@@ -14403,12 +15313,38 @@
   ],
   "piece": "sun_disc"
  },
+ "ARGXanTablet0F1A": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet0F1A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   0,
+   44,
+   13,
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet1108": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet1108.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -6,
+   0,
+   31,
+   13,
+   104
+  ],
+  "piece": "tablet"
+ },
  "ARGXanTablet1936": {
   "model": "Argonia\\Xanmeer\\ARGXanTablet1936.nif",
   "sig": "STAT",
   "obnd": [
    -84,
-   -8,
+   -10,
    0,
    84,
    13,
@@ -14416,34 +15352,21 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTablet1FA8": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet1FA8.nif",
+ "ARGXanTablet1E0B": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet1E0B.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
-   -7,
+   -44,
+   -8,
    0,
-   51,
+   44,
    13,
-   129
+   106
   ],
   "piece": "tablet"
  },
- "ARGXanTablet4A55": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet4A55.nif",
-  "sig": "STAT",
-  "obnd": [
-   -51,
-   -7,
-   0,
-   51,
-   13,
-   129
-  ],
-  "piece": "tablet"
- },
- "ARGXanTablet50BF": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet50BF.nif",
+ "ARGXanTablet2300": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet2300.nif",
   "sig": "STAT",
   "obnd": [
    -235,
@@ -14452,6 +15375,58 @@
    235,
    13,
    183
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet2FC2": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet2FC2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -9,
+   0,
+   105,
+   13,
+   84
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet30AE": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet30AE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet337C": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet337C.nif",
+  "sig": "STAT",
+  "obnd": [
+   -235,
+   -7,
+   0,
+   235,
+   13,
+   183
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet3D58": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet3D58.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
   ],
   "piece": "tablet"
  },
@@ -14460,7 +15435,7 @@
   "sig": "STAT",
   "obnd": [
    -84,
-   -10,
+   -13,
    0,
    84,
    13,
@@ -14468,12 +15443,51 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTablet66F3": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet66F3.nif",
+ "ARGXanTablet6988": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet6988.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet69D9": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet69D9.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -11,
+   0,
+   57,
+   7,
+   67
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet6C7A": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet6C7A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet6E76": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet6E76.nif",
   "sig": "STAT",
   "obnd": [
    -235,
-   -7,
+   -9,
    0,
    235,
    13,
@@ -14481,16 +15495,68 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTablet6905": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet6905.nif",
+ "ARGXanTablet6F37": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet6F37.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
-   -6,
+   -105,
+   -9,
    0,
-   51,
+   105,
    13,
-   129
+   84
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet7A07": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet7A07.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -7,
+   0,
+   38,
+   13,
+   104
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet7CE5": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet7CE5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -7,
+   0,
+   38,
+   13,
+   104
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet7E0F": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet7E0F.nif",
+  "sig": "STAT",
+  "obnd": [
+   -158,
+   -12,
+   0,
+   158,
+   13,
+   105
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet7F05": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet7F05.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
   ],
   "piece": "tablet"
  },
@@ -14499,7 +15565,7 @@
   "sig": "STAT",
   "obnd": [
    -243,
-   -10,
+   -13,
    0,
    243,
    13,
@@ -14507,16 +15573,81 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTablet972E": {
-  "model": "Argonia\\Xanmeer\\ARGXanTablet972E.nif",
+ "ARGXanTablet84C2": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet84C2.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
-   -6,
+   -44,
+   -8,
    0,
-   51,
+   44,
    13,
-   129
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet9057": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet9057.nif",
+  "sig": "STAT",
+  "obnd": [
+   -235,
+   -9,
+   0,
+   235,
+   13,
+   183
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet90AA": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet90AA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -7,
+   0,
+   38,
+   13,
+   104
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet9696": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet9696.nif",
+  "sig": "STAT",
+  "obnd": [
+   -158,
+   -12,
+   0,
+   158,
+   13,
+   105
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTablet9833": {
+  "model": "Argonia\\Xanmeer\\ARGXanTablet9833.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTabletA32B": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletA32B.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
+   13,
+   106
   ],
   "piece": "tablet"
  },
@@ -14525,7 +15656,7 @@
   "sig": "STAT",
   "obnd": [
    -94,
-   -9,
+   -13,
    0,
    94,
    13,
@@ -14533,29 +15664,42 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTabletC1F1": {
-  "model": "Argonia\\Xanmeer\\ARGXanTabletC1F1.nif",
+ "ARGXanTabletBE46": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletBE46.nif",
   "sig": "STAT",
   "obnd": [
-   -235,
-   -7,
+   -44,
+   -8,
    0,
-   235,
+   44,
    13,
-   183
+   106
   ],
   "piece": "tablet"
  },
- "ARGXanTabletD4B3": {
-  "model": "Argonia\\Xanmeer\\ARGXanTabletD4B3.nif",
+ "ARGXanTabletC846": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletC846.nif",
   "sig": "STAT",
   "obnd": [
-   -235,
-   -7,
+   -57,
+   -11,
    0,
-   235,
+   57,
+   7,
+   67
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTabletCA54": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletCA54.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -8,
+   0,
+   44,
    13,
-   183
+   106
   ],
   "piece": "tablet"
  },
@@ -14564,7 +15708,7 @@
   "sig": "STAT",
   "obnd": [
    -84,
-   -9,
+   -13,
    0,
    84,
    13,
@@ -14577,7 +15721,7 @@
   "sig": "STAT",
   "obnd": [
    -84,
-   -8,
+   -12,
    0,
    84,
    13,
@@ -14585,16 +15729,42 @@
   ],
   "piece": "tablet"
  },
- "ARGXanTabletE897": {
-  "model": "Argonia\\Xanmeer\\ARGXanTabletE897.nif",
+ "ARGXanTabletDCD8": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletDCD8.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
-   -7,
+   -31,
+   -5,
    0,
-   51,
+   31,
    13,
-   129
+   104
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTabletE133": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletE133.nif",
+  "sig": "STAT",
+  "obnd": [
+   -158,
+   -12,
+   0,
+   158,
+   13,
+   105
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTabletE942": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletE942.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -9,
+   0,
+   105,
+   13,
+   84
   ],
   "piece": "tablet"
  },
@@ -14603,11 +15773,24 @@
   "sig": "STAT",
   "obnd": [
    -84,
-   -8,
+   -12,
    0,
    84,
    13,
    205
+  ],
+  "piece": "tablet"
+ },
+ "ARGXanTabletF6D1": {
+  "model": "Argonia\\Xanmeer\\ARGXanTabletF6D1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   0,
+   44,
+   13,
+   106
   ],
   "piece": "tablet"
  },
@@ -14637,19 +15820,6 @@
   ],
   "piece": "tackle"
  },
- "ARGXanTier0BC6": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier0BC6.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -31,
-   -1,
-   385,
-   29,
-   149
-  ],
-  "piece": "tier"
- },
  "ARGXanTier0D59": {
   "model": "Argonia\\Xanmeer\\ARGXanTier0D59.nif",
   "sig": "STAT",
@@ -14663,16 +15833,16 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier11DB": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier11DB.nif",
+ "ARGXanTier1038": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier1038.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -32,
+   -35,
    -1,
    385,
-   29,
-   149
+   30,
+   181
   ],
   "piece": "tier"
  },
@@ -14715,19 +15885,6 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier28E2": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier28E2.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -30,
-   -1,
-   513,
-   30,
-   149
-  ],
-  "piece": "tier"
- },
  "ARGXanTier3635": {
   "model": "Argonia\\Xanmeer\\ARGXanTier3635.nif",
   "sig": "STAT",
@@ -14741,16 +15898,16 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier392E": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier392E.nif",
+ "ARGXanTier3AF1": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3AF1.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -32,
+   -35,
    -1,
-   513,
-   30,
-   150
+   163,
+   129,
+   180
   ],
   "piece": "tier"
  },
@@ -14780,6 +15937,19 @@
   ],
   "piece": "tier"
  },
+ "ARGXanTier3D1B": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3D1B.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -32,
+   -1,
+   162,
+   129,
+   180
+  ],
+  "piece": "tier"
+ },
  "ARGXanTier3E96": {
   "model": "Argonia\\Xanmeer\\ARGXanTier3E96.nif",
   "sig": "STAT",
@@ -14790,6 +15960,19 @@
    840,
    29,
    172
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTier4271": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier4271.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
+   -1,
+   385,
+   30,
+   180
   ],
   "piece": "tier"
  },
@@ -14806,16 +15989,16 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier4673": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier4673.nif",
+ "ARGXanTier46AE": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier46AE.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -32,
+   -35,
    -1,
-   513,
-   31,
-   149
+   385,
+   30,
+   181
   ],
   "piece": "tier"
  },
@@ -14832,6 +16015,19 @@
   ],
   "piece": "tier"
  },
+ "ARGXanTier496F": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier496F.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -32,
+   -1,
+   162,
+   129,
+   180
+  ],
+  "piece": "tier"
+ },
  "ARGXanTier4BD5": {
   "model": "Argonia\\Xanmeer\\ARGXanTier4BD5.nif",
   "sig": "STAT",
@@ -14842,32 +16038,6 @@
    385,
    29,
    257
-  ],
-  "piece": "tier"
- },
- "ARGXanTier4EB7": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier4EB7.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -29,
-   -1,
-   157,
-   129,
-   148
-  ],
-  "piece": "tier"
- },
- "ARGXanTier52A1": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier52A1.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -32,
-   -1,
-   513,
-   29,
-   149
   ],
   "piece": "tier"
  },
@@ -14884,6 +16054,32 @@
   ],
   "piece": "tier"
  },
+ "ARGXanTier543E": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier543E.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
+   0,
+   257,
+   31,
+   180
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTier565A": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier565A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -36,
+   -1,
+   513,
+   31,
+   180
+  ],
+  "piece": "tier"
+ },
  "ARGXanTier5C97": {
   "model": "Argonia\\Xanmeer\\ARGXanTier5C97.nif",
   "sig": "STAT",
@@ -14897,16 +16093,29 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier651D": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier651D.nif",
+ "ARGXanTier623A": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier623A.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -29,
+   -34,
    -1,
-   157,
+   161,
    129,
-   148
+   181
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTier63C1": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier63C1.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -34,
+   -1,
+   161,
+   129,
+   181
   ],
   "piece": "tier"
  },
@@ -15001,19 +16210,6 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier7EBB": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier7EBB.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -29,
-   0,
-   158,
-   129,
-   148
-  ],
-  "piece": "tier"
- },
  "ARGXanTier7FA9": {
   "model": "Argonia\\Xanmeer\\ARGXanTier7FA9.nif",
   "sig": "STAT",
@@ -15050,6 +16246,19 @@
    385,
    30,
    88
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTier87E0": {
+  "model": "Argonia\\Xanmeer\\ARGXanTier87E0.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
+   -1,
+   385,
+   30,
+   181
   ],
   "piece": "tier"
  },
@@ -15092,19 +16301,6 @@
   ],
   "piece": "tier"
  },
- "ARGXanTier9DA1": {
-  "model": "Argonia\\Xanmeer\\ARGXanTier9DA1.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -30,
-   -1,
-   257,
-   29,
-   149
-  ],
-  "piece": "tier"
- },
  "ARGXanTier9E00": {
   "model": "Argonia\\Xanmeer\\ARGXanTier9E00.nif",
   "sig": "STAT",
@@ -15144,6 +16340,19 @@
   ],
   "piece": "tier"
  },
+ "ARGXanTierB316": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierB316.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
+   -1,
+   513,
+   29,
+   181
+  ],
+  "piece": "tier"
+ },
  "ARGXanTierB391": {
   "model": "Argonia\\Xanmeer\\ARGXanTierB391.nif",
   "sig": "STAT",
@@ -15170,16 +16379,16 @@
   ],
   "piece": "tier"
  },
- "ARGXanTierBDCA": {
-  "model": "Argonia\\Xanmeer\\ARGXanTierBDCA.nif",
+ "ARGXanTierC1C2": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierC1C2.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -30,
-   0,
-   159,
+   -33,
+   -1,
+   165,
    129,
-   148
+   180
   ],
   "piece": "tier"
  },
@@ -15209,6 +16418,19 @@
   ],
   "piece": "tier"
  },
+ "ARGXanTierCB00": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierCB00.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -36,
+   -1,
+   513,
+   29,
+   180
+  ],
+  "piece": "tier"
+ },
  "ARGXanTierCBDE": {
   "model": "Argonia\\Xanmeer\\ARGXanTierCBDE.nif",
   "sig": "STAT",
@@ -15219,19 +16441,6 @@
    385,
    29,
    86
-  ],
-  "piece": "tier"
- },
- "ARGXanTierCE92": {
-  "model": "Argonia\\Xanmeer\\ARGXanTierCE92.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -32,
-   -1,
-   513,
-   30,
-   150
   ],
   "piece": "tier"
  },
@@ -15248,16 +16457,55 @@
   ],
   "piece": "tier"
  },
- "ARGXanTierCFC0": {
-  "model": "Argonia\\Xanmeer\\ARGXanTierCFC0.nif",
+ "ARGXanTierD56F": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierD56F.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -36,
+   -1,
+   513,
+   31,
+   180
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTierDB0A": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierDB0A.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -32,
+   -36,
+   -1,
+   513,
+   31,
+   181
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTierDCD7": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierDCD7.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
+   -1,
+   513,
+   29,
+   181
+  ],
+  "piece": "tier"
+ },
+ "ARGXanTierDD8E": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierDD8E.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -35,
    -1,
    385,
-   29,
-   149
+   30,
+   181
   ],
   "piece": "tier"
  },
@@ -15339,29 +16587,16 @@
   ],
   "piece": "tier"
  },
- "ARGXanTierEDEF": {
-  "model": "Argonia\\Xanmeer\\ARGXanTierEDEF.nif",
+ "ARGXanTierF2D1": {
+  "model": "Argonia\\Xanmeer\\ARGXanTierF2D1.nif",
   "sig": "STAT",
   "obnd": [
    0,
-   -28,
-   -1,
-   157,
-   129,
-   148
-  ],
-  "piece": "tier"
- },
- "ARGXanTierEE95": {
-  "model": "Argonia\\Xanmeer\\ARGXanTierEE95.nif",
-  "sig": "STAT",
-  "obnd": [
+   -36,
    0,
-   -29,
-   0,
-   158,
-   129,
-   148
+   257,
+   31,
+   181
   ],
   "piece": "tier"
  },
@@ -15676,6 +16911,19 @@
    189
   ],
   "piece": "vault"
+ },
+ "ARGXanVesselED7A": {
+  "model": "Argonia\\Xanmeer\\ARGXanVesselED7A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   -9,
+   0,
+   9,
+   9,
+   27
+  ],
+  "piece": "vessel"
  },
  "ARGXanWall0155": {
   "model": "Argonia\\Xanmeer\\ARGXanWall0155.nif",
@@ -16587,16 +17835,16 @@
   ],
   "piece": "wall_creeper"
  },
- "ARGXanWallCreeper28F5": {
-  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper28F5.nif",
+ "ARGXanWallCreeper29C1": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper29C1.nif",
   "sig": "STAT",
   "obnd": [
-   -6,
-   -41,
-   24,
-   278,
-   34,
-   127
+   -13,
+   -40,
+   51,
+   182,
+   33,
+   151
   ],
   "piece": "wall_creeper"
  },
@@ -16756,6 +18004,19 @@
   ],
   "piece": "wall_creeper"
  },
+ "ARGXanWallCreeper42E8": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper42E8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -41,
+   26,
+   296,
+   34,
+   151
+  ],
+  "piece": "wall_creeper"
+ },
  "ARGXanWallCreeper42FC": {
   "model": "Argonia\\Xanmeer\\ARGXanWallCreeper42FC.nif",
   "sig": "STAT",
@@ -16805,6 +18066,32 @@
    230,
    33,
    295
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeper4BDA": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper4BDA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -40,
+   41,
+   154,
+   34,
+   157
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeper4D20": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper4D20.nif",
+  "sig": "STAT",
+  "obnd": [
+   -8,
+   -42,
+   20,
+   301,
+   36,
+   149
   ],
   "piece": "wall_creeper"
  },
@@ -16870,19 +18157,6 @@
    116,
    1,
    217
-  ],
-  "piece": "wall_creeper"
- },
- "ARGXanWallCreeper512A": {
-  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper512A.nif",
-  "sig": "STAT",
-  "obnd": [
-   -18,
-   -41,
-   36,
-   272,
-   35,
-   127
   ],
   "piece": "wall_creeper"
  },
@@ -17172,6 +18446,19 @@
   ],
   "piece": "wall_creeper"
  },
+ "ARGXanWallCreeper8E80": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper8E80.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -37,
+   66,
+   166,
+   29,
+   151
+  ],
+  "piece": "wall_creeper"
+ },
  "ARGXanWallCreeper8E9E": {
   "model": "Argonia\\Xanmeer\\ARGXanWallCreeper8E9E.nif",
   "sig": "STAT",
@@ -17208,6 +18495,19 @@
    274,
    34,
    188
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeper9485": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeper9485.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -41,
+   20,
+   300,
+   34,
+   151
   ],
   "piece": "wall_creeper"
  },
@@ -17393,6 +18693,19 @@
   ],
   "piece": "wall_creeper"
  },
+ "ARGXanWallCreeperABF6": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperABF6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -41,
+   24,
+   278,
+   34,
+   127
+  ],
+  "piece": "wall_creeper"
+ },
  "ARGXanWallCreeperAC3B": {
   "model": "Argonia\\Xanmeer\\ARGXanWallCreeperAC3B.nif",
   "sig": "STAT",
@@ -17429,6 +18742,19 @@
    117,
    33,
    123
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeperB6BA": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperB6BA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -6,
+   -40,
+   40,
+   161,
+   33,
+   152
   ],
   "piece": "wall_creeper"
  },
@@ -17562,6 +18888,19 @@
   ],
   "piece": "wall_creeper"
  },
+ "ARGXanWallCreeperCDAE": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperCDAE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -43,
+   50,
+   175,
+   30,
+   152
+  ],
+  "piece": "wall_creeper"
+ },
  "ARGXanWallCreeperD01A": {
   "model": "Argonia\\Xanmeer\\ARGXanWallCreeperD01A.nif",
   "sig": "STAT",
@@ -17572,6 +18911,19 @@
    49,
    1,
    44
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeperD08A": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperD08A.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -43,
+   28,
+   301,
+   35,
+   152
   ],
   "piece": "wall_creeper"
  },
@@ -17637,6 +18989,32 @@
    39,
    4,
    289
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeperD9F4": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperD9F4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -41,
+   36,
+   272,
+   35,
+   127
+  ],
+  "piece": "wall_creeper"
+ },
+ "ARGXanWallCreeperDC36": {
+  "model": "Argonia\\Xanmeer\\ARGXanWallCreeperDC36.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -38,
+   54,
+   152,
+   31,
+   151
   ],
   "piece": "wall_creeper"
  },
@@ -18521,6 +19899,19 @@
    165,
    28,
    11
+  ],
+  "piece": "weeds"
+ },
+ "ARGXanWeedsD101": {
+  "model": "Argonia\\Xanmeer\\ARGXanWeedsD101.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -10,
+   -1,
+   48,
+   33,
+   12
   ],
   "piece": "weeds"
  },
