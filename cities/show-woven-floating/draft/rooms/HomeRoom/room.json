@@ -570,6 +570,21 @@
    "type": "STAT",
    "slot": null,
    "position": [
+    -1.26,
+    0.975,
+    2.093
+   ],
+   "yaw": -2.44796,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/82b3ecb12939f2cf",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
     -1.138,
     1.138,
     2.099
@@ -580,7 +595,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/82b3ecb12939f2cf",
+   "id": "show-woven-floating/a00cc2ee20e739bc",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -595,7 +610,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/a00cc2ee20e739bc",
+   "id": "show-woven-floating/8cb096f1064dc907",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -610,7 +625,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8cb096f1064dc907",
+   "id": "show-woven-floating/cc39a3c16e10a698",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.555,
+    -0.098,
+    2.141
+   ],
+   "yaw": -3.07168,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/8242bf46ff9c8233",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -625,7 +655,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e8e6a11b9b661c7b",
+   "id": "show-woven-floating/801fe07be4397743",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -640,7 +670,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/58862698e7e69f07",
+   "id": "show-woven-floating/800fd78d96512240",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -655,7 +685,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/801fe07be4397743",
+   "id": "show-woven-floating/320111f0d6c75787",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -665,36 +695,6 @@
     2.168
    ],
    "yaw": 2.67068,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/a0cd66a141032cfc",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.26,
-    0.975,
-    2.093
-   ],
-   "yaw": -0.87716,
-   "scale": 1.0,
-   "section": "reed-island/HomeRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/30ce5e7b039ffec1",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.555,
-    -0.098,
-    2.141
-   ],
-   "yaw": -1.50089,
    "scale": 1.0,
    "section": "reed-island/HomeRoom",
    "taken": true

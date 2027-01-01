@@ -340,7 +340,7 @@ def false_bank(P, line):
         p, f, l, w, h = path.at(u)
         q, a = p-l*(w-.75), math.atan2(f[1], f[0])
         z_ = shore_at(q[0], q[1]-.4)-.34
-        m.add(F.bench(P, 1.7, .42, .38, 3+i, .5)[0], (*q[:2], z_), a)
+        m.add(F.bench(P, 1.7, .42, .38, 3+i, .5, near=False)[0], (*q[:2], z_), a)
         q = p-l*(w-(.75, 2.6, .9, 2.4)[i])+f*(1.5, -1.2, 1.9, .6)[i]
         m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
         if i % 2:
@@ -547,7 +547,7 @@ def hut_room():
         m.add(L_.pegs(P, 1.0, what, i), *L_.wall(T, a, 1.60, .20))
     for i in range(2):
         r.bed(f"bed{i+1}", P, ("bark", "red")[i], 1.75, .74, .28, 3+i, long=.74, tone=np.array(L_.CLOTHS[("bark", "red")[i]])*.8)
-        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.62, .47, .33))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
+        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.40, .24, .13))[i], i, .74, .92, h=.335, along=.46, over=.40)          # wool first, and a pelt across the feet
     for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
         L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
     m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))

@@ -5,11 +5,11 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "6eb2f7a36c93a3302b9a65bdad6ed9041de658566875d68a3ad44e8d2a0fa6e1"
+  "113bc0c8075dbd4cc609cd2b0da799595febe9517d3447d0706abca1733ce01d"
  ],
  "whole": {
-  "score": 94,
-  "says": "ours is full, warm and well built; short in the one-tone pelts and hide and the floor cloth cut like card"
+  "score": 93,
+  "says": "ours is fuller in hung goods and level in walls and roof; study richer in frayed floor cloth and loose cane, two-tone pelts and the laced hide"
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "dried bunches on a rope line, purlins, rafters, lashed post head, pinned pelt",
-   "says": "ours as rich or richer in form, depth and fullness",
-   "score": 98
+   "there": "rafters, thatch, bound post, rope, herb bunches and pelt corner",
+   "says": "ours richer: modelled lashing, herbs and roof layers",
+   "score": 100
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "one white fish, a red-brown leaf or hide, lamp, roof timbers, rope",
-   "says": "study richer in the two modelled fish with scale and fin; ours one pale smooth fish and a flat leaf shape",
-   "score": 91
+   "there": "roof, ropes, lamp, pelt and hung fish",
+   "says": "level in roof; study lamp has riveted bands and leather that ours lacks; fish are the game's goods",
+   "score": 95
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.4
    ],
    "render": 1,
-   "there": "lamp, three bunches on a rope, roof timbers, window head",
-   "says": "level in timbers and lamp; study bunches have finer stalks, ours are leaf cards",
+   "there": "lamp, herb bunches on a cord, rafters and post",
+   "says": "level in roof and herbs; study lamp richer in seams, ours smooth orange",
    "score": 95
   },
   {
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lashed post head, rafters, purlins, reed-bound window head",
-   "says": "level; ours as deep, lashing plainer as stacked rings",
-   "score": 96
+   "there": "bound window frame, post wrap, rafters and purlins",
+   "says": "ours as rich or richer in lashing and roof depth",
+   "score": 100
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.4
    ],
    "render": 1,
-   "there": "laced-edge pelt, rail, lashed post, rolled mat, reed wall",
-   "says": "ours richer in things; pelt edge is comb cards",
-   "score": 97
+   "there": "reed wall, rail, post wrap, pelt, herbs and slung mat",
+   "says": "ours richer in goods and depth; pelt flatter in tone",
+   "score": 98
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.6
    ],
    "render": 1,
-   "there": "coil, net, tooth string, baskets, reeds, fur on bed, jar",
-   "says": "ours as full; wall and gear level, fur edge regular",
+   "there": "net, ropes, baskets, reed wall and bed end with pelt",
+   "says": "ours fuller; study pelt and mud banked at the wall foot are richer",
    "score": 96
   },
   {
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "leather bag, gourd, hide laced in a frame, coil, rolled mat",
-   "says": "study richer in the bag straps and in the mottled, corded hide; ours hide is one tone with a dark stripe",
-   "score": 93
+   "there": "hide on a frame, leather bag, flask, window and mat roll",
+   "says": "study richer: many cords lacing a two-tone hide, buckled worn bag; ours hide is one flat brown sheet on a plain frame",
+   "score": 90
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "bound window frame, lashed post, rail, reed wall",
-   "says": "level in lashings, grain and depth",
-   "score": 97
+   "there": "bound window frame, post with rope wraps, rail and reed wall",
+   "says": "ours as rich or richer in modelled lashing",
+   "score": 100
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.6
    ],
    "render": 1,
-   "there": "bed with patterned weave, rolled mat, red cloth",
-   "says": "level; study has more straw litter and wear below",
-   "score": 96
+   "there": "bed with rolled mats, woven top and layered cloth",
+   "says": "level in weave and roll; study has caked mud at the wall foot",
+   "score": 97
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed edge with pelt and cloth, woven mats, dirt, low round table",
-   "says": "study richer in frayed burlap, split cane and litter; ours mats are flat pieces on smooth-lit earth",
-   "score": 91
+   "there": "floor mats, earth, bed side and low table",
+   "says": "study richer in layered frayed burlap, split cane and straw worn into mud; ours mats are flat polygons with hard edges",
+   "score": 87
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "low table, cut floor cloth, bed with sacking, dirt",
-   "says": "study much richer floor: frayed weave, cane, straw; ours floor cloth is a flat card with a hard zigzag edge",
-   "score": 86
+   "there": "floor cloths, earth, table and the right bed",
+   "says": "study richer in frayed weave, loose straw and cane; ours cloths are flat cut sheets",
+   "score": 84
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bed with sacking and fringed pale pelt",
-   "says": "study pelt has mottled fur, ragged skin edge and folds; ours one tone with comb fringe",
-   "score": 88
+   "there": "bed with burlap and frayed throw",
+   "says": "study richer: two-tone fur hide with pale edge over frayed burlap; ours throw is one straw tone",
+   "score": 89
   }
  ],
- "whole_sha": "57c55a35fb14edc89434401de3dbb3250eddd8b131a51ea982b6d9bb70912610"
+ "whole_sha": "e6a5b0223394bb81a1fd9582ddce95bd9714f042daf44f76d5950708500aea2d"
 }

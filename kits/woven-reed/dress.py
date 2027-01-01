@@ -78,7 +78,7 @@ def crate(P):
         y = -d/2+.06+k*(d-.12)/4
         craft.member(m, c+V(-w/2-.02, y, h), c+V(w/2+.02+g.uniform(-.03, .02), y, h+g.uniform(-.004, .006)), .104, .022, P.wood, f"board{k % 4}", arris=.004, seed=k+20, col=g.uniform(.6, .9))
     top = lambda x, y: np.where((np.abs(x) < w/2+.035) & (np.abs(y) < d/2+.035), h+.018, .004)          # the net let fall over it, settled on its lid and down its sides
-    N_.thrown(m, c, 1.34, 1.16, P.net, over=top, yaw=.14, rope=P.fibre, seed=4, cell=.06, two=False)
+    N_.thrown(m, c, 1.34, 1.16, P.net, over=top, yaw=.14, rope=P.fibre, seed=4, cell=.05, two=False, col=.58)
     return m
 
 
@@ -111,7 +111,7 @@ def coils(P):
         for k in range(n):
             q, d = r*g.uniform(.88, 1.10), g.uniform(-.018, .018)
             craft.rope(m, [V(x+q*math.sin(a)*.62+d, -.075-.013*k+.012*math.sin(2*a+k), .02-q*1.5+q*1.5*math.cos(a)) for a in np.linspace(0, TAU, 17)], (.014, .010, .012, .017)[i], P.fibre, sides=5, col=g.uniform(.62, 1.)*(.8 if i % 2 else 1), tail=False)
-        craft.bind(m, V(x, -.11, .02-r*1.1), V(1, .05, .1), .034, 4, P.fibre, .009, sides=10)
+        craft.bind(m, V(x, -.11, .02-r*1.1), V(1, .05, .1), .026, 4, P.fibre, .008, sides=10)
         craft.rope(m, [V(x+.03, -.14, .02-r*1.5), V(x+.05, -.15, -r*2.6), V(x+.02, -.13, -r*3.3)], .010, P.fibre, sides=4)
     return m
 
@@ -167,14 +167,14 @@ def shells(P):
     from things import valve
     m, g = Mesh(), np.random.default_rng(31)
     A_, Q_ = np.linspace(math.pi, TAU, 13), (0., .35, .7, 1.)          # broken shell and meal under them, so that the heap is a heap
-    G = np.array([[V(.56*q*math.cos(a)*(1+.10*math.sin(a*7+q*3)), .52*q*math.sin(a)*(1+.10*math.sin(a*5))-.04, .005+.25*(1-q*q)*(1+.12*math.sin(a*9))) for a in A_] for q in Q_])
+    G = np.array([[V(.46*q*math.cos(a)*(1+.10*math.sin(a*7+q*3)), .42*q*math.sin(a)*(1+.10*math.sin(a*5))-.04, .005+.17*(1-q*q)*(1+.12*math.sin(a*9))) for a in A_] for q in Q_])
     m.grid(P.skin.mat, G, np.array([[((a-math.pi)/math.pi, P.skin.v("bone", .2+.6*((q*2) % 1))) for a in A_] for q in Q_]), np.array([[V(.30, .26, .21)*g.uniform(.5, 1.) for _ in A_] for _ in Q_]), True, flip=True)
     for i in range(62):
         t = (i/62)**1.3
         q, a = math.sqrt(1-t)*g.uniform(.45, 1.1), g.uniform(math.pi, TAU)
-        p = V(.56*q*math.cos(a), .52*q*math.sin(a)-.05, .012+.25*max(0, 1-q*q)+.02*g.random())
+        p = V(.47*q*math.cos(a), .43*q*math.sin(a)-.05, .012+.18*max(0, 1-q*q)+.02*g.random())
         o = unit(V(math.cos(a)*.5*q, math.sin(a)*.5*q, 0)+Z*g.uniform(.6, 1.3)+g.normal(0, .22, 3))
-        valve(m, P, p, o if g.random() < .6 else -o, spin(g.uniform(0, TAU)), g.uniform(.026, .054), i, V(.95, .87, .78)*g.uniform(.42, .95)*((1, 1, 1), (.80, .92, .95), (1.02, .82, .78))[int(g.integers(3))])
+        valve(m, P, p, o if g.random() < .6 else -o, spin(g.uniform(0, TAU)), g.uniform(.030, .060), i, V(.95, .87, .78)*g.uniform(.42, .95)*((1, 1, 1), (.80, .92, .95), (1.02, .82, .78))[int(g.integers(3))])
     return m
 
 

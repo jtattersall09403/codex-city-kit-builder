@@ -164,9 +164,9 @@ def _pitted(P, skull): return cv.ease(N1(P)+.5*N2(P), 0, .6)*(cv.ease(P[..., 1],
 def bone_fine(teeth=None, seam=True, size=.55):
     def fine(P, k):
         leaf = N4(P*np.array([1, .45, 1], "f4"))
-        d = .0050*N2(P)+.0016*N3(P*np.array([1, .3, 1], "f4"))+.0006*N5(P*np.array([1, .2, 1], "f4"))
-        d += .0042*(cv.ease(leaf, .10, .15)+cv.ease(leaf, .48, .53)+cv.ease(-leaf, .34, .40))                         # thin leaves that have flaked off
-        d -= .016*_crack(P, size, 21, .035)+.009*_crack(P, size*.45, 22, .05)
+        d = .0022*N2(P)+.0016*N3(P*np.array([1, .3, 1], "f4"))+.0006*N5(P*np.array([1, .2, 1], "f4"))
+        d += .0022*(cv.ease(leaf, .10, .15)+cv.ease(leaf, .48, .53)+cv.ease(-leaf, .34, .40))                         # thin leaves that have flaked off
+        d -= .007*_crack(P, size, 21, .035)+.004*_crack(P, size*.45, 22, .05)
         pit, _ = k["pits"]
         d -= .0042*cv.ease(pit, .35, .95)*_pitted(P, seam)                                                        # the pitted face every old crocodile has
         if seam: d -= .0085*_seam(P)
@@ -189,7 +189,7 @@ def bone_colour(teeth=None, seam=True, size=.55):
         c = mix(c, EARTH, .96*cv.ease(.46-s, 0, .28))
         c = mix(c, BROWN, .55*cv.ease(N4(P*.8)-.15, 0, .6))
         c = mix(c, GREEN, .50*cv.ease(k["up"], .1, .9)*cv.ease(N1(P*1.3+4)+.6*N2(P), .15, .9))
-        c = mix(c, EARTH, .92*np.maximum(_crack(P, size, 21, .035), .8*_crack(P, size*.45, 22, .05)))
+        c = mix(c, EARTH, .55*np.maximum(_crack(P, size, 21, .035), .8*_crack(P, size*.45, 22, .05)))
         if seam: c = mix(c, EARTH, .78*_seam(P))
         pit, _ = k["pits"]
         c = mix(c, EARTH, .30*cv.ease(pit, .45, 1.)*_pitted(P, seam))
@@ -215,8 +215,8 @@ def beast():
     gum, low = lambda y: EDGE(y)+.006*L, lambda y: np.full(np.shape(y), .092*L, "f4")
     pits = dict(pits=(.034, (1, .6, 1)))
     cv.bake(HERE/"made"/"beast", [
-        cv.Piece("skull", cranium, (-.44*L, -.03*L, -.10*L), (.44*L, 1.005*L, .60*L), 10500, bone_fine((UP, gum)), bone_colour((UP, gum)), pits, grid=.0125, cell=(0, 0, 1, .56)),
-        cv.Piece("jaw", mandible, (-.42*L, -.06*L, -.10*L), (.40*L, 1.05*L, .24*L), 4700, bone_fine((LOW, low), False), bone_colour((LOW, low), False), pits, grid=.0115, cell=(0, .56, .55, .44)),
+        cv.Piece("skull", cranium, (-.44*L, -.03*L, -.10*L), (.44*L, 1.005*L, .60*L), 19000, bone_fine((UP, gum)), bone_colour((UP, gum)), pits, grid=.0125, cell=(0, 0, 1, .56)),
+        cv.Piece("jaw", mandible, (-.42*L, -.06*L, -.10*L), (.40*L, 1.05*L, .24*L), 9000, bone_fine((LOW, low), False), bone_colour((LOW, low), False), pits, grid=.0115, cell=(0, .56, .55, .44)),
         cv.Piece("joint", joint, (-.78, -.36, -.34), (.78, .36, .98), 900, bone_fine(None, False, .35), bone_colour(None, False, .35), dict(pits=(.034,)), grid=.011, cell=(.55, .56, .45, .22)),
         cv.Piece("little", little, (-.44*L, -.04*L, -.20*L), (.44*L, 1.03*L, .60*L), 2400, bone_fine(), bone_colour(), pits, grid=.016, cell=(.55, .78, .45, .22))])
 

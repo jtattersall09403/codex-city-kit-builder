@@ -1613,6 +1613,21 @@
    "type": "STAT",
    "slot": null,
    "position": [
+    -2.01,
+    0.558,
+    4.363
+   ],
+   "yaw": 0.44794,
+   "scale": 1.0,
+   "section": "tower-and-shell/TowerHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/095d4a69f8c9f136",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
     -2.059,
     0.407,
     4.369
@@ -1623,7 +1638,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/095d4a69f8c9f136",
+   "id": "show-woven-floating/57f541597e917c6e",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1638,7 +1653,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/57f541597e917c6e",
+   "id": "show-woven-floating/0ac47c3ba512c2b2",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1653,7 +1668,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/0ac47c3ba512c2b2",
+   "id": "show-woven-floating/43b62d6eabe2713d",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.672,
+    -1.306,
+    4.261
+   ],
+   "yaw": -0.65214,
+   "scale": 1.0,
+   "section": "tower-and-shell/TowerHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/4ee8da82b0c71cec",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1668,7 +1698,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/43b62d6eabe2713d",
+   "id": "show-woven-floating/05b3f7028441f9f5",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1683,7 +1713,22 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/4ee8da82b0c71cec",
+   "id": "show-woven-floating/1ac59adcd6ac223b",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.141,
+    -1.951,
+    4.33
+   ],
+   "yaw": -0.49107,
+   "scale": 1.0,
+   "section": "tower-and-shell/TowerHall",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a05e2aeb137872a6",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1698,7 +1743,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/05b3f7028441f9f5",
+   "id": "show-woven-floating/ae9513ba81cbfbcf",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1708,51 +1753,6 @@
     4.411
    ],
    "yaw": 2.74422,
-   "scale": 1.0,
-   "section": "tower-and-shell/TowerHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/a3ed201cfd5fd93a",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.01,
-    0.558,
-    4.363
-   ],
-   "yaw": 2.01874,
-   "scale": 1.0,
-   "section": "tower-and-shell/TowerHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/d812ee8fccd91385",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.672,
-    -1.306,
-    4.261
-   ],
-   "yaw": 0.91866,
-   "scale": 1.0,
-   "section": "tower-and-shell/TowerHall",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/68b9002a5a69a10b",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.141,
-    -1.951,
-    4.33
-   ],
-   "yaw": 1.07973,
    "scale": 1.0,
    "section": "tower-and-shell/TowerHall",
    "taken": true
@@ -2029,7 +2029,7 @@
   }
  ],
  "cost": {
-  "triangles": 123475,
+  "triangles": 131076,
   "draws": 12,
   "placed": 81,
   "models": 2,

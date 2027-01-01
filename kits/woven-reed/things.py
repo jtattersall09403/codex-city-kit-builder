@@ -224,7 +224,7 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
     return m
 
 
-def rod(m, P, line, r=.014, col=1., v=None, sides=4):
+def rod(m, P, line, r=.014, col=1., v=None, sides=4, new=False):
     """One withy along a line, round and lit from above: 2 triangles a side and step. For what is woven of them and seen near."""
     L = np.asarray(line, float)
     T = np.gradient(L, axis=0)
@@ -234,9 +234,32 @@ def rod(m, P, line, r=.014, col=1., v=None, sides=4):
     A = np.linspace(0, TAU, sides+1)+TAU/8
     G = L[:, None]+(X[:, None]*np.cos(A)[None, :, None]+Y[:, None]*np.sin(A)[None, :, None])*r
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
-    v_ = float(P.fibre.v("bark", .5 if v is None else v))
+    v_ = float(P.fibre.v("bark", .5 if v is None else v)) if not new else float(P.fibre.v("reed", CANE))-.002          # new: this year's cane, still gold
     C = np.broadcast_to(np.asarray(col, float), 3)*(.72+.28*np.sin(A))[None, :, None]*np.ones((len(L), 1, 1))
-    m.grid(P.fibre.mat, G, np.array([[(e/2, v_+.004*j) for j in range(sides+1)] for e in s]), C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-L[0]) < 0))
+    m.grid(P.fibre.mat, G, np.array([[(e/2, v_+(.004 if not new else .001)*j) for j in range(sides+1)] for e in s]), C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-L[0]) < 0))
+    return m
+
+
+def tides(m, P, z=0., seed=0, near=None, rich=1., up=.34, zw=0.):
+    """What the water leaves (lite/tideline.py) on every pile that a mesh has standing in it: the piles are found where its wood is cut by a level .6 under the water. near(x, y): False for one
+    nobody comes close to, which gets its film alone. About 700 triangles a pile."""
+    from lite import tideline
+    if not P.tide: return m
+    C = []
+    for k, rows in list(m.parts.items()):
+        if k != P.wood.mat: continue
+        for p, *_ in rows:
+            T = np.asarray(p, float).reshape(-1, 3, 3)
+            T = T[(T[..., 2].min(1) < zw-.6) & (T[..., 2].max(1) > zw-.5)]
+            C += list(T[..., :2].mean(1))
+    done = []
+    for c in C:
+        if all(math.hypot(*(c-q)) > .45 for q in done): done.append(c)
+    mids = [np.mean([c for c in C if math.hypot(*(c-q)) < .45], 0) for q in done]
+    for i, c in enumerate(mids):
+        k = rich if near is None or near(*c) else .12
+        r = max(.05, float(np.percentile([math.hypot(*(q-c)) for q in C if math.hypot(*(q-c)) < .40], 80)))+.012
+        tideline.pile(m, (*c, zw), r, up, crust=P.tide, leaf=P.fibre, seed=seed+i, shells=k, moss=.7*k, weed=.8*k, drift=.5*k)
     return m
 
 

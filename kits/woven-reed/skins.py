@@ -138,12 +138,12 @@ def _withies(m, S, out, P, age, seed, U, a, T, b, patches, foot, size=1.7):
             x = pu+(i*.055-pw/2+g.uniform(-.01, .01))/a[-1]
             h = ph_/2*(1-.5*abs(2*i*.055/pw-1)**3)*g.uniform(.85, 1.1)
             q = [at(x+.003*math.sin(z*9), float(np.clip(pt+z*h/b[-1], 0, 1)), .045+.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 8))]
-            rod(m, P, q, .015, V(1.55, 1.25, .78)*g.uniform(.8, 1.15))
+            rod(m, P, q, .017, V(1.15, .98, .66)*g.uniform(.75, 1.1), new=True)
         for i in range(int(ph_/.075)):
             y = float(np.clip(pt+(i*.075-ph_/2+g.uniform(-.01, .01))/b[-1], 0, 1))
             w = pw/2*(1-.4*abs(2*i*.075/ph_-1)**3)*g.uniform(.9, 1.12)
             q = [at(pu+z*w/a[-1], y, .058-.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 9))]
-            rod(m, P, q, .016, V(1.55, 1.25, .78)*g.uniform(.72, 1.1))
+            rod(m, P, q, .018, V(1.15, .98, .66)*g.uniform(.68, 1.05), new=True)
     return m
 
 

@@ -3,42 +3,42 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "6eb2f7a36c93a3302b9a65bdad6ed9041de658566875d68a3ad44e8d2a0fa6e1"
+  "113bc0c8075dbd4cc609cd2b0da799595febe9517d3447d0706abca1733ce01d"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "full, warm room with purlins and many hung goods; short in one-tone pelts and hide beside the study mottled furs, and card-edged floor cloth"
+   "score": 93,
+   "says": "walls, roof and fittings level or richer; short in the flat floor cloths, the one-tone throw and the framed hide"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "dried bunches hung on a rope line under roof purlins and rafters",
+   "shows": "thatch roof, rafters, bound post, rope and hung herb bunches",
    "wrong": [],
    "small": [
-    "leaf bunches are flat cards"
+    "faint see-through patch on the post where pieces cross"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "pelt on a peg, red-brown leaf or hide, white fish and lit lamp",
+   "shows": "roof, pinned pelt, coiled rope, two hung fish and the lamp",
    "wrong": [],
    "small": [
-    "red-brown leaf reads as a flat cut-out",
-    "white fish is smooth and flat in colour"
+    "hung fish are pale smooth shapes with painted marks",
+    "lamp panel carries a small black nick"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp, hung flowers and leaf bunches, rope line, window head",
+   "shows": "lamp, three herb bunches on a cord, rafters and window top",
    "wrong": [],
    "small": [
-    "rope stub ends in a small peg tied to nothing seen"
+    "lamp panels are smooth orange with a small black nick"
    ]
   },
   {
@@ -53,75 +53,69 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "rope coils on a rail and a rolled mat slung below",
+   "shows": "hanging rope coils, rail and a rolled fringed mat slung on cords",
    "wrong": [],
-   "small": [
-    "mat fringe is rows of star-shaped leaf cards"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pelt, rope, net, baskets, reed bundle, fur on the bed",
+   "shows": "pelt, rope, net, baskets, reeds and a cream jar by the wall",
    "wrong": [],
    "small": [
-    "fur edge is a regular sawtooth",
-    "net hangs as a flat sheet"
+    "cream jar is a plain smooth faceted shape"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "leather bag, gourd by the window, hide laced in a frame",
+   "shows": "hide on a pole frame, leather bag, gourd flask, jar and window",
    "wrong": [],
    "small": [
-    "hide is flat with one dark stripe",
-    "stand-in: jar"
+    "framed hide is one flat brown sheet held by few cords"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window frame and lashed post on reed wall",
+   "shows": "bound window frame, post with rope wrap and reed wall",
    "wrong": [],
-   "small": [
-    "window pane a flat blank"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed end with rolled woven mat and red cloth",
+   "shows": "bed with rolled woven mats and layered red and brown cloth",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor matting, thin straw, low woven table and bed edge",
-   "wrong": [],
+   "shows": "earth floor with woven mat patches, bed side, table and basket",
+   "wrong": [
+    "floor mats end in straight hard polygon cuts and read as flat card laid on the earth"
+   ],
    "small": [
-    "stand-in: knife and jar"
+    "knife on the table is a blocky stand-in"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "low table, floor mats and cloth pieces, second bed",
+   "shows": "table with a knife, floor cloths and the right bed",
    "wrong": [
-    "the brown floor cloth by the table is a flat sheet with a hard zigzag outline and dark rim, cut like card"
+    "floor cloths are flat single sheets with cut polygon outlines, like paper shapes laid down"
    ],
-   "small": [
-    "stand-in: knife and jar"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with sacking and a fringed pelt",
+   "shows": "bed with burlap and a frayed straw-coloured throw",
    "wrong": [],
    "small": [
-    "pelt is one tone with comb edges"
+    "throw is one straw tone all over"
    ]
   }
  ],

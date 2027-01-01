@@ -4,249 +4,241 @@
   "tower-and-shell-8.jpg"
  ],
  "renders_sha": [
-  "2c8886919f812e5c54fdbfaae7dabee7e193e567ab7c2b42371fc487bbee4e33",
-  "74198e7bbb96282faa15e38ca22954777b6fc716c28892675427a8b76cfdc602"
+  "0952e71ab49591b4ae60176acb633425ceeae9dfa92861886aae5c6bba00dfac",
+  "022373607b0f21fcc1f8cf5869b703b416b50ffdd30ce4634572de91488f9f17"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 78,
-   "says": "tall well-lit room with gallery, stair, boat and herbs; short in curved lapped rings and braces overhead, wall depth, fitted bunks and baskets, spiked lashings, paper shells, toy fish"
+   "score": 86,
+   "says": "high room is rich in herbs, rails and stair; short in wall relief, curved gallery, and glitched at the stair landing and a post head"
   },
   {
    "render": 2,
-   "score": 85,
-   "says": "hearth, mats, ladder and shelves as rich; short in jagged lashings, paper shells, landing joinery and broad smeared posts filling the view"
+   "score": 89,
+   "says": "strong hearth and matting; short in plain stretched near posts, dark decals on the hearth rim and smooth clay"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "upper rope rails and posts against the pole wall",
+   "shows": "rope rails, poles and a net against the reed wall, high up",
    "wrong": [],
    "small": [
-    "the wall is one stripe of poles repeated at one thickness"
+    "a thin pole ends in the air below the rope rail"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hung reed boat with herb bunches under it",
-   "wrong": [
-    "the hung boat has no sling under its hull and reads as a fat shelf stuck to the wall"
-   ],
+   "shows": "a slung reed boat overhead with herb bunches hanging below",
+   "wrong": [],
    "small": [
-    "the boat's reed texture stretches into smooth streaks"
+    "the slung boat shows flat faceted sides and a stretched grain"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "upper ring, struts, herbs, a white sheaf and two hung fish",
-   "wrong": [
-    "pole struts hang under the ring ending in mid air",
-    "the hung fish are smooth toy shapes with painted spots",
-    "the white sheaf is a see-through cone with a pale disc showing inside it"
-   ],
-   "small": []
+   "shows": "ceiling ring, hanging herbs, a straw bundle and dried fish on lines",
+   "wrong": [],
+   "small": [
+    "stand-in: the fish are smooth toy shapes",
+    "the reed wall repeats the same stripe everywhere"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "herb bunches, net on a rail and a hung basket",
+   "shows": "herb bunches, rails and a hanging basket on the reed wall",
    "wrong": [],
    "small": [
-    "the net is a flat square sheet with a straight hem"
+    "the reed wall is a very even stripe"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "shelf underside with jars, lamp on a chain and post",
+   "shows": "underside of the loft with pots, a net and a hanging lantern",
    "wrong": [
-    "the lashings are stacked jagged star plates that jut past the post like saw blades",
-    "rope ties lie on the beam as loose curls that hold nothing"
+    "where the post meets the loft floor there is a broken black notch with a torn pale shard sticking out"
    ],
-   "small": []
+   "small": [
+    "the loft edge log has a stretched straw picture"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "shelf with bedding, jars, ladder and coils on pegs",
+   "shows": "loft with rolled bedding and pots, ladder and coiled ropes",
    "wrong": [],
    "small": [
-    "the bedding lies as flat slabs of cloth"
+    "the coiled ropes on the wall are identical rings"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stair head landing over a window and the pole wall",
+   "shows": "stair head landing, posts, rope rail and a small window",
    "wrong": [
-    "the landing planks overlap at odd angles with dark stripes and no frame joining them to the posts",
-    "the stair treads hang beside the stringer on thin bent hooks"
+    "the stair landing is striped with hard black bands and ragged black edges that read as holes in the boards"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "net and a rope hand rail over the stair",
+   "shows": "reed wall, corner post and the rope hand rail of the stair",
    "wrong": [],
    "small": [
-    "a zigzag scribble shows on the wall poles",
-    "a bare stretch of one repeated pole"
+    "the wall is flat striped reed with little relief"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "draped nets, leaning post, sacks and hung shells",
-   "wrong": [
-    "the hung shells are flat white paper shapes on threads"
-   ],
+   "shows": "hanging fish net, lantern shells, clay plaster wall and sacks",
+   "wrong": [],
    "small": [
-    "the sack necks are flat fan cut-outs"
+    "the clay wall is a smooth flat orange with a painted crack"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "ladder, shelves with cups and jars, rope coils",
+   "shows": "ladder, shelves with cups and jars, coiled rope",
    "wrong": [],
    "small": [
-    "a hung hide is a smooth orange blob"
+    "stand-in: the cups are all one shape"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "tripod head, cup shelves, post and clay wall foot",
+   "shows": "pot tripod top, shelves and clay wall",
    "wrong": [
-    "the tripod lashing is a stack of separate rings standing round the poles"
+    "a tripod leg has a black saw-toothed strip down its length, like a gap in the wood"
    ],
-   "small": [
-    "zigzag scribbles on the wall poles",
-    "the shells on the shelf are paper fans"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "underside of the stair over the clay wall",
-   "wrong": [
-    "the treads sit on bent black hooks off the side of the stringer and look unsupported"
-   ],
-   "small": []
+   "shows": "underside of the stair treads against the clay wall",
+   "wrong": [],
+   "small": [
+    "the treads are flat planks with pale stretched ends"
+   ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "leaning posts, shelf beam, lamp and hung shells",
+   "shows": "loft edge, hanging lantern and leaning rail posts lashed with rope",
    "wrong": [
-    "the rung lashings are bunches of black blades and loose sticks that spear out in the air",
-    "the hung shells are flat white paper shapes"
+    "the short cross bar ends stick out past the posts as rough faceted stubs"
    ],
-   "small": []
+   "small": [
+    "the lantern shows a flat triangle inside its glass"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "ladder to a shelf with bedding, rope coils below",
+   "shows": "loft with bedding and pots, ladder and coiled ropes",
    "wrong": [],
    "small": [
-    "the bedding is a flat stiff slab"
+    "the rolled cloth on the loft is a smooth flat shape"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "stair head landing, window and pole wall",
+   "shows": "stair head landing and window",
    "wrong": [
-    "the landing planks overlap at odd angles and the treads hang off the stringer on thin hooks"
+    "the stair landing is striped with hard black bands and ragged black edges that read as holes in the boards"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "a huge post in front of the stair and wall",
+   "shows": "a thick post close by, rope rail and wall",
    "wrong": [],
    "small": [
-    "the near post is a plain stretched streak texture over a quarter of the view"
+    "the near post is a plain tube with a stretched grain"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "leaning ladder posts, net, sacks and a basket",
-   "wrong": [
-    "the rung lashings are jagged black star plates jutting past the posts, with rungs that do not reach them"
-   ],
-   "small": []
+   "shows": "leaning lashed posts before a net, baskets and sacks",
+   "wrong": [],
+   "small": [
+    "the near posts are plain tubes with stretched grain"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "ladder, shelves with pots, reed bundle kerb round the mat",
+   "shows": "ladder foot, bench with pots, reed bundles edging the floor mat",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: the jars share a few plain shapes"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "tripod and pot, rolled mats, woven floor",
+   "shows": "cauldron on a tripod, rolled mats and floor matting",
    "wrong": [],
    "small": [
-    "the loose straw lies as flat dark scratches"
+    "the clay wall is smooth and flat"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "great post across the stair treads",
-   "wrong": [
-    "the stair treads hang past the stringer with their ends unsupported"
-   ],
+   "shows": "a thick post in front of the stair treads",
+   "wrong": [],
    "small": [
-    "the post texture is smeared"
+    "the post is a plain tube with stretched, banded grain"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "leaning posts over reed bundles and floor mat",
-   "wrong": [
-    "the lashings are stiff jagged collars sitting proud of the poles"
-   ],
-   "small": []
+   "shows": "lashed posts over straw bundles and matting",
+   "wrong": [],
+   "small": [
+    "a pale ragged patch with black specks behind the posts reads as noise"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "woven floor, hearth rim and ladder foot",
+   "shows": "floor matting and the rim of the clay hearth",
    "wrong": [
-    "a blocky dark patch decal on the hearth rim reads as a texture error"
+    "hard dark rectangles with square steps are stuck on the hearth rim like torn labels"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "fire in the clay hearth with logs on the mat",
+   "shows": "clay hearth with burning logs and a tripod leg",
    "wrong": [],
    "small": [
-    "the logs are straight cut cylinders and the flame is only a glow"
+    "the logs are plain cut rods and the ash a white ring"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "post, woven floor and scattered straw",
+   "shows": "a post base on the floor matting",
    "wrong": [],
    "small": [
-    "the straw is flat crossed lines"
+    "the post is a plain tube"
    ]
   }
  ],

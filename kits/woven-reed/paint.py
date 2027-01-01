@@ -244,29 +244,3 @@ def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t
         f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0
         UV = np.array([[((cell+.016+.968*(1-u if tu else u))/4, 1-(part[0]+(t if tv else 1-t)*(part[1]-part[0]))*.994-.003) if two else (x0+(.012+.976*(1-u if tu else u))/3, y0-((t if tv else 1-t))*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
         m.grid(mat, P_, UV, np.array([[tone(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)]), True, flip=bool(f))
-    if t0 == 0. and t1 == 1. and bays > 1: lit_seams(m, S, out, P, seed)
-
-
-def lit_seams(m, S, out, P, seed=0, size=(1.55, 1.35)):
-    """Where the hides of a lit wall meet: one lapped over the next in a dark lip, and thread drawn across it stitch by stitch. Modelled, for a seam in a picture that glows goes soft."""
-    import skins as K
-    U, a, T, b = K._measure(S, .3)
-    L, H = a[-1], b[-1]
-    u_, t_ = lambda x: float(np.interp(x, a, U)), lambda y: float(np.interp(y, b, T))
-    at, way = lambda x, y: np.asarray(S(u_(x), t_(y)), float), lambda x, y: np.asarray(out(u_(x), t_(y)), float)
-    Q = K._hides(L, H, size, seed+5)
-    from shapely import line_merge, set_precision
-    from shapely.ops import unary_union
-    v, edges = P.skin.v("hide", .5), line_merge(unary_union([set_precision(q.exterior.simplify(.02), .02) for q in Q]))
-    for line in getattr(edges, "geoms", [edges]):
-        e = np.array(line.segmentize(.42).coords)
-        for p, r in zip(e, e[1:]):
-            c = (p+r)/2
-            if min(c[0], L-c[0], c[1], H-c[1]) < .05 or np.linalg.norm(r-p) < .012: continue
-            d = (r-p)/np.linalg.norm(r-p)
-            n = V(-d[1], d[0])
-            w0, w1 = (.020+.008*math.sin(k[0]*9+k[1]*7) for k in (p, r))
-            N = unit(way(*c))
-            G = np.array([[at(*(k-n*w))+N*.003, at(*(k+n*w*.2))+N*.015, at(*(k+n*w))+N*.004] for k, w in ((p-d*.006, w0), (r+d*.006, w1))])
-            m.grid(P.skin.mat, G, np.array([[(k, v), (k, v+.01), (k, v+.02)] for k in (0, .1)]), np.array([[V(.20, .115, .055), V(.34, .20, .10), V(.085, .05, .025)]]*2), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ N < 0))
-    K.sewn(m, P, at, way, [], [], seed, stitch=.215, seams=Q, grow=1.15, lap=.012, thread=.80)

@@ -332,7 +332,7 @@ def home_room():
             drape.over(q, (x-w_/2, 1.93, 2.08), (x+w_/2, 1.93, 2.08), .46+.10*i, P.weave, col=wool, seed=i+2, r=.066, stripes=[(.40, .45, band), (.50, .53, band)])
         return q
     r.apart("Beam", beam, (0, 0, 0))
-    TH.grime(m, lambda x, y: 0. if math.hypot(x, y) > 2.38 else -9., .75, (.34, .27, .20))          # soot and wet drawn up the wall's foot
+    TH.grime(m, lambda x, y: 0. if math.hypot(x, y) > 2.38 else -9., 1.05, (.15, .115, .08))          # soot and wet drawn up the wall's foot
     r.apart("Battens", lambda: W.battens(mesh.Mesh(), P, W.Turn(HOME["r"]-.24, HOME["h"]-.24, "dome"), 2.25, 3.25, 6, .10, 4), (0, 0, 0))
     r.stores(P, 2.18, 2.22, 1, 4)
     r.stores(P, .96, 2.24, 4, 3)

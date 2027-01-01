@@ -296,6 +296,9 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         tufts(m, P, [spin(a)*(l/2+.33)+Z*(RAFT-.16) for a in A], [spin(a) for a in A], .46, seed=seed)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
+        if P.tide:                                          # the wet dark of its waterline, a few shells in it
+            from lite import tideline
+            tideline.pile(m, (0, 0, 0), l/2+.335, .17, crust=P.tide, leaf=P.fibre, seed=seed, shells=(.16 if l < 10 else .05), moss=(.10 if l < 10 else .02), weed=(.16 if l < 10 else .05), drift=.05 if l < 10 else 0.)
         for b0, b1 in zip(A, A[1:]):                        # the roll round its edge bears a foot
             m.hull(np.array([spin(b)*(l/2+d)+Z*h for b in (b0, b1) for d in (-.10, .28) for h in (RAFT+.05, -.15)]))
         for i in range(6):
@@ -584,8 +587,9 @@ def moor(P, depth=3., h=1.3, seed=0, to=None, lamp=False):
     d = g.uniform(-.05, .05, 2)*(depth+h)
     works.pole(m, V(-d[0], -d[1], -depth), V(d[0]*.4, d[1]*.4, h), .095, P.wood, seed=seed, sides=7, tide=.15)
     craft.bind(m, V(d[0]*.2, d[1]*.2, h*.62), Z, .092, 7, P.fibre, .020)
-    from things import weed_post
-    weed_post(m, P, (0, 0), .100, .16, seed, n=8)
+    from things import tides, weed_post
+    if P.tide: tides(m, P, seed=seed)
+    else: weed_post(m, P, (0, 0), .100, .16, seed, n=8)
     if to is not None:
         craft.rope(m, craft.sag(V(d[0]*.2, d[1]*.2, h*.60), np.asarray(to, float), .30, 8), .020, P.fibre, sides=5)
     m.solid((0, 0, 0), (.2, .2, 2*h))
@@ -622,9 +626,14 @@ def hung_net(P, h=1.5, seed=0, fill="jars"):
         if fill == "jars":
             m.add(wares.jar(P.goods, f"ware{(seed+i) % 2}", .48, .15, lid=P.wood, seed=seed+i), q, a)
         else:
-            m.add(wares.heap(P.goods, "shell", .16, .16, most=10, seed=seed+i), q+Z*.1)
+            from things import valve
+            for j in range(4):                               # shells by the handful, each its own way
+                d, e = spin(a+j*1.7), q+Z*(.06+.05*j)+spin(a+j*2.1)*.06
+                valve(m, P, e, d+Z*.3*(-1)**j, spin(a+j)+Z*g.uniform(-.8, .8), g.uniform(.036, .049), seed*9+i*4+j, V(.92, .84, .76)*g.uniform(.5, 1.))
     R = [(0, .55), (.16, .30), (.30, .02), (.34, -.20), (.26, -.40), (.05, -.48)]
     k = 9
+    if fill != "jars":                                      # the flat of bark they lie on
+        m.lathe(P.fibre.mat, Z*(-h-.40), [(.02, .0), (.20, .03), (.27, .12)], n=12, col=V(.34, .26, .17))
     for i in range(k):                                      # the net's cords, both ways
         for s in (-1, 1):
             craft.rope(m, [spin(i*TAU/k+s*.35*j)*r+Z*(-h+z) for j, (r, z) in enumerate(R)], .008, P.fibre, sides=3, col=.7, tail=False)

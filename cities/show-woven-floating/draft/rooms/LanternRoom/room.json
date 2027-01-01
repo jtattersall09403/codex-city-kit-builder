@@ -363,6 +363,40 @@
    "top": 0.0
   },
   {
+   "role": "top",
+   "id": "bowls.tier0",
+   "position": [
+    4.269,
+    0.515,
+    1.65,
+    -1.451
+   ],
+   "extent": [
+    1.22,
+    0.22,
+    0.28
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bowls.tier1",
+   "position": [
+    4.269,
+    0.515,
+    2.03,
+    -1.451
+   ],
+   "extent": [
+    1.22,
+    0.22,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
    "role": "store",
    "id": "store1-spot",
    "position": [
@@ -446,10 +480,10 @@
    "role": "store",
    "id": "store7-spot",
    "position": [
-    3.302,
-    1.804,
+    1.875,
+    2.622,
     0.0,
-    2.071
+    2.521
    ],
    "extent": [
     0.52,
@@ -889,6 +923,21 @@
    "type": "STAT",
    "slot": null,
    "position": [
+    -0.754,
+    -3.165,
+    2.512
+   ],
+   "yaw": -1.61642,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f48f55a061163437",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
     -0.571,
     -3.229,
     2.535
@@ -899,7 +948,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/97b64502432645e8",
+   "id": "show-woven-floating/911eec2b83f8c120",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -909,21 +958,6 @@
     2.525
    ],
    "yaw": -1.62336,
-   "scale": 1.0,
-   "section": "lantern-inn/LanternRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/0e154b4cd9a46b59",
-   "mesh": "ARGWfHungMeat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.754,
-    -3.165,
-    2.512
-   ],
-   "yaw": -0.04563,
    "scale": 1.0,
    "section": "lantern-inn/LanternRoom",
    "taken": true
@@ -944,7 +978,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/bab376e3d134478c",
+   "id": "show-woven-floating/736120fb609f140d",
+   "mesh": "ARGWfDressSacks28",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.909,
+    0.631,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/379e4187a806ffde",
    "mesh": "ARGWfDressJars27",
    "type": "STAT",
    "slot": null,
@@ -959,7 +1008,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/6e066624f942f3be",
+   "id": "show-woven-floating/32469ccc35eb07f6",
    "mesh": "ARGWfDressJars33",
    "type": "STAT",
    "slot": null,
@@ -974,7 +1023,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/b454096e6de982fc",
+   "id": "show-woven-floating/55a2952087dfdecd",
+   "mesh": "ARGWfDressJars29",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.579,
+    1.598,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/d86ced8a3957f89d",
    "mesh": "ARGWfDressCoils25",
    "type": "STAT",
    "slot": null,
@@ -989,7 +1053,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/598f975d22a60c81",
+   "id": "show-woven-floating/2e0ef49a3649b4b7",
    "mesh": "ARGWfDressCoils23",
    "type": "STAT",
    "slot": null,
@@ -1004,7 +1068,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/c32ffec1f6021b94",
+   "id": "show-woven-floating/8e6ad44f7a22d446",
    "mesh": "ARGWfDressLanternroomfurbunk100",
    "type": "STAT",
    "slot": null,
@@ -1019,7 +1083,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/d7cb39a65d6186d9",
+   "id": "show-woven-floating/06ba8366ecc35547",
    "mesh": "ARGWfDressLanternroomfurbunk300",
    "type": "STAT",
    "slot": null,
@@ -1034,7 +1098,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/7eb289e5e92fb323",
+   "id": "show-woven-floating/06f36cf94d501dd1",
+   "mesh": "ARGWfDressCrate31",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.12,
+    2.422,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/e63261a8a883a092",
    "mesh": "ARGWfDressLanternroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -1050,10 +1129,10 @@
   }
  ],
  "cost": {
-  "triangles": 101987,
+  "triangles": 94281,
   "draws": 12,
-  "placed": 29,
+  "placed": 32,
   "models": 2,
-  "solids": 141
+  "solids": 146
  }
 }

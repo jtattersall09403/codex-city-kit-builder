@@ -3,128 +3,128 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "3d1bec1b16dd227024520cfc44aed601501ece679badb401c4fcff540984a2a8"
+  "461ca02111cb523cc6149e92293aa4ea91a527c5cc2ffce6cca68fbbf21904a7"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "handsome full round hall; short in draped nets, loaded rope shelf and pots, a mottled hide, patched covers, a smoking fire and water in the well"
+   "score": 90,
+   "says": "handsome full hall; short in netting and floats, pots and loaded shelves, a fire, and an empty green well"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "diamond woven wall, rib and the top of a barred window",
+   "shows": "diamond woven wall, rib, window top, hung greenery and a hanging blade on a rail",
    "wrong": [
-    "a loose grey plank lies across the window frame and juts past it with nothing holding it"
+    "the hanging thing on the rail is a flat two-tone leaf shape like cut card"
    ],
-   "small": []
+   "small": [
+    "the thin rail ends in a small clamp holding nothing"
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "lantern, pegged hide, rib and herb line",
+   "shows": "lantern, stretched hide, bead rail and herb bunches on the woven wall",
    "wrong": [],
    "small": [
-    "the hide is a flat outline with a fringed edge and one dark smudge"
+    "the lantern shows a flat triangle inside its glass"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "round window, rib, herbs and a hung net",
+   "shows": "barred window, herb bunches and a hung net over a shelf",
    "wrong": [],
    "small": [
-    "the net is a flat square sheet"
+    "the net hangs as a flat even sheet"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "lantern on a bent rib against woven wall",
-   "wrong": [
-    "the lantern floats against the rib with no chain or bracket"
-   ],
-   "small": []
+   "shows": "lantern, net and a curved lashed rib",
+   "wrong": [],
+   "small": [
+    "the weave pattern repeats the same everywhere"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barred window, gourd, tooth string, bed end",
-   "wrong": [
-    "grey blobs sit in the window like smudges on the pane"
-   ],
+   "shows": "barred window, rail, cane bundle and a bed with roll and cover",
+   "wrong": [],
    "small": [
-    "the rail under the window is two rods that overlap out of line"
+    "the rail has a visible break at its join"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "hide, bed with pelt, fish rack over a bowl",
-   "wrong": [
-    "the hung fish are identical smooth brown pods that read as sausages"
-   ],
+   "shows": "hide, drying rack with goods, pot and two beds",
+   "wrong": [],
    "small": [
-    "the pelt on the bed is a flat saw-edged sheet"
+    "the hide is a flat sheet with painted shading"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "bed, baskets, upright poles, rope coils and hung gourd",
+   "shows": "bed with red cover, baskets, rod bundle, shelf with cups and tall poles",
    "wrong": [
-    "the tall thin poles stand in front of the net and rope rail leaning on nothing"
+    "the tall thin poles run up across the cup shelf and seem to pass through it"
    ],
    "small": [
-    "the hung wooden gourd is a plain smooth block"
+    "stand-in: the cups are one shape"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "bent rib, rails, woven wall and bed end",
+   "shows": "curved rib on the woven wall above a rolled mat and bedding",
    "wrong": [],
-   "small": []
+   "small": [
+    "large bare stretch of one repeated weave"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "baskets with rushes and eggs, mat and low table",
+   "shows": "basket of rods, food basket, a tipped basket, mat and low table",
    "wrong": [],
    "small": [
-    "the fallen basket is very dark and merges with the floor"
+    "the tipped basket is a dark shape with little weave to read"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "low woven table with a fan on it, round mat on straw",
+   "shows": "round woven table with a dish on a round mat and straw floor",
    "wrong": [],
    "small": [
-    "the fan disc on the table reads as a flat grey paper star"
+    "stand-in: the dish is a flat grey disc with radial lines"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "rope-bound well rim with ladder",
+   "shows": "lashed round well hatch with a ladder going down",
    "wrong": [
-    "the well is a dry green striped tube with no water or depth"
+    "the well shows only a green striped shaft with no water surface or depth, so it reads as an empty green tub"
    ],
    "small": [
-    "the rim is a faceted ring of straight segments"
+    "the rim is faceted with straight segments"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with green cloth and fringed pelt on straw floor",
+   "shows": "bed with dark blanket and a fringed pale cover",
    "wrong": [],
    "small": [
-    "the straw floor is flat crossed lines"
+    "the blanket sides hang as flat panels"
    ]
   }
  ],

@@ -50,7 +50,7 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone
     over = min(over, h-.06)                                  # it hangs, and never lies on the floor
     L_, run, top = l*(long+.05), w-.08+over, h+.056
     n, k = 38, 20                                           # along the berth from its head end, and from the wall to the fringe
-    stripes = ((.10, .15), (.18, .20), (.24, .29))
+    stripes = ((.10, .15), (.18, .20), (.24, .29), (.52, .535), (.56, .60), (.625, .64), (.90, .915), (.94, .98))
     A, B = np.linspace(0, 1, n+1), np.linspace(0, 1, k+1)
     X, S_ = np.meshgrid(A*L_, B*run)
     H = np.zeros_like(X)
@@ -104,7 +104,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy or fur and P.pelt:                             # long hair (drape.fur); shaggy: with a body to its edge, for what lies where one sleeps or sits
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.52+V(.065, .060, .048)), seed=seed, long=.085 if shaggy else .065, n=26, lift=.008, near=True, legs=.30, loft=.042, out=None if shaggy else np.asarray(way(0., 0.), float))
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.38+V(.17, .145, .11)), seed=seed, long=.085 if shaggy else .065, n=26, lift=.008, near=True, legs=.30, loft=.042, out=None if shaggy else np.asarray(way(0., 0.), float))
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -339,7 +339,7 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
         k = what if what != "both" else ("fish", "herb")[(i//2) % 2]
         if g.random() < .9:
             if k == "fish":
-                hang(m, ("HungFish0", "HungFish3", "HungFish0", "HungFish3", "HungMeat2")[i % 5], p, yaw+(TAU/4 if i % 5 < 4 else 0)+g.uniform(-.4, .4))
+                hang(m, ("HungFish0", "HungFish3", "HungFish0", "HungFish3", "HungFish0")[i % 5], p, yaw+TAU/4+g.uniform(-.4, .4))
             elif k == "herb": hang(m, f"HungHerb{(1, 2, 3)[(seed+i) % 3]}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":

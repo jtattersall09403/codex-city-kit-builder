@@ -6,12 +6,12 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "59d2a6f0cf05d88dc0ce33b21ab6e027a7969aee41b06e1050983e68e1dbcc3f",
-  "6bb15bec179214011854eb9e9fa04f4e59cb609ecadf5c17747706f16e6a91a0"
+  "d9ed40a420cb31a319656b54f8008a2164e6ffd32efbc548b3278cc4057698df",
+  "479f03b53a170bfcff2ea2c67dc60f9dc2fa784085ea27ca5aff8d22be722285"
  ],
  "whole": {
-  "says": "well composed and full; study richer in skull, sewn hides and worked mud",
-  "score": 80
+  "score": 83,
+  "says": "well composed and full; study richer in the skull, creased sewn hides and worked mud; ours skull and jaw are faceted and crumpled"
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.0
    ],
    "render": 1,
-   "there": "drying rack with lashed posts and poles, netted hams and strips",
-   "says": "about level; study has fish of varied shape and a coil, ours hams of one net",
-   "score": 90
+   "there": "drying racks with lashed poles and netted hams",
+   "says": "level: rack and lashings as good or better; split fish are goods",
+   "score": 98
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     5.0
    ],
    "render": 1,
-   "there": "roof of hide with a bone rim and nubs, straw hoop, neck spines",
-   "says": "study richer: sewn hide panels, lashed rib and shaped vertebrae; ours smooth hide and plain cones",
-   "score": 80
+   "there": "spiked rib, straw hoop, hide roof and bone pieces",
+   "says": "study richer in sculpted vertebrae and worn creased hide; ours bone smeared and hide flat",
+   "score": 85
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.0
    ],
    "render": 1,
-   "there": "spine and spikes piled on the straw hoop, rail with bone strings",
-   "says": "study richer: one clear spine and dense fishbone strings; ours a jumble of cones, thin strings, straw as wire",
-   "score": 79
+   "there": "spiked spine heap on the straw hoop with rail of bone pegs",
+   "says": "study richer in a clear jointed spine and thick straw; ours crest is a jumble of smooth cones",
+   "score": 85
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.1
    ],
    "render": 1,
-   "there": "drying rack with hams and lashings",
-   "says": "level: as well made and fuller",
-   "score": 96
+   "there": "far drying rack with hams and lashings",
+   "says": "ours richer than the study rack",
+   "score": 100
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "rack of netted hams and strips behind the snout and horn",
-   "says": "study richer: creased hams of many shapes; ours one net repeated and flat card strips",
-   "score": 84
+   "there": "rack of netted hams, reeds and the skull horn",
+   "says": "racks and hams level; study has denser reeds",
+   "score": 95
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.9
    ],
    "render": 1,
-   "there": "skull back, horns, spines, lashed straw post, hide",
-   "says": "study richer: deep sockets, teeth, knobbed vertebrae, ragged stitched patches; ours smeared bone, cones, flat hide",
-   "score": 68
+   "there": "skull, spine spikes, straw post and hide",
+   "says": "study far richer: eye sockets, teeth, worn vertebrae, stitched creased hide; ours skull is a crumpled faceted lump with smeared texture",
+   "score": 70
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hide door in a double lashed arch with toggle strings",
-   "says": "study richer: ragged overlapping hides with cord stitches, fishbones, necklace, handle; ours flat shapes with dash stitches",
-   "score": 72
+   "there": "hide door, bound double arch, patches and hung bone pegs",
+   "says": "study richer in creased torn patches, raised stitching and fishbone and tooth strings; ours patches flat with dash stitches",
+   "score": 82
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.0
    ],
    "render": 1,
-   "there": "post, great lashed bone, small hide, rack, fish trap, baskets and jars",
-   "says": "well filled; study richer in the straw post and the hide laced in its frame; ours small hide stands unlaced",
-   "score": 86
+   "there": "straw post, tusk, hide, hams, fish trap, baskets and jars",
+   "says": "ours fuller in wares; study richer in the hide laced on its frame and the fire",
+   "score": 94
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.9
    ],
    "render": 1,
-   "there": "lower jaw lying on dry dirt beside a rope frame",
-   "says": "study richer: massive skull jaw with rows of teeth on wet worked mud; ours a thin loop with tooth tufts",
-   "score": 63
+   "there": "lower jaw and teeth lying on earth",
+   "says": "study far richer: individual pointed teeth and weathered bone; ours jaw is blocky faceted wedges",
+   "score": 68
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.6
    ],
    "render": 1,
-   "there": "jaw, straw post, mud cones, hide",
-   "says": "study richer: leaning ribs, bound sill, banked wet mud; ours angular mud cones and no sill or ribs there",
-   "score": 66
+   "there": "jaw end and the banked foot of the straw post",
+   "says": "study richer in leaning ribs, a bound reed sill and caked mud up the foot; ours has little joinery there",
+   "score": 80
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     7.6
    ],
    "render": 1,
-   "there": "door posts and rail at the foot, mud cones, straw and bones",
-   "says": "study richer: trodden mud with footprints and splashed hide; ours even dirt, pointed cones, straight straws",
-   "score": 70
+   "there": "wall foot with posts, rail, patched hide and banked earth",
+   "says": "study richer in mud splashed and caked up the stitched hide and lashed rails; ours hide is clean and flat",
+   "score": 82
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     7.8
    ],
    "render": 1,
-   "there": "post foot, fish trap, baskets, jars, bones, stones",
-   "says": "nearly as full; ground flat and dry where the study is worked",
-   "score": 86
+   "there": "post foot, tusk, fish trap, baskets, painted jars and bones",
+   "says": "ours richer in wares; ground and puddles not counted",
+   "score": 100
   }
  ],
- "whole_sha": "242a1b6b8233bcaf6817dc3a3d6bef0a5bc6047b5e3859e5fd7210a4451e726f"
+ "whole_sha": "585d5de453c54201b9c0feb3392b0de32023468713a95ebb94ed21e064c8b451"
 }

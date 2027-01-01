@@ -631,7 +631,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ddb33ff426e0de19",
+   "id": "show-woven-floating/8e1a700309004b35",
+   "mesh": "ARGWfDressShellroomcatch07",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.8,
+    1.943,
+    2.489
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/40ee0cef59e824af",
    "mesh": "ARGWfDressBaskets12",
    "type": "STAT",
    "slot": null,
@@ -646,7 +661,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/4a8ea8b9f4dfe6b5",
+   "id": "show-woven-floating/9756625b1073d0f6",
    "mesh": "ARGWfDressBaskets33",
    "type": "STAT",
    "slot": null,
@@ -661,7 +676,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/14753751070da471",
+   "id": "show-woven-floating/88e4530bada2284d",
    "mesh": "ARGWfDressNetting01",
    "type": "STAT",
    "slot": null,
@@ -676,7 +691,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/bb1a7c679b11ad7f",
+   "id": "show-woven-floating/d1ae0aa79bf5cf4b",
    "mesh": "ARGWfDressCoils08",
    "type": "STAT",
    "slot": null,
@@ -691,7 +706,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/8ce6e09447a60238",
+   "id": "show-woven-floating/ee94e7535961a548",
    "mesh": "ARGWfDressWetShell00",
    "type": "STAT",
    "slot": null,
@@ -706,7 +721,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/b665ae1b5cf6d2c3",
+   "id": "show-woven-floating/0e03928834fb3573",
    "mesh": "ARGWfDressWetShell11",
    "type": "STAT",
    "slot": null,
@@ -721,7 +736,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ec20c894ae3e5de6",
+   "id": "show-woven-floating/c3bf0444660a8de0",
    "mesh": "ARGWfDressShellroombedbed01",
    "type": "STAT",
    "slot": null,
@@ -736,7 +751,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/a228b59a1740587b",
+   "id": "show-woven-floating/f592597ad93b04e9",
    "mesh": "ARGWfDressShellroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -752,10 +767,10 @@
   }
  ],
  "cost": {
-  "triangles": 37097,
-  "draws": 7,
-  "placed": 18,
+  "triangles": 39369,
+  "draws": 6,
+  "placed": 19,
   "models": 2,
-  "solids": 65
+  "solids": 64
  }
 }

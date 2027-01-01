@@ -3,127 +3,118 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "c4787474c78d338f9a7a53468922fa6d27020be8c1dadb8856ce07c103a56f09"
+  "2ef732a557da1bad66f86b5fa19fd95809dd18ef3091f86bb0706629bc423aaf"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "as full and warm as the study with more hung goods; short in thin wall rails and posts, saw-tooth mat fringes, smooth blankets with no folds and a blank object on the table"
+   "score": 93,
+   "says": "as full and warm a room; short in soot and wear at the wall foot, loose reeds and layered frayed mats, and the flat hung strips"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "a line of hung fish, a pink leaf-like thing and lavender before a reed wall and window",
+   "shows": "hung orange leather strips, fish, a lavender bunch over a lit window",
    "wrong": [
-    "the big pink shape on the line is a flat ribbed paddle that reads as neither fish nor leaf"
+    "orange hung strips are flat hard-edged slats that read as cut card or planks"
    ],
    "small": [
-    "fish are flat painted shapes"
+    "fish are smooth stylised shapes with painted marks",
+    "herb bunch passes in front of and into the fish"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hung fish, two cloths over a rail and the faceted amber lantern",
+   "shows": "three hung fish, two hung cloths, rope lashing and the lamp",
    "wrong": [],
    "small": [
-    "cloths are stiff flat rectangles"
+    "hung cloths are flat stiff rectangles",
+    "flat strap bundle hangs like card"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "a shelf with a candle and a pink pot, and hung herb bunches",
+   "shows": "shelf with a candle and a dish, lashed post and hung herbs",
    "wrong": [],
    "small": [
-    "the pink vessel on the shelf is a blank faceted shape hard to name"
+    "pink dish on the shelf is an odd flat cone with a white disc"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "hung herb and leaf bunches before the window",
+   "shows": "three herb bunches on a rope before roof and window",
    "wrong": [],
-   "small": [
-    "the leaf bunch is a few large flat cards"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "window frame, wall rails and the edge of the red blanket",
+   "shows": "lit window, rail, cane wall and the corner of a bed",
    "wrong": [],
-   "small": [
-    "rails are thin bare sticks with broken-looking joins"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "a rolled mat on the wall, a netted crate, a hung jug and a bed with a sack cover",
-   "wrong": [
-    "the hung net passes down into the netted crate below so the two read as one tangle"
-   ],
+   "shows": "hung net, gourd, slatted chest, rolled mats and a small bed",
+   "wrong": [],
    "small": [
-    "the mat fringe is hard pointed cut-outs"
+    "net over the chest is a flat regular grid that does not drape"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "large patterned jars, a hung leather bag, a bed and rolled mats",
+   "shows": "small bed with cloth, painted jars, leather bag and mat rolls",
    "wrong": [],
-   "small": [
-    "the straw cover on the bed has a saw-tooth edge"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "window, rail and a rolled mat hung on loops over a bed",
-   "wrong": [
-    "the rolled mat's fringe is a row of stiff spikes that reads as cut paper"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "a woven bed bench with rolled mat and red blanket on a woven floor",
+   "shows": "window, rail and a rolled fringed mat slung under it",
    "wrong": [],
    "small": [
-    "blanket is one smooth weave with no fold or hem"
+    "mat fringe is a row of flat spiky leaf cards"
    ]
   },
   {
    "render": 1,
-   "square": "C2",
-   "shows": "woven floor mats and a round low table with a flat pale object",
-   "wrong": [
-    "the pale object on the table is a blank flat blob that cannot be told as food or anything"
-   ],
+   "square": "C1",
+   "shows": "bed end with rolled mat and cloth on a woven floor",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "two clay mugs on the round table, overlapping fringed mats and loose straw",
+   "square": "C2",
+   "shows": "woven floor, low table with a pale round loaf",
    "wrong": [],
    "small": [
-    "mats lie as flat sheets with straw-card fringes"
+    "loaf is a plain smooth blob"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "table with two mugs, overlapping floor mats and a bed end",
+   "wrong": [],
+   "small": [
+    "floor mats overlap as flat cut shapes with a fringe strip laid on"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "a bed with a green striped blanket and loose straw on the floor",
+   "shows": "bed under a green striped blanket beside the cane wall",
    "wrong": [],
    "small": [
-    "blanket is a smooth lump with no hem or fold edges",
-    "straw is thin flat strips"
+    "blanket lies in one smooth hump"
    ]
   }
  ],

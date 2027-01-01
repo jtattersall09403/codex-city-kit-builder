@@ -678,11 +678,11 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
     if skin == "hide" and kind == "bone":                   # withies the length of the roof, a span apart, which the hides are sewn to and the herbs hang from; each purlin bound to each rib
         from fittings import _tie
         from things import rod
-        g, (Sh, _) = np.random.default_rng(seed+77), path.skin(sec, -.035)
+        g, (Sh, _) = np.random.default_rng(seed+77), path.skin(sec, -.075)
         for s in np.r_[np.linspace(.20, .46, 8), np.linspace(.54, .80, 8)]:
             for i in range(path.bays):
                 U_ = np.linspace(i/path.bays-.004, (i+1)/path.bays+.004, 5)
-                rod(m, P, [Sh(min(max(u, .004), .996), s+.0016*math.sin(u*40+s*90)) for u in U_], g.uniform(.013, .019), P.age(g.uniform(.3, .8))*g.uniform(.42, .72))
+                rod(m, P, [Sh(min(max(u, .004), .996), s+.0016*math.sin(u*40+s*90)) for u in U_], g.uniform(.016, .024), P.age(g.uniform(.2, .6))*g.uniform(.75, 1.15))
         for i in range(1, path.bays):
             f_ = path.at(i/path.bays)[1]
             for s in (.16, .29, .42, .58, .71, .84):
@@ -977,11 +977,17 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     """A mat on a floor that feet have been over for years: its corners gone, its ends let out into loose reed, never square to the next. About 90 triangles."""
     g = np.random.default_rng(seed)
     x, y = spin(yaw), spin(yaw+TAU/4)
-    n, k = max(3, round(w/.30)), max(3, round(d/.24))
+    n, k = max(5, round(w/.15)), max(5, round(d/.14))
     lip = lambda t, s: 1-.10*abs(math.sin(t*9+s))**3-.16*max(0, abs(2*t-1)-.72)
     curl = int(g.integers(4)) if g.random() < .7 else -1          # a corner that a foot has turned up
     up = lambda i, j: .035*max(0, 1-math.hypot((i/n if curl % 2 else 1-i/n)*w/.30, (j/k if curl > 1 else 1-j/k)*d/.30))**1.4 if curl >= 0 else 0.
     G = np.array([[Z*up(i, j)+V(*at, z)+x*w*(i/n-.5)*lip(j/k, seed)+y*d*(j/k-.5)*lip(i/n, seed+2)+Z*(.010*max(0, math.sin(i*2.1+j*1.7+seed))**3) for i in range(n+1)] for j in range(k+1)])
+    for L_, a_ in ((G[0], 1), (G[-1], 1), (G[:, 0], 0), (G[:, -1], 0)):          # no edge of it is ruled: worn in, pulled out, a bite gone here and there
+        q = np.cumsum(g.normal(0, .007, len(L_))); q = q-np.linspace(q[0], q[-1], len(q))+g.normal(0, .006, len(q))-(g.random(len(q)) < .10)*.035
+        L_ += np.outer(q*np.sign(1e-9+np.mean((L_-V(*at, z)) @ (y if a_ else x))), y if a_ else x)
+    U_ = V(*at, 0)+(G-V(*at, 0))*[1+.030/w*2, 1+.030/d*2, 0]          # the dirt that has gathered round and under it
+    D_ = (np.stack([np.r_[U_[0], U_[1:, -1], U_[-1, -2::-1], U_[-2::-1, 0]], np.r_[G[0], G[1:, -1], G[-1, -2::-1], G[-2::-1, 0]]*[1, 1, 0]+Z*.003])+Z*.0025)
+    m.grid(P.fibre.mat, D_, np.zeros((2, 2*(n+k)+1, 2))+[.1, P.fibre.v("reed", .03)], .10, True, flip=bool(np.cross(D_[0, 1]-D_[0, 0], D_[1, 0]-D_[0, 0])[2] < 0))
     st = P.fibre
     high = st.tall("mat")
     UV = np.array([[(i/n*w/st.metres+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])

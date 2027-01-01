@@ -3,41 +3,39 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "d3e82cbb7a4b773eab416d9b9d1377d7e14701d80fcd64a7c12af934602ff465"
+  "11574d29b278e2a1710825219572cb97843c9d193d8cf2643a67cf33ebecdd1b"
  ],
  "levels": [
   {
    "render": 1,
    "score": 89,
-   "says": "full, warm, well made hold; short in flat sacking, no moss or stain on clean planks, stiff straw, slings and net, plain hides"
+   "says": "full, warm, well made hold; short in clean planks with no moss or stain, flat sacking patches, stiff bark-like hides, no gaff and oar on brackets and fewer tied goods"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "ceiling planks and ribs with poles and rope slings",
+   "shows": "ceiling planks and ribs, poles in rope slings",
    "wrong": [
-    "the rope slings under the poles bend in hard square corners like stiff hoops, not sagging rope"
+    "the rope slings under the poles bend in hard square corners like braided hoops, not sagging rope"
    ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "ceiling planks, ribs and three poles lashed in rope",
-   "wrong": [],
    "small": [
-    "dark gaps between ceiling planks are flat black"
+    "dark gaps between planks are flat black"
    ]
   },
   {
    "render": 1,
+   "square": "A2",
+   "shows": "ceiling planks, ribs, three poles lashed with rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "A3",
-   "shows": "planked ceiling, ribs, tops of the hung hides and rail post",
-   "wrong": [
-    "the hung hides end in spiky torn points that stand above the rail, not tied or draped over it"
-   ],
+   "shows": "planked ceiling, ribs, tops of hung hides and a post",
+   "wrong": [],
    "small": [
     "plank grain is smeared in places"
    ]
@@ -45,96 +43,85 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "ribs, planking, a sacking patch and the lamp rope with a block",
+   "shows": "ribs, planking, a sacking patch, lamp block and rod",
    "wrong": [
-    "the sacking patches are flat pale sheets with torn edges laid across ribs and planks"
+    "the sacking patch is a flat pale sheet with wavy cut edges laid over the planks, not a fixed patch"
    ],
    "small": [
-    "lamp block is a plain square and its rod dead straight"
+    "lamp block is a plain box and its rod dead straight"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "net hung from a mat, ribs, plank wall with sprigs of green",
+   "shows": "net on a woven mat, ribs, hull planks, sacking scraps",
    "wrong": [
-    "small yellow-green sprigs stick out of bare planks like paper scraps",
-    "the sacking patches are flat pale sheets with torn edges laid across ribs and planks"
+    "the sacking scraps are flat pale cut-outs stuck on the hull"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "lamp, rope coils, nets, painted screen, barrel on stand, jars on bench",
+   "shows": "ropes and nets, lamp, heron screen, cask on a stand, jars",
    "wrong": [],
    "small": [
-    "screen is a flat lit panel with a blurred heron",
-    "stand-in: jars and pot"
+    "the bottle and pots are smooth and plain"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hides hung from a rail, post, crate, cage and sack",
-   "wrong": [],
-   "small": [
-    "hides hang as flat sheets with no ties or stitching"
-   ]
+   "shows": "hides hung from a rail, screen, lamp, crate",
+   "wrong": [
+    "the hung hides are stiff creased boards with spiky edges that read as bark or shredded wood, not skins"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "lamp before rope coils and a woven mat on the wall",
-   "wrong": [
-    "small yellow-green sprigs stick out of bare planks like paper scraps"
-   ],
+   "shows": "woven mat, rope coils on pegs, lantern on a rope",
+   "wrong": [],
    "small": [
-    "coils knot oddly and hang from no visible peg",
-    "mat is a flat square on the wall"
+    "coils wound round pale hubs look like a pair of eyes"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "iron cauldron and jars on a bench beside a hanging net",
+   "shows": "net, iron pot on the bench, two woven jars",
    "wrong": [],
    "small": [
-    "stand-in: cauldron and jars are angular"
+    "pot and its handle are straight faceted pieces"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "two benches, plank floor and loose straw",
-   "wrong": [
-    "the loose straw is single stiff sticks lying like dropped wire"
-   ],
+   "shows": "benches, jars, plank floor",
+   "wrong": [],
    "small": [
-    "a flat pink hexagon lies on the bench"
+    "a few straws lie on the floor as stiff thin lines"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "plank floor with straw, rolled hides, post and barrels",
-   "wrong": [
-    "the loose straw is single stiff sticks and a wiry crosshatch on the boards"
-   ],
+   "shows": "floor planks, rolled goods, rice barrel, basket lid",
+   "wrong": [],
    "small": [
-    "rolled hides are smooth glossy logs"
+    "the rolls look like polished logs, not rolled hide or cloth"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "barrels of grain, net over a plank step, wall",
+   "shows": "barrels of grain and roots, a net over a crate top",
    "wrong": [
-    "a net lies as a stiff flat square over the step and hangs past its edge in the air"
+    "the net at the lower right is a flat bright white grid with no sag or weight, laid like a decal"
    ],
-   "small": [
-    "one green sprig on the wall"
-   ]
+   "small": []
   }
  ],
  "enough": "these pictures show the whole of it"

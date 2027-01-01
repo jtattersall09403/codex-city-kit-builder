@@ -160,6 +160,7 @@ def build():
         L_.swag(n_, P, q0, q1, .75, .5, 3+i)
         for p in (q0, q1):
             works.pole(n_, (*p[:2], -2.3), p+[0, 0, .25], .055, P.wood, seed=i+int(p[0]*3), tide=.1)
+        TH.tides(n_, P, seed=i)
         sc.put(f"NetStakes{i}", n_, (0, 0, 0), 0., "a net hung between two stakes")
     for i, a in enumerate((.6, 2.0, 3.3, 4.9)):
         sc.put("ClamRope", L_.clams(P, 1.3, 2, 3) if i == 0 else None, d+W.spin(a)*3.85+[0, 0, .1], a, "clams kept wet in baskets")
@@ -429,7 +430,7 @@ def basket_room():
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
     m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 2.05, 2.28, .20))
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
-    for i, a in enumerate((1.03, 1.08, 1.13)):              # the long cane shafts of their gaffs, heads stored elsewhere
+    for i, a in enumerate((1.50, 1.55, 1.60)):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
     r.stores(P, 3.20, 2.62, 2, 4)
     r.stores(P, 1.06, 2.60, 6, 2)
@@ -441,7 +442,7 @@ def basket_room():
     r.add(F.hung_shelf(P, 1.0, .28, .85, 2, .40, 8), (b_[0], b_[1], 2.30), a_, id="shelf2")
     r.goods("shelf2-0", dict(on="shelf2.tier0"), "household", ITEMS["bowls"], "bowls for whoever eats there", "full")
     r.goods("shelf2-1", dict(on="shelf2.tier1"), "stores", ITEMS["dry"], "dried fish, rice, a crock of oil", "full")
-    r.waters.append(dict(id="ford", at=[*w, -1.05], radius=A.WELL, colour=[.07, .32, .22], what="river water, a crocodile's length down"))
+    r.waters.append(dict(id="ford", at=[*w, -.62], radius=A.WELL, colour=[.10, .40, .32], what="river water, a crocodile's length down"))
     r.lamp(F.lamp(P, "rope", 1.3, 3), (-1.15, .55, 4.2), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .5, 4), (1.45, .25, 3.35), 0., "lamp2")
     r.day("window-a", (2.2, 1.0, 1.7), 4.5, .7)
@@ -483,9 +484,18 @@ def shell_room():
     dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=66)
     TH.hang(m, "DressPearlBand", (0, 0, 0), 0.)
     for i, (q, y_, w_, d_) in enumerate(((2.45, .3, 1.2, .8), (1.15, 1.2, 1.0, .7), (3.75, .9, 1.1, .7), (-.35, .2, .9, .7))):
-        W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .004+.002*i, 71+i, (.85, .65, .75, .6)[i])
+        W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .014+.002*i, 71+i, (.85, .65, .75, .6)[i])
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
-        W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
+        W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .024, 51+i, (.8, .6)[i])
+    for i in range(26):                                     # the pool's own wall: stakes driven side by side into the clay with withies through them, open on the lagoon's side for whoever swims in
+        q_ = -1.05+i*(TAU-1.0)/25
+        works.pole(m, W.spin(q_)*(w+.16)-Z*2.66, W.spin(q_)*(w+.13)-Z*.14, .052+.012*math.sin(i*2.), P.wood, seed=i, sides=6, col=np.array((.34, .62, .50)))
+    for j in range(11):
+        A_ = np.linspace(-1.08, TAU-2.02, 40)
+        TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.30, .56, .44))*(.75+.3*(j % 3)/2), sides=3)
+    for i in range(12):
+        q_ = -.9+i*.44
+        for z_ in (.34, .50): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, (.30, .62, .30), g)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
@@ -495,7 +505,7 @@ def shell_room():
         p_, a_ = L_.wall(T, a, 1.86, .20)
         r.apart(f"Pegs{i}", lambda what=what, i=i: L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), p_, a_)
     for i, (a, z) in enumerate(((1.18, 2.7),)):
-        m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
+        r.apart("Catch", lambda i=i: F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
         p_, q_ = np.asarray(T.at(a, T.height(z), -.42), float), np.asarray(T.at(a, T.height(z+.16), .03), float)
         craft.rope(m, [p_-Z*.06, p_+Z*.02, (p_+q_)/2+Z*.05, q_], .016, P.fibre, sides=5)          # made fast to the wall behind it
     r.stores(P, 3.62, 2.62, 2, 3)

@@ -44,6 +44,7 @@ class Folk:
     boards: object = None                       # old paint on boards, white, toned by the vertex (sheets/wood.py painted)
     lit2: str = ""                              # the other four panels, where `lit` holds four tall ones
     pelt: object = None                         # long hair on a skin, for what lies on a bed (sheets/pelt.py)
+    tide: object = None                         # what the water leaves on wood that stands in it, for lite/tideline.py (sheets/tide.py)
     net: object = None                          # knotted twine, for lite/netting.py (sheets/net.py fine)
     faces: str = ""                             # the riders' six carved faces (carve.py faces)
     bone: object = None                         # a great beast's bone, two metres a sheet (sheets/beast.py old_bone)
