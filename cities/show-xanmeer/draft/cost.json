@@ -1014,6 +1014,18 @@
 "radius": 385.5,
 "big": true
 },
+"ARGXanCurtain054A": {
+"triangles": 10,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+109.9,
+-24.8,
+-26.6
+],
+"radius": 113.7
+},
 "ARGXanCurtain0D45": {
 "triangles": 2,
 "sheets": [
@@ -1025,6 +1037,30 @@
 -19.0
 ],
 "radius": 34.8
+},
+"ARGXanCurtain1088": {
+"triangles": 8,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+88.4,
+-25.3,
+-29.4
+],
+"radius": 93.9
+},
+"ARGXanCurtain4474": {
+"triangles": 10,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+94.2,
+-22.7,
+-28.6
+],
+"radius": 99.1
 },
 "ARGXanCurtain619E": {
 "triangles": 14,
@@ -1050,6 +1086,18 @@
 ],
 "radius": 56.2
 },
+"ARGXanCurtain7279": {
+"triangles": 10,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+113.8,
+-24.5,
+-27.5
+],
+"radius": 117.5
+},
 "ARGXanCurtain8665": {
 "triangles": 10,
 "sheets": [
@@ -1062,6 +1110,18 @@
 ],
 "radius": 120.7
 },
+"ARGXanCurtainA2C0": {
+"triangles": 6,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+81.8,
+-22.1,
+-25.4
+],
+"radius": 86.3
+},
 "ARGXanCurtainAD15": {
 "triangles": 10,
 "sheets": [
@@ -1073,6 +1133,18 @@
 -25.7
 ],
 "radius": 109.6
+},
+"ARGXanCurtainAEC2": {
+"triangles": 6,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+90.3,
+-21.6,
+-26.6
+],
+"radius": 94.7
 },
 "ARGXanCurtainB1AA": {
 "triangles": 10,
@@ -5689,10 +5761,10 @@
 ],
 "middle": [
 256.0,
-92.2,
+42.4,
 0.0
 ],
-"radius": 272.1
+"radius": 259.5
 },
 "ARGXanPaving3F1BE85": {
 "triangles": 8,

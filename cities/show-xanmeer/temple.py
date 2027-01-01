@@ -116,10 +116,11 @@ def hall():
     P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
     for x, y, s in ((-.86, 7.3*U, 1), (.40, 8.6*U, 2)): P.put(ruins.lianas, (x, y, FL+h+4.45), 0., L=.45, drop=2.4, n=3, seed=s)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.7, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.9, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, thick=1.6, trunk=False, seed=7)
-    P.put(ruins.roots, (-e, 3.5*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.8, seed=4)
-    for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=1.35, seed=q)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.7, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.9, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, thick=1.6, trunk=False, seed=7)
+    P.put(ruins.roots, (-e, 3.5*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.8, seed=4)
+    for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), -g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=1.35, seed=q)
     for x_, y_, a_, L__, q in ((-.95, 9*U, -math.pi/2, 2*U, 1), (.95, 7*U, math.pi/2, 2*U, 2)): P.put(ruins.ragged, (x_, y_, FL+h+4.5), a_, L=round(L__, 3), seed=q)
+    for g, y, L__, q in ((-1, 2.3, 2.6, 1), (-1, 4.3, 3.0, 2), (-1, 6.9, 2.8, 3), (1, 3.9, 2.4, 4), (1, 6.3, 3.0, 5), (1, 8.7, 2.6, 6)): P.put(ruins.curtain, (g*e, y*U, FL+.02), -g*math.pi/2, L=L__, drop=.75, y=-.34, seed=q, tone=.75)      # moss under the coping, where the wall never dries
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
     P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')

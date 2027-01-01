@@ -1000,6 +1000,19 @@
   ],
   "piece": "crane"
  },
+ "ARGXanCurtain054A": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtain054A.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -33,
+   -55,
+   220,
+   -17,
+   2
+  ],
+  "piece": "curtain"
+ },
  "ARGXanCurtain0D45": {
   "model": "Argonia\\Xanmeer\\ARGXanCurtain0D45.nif",
   "sig": "STAT",
@@ -1009,6 +1022,32 @@
    -40,
    55,
    0,
+   2
+  ],
+  "piece": "curtain"
+ },
+ "ARGXanCurtain1088": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtain1088.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -33,
+   -61,
+   177,
+   -18,
+   2
+  ],
+  "piece": "curtain"
+ },
+ "ARGXanCurtain4474": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtain4474.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -30,
+   -59,
+   189,
+   -16,
    2
   ],
   "piece": "curtain"
@@ -1039,6 +1078,19 @@
   ],
   "piece": "curtain"
  },
+ "ARGXanCurtain7279": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtain7279.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -31,
+   -57,
+   228,
+   -19,
+   2
+  ],
+  "piece": "curtain"
+ },
  "ARGXanCurtain8665": {
   "model": "Argonia\\Xanmeer\\ARGXanCurtain8665.nif",
   "sig": "STAT",
@@ -1052,6 +1104,19 @@
   ],
   "piece": "curtain"
  },
+ "ARGXanCurtainA2C0": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtainA2C0.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -28,
+   -53,
+   164,
+   -16,
+   2
+  ],
+  "piece": "curtain"
+ },
  "ARGXanCurtainAD15": {
   "model": "Argonia\\Xanmeer\\ARGXanCurtainAD15.nif",
   "sig": "STAT",
@@ -1061,6 +1126,19 @@
    -53,
    213,
    -9,
+   2
+  ],
+  "piece": "curtain"
+ },
+ "ARGXanCurtainAEC2": {
+  "model": "Argonia\\Xanmeer\\ARGXanCurtainAEC2.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -27,
+   -55,
+   181,
+   -16,
    2
   ],
   "piece": "curtain"
@@ -5753,7 +5831,7 @@
    0,
    0,
    513,
-   185,
+   85,
    0
   ],
   "piece": "paving"
