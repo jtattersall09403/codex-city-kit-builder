@@ -2,7 +2,7 @@
 
 All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, The new vault picture shows continuous brick across the previous black gap. The harbour and ship views are in progress/views with cold findings retained. Next rebuild the complete show with adjusted bedding, then check the edited harbour views.
+In hand, The follow-up reader passed the overhang and log seats at 96. The valance at 92 now shares the sail edge. A roof at 83 now has separate rolls, lips and boards in old.py. Next write the new room and roof geometry and draw both again.
 
 ## For the lead
 

@@ -638,9 +638,9 @@ def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patche
     damp = 1-.30*np.clip(np.sin(3*U[None]+5*T[:, None]+ph[4])*np.sin(7*T[:, None]-2*U[None]+ph[0]), 0, 1)-.20*np.exp(-((T[:, None]-.6)/.22)**2)*np.exp(-(U[None]/.5)**2)
     drape._lay(m, P, YARN, "linen", c, (0, 0, 1), two=True, shade=widths*damp, fine=1.6)
     F = P[-1]          # the valance: what hangs over the front rail
-    d = np.array([.02, .5, 1.]) if valance < .3 else np.array([.0, .06, .3, .6, .85, 1.])
+    d = np.array([.0, .5, 1.]) if valance < .3 else np.array([.0, .06, .3, .6, .85, 1.])
     drop = valance*(.55+.45*np.abs(np.sin(U*math.pi*2.5+.4)))*(1+.5*(U > .55)*np.sin(U*40))
-    G = np.array([[p+V(0, -.030-(.030*math.sin(9*u+ph[2])+(.045*math.sin(23*u+ph[1]+1.5*q) if valance >= .3 else 0))*q, -q*k) for p, u, k in zip(F, U, drop)] for q in d])
+    G = np.array([[p+V(0, -.030*min(1.,5*q)-(.030*math.sin(9*u+ph[2])+(.045*math.sin(23*u+ph[1]+1.5*q) if valance >= .3 else 0))*q, -q*k) for p, u, k in zip(F, U, drop)] for q in d])
     drape._lay(m, G, YARN, "linen", c*.92, (0, -1, 0), two=True, shade=np.interp(d, [0, .5, 1], [.8, 1., .8])[:, None]*widths, fine=1.6)
     drape._fray(m, G[-1], -Z, YARN, c*.7, g, .05, out=(0, -1, 0))
     for sx in (-1, 1):          # its four corners, each drawn to its pole with three turns and an end

@@ -188,15 +188,41 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
                 if s < 0:
                     q, uv = q[::-1], uv[::-1]
                 m.quad(TILE, *q, uv, .92)
-                # Roll tiles over the joints. Leave the exposed end of
-                # each broken run under a weathered verge board.
                 if floor is not None:
-                    for yy in np.arange(a+.06,b,.27):
-                        works.pole(m, f+V(0,yy,.016), t+V(0,yy,.016), .044,
-                                   craft.Stock(TILE,dict(beam0=(0,.95),beam1=(0,.95),end=(0,.95)),4.), sides=6, seed=k)
+                    # A section of surviving roof. Build each course with
+                    # an exposed lip, and cover the underside in boards
+                    # whose grain follows the ridge.
+                    slope = (t-f)/L
+                    along = V(0,1,0)
+                    courses = max(1,round(L/.32))
+                    columns = max(1,round((b-a)/.25))
+                    for j in range(courses):
+                        u,v = j*L/courses,(j+1)*L/courses
+                        for half in (.25,.75):
+                            centre = f+slope*(u+(v-u)*half)-Z*.066
+                            craft.member(m,centre+a*along,centre+b*along,
+                                         (v-u)*.502,.067,WOOD,"board1",
+                                         up=unit(V(s*slope[2],0,abs(slope[0]))),
+                                         arris=.004,col=.67+.06*((k+j)%3),seed=j+k*31)
+                        for h in range(columns):
+                            y = a+(b-a)*h/columns
+                            Y = a+(b-a)*(h+1)/columns
+                            x0,x1 = (y,Y) if s>0 else (Y,y)
+                            A,B = [f+along*x+slope*u+Z*.041 for x in (x0,x1)]
+                            D,C = [f+along*x+slope*v+Z*.009 for x in (x0,x1)]
+                            shade = .76+.066*((h*3+j*7+k)%5)
+                            m.quad(TILE,A,B,C,D,[(x/4,z/4) for x,z in ((x0,u),(x1,u),(x1,v),(x0,v))],shade)
+                            m.quad(TILE,A-Z*.046,B-Z*.046,B,A,col=shade*.64)
+                            # The raised rolled joint is only one tile long.
+                            rib = along*s*.027+Z*.029
+                            edge = along*s*.052
+                            for left,right in ((0,rib),(rib,edge)):
+                                m.quad(TILE,A+left,A+right,D+right,D+left,
+                                       [(0,0),(.016,0),(.016,.08),(0,.08)],shade*.93)
                     if k == 0:
                         craft.member(m, f+V(0,a,-.04), t+V(0,a,-.04), .13,.16,WOOD,"beam1",seed=seed)
-                m.quad(WOOD.mat, *[p-Z*.07 for p in q[::-1]], [(p[1]/2, .30+.2*p[0]/w) for p in q[::-1]], .55)
+                else:
+                    m.quad(WOOD.mat, *[p-Z*.07 for p in q[::-1]], [(p[1]/2, .30+.2*p[0]/w) for p in q[::-1]], .55)
                 m.quad(TILE, q[0]-Z*.07, q[1]-Z*.07, q[1], q[0], [(a/4, 0), (b/4, 0), (b/4, .02), (a/4, .02)], .6) if s > 0 else m.quad(TILE, q[2]-Z*.07, q[3]-Z*.07, q[3], q[2], [(b/4, 0), (a/4, 0), (a/4, .02), (b/4, .02)], .6)
                 m.hull([p+Z*d for p in q for d in (-.08, 0)])
         for y in np.arange(y0+.1, y1+.4, 1.2):
