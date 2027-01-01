@@ -249,7 +249,32 @@ def step_stone(seed=1):
         if seed % 2: v0, v1, tall = look.BAND[('glyph', 'fret')[seed % 4 // 2]]; u_ = R.random(); k_ = tall/(.68*W_[1])/4*.8*W_[0]; m.quad('XanTrim', *F_, [(u_, v0), (u_+k_, v0), (u_+k_, v1), (u_, v1)], .9)
         else: x0, y0, x1, y1 = look.PANEL[('serpent', 'tree', 'keeper', 'maze')[(seed//2) % 4]]; m.quad('XanRelief', *F_, [(x1, y0), (x1, y1), (x0, y1), (x0, y0)], .9)
     [broken(m, (R.uniform(-.7, .7), R.uniform(-.25, .25), .30+.20*(i % 2)), (R.uniform(.35, .8), R.uniform(.3, .5), .34), rot(R.uniform(0, 3), .1), R, tone=.7) for i in range(4)]
-    for i in range(6): s_ = R.uniform(.03, .09); q_ = np.array(c_)+A_ @ np.array((R.uniform(-.38, .38)*W_[0], R.uniform(-.29, .29)*W_[1], W_[2]-.16*s_)); broken(m, q_, (s_*R.uniform(1, 2.2), s_, s_*.75), A_ @ rot(R.uniform(0, 6.3)), R, tone=R.uniform(.8, 1.05), snaps=1)      # what fell on it since
+    # Spalls gather at a joint, with splinters and grains around the
+    # broad flakes. Keep the smaller pieces on top of any painted panel.
+    from scipy.spatial import ConvexHull
+    from stones import SLAB
+    dust = random.Random(317*seed+16)
+    for g in dust.sample([-1, 1], dust.choice([1, 1, 2])):
+        cx, cy = g*dust.uniform(.14,.35), dust.uniform(-.205,.205)
+        for j in range(dust.randint(14,44)):
+            size = dust.uniform(.052,.113) if j < 2 else dust.uniform(.006,.046)
+            x = np.clip(dust.gauss(cx,.094),-.378,.378)
+            y = np.clip(dust.gauss(cy,.104),-.29,.29)
+            base = np.array(c_)+A_ @ np.array((x*W_[0], y*W_[1], W_[2]-.003))
+            angle = dust.uniform(0,math.tau)
+            axes = A_ @ rot(angle)
+            # A flake has one snapped heel, a thin lip and a sloping face.
+            outline = [(1,0),(-.2,.65),(-.76,dust.uniform(-.13,.3)),(-.3,-.4)]
+            pts = [(a,b,0.) for a,b in outline]
+            pts.extend(((.87,.01,.14),(-.47,.21,dust.uniform(.46,.9)),(-.24,-.28,.38)))
+            pts = base+(np.array(pts)*[size,size*dust.uniform(.5,1.25),size*dust.uniform(.4,1.)]) @ axes.T
+            hull_ = ConvexHull(pts)
+            tint = dust.uniform(.52,1.13)
+            for face, normal in zip(hull_.simplices,hull_.equations[:,:3]):
+                if normal[2] < -.95: continue
+                tri = pts[face]
+                if np.cross(tri[1]-tri[0],tri[2]-tri[0]) @ normal < 0: tri = tri[::-1]
+                m.poly(SLAB,tri,None,tint*(.67+.37*max(0,normal[2])))
     w = R.uniform(.5, .8)
     if seed % 3 < 2: block(m, (R.uniform(-.1, .1), R.choice((-1, 1))*.30, .80), (w*1.5, .16, .22), rot(R.uniform(-.1, .1), 0), .03, '', R=R, rough=.3, tone=.9)
     m.solid((0, 0, .5), (1.2, .50, 1.0)); m.steps = [(0, 0, .5, 1.2, .5, 1., 0.)]; return weather(m, damp=.1, green=.1)

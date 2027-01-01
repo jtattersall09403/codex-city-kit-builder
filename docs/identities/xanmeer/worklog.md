@@ -144,3 +144,4 @@
 - Make all twenty steps distinct and keep chips inside the planar top, clear of the chamfer. The fallen seats now lie at different angles. Set small offerings on the apron and side shelves and add rope and chips around the workers.
 - Replace the paper-thin sled mat and projecting reeds at close range with a compressed straw cushion and a sewn seam. Only the indoor sledge uses this version.
 - Second scores 94, 95, 95, 96, 94. Layout clear. The individual stone patterns differ now but each still has six rectangular chips. Cut scalene fragments instead and group them where the tread meets the riser.
+- Scalene spalls have a snapped heel and a tapered lip, with much smaller pieces grouped into one or two sweeps. Twenty distinct treads tested at 695 to 1161 triangles, all arrays finite.
