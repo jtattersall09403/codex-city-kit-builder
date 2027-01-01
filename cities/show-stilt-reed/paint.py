@@ -9,9 +9,11 @@ from stock import PAINT  # noqa: E402
 import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
 import finery  # noqa: E402,F401  (adds SrFine, SrNet and SrOak)
 import carved  # noqa: E402  (adds SrCarved)
+import handworn  # noqa: E402,F401  (adds SrHearth, SrRust, SrNet and SrFlake)
+import mire  # noqa: E402,F401  (adds SrMire)
 from sheets import field  # noqa: E402
 
-LIT = "SrGlass", "SrDay", "SrLit", "SrEmber"          # sheets that give light
+LIT = "SrGlass", "SrDay", "SrLit", "SrEmber", "SrCoals"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 

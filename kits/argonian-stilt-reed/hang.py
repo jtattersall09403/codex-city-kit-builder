@@ -67,9 +67,10 @@ def _one(m, kind, p, R, s=1., k=None):
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
-        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), DRY)
+        dry = DRY*np.array([1., .70, .46]) if k == 2 else DRY          # one in three has hung since last year
+        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), dry)
         if R.random() < .5:          # two tied as one
-            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9*DRY, 2)
+            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9*dry, 2)
         weave.lash(m, q-Z*.035, Z, .015*s, 3, .0045, 0, per=7, sides=3)
     elif kind == "teeth":
         L = R.uniform(.05, .11)*s
@@ -86,6 +87,9 @@ def _one(m, kind, p, R, s=1., k=None):
             L = R.uniform(.26, .46)*min(s, 1.5)
             weave.feather(m, q-Z*.005*k+e*.006, unit(e*R.uniform(.10, .34)-Z), L, L*R.uniform(.15, .20), (.86, .80, .68) if light else np.array([.95, .98, 1.])*R.uniform(.7, 1.), "horn" if light else "black", R.uniform(-.12, .20), b+R.uniform(-.7, .7), R.randrange(99), k % 2 if light else 0)
         weave.lash(m, q-Z*.02, Z, .012*s, 4, .004, 0, per=7, sides=3)
+    elif kind == "onion":
+        import handworn
+        handworn.onions(m, q+Z*.01, R.randrange(9, 12), .037*s, R.randrange(99)+100*(k or 0), ((.94, .66, .42), (.66, .36, .36))[(R.randrange(2) if k is None else k) % 2])
     elif kind in ("onion", "gourd", "float"):
         n = 5 if kind == "onion" else 1
         for k in range(n):

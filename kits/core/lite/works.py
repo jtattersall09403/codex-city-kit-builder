@@ -152,16 +152,17 @@ def _seam(m, wood, line, q, U):
     P = _arr(line)+[0, q*.0015, 0]; m.grid(wood.mat, np.stack([P-Z*.0045, P+Z*.0045]), np.stack([np.column_stack((U, np.full(len(P), wood.v('edge', t)))) for t in (.4, .5)]), .22, False, flip=q > 0)
 
 
-def jetty(line, w, wood, fibre, z=1.1, water=0., foot=-3., every=3.1, tall=1.0, end=True, start=False, seed=0):
+def jetty(line, w, wood, fibre, z=1.1, water=0., foot=-3., every=3.1, tall=1.0, end=True, start=False, seed=0, post=None):
     """A jetty w wide along a line of points, its boards' tops at z, on bents of round piles tied with rope.
 
     Every board is its own and the odd one is new. Piles stand `tall` above the deck at each second bent for a line to be made fast,
-    and are dark and green under the water. Its near end lies on a bank, or with `start` on a bent of its own. At a turn the boards are cut to a mitre and a pile stands at both corners."""
+    and are dark and green under the water. Its near end lies on a bank, or with `start` on a bent of its own. At a turn the boards are cut to a mitre and a pile stands at both corners.
+    post(m, foot, top, r, seed): draws each pile in place of the round one."""
     m, P, r = Mesh(), _arr(line)[:, :2], np.random.default_rng(seed); D = np.diff(P, axis=0); L = np.linalg.norm(D, axis=1); U = D/L[:, None]; V = np.stack([-U[:, 1], U[:, 0]], 1); n = len(D); side = []
     for i, p in enumerate(P):          # both edges, mitred at each turn
         if i in (0, n): side.append((p-V[min(i, n-1)]*w/2, p+V[min(i, n-1)]*w/2)); continue
         c = craft.unit(V[i-1]+V[i]); q = c*w/2/max(c @ V[i], .35); side.append((p-q, p+q))
-    pile = lambda p, h, big=1., lean=(0, 0): (pole(m, (*(p+lean), foot), (*p, h), .150*big, wood, tide=water, seed=int(r.integers(9999)), col=.95, sides=8, caps=(False, True)), m.solid((*p, (foot+h)/2), (.28, .28, h-foot)))
+    pile = lambda p, h, big=1., lean=(0, 0): (post(m, (*(p+lean), foot), (*p, h), .150*big, int(r.integers(9999))) if post else pole(m, (*(p+lean), foot), (*p, h), .150*big, wood, tide=water, seed=int(r.integers(9999)), col=.95, sides=8, caps=(False, True)), m.solid((*p, (foot+h)/2), (.28, .28, h-foot)))
     def tie(p, u=None):          # turns round the pile, and two that cross over the beam laid against it
         craft.bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
         if u is None: return

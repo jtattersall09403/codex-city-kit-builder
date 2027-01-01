@@ -57,7 +57,7 @@
   "by": "net.fine"
  },
  "SrChar": {
-  "by": "strand.char"
+  "by": "weathered.burned"
  },
  "SrMud": {
   "by": "soil.trodden"
@@ -80,6 +80,10 @@
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  },
+  "kits/argonian-stilt-reed/handworn.py": {
+   "hearth with embers": "a tray of broken charcoal 0.7 m by 0.5 in a clay rim: no logs, no ring; hearth.fire draws a round bed of logs",
+   "hide in bands": "an apron cut to a pattern, with a bib and straps: beasts.hide draws a whole skin with its legs"
   }
  },
  "SrCarved": {
@@ -132,5 +136,41 @@
   "tried": "SrMetal's brass on a plain moulding with leaves stuck on: thin bent bars",
   "since": "2027-01-01",
   "only_here": "picture frames (finery.gilt); a stock for any moulding"
+ },
+ "SrMire": {
+  "by": "soil.trodden"
+ },
+ "SrSilt": {
+  "by": "soil.dug"
+ },
+ "SrCoal": {
+  "by": "strand.char"
+ },
+ "SrSear": {
+  "by": "weathered.burned"
+ },
+ "SrBlind": {
+  "by": "weathered.blind"
+ },
+ "SrHearth": {
+  "by": "masonry.stone"
+ },
+ "SrRust": {
+  "by": "metal.metal"
+ },
+ "SrSeine": {
+  "by": "net.fine"
+ },
+ "SrFlake": {
+  "by": "weathered.flaked"
+ },
+ "SrCoals": {
+  "by": "embers.embers"
+ },
+ "SrQuay": {
+  "by": "masonry.stone"
+ },
+ "SrRiver": {
+  "by": "wild.river_stone"
  }
 }

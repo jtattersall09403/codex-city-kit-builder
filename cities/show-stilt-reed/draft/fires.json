@@ -253,7 +253,7 @@
   "at": [
    156142.0,
    153580.0,
-   83.4
+   83.2
   ],
   "width": 0.55,
   "light": true,
@@ -265,22 +265,22 @@
   "at": [
    155527.8,
    153592.7,
-   192.9
+   193.0
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/a3e74dc7fb20678b"
  },
  {
-  "kind": "coals",
+  "kind": "cook",
   "at": [
    155582.0,
    153902.0,
-   117.3
+   75.9
   ],
-  "width": 1.2,
-  "light": false,
-  "fixture": "the burning peat",
+  "width": 0.9900000000000001,
+  "light": true,
+  "fixture": "the campfire",
   "id": "stilt-reed/084b99733e20b0e6"
  },
  {
@@ -288,7 +288,7 @@
   "at": [
    156142.0,
    154028.0,
-   119.7
+   119.5
   ],
   "width": 1.2,
   "light": false,
@@ -312,10 +312,10 @@
   "at": [
    155288.0,
    154238.0,
-   79.7
+   80.0
   ],
   "width": 0.6050000000000001,
-  "light": true,
+  "light": false,
   "fixture": "the clay hearth",
   "id": "stilt-reed/7524249955a00095"
  },
@@ -326,7 +326,7 @@
    154336.0,
    184.2
   ],
-  "light": false,
+  "light": true,
   "fixture": "built in",
   "id": "stilt-reed/23c3c4d19b373e26"
  },
@@ -397,14 +397,38 @@
   "id": "stilt-reed/320db99a605a1d78"
  },
  {
+  "kind": "cook",
+  "at": [
+   155043.0,
+   153930.0,
+   72.6
+  ],
+  "width": 0.6050000000000001,
+  "light": false,
+  "fixture": "the campfire",
+  "id": "stilt-reed/8274b486711b4d97"
+ },
+ {
+  "kind": "cook",
+  "at": [
+   155302.0,
+   153657.0,
+   78.5
+  ],
+  "width": 0.6050000000000001,
+  "light": false,
+  "fixture": "the campfire",
+  "id": "stilt-reed/8a1c950c84d9bb0e"
+ },
+ {
   "kind": "brazier",
   "at": [
-   168672.0,
+   168709.8,
    139370.0,
    365.1
   ],
   "width": 0.65,
-  "light": false,
+  "light": true,
   "fixture": "the fire basket",
   "id": "stilt-reed/d0ca6249ba7de598"
  },
@@ -512,9 +536,9 @@
  {
   "kind": "candle",
   "at": [
-   168420.0,
+   168483.0,
    140007.0,
-   755.6
+   797.6
   ],
   "light": false,
   "fixture": "built in",

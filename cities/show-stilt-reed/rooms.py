@@ -10,6 +10,8 @@ import finery
 import hang
 import lodge
 import gallery
+import handworn  # noqa: E402
+import handworn
 import harbour
 import spike
 import steps
@@ -527,7 +529,7 @@ def RoofHouse():
 
 def HullHouse():
     K = {**harbour.HULL}
-    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=.95, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
+    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=1.25, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
              people=[dict(who="the hauler", at="table", side="front", does="splices a cable"), dict(who="her mother", at="h-3", side="front", does="stirs")], gives=[dict(kind="trade", what="draughts for carrying more and tiring less"), dict(kind="treasure", what="the ship's own strongbox, in the bow, never opened")])
     l = K["l"]
     x0 = l*(K["cut"]-.5)
@@ -555,20 +557,18 @@ def HullHouse():
     r.built("berth-1", "berth", "BunkShip", lambda: gear.bunk(2.05, .92, 1, SOUL, 3), (.6, 1.72, 0), 0, (2.05, .92, .28), lie=.28)
     r.built("table", "top", "TableShip", lambda: gear.table(1.6, .8, who=SOUL, kind="hatch"), (-.6, -.05, 0), 0, (1.6, .8, .76), use="eat")
     r.built("net-bed", "berth", "HamShip", lambda: gear.hammock(2.5, .8, SOUL, seed=4), (3.3, -.65, 0), .05, (2.6, .9, 1.7))
-    r.held("pallet", "sleeping pallet", "bed", dict(fills="h-1"), "the grandmother's, by the warm end", user="her mother")
     r.held("wood", "short firewood", "store", dict(fills="h-3"), "her upper works, a plank at a time")
     r.held("chest", "household chest", "container", dict(fills="h-4"), "a mate's sea-chest", contents="household", owner="the haulers' family", lock=1, must=True)
     r.held("stool", "stool", "seat", A("table", "back", .1), "for the guest", user="a guest")
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "it swung over the same table at sea")
     r.held("lamp-b", "hanging lantern", "light", O(.30, .5, "B", foot=1.95), "in the bow")
-    r.held("rope", "rope coil", "store", A("net-bed", "right" , .1), "hauling line")
+    r.held("rope", "rope coil", "store", A("net-bed", "front", .1), "hauling line")
     r.held("rib", "strongbox", "store", dict(on="h-6"), "the ship's own: nobody has the key")
     r.held("crates", "crate", "store", dict(fills="h-7"), "sheaves and pins")
     r.held("jars", "murk jar", "store", dict(fills="h-8"), "tar")
     r.goods("meal", dict(on="table"), "kitchen", ["bread", "food salmon cooked", "bowl", "ale"], "bread, salmon and ale")
     r.goods("draught", dict(on="h-6"), "for sale", ["bottle", "bottle#3", "root"], "bottles of the haulers' draught and the root it is made from")
     r.goods("salvage", dict(on="h-6"), "stores", ["nail", "hinge", "hammer", "saw"], "nails, hinges and a hammer")
-    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-1"), "the hauler's", user="the hauler")
     for z in "AB":
         for k in "nsew":
             r.free(f"hull-{z}{k}", f"zone:{z}", "her ribs and her planks lean in: they are the room's own dressing", wall=k)
@@ -588,19 +588,17 @@ def BurntRoom():
     r.zone("A", (-2.3, -1.7, 0), (2.3, 1.7, 2.7))
     r.windows(h, light=(.52, .64, .92))
     r.built("berth", "berth", "BunkBurnt", lambda: gear.bunk(2.05, .92, 1, BURNER, 5), (1.15, -1.25, 0), math.pi, (2.05, .92, .28), lie=.28)
-    r.built("hearth", "hearth", "HearthBurnt", lambda: riverside.firebasin(1.1, .85, 8, BURNER), (-1.55, -1.15, 0), math.pi, (1.1, .85, 1.2), use="cook")
+    r.built("hearth", "hearth", "HearthBurnt", lambda: handworn.smithfire(1.1, .85, 8), (-1.55, -1.15, 0), math.pi, (1.1, .85, 1.2), use="cook")
     r.built("bench", "top", "BenchGlass", lambda: gear.bench_(1.5, .6, .84, BURNER, "shell"), (1.95, .75, 0), -math.pi/2, (1.5, .6, .84))
     r.held("chest", "small chest", "container", W("s", .50), "the family's", contents="household", owner="the smith's family", lock=1)
     r.held("table", "small table", "table", W("w", .62), "one bowl each")
     r.held("stool", "stool", "seat", A("table", "front", .06), "his", user="the glass-splitter")
     r.held("jar", "wide jar", "store", W("n", .90), "water: a hot flake goes in it")
     r.held("lamp", "hanging lantern", "light", O(.62, .5), "over the table")
-    r.held("board", "smith's tool board", "dressing", H("e", .28, 1.55), "tongs and wedges")
     r.held("wood", "short firewood", "store", W("w", .92), "mine props, the last of them")
     r.held("token", "narrow rail for tokens and cords", "dressing", H("s", .52, 1.6), "a cord for each who went down")
     r.goods("glass", dict(on="bench"), "for sale", ["obsidian", "hammer", "blade", "charcoal", "chisel", "leather strips"], "black glass, a hammer to split it, a blade and leather to bind it", amount="full")
     r.goods("bowls", dict(on="table"), "kitchen", ["bowl", "mud chowder", "beaker", "tong"], "chowder and a beaker, and the tongs he forgot")
-    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth"), "the family sleeps in turns", user="the glass-splitter")
     r.free("burnt-w", "zone:A", "the table and the smoke", wall="w")
     r.free("burnt-n", "zone:A", "the door, and the gallery beyond it", wall="n")
     r.view("door", (-.3, 1.5, 1.7), (.3, -1.4, .8), 13)

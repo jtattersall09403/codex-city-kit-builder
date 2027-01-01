@@ -84,7 +84,7 @@ LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
          "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85), "SrDay": dict(gloss=10, spec=.0, glow=.85),
          "SrYarn": dict(gloss=10, spec=.06, solid="cloth", cutout=True, two=True), "SrEmber": dict(gloss=10, spec=.05, glow=.9), "SrHung": dict(gloss=30, spec=.25, cutout=True), "SrMud": dict(gloss=26, spec=.16, solid="dirt"), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrChart": dict(gloss=18, spec=.12, solid="cloth", cutout=True)}
-CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart", "SrNet")
+CUT = ("SrReed", "SrWattle", "SrCloth", "SrYarn", "SrHung", "SrChart", "SrNet", "SrSeine", "SrFlake")
 
 ROUND = ("board0", "board1", "board2", "board3")          # what a round pole wears: a beam's rows show the axe's flat cuts, which make facets of it
 WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES, hewn=.8, pole=ROUND)
@@ -92,6 +92,8 @@ DARK = craft.Stock("SrDark", wood.rows(), wood.METRES, hewn=.9, pole=ROUND)     
 REED = fibre.stock("SrReed", coat=True)
 WATTLE = craft.Stock("SrWattle", strand.rows(), strand.METRES, "fibre")          # withy: a wall. under: thatch from below. tuft: loose ends
 CHAR = craft.Stock("SrChar", wood.rows(), wood.METRES, hewn=1., pole=ROUND)                    # burnt through: put it on what stood in the fire, at a tint near 1
+CHECKED = craft.Stock("SrCoal", wood.rows(), wood.METRES, hewn=1.)                    # burnt deep and stood so for years: split along the grain, cracked across into checks, for a few timbers seen from near
+SEAR = craft.Stock("SrSear", wood.rows(), wood.METRES, hewn=1.)                    # smoked and scorched, brown where it was not: most of what a fire left standing
 BEAST = beast.stock("SrBeast")
 YARN = yarn.stock("SrYarn")                                               # sacks, bedding, blankets, curtains: dyed by vertex colour (lite/drape.py)
 COAL = embers.stock("SrEmber")                                            # lite/hearth.py

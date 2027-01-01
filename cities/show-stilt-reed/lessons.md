@@ -24,7 +24,7 @@
 | A small figure cut coarsely had no face and no folds | What must be cheap is turned, not carved: `sculpt.urn` |
 | Thatch from below drawn with the sheet of the roof's top read as a smeared streak with a comb at each course | `cover.soffit`: a round bundle at a time over each lath, on a sheet of single stems (`strand.wattle`, `strand.shag`) |
 | A fringe that hung free of the roof was seen on edge from the floor and broke into crumbs | It lies along the bundle, solid at its root, ragged at its end |
-| Boards painted black with crossed cracks read as reptile scale | `strand.char`: long splits along the grain first, short cracks between them, brown wood where the coal fell off |
+| Boards painted black with crossed cracks read as reptile scale | `weathered.burned` in three states (smoked brown, seared, coal): long splits along the grain first, cross cracks only where it burnt deepest. In a room most timber is plain dark wood, and about a quarter of the boards are burnt: the burnt sheet on every board read as camouflage |
 | One pane behind a blind showed orange by day | A sheet of its own for the hour outside (`SrDay`); the lit pane stays for windows with a fire behind them |
 | New models did not come, and the old ones were drawn again | `place.py` writes nothing while `tools/solved.py check` finds a fault: run that first |
 | Rafters set closer together moved every hung lamp to the next one, and a seventh light reached a fire | What hangs is tied to the nearest pole: after a change of a roof's frame run `rooms.py` for every house that has it |
@@ -83,3 +83,18 @@
 | Straw on cards was a yellow cloth | `trove.straw`: 250 crossed stalks, dark at the bottom, over a dark bed |
 | Pitted stone with black pits was spotted like a leopard at six metres | Pits half as dark and deep in the relief: the light draws them |
 | The chamfer of a bent timber drew one hair of grain across its whole width | `craft.bent(fine=True)` |
+| A bed of coals stayed yellow-white however dark its vertex tint was set | The glow sheet does not take the tint: a sheet of its own painted at a lower heat (`SrCoals`, `embers.embers(heat=.56)`) for a fire burnt low |
+| Lines of food, lamps and washing hung a hand's breadth under the roof and touched nothing | Measure from the line's ends up to what is over them, then `hang.cords` of that height, as a row beside the thing |
+| Roots scattered in depth before a wall hung in the air | `shore.wallroots`: each starts inside the wall and follows `face(x)`, how far the wall stands out there |
+| A stair to a roof ended in front of a parapet 0.75 m high | It goes as high as the parapet, a small deck lies over it, and steps go down behind |
+| A ladder on a gallery's face had its foot over the edge and its head under the eaves | A stage on legs for the foot and a gap in the rail at both floors (`burnt.gallery(gates=)`); the last one goes up inside, where only the eave of the thatch is kept (`roof="eave"`), through a hole in the watch's floor |
+| A flat cloth on four poles read as a board | `handworn.awning`: the cloth bellies between its corners, its edges draw in, creases run from each tie, patches show from below as well |
+| A net slung from a regular lattice, or drawn in folds by a formula, read as a fence or a cloth | `handworn.seine` and `seineheap` over `lite/netting.py`: one swag between two masts, let go and settled |
+| A net of true twine was gone from the picture thirty metres off | A sheet with twine twice as thick for its mesh (`SrSeine`, `net.fine(thick=.0092, mesh=.07)`), and the same for net bags seen across a room |
+| Round piles with bark mirrored down the middle | `handworn.hewn`: each axe cut is a flat with its own piece of grain. `works.jetty(post=)` takes it |
+| Mud laid with one tiled pebble sheet read as scales with a hard edge | `mire.bank` over a near-plain silt sheet: bent mapping, tint by height and wetness, one skin down under the water line |
+| Rafters let into a bent roof of boards showed as stubs short of the wall | Their lower points follow the boards' own bend, and a plate proud of the wall takes their feet |
+| Poles tied behind the rafters were hidden by the roof boards, and only their lashings showed | Under a boarded roof the poles run below the rafters, of a paler wood |
+| Chain links of eight sides read as hexagons | `handworn.links`: straight sides, half-round ends, thin bar |
+| A line of washing across the room was seen edge-on | Turned across the eye at the room's first view, each piece hung from two pegs |
+| A shaft with the marsh's own water in it read as a pale plate | Peat-black water of its own just over the water line, split props afloat in it |

@@ -7,27 +7,27 @@
   "harbour-right.jpg"
  ],
  "renders_sha": [
-  "46921fd8d8526ca5c6ba0c281cf4ffa9c3957e3507e474e677ebe348cfd6424c",
-  "803bdbc58612377a4b235fbbac187aab0ff2d6618d8f6a4d56274d3ee0b61f88",
-  "450dfa41e6fbaf0cb19253bf7071cb9ea7ea2c373006e202c972acaf3b4f0467"
+  "f60510df802a898acdbcd7abf7f0d570062232dcad02670717f96c341603cbaf",
+  "860570119082d598f12c9e1c259d8cd6f25bc18c2a9662f425bc1877fdebdeed",
+  "ee36c797c43646e8659aa0826e6a5e15ad1b28e0b79cebf4f0500a5edd238aaa"
  ],
  "whole": {
-  "says": "quay, huts and masts are close in detail; the bank camp is barer and smoother than the study's and the hull houses and brickwork read flatter",
-  "score": 87
+  "says": "built things are close in form and detail; short in the ground (smooth bare sand, hard water edge), the quay's broken lower wall and stair, and the flat noisy brick",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
    "shows": "layered thatch hip roof with finial over the quay (large tree not counted)",
    "ours": [
-    0.4,
-    0.8,
-    4.3,
-    2.8
+    2.0,
+    0.6,
+    4.6,
+    3.7
    ],
    "render": 2,
-   "there": "two thatch hip roofs with finials",
-   "says": "thatch layering as rich",
+   "there": "thatch hip roof with finial over the quay, woven walls, lit shutters, washing",
+   "says": "ours as rich or richer: layered thatch, finial, woven walls; study shows only the roof",
    "score": 100
   },
   {
@@ -35,8 +35,8 @@
    "shows": "free-standing tree crowns and sky; only a sliver of roof",
    "ours": null,
    "render": 1,
-   "there": "no pair in ours",
-   "says": "not counted: free-standing trees and sky only",
+   "there": "(no counterpart)",
+   "says": "only sky and free-standing trees; not counted",
    "score": null
   },
   {
@@ -49,8 +49,8 @@
     3.5
    ],
    "render": 3,
-   "there": "mast with yard, furled sail, stays",
-   "says": "sail and rigging equal or richer",
+   "there": "tall mast with yard, furled sail, stays, lashings, net",
+   "says": "equal or richer: lashed sail, stays, rope bands",
    "score": 100
   },
   {
@@ -63,51 +63,51 @@
     3.6
    ],
    "render": 3,
-   "there": "two banded masts (only 153 px wide)",
-   "says": "lashed bands and net as good; vine tree not counted",
-   "score": 100
+   "there": "two banded mast tops with rope lashings",
+   "says": "equal: same plain poles and lashings; small crop (153 px)",
+   "score": 98
   },
   {
    "square": "B1",
    "shows": "brick quay: moulded stone arches with barred gate and plank door, buttress caps, crane with hoist, wall lamps, iron rings, crates, mossy low arches, moored boat, woven hut above",
    "ours": [
     0.0,
-    2.2,
+    1.7,
     4.0,
     7.2
    ],
    "render": 2,
-   "there": "arched brick quay, crane, doors, lamps, goods, hut",
-   "says": "crane and hut equal; our goods are pale soft-edged boxes and sacks, the hoist load and deep moulding are weaker and the brick is a speckled noise of patches",
-   "score": 89
+   "there": "brick quay arches, barred gate, plank doors, crane with hoist, lanterns, awnings, jetty with barrels, stilt huts",
+   "says": "arches, brick, huts as rich; study's quay edge has continuous stone coping and solid lower wall with iron rings, ours lower wall is broken up behind a thin timber jetty, arch rings stand loose at the water; cargo on deck thinner",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "quay right end: patched awning, arched door, jars and pots, stone steps into water, mossy low arch, washing, basket, lamp post, mangrove roots",
    "ours": [
-    3.2,
-    2.4,
-    7.2,
-    7.1
+    3.6,
+    2.2,
+    7.7,
+    7.2
    ],
    "render": 2,
-   "there": "right end of quay with arches, awning, door, jars, steps, rooftop washing",
-   "says": "fewer jars, casks and seats; washing thin; brick speckled and the quay corner is flat",
-   "score": 89
+   "there": "quay right end: awning, arched doors, painted jars, barrel, washing, lamp post, mangrove roots, lower arches",
+   "says": "study richer below: solid mossy base and broad stone stair into the water; ours lower arches are thin detached rings over gappy brick, deck goods sparser",
+   "score": 92
   },
   {
    "square": "B3",
    "shows": "upturned-hull house with plank strakes, lit window, chimney pipes, mast, ladder slipway, nets, bank clutter",
    "ours": [
     3.0,
-    3.5,
+    3.4,
     6.9,
-    6.9
+    7.1
    ],
    "render": 3,
-   "there": "upturned-hull house, mast, slipway, nets, bank",
-   "says": "hull has fewer plank patches, doors and windows; slipway is two black rails on a flat deck rather than a rung ladder; bank smooth",
-   "score": 84
+   "there": "upturned-hull house with strakes, lit windows, chimney pipes, mast, ladder slipway, crates, washing",
+   "says": "equal: as much planking, fittings and clutter",
+   "score": 96
   },
   {
    "square": "B4",
@@ -119,17 +119,17 @@
     8.0
    ],
    "render": 3,
-   "there": "second hull, net, fish rack, carved post, fire, pillars, boat",
-   "says": "bank is bare smooth sand with few crates and baskets; fire is a glowing featureless mound; net heaps are wire domes; fish are identical copies",
-   "score": 80
+   "there": "second hull house, fish drying rack, carved post, fire, broken columns, awning, rowboat, net heap",
+   "says": "ours sparser: ground is bare smooth sand, fish are identical pale flat shapes in rows, few net heaps, baskets or woodpiles beside the study's",
+   "score": 91
   },
   {
    "square": "C1",
    "shows": "water only",
    "ours": null,
    "render": 1,
-   "there": "no pair in ours",
-   "says": "not counted: water only",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
@@ -137,8 +137,8 @@
    "shows": "water only",
    "ours": null,
    "render": 1,
-   "there": "no pair in ours",
-   "says": "not counted: water only",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
@@ -146,24 +146,24 @@
    "shows": "water only, a few lily pads",
    "ours": null,
    "render": 1,
-   "there": "no pair in ours",
-   "says": "not counted: water only, lily pads are plants",
+   "there": "(no counterpart)",
+   "says": "water only; not counted",
    "score": null
   },
   {
    "square": "C4",
    "shows": "rowboat at the bank, reeds, lily pads, gnarled roots, stony mud (boat judged; roots and lilies are plants)",
    "ours": [
+    6.2,
     6.6,
-    6.8,
     10.0,
     9.4
    ],
    "render": 3,
-   "there": "beached rowboat, reeds, roots, bank",
-   "says": "boat equal; bank is smooth with no stones, mud or litter and the roots are smooth rods",
-   "score": 83
+   "there": "rowboat drawn up at a sand bank, reeds, roots",
+   "says": "boat richer than study's; bank is a smooth flat sand with a hard straight water edge, against the study's stony, wet, textured mud",
+   "score": 91
   }
  ],
- "whole_sha": "0544948adb69d6797eda122a587f7aa3b1015b89275d9609e40f92e0f3fa5481"
+ "whole_sha": "42878807cf847c70818e57263247e223dbc660886629667674dabe83a7157cba"
 }
