@@ -1,0 +1,213 @@
+{
+ "renders": [
+  "AleHouse.jpg",
+  "AleHouse-room-snug.jpg"
+ ],
+ "renders_sha": [
+  "a733b49a83a6b9646036c52068a1565ca1d14239f4268950e4ad31da27d3f76e",
+  "0411a3c85f9ca68ee630afd77f655e9676d4e1c44b8c955802e7d7cf7861a99d"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 86,
+   "says": "Blind cords, folded cloth, broken plaster and the stocked counter give the study’s density. Floating lamps and patchy roof grain stand out against its carefully tied, pegged timberwork."
+  },
+  {
+   "render": 2,
+   "score": 84,
+   "says": "The tapped casks, woven facing and wall charts convey a working room. The ceiling loses surface detail in broad bands and the beam ends and door lack the visible joints and fittings of the study."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Weathered roof timbers meet cracked pink plaster over a blind.",
+   "wrong": [],
+   "small": [
+    "Rafter ends are very square and bare."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Roof boards between converging ribs above the table light.",
+   "wrong": [
+    "The hanging loop has no visible line to the roof."
+   ],
+   "small": [
+    "Several boards show a blurred dark stripe."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Near lamp against rafters and upper wall.",
+   "wrong": [
+    "The loop hangs in midair without a hook or cord."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Map corner under the roof with a narrow timber on the wall.",
+   "wrong": [
+    "The upright stops short of the roof without a joint or cap."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Dishes, jugs and bottles stand on a sideboard by a corded blind.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Benches face a trestle table below a pleated patterned curtain.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Counter stocked with bread and bottles by a small shelf and blind.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "A curling chart is pinned over a pair of banded kegs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Low cabinet feet on the planks below red framed doors.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Fringe at the end of a striped runner in the passage.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "A stool fits beside the woven bar facing below bowls.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Lit candles on saucers and food in front of raised casks.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Upper wall with roof beam and foreground lamp.",
+   "wrong": [
+    "The narrow wall timber fades to a bare end below the roof."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Lantern base close to the eye with ceiling and second lantern beyond.",
+   "wrong": [],
+   "small": [
+    "Near lamp obscures the rafter above it."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Fan of roof supports above the doorway.",
+   "wrong": [
+    "Several roof boards carry wide black and fuzzy beige bands with none of the grain detail of adjacent boards."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Timber angled into the corner over a blind.",
+   "wrong": [],
+   "small": [
+    "Abrupt texture changes along the rafter."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Cracks and brick patches beside an upright.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "A rack of tapped kegs below the chart, counter, lamp and shelf.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Braced plank door between cloth and route board.",
+   "wrong": [
+    "No pull, latch or other visible way to operate the door."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Rolled reed blind and weighted pulls above the jugs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Worn lower plaster and clear strip of plank floor.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Table candle and stoppered bottles beyond the end of the bar.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Coins and a candle beside a bottle with rug in the passage.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Clay jugs paired with shallow dishes on the cupboard.",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "From the doorway and opposite seating corner the two views cover the counter, seating, fittings, door and roof."
+}

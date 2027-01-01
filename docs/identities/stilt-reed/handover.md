@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lakefront.py adds bearers, shutters, a second landing, mooring rope and market goods. The first AleHouse cameras are ready. Next verify the new exterior, check AleHouse and inspect the other rooms.
+In hand, studies/own/AleHouse.json finds missing lamp suspension, blurred sarking, short upright ends and an indistinct door pull. Next correct all four at the lake producer and inspect the repeated uses.
 
 ## For the lead
 
