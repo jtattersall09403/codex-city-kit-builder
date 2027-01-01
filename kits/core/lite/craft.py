@@ -385,6 +385,20 @@ def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
     m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, 9, 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
 
 
+def crossing(m, at, a, b, see, ra, rb, fibre, turns=(2, 1), rope=.009, col=1., seed=0):
+    """Two poles that cross, tied cornerwise both ways: each turn lies on the pole in front, is drawn in where the two meet and goes round the one behind, so that it is as small as the joint.
+    at: where the two touch. a, b: how the front pole and the back one run; see: the side it is seen from; ra, rb: their radii; turns: how many each way. 32 triangles a turn. `wrap` is for
+    two that lie side by side."""
+    at = np.asarray(at, float); a, b, see = (unit(np.asarray(q, float)) for q in (a, b, see)); g = np.random.default_rng(abs(int(seed))+5)
+    for way, n in zip((1, -1), turns):
+        if not n: continue
+        d = unit(a+b*way*(1 if abs(a @ b) < .99 else 0)); d = unit(d-see*(d @ see)); f = np.cross(see, d); wa, wb = (min(r/max(np.linalg.norm(np.cross(d, x)), .5), 1.5*r) for r, x in ((ra, a), (rb, b))); waist = .74*min(wa, wb)
+        ring = [(wa*math.cos(x), ra+ra*math.sin(x)) for x in np.radians((12, 62, 118, 168))]+[(-waist, 0.)]+[(-wb*.80, -rb*1.62), (wb*.80, -rb*1.62)]+[(waist, 0.)]; ring = np.array(ring+ring[:1]); out = ring.copy(); out[:4, 1] -= ra; out[8, 1] -= ra; out[5:7, 1] += rb; out /= np.maximum(np.linalg.norm(out, axis=1), 1e-6)[:, None]
+        run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]/fibre.metres; k = 2*n+1; skew = g.uniform(-.16, .16); lift = rope*.5*(way < 0); e = [-.001 if i in (0, k-1) else rope*(1.45 if i % 2 else .45)+lift for i in range(k)]; squeeze = np.array([1, 1, 1, 1, .55, 1, 1, .55, 1])
+        P = np.array([[at+d*(x+ox*h)+see*(y+oy*h)+f*((i-n)*rope*s+skew*x) for (x, y), (ox, oy), s in zip(ring, out, squeeze)] for i, h in enumerate(e)]); uv = np.array([[(u+.13*(i//2), float(fibre.v('rope', .5 if i % 2 else .02))) for u in run] for i in range(k)])
+        dark = np.array([1. if i % 2 else .42 for i in range(k)])[:, None, None]*np.array([1, 1.05, 1.05, 1, .5, .7, .7, .5, 1])[None, :, None]*np.broadcast_to(np.asarray(col, float), 3)*g.uniform(.9, 1.05); m.grid(fibre.mat, P, uv, dark, True, flip=bool(np.cross(P[0, 2]-P[0, 1], P[1, 1]-P[0, 1]) @ see < 0))
+
+
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between. A fibre stock with `coat` ties it by hand: `tied`."""
     if stock_coat(fibre) and n > 1: return tied(m, at, axis, r, n, fibre, rope, sides, col)
