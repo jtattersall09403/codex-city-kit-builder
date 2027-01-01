@@ -4,9 +4,12 @@ Run paint.py, rooms.py and yards.py first; it says so when they have not been. F
 import hashlib
 import json
 import math
+import multiprocessing
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -14,7 +17,7 @@ import base  # noqa: F401
 import rooms
 import yards
 from stock import FOLDER, LOOKS, PAINT, SIZE, craft, mesh  # noqa: F401
-from lite import dds, nif, shade
+from lite import cost, dds, nif, shade
 
 HERE = Path(__file__).resolve().parent
 D = HERE/"draft"
@@ -26,10 +29,17 @@ w3 = lambda p: [round(float(v), 1) for v in np.asarray(p, float)*U+A]
 dump = lambda f, o: (D/f).write_text(json.dumps(o, indent=1, default=float)+"\n")
 
 
+def _site(k):
+    s = yards.site(k) if k in yards.SCENES else rooms.made(k).site
+    return SimpleNamespace(**{q: getattr(s, q) for q in ("name", "made", "refs", "fires", "lights", "plants", "doors", "meta")})
+
+
 def gather():
     """Every site by name, with where its metres lie, and one table of models."""
-    sites = {k: (yards.site(k), np.array([*o, 0.])) for k, (_, o) in yards.SCENES.items()}
-    R = {k: rooms.made(k) for k in rooms.ALL}
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork")) as ex:
+        S = dict(zip([*yards.SCENES, *rooms.ALL], ex.map(_site, [*yards.SCENES, *rooms.ALL])))
+    sites = {k: (S[k], np.array([*o, 0.])) for k, (_, o) in yards.SCENES.items()}
+    R = {k: SimpleNamespace(site=S[k]) for k in rooms.ALL}
     made, meta, uses, clash = {}, {}, {}, []
     for name, s in [*((k, s) for k, (s, _) in sites.items()), *((k, r.site) for k, r in R.items())]:
         for k, m in s.made.items():
@@ -39,7 +49,7 @@ def gather():
                     clash.append(f"{k} ({a.count} and {b.count} triangles), one of them in {name}")
                 s.made[k] = made[k]
             made.setdefault(k, m)
-            meta.setdefault(k, s.meta[k].get("kind"))
+            meta.setdefault(k, "hall" if k in HALLS else s.meta[k].get("kind"))
         for r in s.refs:
             uses.setdefault(r["key"], set()).add(name)
     if clash:
@@ -47,13 +57,33 @@ def gather():
     return sites, R, made, meta, uses
 
 
+HALLS = ("InHall",)          # a hall of 62 square metres, not a room
+NOW = ()
+
+
 def shaded(sites, R, made, uses):
+    global NOW
+    NOW = (sites, R, made, uses)
     (D/"maps").mkdir(exist_ok=True)
+    jobs = [*sites, *R, None]
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork")) as ex:          # each leaves its shade in its store, which the second pass reads
+        list(ex.map(_shade, jobs))
+    for j in jobs:
+        _shade(j)
+
+
+def _shade(only):
+    """The shade of what stands in one scene or room alone; None: of what several share."""
+    sites, R, made, uses = NOW
     row = lambda r: (r["key"], np.array(r["at"]), r["yaw"], r["scale"])
     for name, s, low in [*((k, s, .52) for k, (s, _) in sites.items()), *((k, r.site, .58) for k, r in R.items())]:
+        if name != only:
+            continue
         mine = {k: made[k] for k in s.made if uses.get(k) == {name}}
         if mine:
             shade.place(mine, [row(r) for r in s.refs if r["key"] in mine], [mesh_of(made[r["key"]], r) for r in s.refs if r["key"] not in mine], low=low, skip=("SrGlass", "SrDay"), store=D/"maps"/f"shade_{name}.pkl")
+    if only is not None:
+        return
     both = {k: made[k] for k, v in uses.items() if len(v) > 1}
     shade.place(both, [(k, np.zeros(3), 0., 1.) for k in both for _ in (0, 1)], low=.6, skip=("SrGlass", "SrDay"), store=D/"maps"/"shade_both.pkl")
 
@@ -137,10 +167,13 @@ def main(argv):
     sites, R, made, meta, uses = gather()
     refs = records(sites, R)
     print(f"{len(refs)} placed out of doors, {len(made)} models, {sum(m.count for m in made.values()):,} triangles made, {time.time()-t:.0f} s")
+    big = {k for k in made if meta[k] == "building"}
+    form = lambda k: {"big": k in big, **({"kind": meta[k]} if meta[k] in ("building", "room", "hall") else {})}
+    cost.before_export([dict(path=Path(k), parts=m.merged(), **form(k)) for k, m in made.items()], LOOKS)          # said before the long part
     shaded(sites, R, made, uses)
     print(f"shaded, {time.time()-t:.0f} s")
     big = {k for k in made if meta[k] == "building"}
-    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": "room"} if meta[k] == "room" else {})) for k, m in made.items()]
+    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": meta[k]} if meta[k] in ("room", "hall") else {})) for k, m in made.items()]
     quick, seen = "--quick" in argv, D/"maps"/"written.json"          # --quick: only what has changed since, and no far cuts: for the loop of a scene, never for the hand-over
     sig = {r["path"].stem: hashlib.md5(b"".join(np.asarray(a, "f4").tobytes() for k in sorted(r["parts"]) for a in r["parts"][k])+repr((sorted(r["parts"]), len(r["boxes"]), len(r["hulls"]))).encode()).hexdigest() for r in q}
     had = json.loads(seen.read_text()) if quick and seen.exists() else {}

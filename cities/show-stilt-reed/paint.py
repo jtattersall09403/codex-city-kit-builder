@@ -9,7 +9,7 @@ from stock import PAINT  # noqa: E402
 import leviathan  # noqa: E402,F401  (adds SrSkull and SrLit)
 from sheets import field  # noqa: E402
 
-LIT = "SrGlass", "SrDay", "SrLit"          # sheets that give light
+LIT = "SrGlass", "SrDay", "SrLit", "SrEmber"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 

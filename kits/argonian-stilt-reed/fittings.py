@@ -6,7 +6,9 @@ hang.py gives the older names to some of them.
     fittings.netheap(1.0, .7, .35)                                       # a wet net where it was dropped, its head-rope and corks
 All metres; what stands does so on z = 0, what is on a wall has its back at y = 0 and looks to -y."""
 import mason
+import weave
 from stock import *  # noqa: F403
+from lite import grown  # noqa: E402
 from stock import BEAST, COPPER, DYES, GOODS, IRON, REED, WHITE, WOOD, Mesh, V, Z, beasts, chance, craft, math, np, unit, wares, works
 
 CLAYPOT = mason.CLAYS
@@ -32,7 +34,7 @@ def rivet(m, p, n, r=.009, col=1.):
         m.quad(IRON.mat, q[i], q[j], e[j], e[i], k, np.asarray(col)*.8, [unit(q[i]-p), unit(q[j]-p), n, n])
 
 
-def pipe(m, path, r=.085, long=.44, col=RUST, sides=12, seed=0, seam=True, sheet=None):
+def pipe(m, path, r=.085, long=.50, col=RUST, sides=10, seed=0, seam=True, sheet=None):
     """A stove's pipe of rolled sheet along a path: each length slips over the next with a rolled lip and a ring of rivets, bends are cut in three gores. sheet: (stock, row) of another metal than iron."""
     R = chance(("pipe", seed))
     metal, row = sheet or (IRON, "plate")
@@ -59,10 +61,10 @@ def pipe(m, path, r=.085, long=.44, col=RUST, sides=12, seed=0, seam=True, sheet
             c = np.asarray(col)*np.array([1., R.uniform(.88, 1.06), R.uniform(.80, 1.1)])*R.uniform(.72, 1.)
             craft.turned(m, a+d*s, d, [(0, r*1.05), (.006, r*1.10), (.016, r*1.10), (.022, r*1.045), (.050, r*1.04), (.054, r), (L/n, r*.985)], metal, row, sides, c, False)
             f, x, y = craft.frame(a, b)
-            for j in range(6):
-                t = j*math.tau/6+.3
+            for j in range(4):
+                t = j*math.tau/4+.3
                 o = x*math.cos(t)+y*math.sin(t)
-                rivet(m, a+d*(s+.036)+o*r*1.035, o, .0075, .9)
+                rivet(m, a+d*(s+.036)+o*r*1.035, o, .0085, .9)
             if seam:          # the fold where the sheet was closed
                 o = x*math.cos(.9+i*.4)+y*math.sin(.9+i*.4)
                 craft.member(m, a+d*(s+.055)+o*r*.985, a+d*(s+L/n-.01)+o*r*.975, .012, .010, IRON, "bar", arris=0, up=o, col=c*.9)
@@ -76,25 +78,6 @@ def collar(m, at, r, n=Z, wide=.16, col=RUST, sides=14):
     for j in range(7):
         t = j*math.tau/7
         rivet(m, V(*at)+n*.012+(x*math.cos(t)+y*math.sin(t))*(r+wide*.72), n, .012, .9)
-
-
-def ember(m, at, r, seed=0, hot=.5):
-    """A burning lump: a broken stone of coal with the glow in its cracks and on its low side."""
-    R = chance(("ember", seed))
-    A = np.arange(6)*math.tau/6
-    k = [[R.uniform(.72, 1.1) for _ in A] for _ in range(2)]
-    G = [[V(*at)+V(r*q*w*math.cos(a+i*.4), r*q*w*math.sin(a+i*.4), z*r) for a, q in zip(A, k[i])] for i, (w, z) in enumerate(((.85, 0), (1., .55)))]
-    top = V(*at)+Z*r*R.uniform(1.0, 1.3)
-    u = lambda: [(R.random(), .22), (R.random(), .225), (R.random(), .23)]
-    lit = lambda k_: np.array([1., .44+.40*max(0., k_-.45), .10+.24*max(0., k_-.45)])*min(1., k_*1.15)
-    for j in range(6):
-        i = (j+1) % 6
-        m.quad("SrGlass", G[0][j], G[0][i], G[1][i], G[1][j], [(.1, .22), (.13, .22), (.13, .23), (.1, .23)], np.array([lit(1.)]*2+[lit(hot)]*2))
-        t = np.array([G[1][j], G[1][i], top])
-        if R.random() < hot*.55:
-            m.tris("SrGlass", t, np.array(u()), np.array([lit(hot), lit(hot), lit(.25)]))
-        else:
-            m.tris("SrBeast", t, np.array([(.1, .3), (.12, .3), (.11, .31)])+R.random()*.1, np.full((3, 3), .20))
 
 
 def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick", pot=False, through=None):
@@ -122,16 +105,10 @@ def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick"
     for x in (-1, 1):          # corners set in stone
         mason.bar(m, (x*(half+.045), y0-.028, foot-.03), (x*(half+.045), y0-.028, spring), .085, .10, mason.CLAYS, 3, e=.008, col=(.62, .44, .40), seed=seed+x)
     # what burns: ash, a grate, coals and two billets
-    G = np.array([[V(x, y, foot+.012+.028*math.exp(-(x/.12)**2)+.006*R.random()) for x in np.linspace(-half, half, 7)] for y in np.linspace(y0+.0, y0+.22, 4)])
-    m.grid(WHITE, G, G[..., :2]/4+V(.68, .97), (.42, .40, .40), True)
+    weave.embers(m, 2*half*.94, .20, foot+.012, seed, 2, at=(0, y0+.12))
     for k in range(6):
         craft.member(m, (-half+.03+k*(2*half-.06)/5, y0+.03, foot+.055), (-half+.03+k*(2*half-.06)/5, y0+.21, foot+.055), .012, .014, IRON, "bar", arris=0, col=(.9, .5, .35))
     craft.member(m, (-half, y0+.035, foot+.050), (half, y0+.035, foot+.050), .016, .020, IRON, "bar", arris=0, col=.8)
-    for k in range(26):
-        ember(m, (R.uniform(-half+.04, half-.04), y0+R.uniform(.05, .18), foot+.062+.034*(k > 14)), R.uniform(.024, .040), seed*50+k, R.uniform(.35, .95))
-    for k in range(2):
-        a, b = V(-.12+.05*k, y0+.05+.06*k, foot+.12), V(.13-.02*k, y0+.17-.07*k, foot+.15)
-        craft.turned(m, a, b-a, [(0, .022), (np.linalg.norm(b-a), .026)], WOOD, "beam0", 6, np.array([.20, .15, .13]))
     # its door, folded back on its hinges
     hinge = V(half+.075, y0-.055, foot-.02)
     o = unit(V(.86, -.50, 0))
@@ -278,14 +255,9 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     G = np.array([[V(x, y, top-.022+.022*math.sin(9*x+4*y)*math.cos(7*y)) for x in A] for y in B])
     m.grid(mason.STONE.mat, G, G[..., :2]/4+V(.22, .80), np.array([[np.array([.42, .38, .36])*(.55+.6*min(1, min(i, 7-i, j, 5-j)*.6)) for i in range(8)] for j in range(6)]), True)
     c, ry = V((fa+fb)/2, (y0+.10+ym)/2, top), (ym-y0-.10)/2
-    for k in range(23):
-        a, q = R.uniform(0, 6.3), math.sqrt(R.random())
-        ember(m, c+V(q*math.cos(a)*(fb-fa)*.38, q*math.sin(a)*ry*.72, -.012+.030*(1-q)), R.uniform(.018, .034), seed*100+k, 1.15-.60*q)
-    for k, (a, b) in enumerate((((-.17, -.09), (.12, .05)), ((-.10, .10), (.16, -.08)))):          # two brands, burnt at the crossing
-        p, q = c+V(*a, .035+.02*k), c+V(*b, .045+.02*k)
-        craft.member(m, p, q, .044, .040, WOOD, "beam1", arris=.008, col=.20, seed=k)
+    weave.embers(m, (fb-fa)*.90, 2*ry*.90, top-.018, seed, 2, at=c[:2])
     m.fires = [*(getattr(m, "fires", None) or []), dict(at=[float(c[0]), float(c[1]), float(top+.04)], size=.24, kind="embers", role="cook")]
-    if pots:          # trivet and kettle, a pot in the ashes, two on the ledge
+    if pots:          # trivet and kettle; what stands loose on its ledges is laid by goods rows
         tz = top+.150
         craft.rope(m, [c+V(.115*math.cos(a), .115*math.sin(a), tz-top) for a in np.linspace(0, math.tau, 15)], .009, IRON, "bar", sides=5, tail=False, col=BLACKED)
         for k in range(3):
@@ -294,8 +266,6 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
             craft.rope(m, [c+e*.115+Z*(tz-top), c+e*.135+Z*.06, c+e*.16-Z*.015], .008, IRON, "bar", sides=5, tail=False, col=BLACKED)
             craft.member(m, c+e*.115+Z*(tz-top), c+Z*(tz-top), .010, .010, IRON, "bar", arris=0, col=BLACKED)
         kettle(m, c+Z*(tz-top+.010), .118, 2.5)
-        pot(m, (fb+.21, (y0+ym)/2+.02, low+.004), .135, full=(.42, .26, .16), yaw=.6)
-        pot(m, (x0+.21, (ym+y1)/2, h+.004), .155, bail=True, yaw=.3)
     # fire irons on the floor against its end
     for k, (x, y, l) in enumerate(((x1+.055, y0+.10, .70), (x1+.075, y0+.19, .64))):
         a, b = V(x+.05, y, .006), V(x-.005, y+.02, l)
@@ -326,7 +296,6 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
     m = Mesh()
     R = chance(("trunk", seed))
     lid = h-.095
-    m.box(wood.mat, (0, 0, .03), (w-.05, d-.05, lid-.03), col=.2)
     for s in (-1, 1):
         for k in range(3):
             z = .025+(lid-.03)*(k+.5)/3
@@ -819,17 +788,18 @@ def proproots(n=9, r=1.3, high=1.3, seed=0, col=(.72, .62, .50)):
     m = Mesh()
     R = chance(("props", seed))
     c = np.asarray(col)
-    craft.turned(m, (0, 0, high*.62), V(.10, .06, 1), [(0, .06), (.12, .12), (high*.35, .13), (high*.50, .11), (high*.52, .04)], WOOD, "beam0", 9, c)
+    grown.root(m, [(0, 0, high*.55), (.02, .01, high*.8), (.06, .03, high*1.05), (.10, .06, high*1.25)], .105, .125, WOOD, "beam0", None, c, seed=seed, sides=12, tip=False)
     for k in range(n):
         a = k*math.tau/n+R.uniform(-.25, .25)
         e = V(math.cos(a), math.sin(a), 0)
-        L, z = r*R.uniform(.62, 1.1), high*R.uniform(.62, .98)
+        L, z = r*R.uniform(.62, 1.1), high*R.uniform(.66, 1.05)
         side = V(-e[1], e[0], 0)*R.uniform(-.22, .22)*L
-        P = [e*.05+Z*z, e*L*.36+side*.3+Z*(z*.94+.05), e*L*.70+side*.8+Z*z*.58, e*L*.93+side+Z*z*.12, e*L+side-Z*.18]
-        t = R.uniform(.035, .058)
-        craft.rope(m, P, t, WOOD, "beam0", sides=6, tail=False, col=c*R.uniform(.75, 1.05))
-        f = P[1]*.4+P[2]*.6          # its fork
-        g = e*L*.62-side*1.6-V(-e[1], e[0], 0)*L*.25*(1 if k % 2 else -1)
-        craft.rope(m, [f, (f+g)/2+Z*.04, V(g[0], g[1], -.15)], t*.68, WOOD, "beam0", sides=5, tail=False, col=c*R.uniform(.70, 1.))
+        P = [e*.03+Z*(z+.03), e*L*.18+side*.1+Z*(z*1.0+.05), e*L*.40+side*.3+Z*(z*.90+.03), e*L*.68+side*.8+Z*z*.60, e*L*.90+side+Z*z*.18, e*L+side-Z*.20]
+        t = R.uniform(.040, .066)
+        grown.root(m, P, t, t*.55, WOOD, "beam0", None, c*R.uniform(.75, 1.05), seed=seed*20+k, flare=.5)
+        for q, w_ in ((.45, 1), (.72, -1))[:1+(k % 2)]:          # its forks
+            f = P[2]*(1-q)+P[3]*q
+            g = e*L*(.50+.4*q)-side*1.3-V(-e[1], e[0], 0)*L*R.uniform(.15, .34)*w_
+            grown.root(m, [f, (f+g)/2+Z*.06, V(g[0], g[1], f[2]*.25), V(g[0], g[1], -.15)], t*.62, t*.30, WOOD, "beam0", None, c*R.uniform(.70, 1.), seed=seed*20+k+9)
     m.solid((0, 0, high*.45), (r*.8, r*.8, high*.9))
     return m

@@ -5,6 +5,7 @@ weir or a camp), `cot` (a Legion one), `weapon rack` (sawn, iron-shod), `counter
 """
 import weave
 from stock import *  # noqa: F403
+from lite import hearth as fire_  # noqa: E402
 from stock import BEAST, CLAY, COAST, DYES, IRON, NAGA, REED, RIVER, SKIN, SOUL, SPIKE, WOOD, DARK, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
 LIE = dict(hammock=.52, slingbed=.50, bunk=.52)          # the height of the surface a sleeper lies on
@@ -123,15 +124,11 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
         a = i*2*math.pi/k_+R.uniform(-.12, .12)
         r = (w+d)*.043*R.uniform(.82, 1.22)
         weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.50, .46, .42])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.56, .44, .34])*R.uniform(.7, 1.), i+seed*20, n=5 if k_ < 11 else 4)
-    weave.embers(m, w*.66, d*.66, .112, seed)
+    weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0)
     m.solid((0, 0, .10), (w, d, .20))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*(.50 if kind == "coals" else .55), light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
-        for s in (-1, 1):
-            works.pole(m, (s*w*.44, 0, .1), (s*w*.44, 0, 1.15), .032, who.wood, sides=6, col=.7)
-            for k in (-1, 1):
-                works.pole(m, (s*w*.44, 0, 1.08), (s*w*.44, k*.07, 1.22), .018, who.wood, sides=5, col=.7)
-        craft.member(m, (-w*.52, 0, 1.15), (w*.52, 0, 1.15), .024, .024, IRON, "bar", arris=.004)
+        fire_.spit(m, (0, 0, .12), who.wood, IRON, wide=w*.94, high=1.03, seed=seed)
         craft.rope(m, [(0, 0, 1.15), (0, 0, .98)], .010, IRON, "bar", sides=4, tail=False)
     if hood:
         lo, hi, k = 1.75, hood, .26

@@ -9,6 +9,7 @@ Sizes in metres."""
 from stock import *  # noqa: F403
 from stock import CLAY, DARK, IRON, REED, RIVER, WHITE, WOOD, Mesh, V, Z, chance, cover, craft, math, np, unit, works
 import stock
+import weave
 
 FIELD = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass")
@@ -57,21 +58,8 @@ def boulder(m, p, r, seed=0, col=.6, squash=.72):
 
 
 def coals(m, w, d, z, seed=0, n=26, logs=3):
-    """A bed that burns: ash, black lumps with fire between them, ends of logs in it."""
-    R = chance(("coals", seed))
-    A = np.linspace(0, 2*math.pi, 13)
-    G = np.array([[V(math.cos(a)*w/2*k, math.sin(a)*d/2*k, z+h) for a in A] for k, h in ((1., -.02), (.7, .02), (.35, .045), (0, .05))])
-    m.grid(CLAY, G, G[..., :2]/4., np.array([.22, .30, .26, .22])[:, None, None]*np.ones((4, 13, 3)), True)
-    for i in range(n):
-        a, q = R.uniform(0, 6.3), .46*R.random()**.6
-        p = V(math.cos(a)*w*q, math.sin(a)*d*q, z+.03*(1-q))
-        r = R.uniform(.018, .042)
-        hot = R.random() < .55
-        craft.turned(m, p, V(R.uniform(-.5, .5), R.uniform(-.5, .5), 1), [(0, r), (r*.8, r*.95), (r*1.4, r*.3)], GLOW if hot else DARK, "all" if hot else "beam0", sides=5, col=np.array([1., R.uniform(.16, .42), .05]) if hot else .12, cap=not hot)
-    for i in range(logs):
-        a = i*2*math.pi/logs+R.uniform(-.3, .3)
-        e = V(math.cos(a), math.sin(a), 0)
-        works.pole(m, e*min(w, d)*.44+Z*(z+.05), e*.03+Z*(z+.13), .034, stock.CHAR, seed=i, sides=7, col=.9)
+    """A bed that burns: ash, live coals, ends of logs in it (weave.embers)."""
+    weave.embers(m, w, d, z-.01, seed, logs)
 
 
 def firering(w=1.2, seed=0, spit=True, who=RIVER, kind="cook"):

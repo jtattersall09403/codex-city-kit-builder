@@ -55,7 +55,7 @@
    "pose": [
     1.15,
     1.75,
-    -0.003,
+    -0.001,
     5.542
    ],
    "form": "King of the Murkmire.esp:08EADC"
@@ -96,9 +96,7 @@
    "id": "food",
    "role": "goods",
    "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.1
+    "on": "table"
    },
    "goods": "household",
    "owner": "the Hutan-Tzel",
@@ -109,13 +107,7 @@
     "Skyrim.esm:06BC02"
    ],
    "why": "a bowl of snails and a claw with a hole in it",
-   "wide": 0.5,
-   "pose": [
-    0.896,
-    -2.073,
-    0.0,
-    3.2796
-   ]
+   "wide": 0.5
   },
   {
    "id": "rubber-goods",

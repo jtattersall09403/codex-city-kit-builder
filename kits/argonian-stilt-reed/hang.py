@@ -9,6 +9,7 @@ import fittings
 import sculpt
 from sheets import hung as dried
 from stock import *  # noqa: F403
+from lite import drape, grown  # noqa: E402
 from stock import BEAST, CLAY, COPPER, DARK, DYES, GOODS, IRON, PLASTER, REED, WHITE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, math, mesh, np, unit, wares, works
 
 AMBER, TAR, CHALK = np.array([.98, .60, .22]), np.array([.30, .27, .25]), np.array([1.5, 1.45, 1.35])
@@ -398,45 +399,23 @@ def _drape(m, G, stock, row, col, two=True):
         m.grid(stock.mat, G, uv, c*.55, True, flip=True)
 
 
-def blanket(l=2.0, w=.9, row="rose", part=.62, over=.24, col=1., seed=0, thick=.045, stock=None, far=0., back_=.17, plain=False):
-    """A blanket over a bed along x whose top is z = 0, head at +x: it covers `part` of the length, hangs in folds over the side at -y (and `far` over the other), and is thrown back at the top.
-    row: a cloth of weave.DYE. plain: one colour, no stripes. back_: how much of it is turned back."""
-    m = Mesh()
-    R = chance(("blanket", seed))
-    p = R.uniform(0, 6)
-    X0, X1 = -l/2-.03, -l/2+l*part
-    nx = max(14, round((X1-X0)/.040))
-    mid, half = (X0+X1)/2, (X1-X0)/2
-    heap = weave.creases(R, 2*half, w, 8, .020, .042)
-    lift = .5*thick+.006
-    # which side of the bed (0: on top of it), and how far down that side or across the top
-    J = [(-1, d) for d in np.linspace(over, .035, max(3, round(over/.05)+1))]+[(0, t) for t in np.linspace(0, 1, 14)]+[(1, d) for d in np.linspace(.035, far, max(3, round(far/.05)+1)) if far]
-    ph = lambda x: 2*math.pi*x/.23+1.3*math.sin(4.3*x+p)+p
+def _stripes(row, long, col=1.):
+    """The bands of a cloth of weave.DYE from its foot: its whole figure near the foot, again below the sleeper's chin, and a pair between."""
+    fig, out = weave.DYE[row], []
+    for at in (.10, max(.5, long*.62)):
+        s = at
+        for w, c in fig[1:]:
+            out.append((s, s+w, tuple(np.clip(np.asarray(c)*col, 0, 1.1))))
+            s += w
+    return [q for q in out if q[1] < long-.05]
 
-    def at(x, j, q, up=0.):
-        if j == 0:
-            y = -w/2-.012+q*(w+.024)
-            e = min(q, 1-q)*w
-            z = lift+(heap(x-mid, y)+.006*math.sin(7*x+3*y+p))*min(1., .35+e/.12)+.010*math.cos(ph(x))*math.exp(-q*w/.10)-.018*max(0, 1-e/.035)**2
-        else:
-            g = q/max(over if j < 0 else far, .1)
-            y = j*(w/2+.018+.012+(.010+.040*g)*(.5+.5*math.cos(ph(x)+.5*g+(j > 0)*2)))
-            z = lift-.02-(q-.02)*(1+.05*math.sin(3.1*x+p))
-        return V(x+(.02*math.sin(5*q+p) if j == 0 else 0), y, z+up)
-    X = list(np.linspace(X0, X1, nx))
-    G = [[at(x, *j) for j in J] for x in X]
-    if back_:
-        rr = .021
-        for t in np.linspace(.6, math.pi, 4):          # turned back over itself
-            G.append([at(X1+rr*math.sin(t), *j)+(V(0, 0, rr*(1-math.cos(t))) if j[0] == 0 else V(0, j[0]*rr*(1-math.cos(t)), rr*.4*(1-math.cos(t)))) for j in J])
-        for q in np.linspace(back_/3, back_, 3):
-            G.append([at(X1-q*(1+.18*math.sin(6*(j[1] if j[0] == 0 else j[0])+p)), *j)+(V(0, 0, 2*rr+.006*math.sin(9*j[1]+p)) if j[0] == 0 else V(0, j[0]*2*rr, .8*rr)) for j in J])
-    G = np.array(G)
-    if stock is not None or row not in CLOTHS:
-        _drape(m, G[:, ::-1], stock or DYES, row, col)
-        return m
-    s = weave.run(G)
-    weave.cloth(m, G, np.clip(col, 0, 1)*np.array(weave.PLAIN[row] if plain else (1., 1., 1.)), "cane", 1.9, .013, None if plain else weave.stripes(row, s), out=(0, 0, 1))
+
+def blanket(l=2.0, w=.9, row="rose", part=.62, over=.24, col=1., seed=0, far=0., plain=False, slept=True):
+    """A blanket over a bed along x whose top is z = 0, head at +x (drape.blanket): it covers `part` of the length, falls in folds over the side at -y (with `far`, over both), and is turned back at its head.
+    row: a cloth of weave.DYE. plain: one colour, no stripes."""
+    m = Mesh()
+    c = np.clip(np.asarray(col, float)*np.array(weave.PLAIN[row]), 0, 1.1)
+    drape.blanket(m, (0, 0, .006), l, w, YARN, c, part, max(over, far) if far else over, 0., seed, slept, "wool", None if plain else _stripes(row, l*part, np.asarray(col, float)), both=bool(far))
     return m
 
 
@@ -495,35 +474,10 @@ def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0):
 
 
 def curtain(w=.9, h=1.2, row="rose", drawn=.55, col=1., seed=0, rail=True, figured=True, trim=None):
-    """A curtain on a rod along x at z = 0, gathered to -x: it covers `drawn` of the width. It hangs in pleats that start narrow at their loops and open to the foot, no two the same. trim: a colour of borders woven across its head and foot."""
+    """A curtain on a rod along x at z = 0, gathered to -x: it covers `drawn` of the width, in folds that open to its foot (drape.curtain). trim: the colour of its last hand."""
     m = Mesh()
-    R = chance(("curtain", seed))
-    long = w*drawn
-    k = max(3, round(long/.125))          # pleats
-    n = min(97, k*11+1)
-    p, q_ = R.uniform(0, 6), R.uniform(0, 6)
-    X = np.linspace(0, 1, n)
-    ph = 2*math.pi*k*(X+.022*np.sin(5*X+p)+.012*np.sin(11*X+q_))
-    amp = np.array([R.uniform(.70, 1.25) for _ in range(k+2)])
-    A = np.interp(X*k, np.arange(k+2), amp)
-    T = np.r_[0, .03, np.linspace(.12, 1, max(5, min(10, round(h/.16))))] if trim is None else np.r_[0, .03, .07, .10, .12, .15, .30, .46, .62, .76, .82, .85, .87, .92, .94, .97, 1.]
-    G = []
-    for t in T:
-        d = (.018+.024*min(1., t*1.8))*A
-        wave = np.sin(ph+.55*math.sin(2.2*t+p)*np.sin(3*X+q_))
-        x = -w/2+long*X*(1+.06*t)+.009*np.sin(2*ph)*(.4+.6*t)+.018*math.sin(3*t+p)
-        y = -d*wave-.010*np.sin(.5*ph+q_)*t
-        z = -.03-(h-.03)*t*(1+.010*np.sin(6*X+p))
-        G.append(np.stack([x, y, z*np.ones(n)], -1))
-    G = np.array(G)
-    c = np.clip(col, 0, 1)*(np.array(dict(rose=(1., .66, .58), indigo=(.46, .70, .78), sail=(1., .95, .84), blood=(.74, .36, .32)).get(row, (1., 1., 1.))) if figured else np.array(weave.PLAIN.get(row, (1., 1., 1.))))
-    e = np.array([(a+b)/2 for a, b in zip(T, T[1:])])
-    band = [(1., 1., 1.) if t < .90 else (.62, .58, .55) for t in e] if trim is None else [tuple(np.asarray(trim, float)/np.maximum(c, .05)) if .07 < t < .10 or .12 < t < .15 or .82 < t < .85 or .87 < t < .92 or .94 < t < .97 else (1., 1., 1.) for t in e]
-    weave.cloth(m, G, c, "mat" if figured and row != "sail" else "cane", 3.4 if figured and row != "sail" else 1.9, .007, band, hem="lrb", out=(0, -1, 0), deep=1.3)
-    for i in range(k+1):          # the loops it runs on
-        j = min(n-1, int(np.argmin(np.abs(ph-ph[0]-2*math.pi*(i+.25)))))
-        a = G[0, j]
-        craft.rope(m, [a+V(0, .0, -.02), V(a[0], -.022, .004), V(a[0]+.004, 0, .024), V(a[0]+.004, .022, .004), a+V(.002, .012, -.02)], .006 if trim is None else .009, REED, sides=4, tail=False, col=np.clip(c*.9, 0, 1) if trim is None else (.9, .78, .56))
+    c = np.clip(np.asarray(col, float)*np.array(weave.PLAIN.get(row, (1., 1., 1.))), 0, 1.1)
+    drape.curtain(m, (-w/2, 0, -.02), (-w/2+w*drawn, 0, -.02), h-.03, YARN, c, folds=8., deep=.045, seed=seed, rings=REED, out=(0, -1, 0), band=trim)
     if rail:
         works.pole(m, (-w/2-.05, 0, 0), (w/2+.05, 0, 0), .014, WOOD, sides=7)
     return m
@@ -686,17 +640,11 @@ def roots(w=1.4, n=9, long=.7, seed=0):
     """Root ends come through a roof at z = 0."""
     m = Mesh()
     R = chance(("roots", seed))
-    for i in range(n):
-        p = V(R.uniform(-w/2, w/2), R.uniform(-w/3, w/3), .12)
-        L, a, b = long*R.uniform(.45, 1.15), R.uniform(0, 6.3), R.uniform(0, 6.3)
-        P = [p+V(.10*t*math.cos(a)+.028*math.sin(7*t+b)*t, .10*t*math.sin(a)+.028*math.sin(9*t+a)*t, -L*t) for t in np.linspace(0, 1, 8)]
-        r = R.uniform(.007, .015)
-        c = np.array([.95, .70, .50])*R.uniform(.5, 1.)
-        beasts.bone(m, P, [r*2.6, r*1.5, r*1.1, r*.9, r*.7, r*.5, r*.3, .002], WOOD, "beam0", 5, step=.12, col=c)
-        if R.random() < .6:          # a rootlet off it
-            q = P[3]
-            d = V(math.cos(b), math.sin(b), 0)
-            beasts.bone(m, [q, q+d*.05-Z*.06, q+d*.06-Z*L*.30], [r*.5, r*.4, .001], WOOD, "beam0", 4, step=.12, col=c)
+    P = [V(R.uniform(-w/2, w/2), R.uniform(-w/3, w/3), .12) for _ in range(n)]
+    grown.hang(m, P, WOOD, long, .009, seed, "beam0", (.95, .74, .54), each=2)
+    for k, p in enumerate(P[::3]):          # and the thick ones they come from
+        a, b, L = R.uniform(0, 6.3), R.uniform(0, 6.3), long*R.uniform(.7, 1.2)
+        grown.root(m, [p+V(.14*t*math.cos(a)+.05*math.sin(5*t+b)*t, .14*t*math.sin(a)+.05*math.sin(6*t+a)*t, -L*t) for t in np.linspace(0, 1, 7)], R.uniform(.018, .030), .004, WOOD, "beam0", None, np.array([.95, .72, .52])*R.uniform(.6, 1.), seed=seed*9+k)
     return m
 
 

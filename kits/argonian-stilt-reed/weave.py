@@ -227,34 +227,13 @@ def coal(m, p, r, hot=.6, seed=0, ash=.3):
     m.poly(DARK.mat, hi, None, grey)
 
 
-def embers(m, w, d, z, seed=0, n=46, stock=None):
-    """A bed of coals, w by d across, its foot at z: a crust of ash and cinders over fire, open in cracks where the fire shows, and broken charcoal heaped on it, hottest at the middle."""
-    from stock import DARK
-    n = n if NEAR[0] else n//4
-    R = chance(("embers", seed))
-    na, nq = (30, 9) if NEAR[0] else (14, 5)
-    A, Q = np.linspace(0, 2*math.pi, na+1), np.linspace(0, 1, nq)
-    sq = lambda a, q: V(math.copysign(abs(math.cos(a))**.72, math.cos(a))*w/2*q, math.copysign(abs(math.sin(a))**.72, math.sin(a))*d/2*q, 0)
-    h = lambda q: .050*(1-q*q)
-    g = np.random.default_rng(seed+5)
-    N = g.uniform(-1, 1, (nq, na+1))
-    N[:, -1] = N[:, 0]
-    N[0] = N[0, 0]
-    fire_ = np.array([[sq(a, q)+Z*(z+h(q)) for a in A] for q in Q])
-    crust = fire_+(.0015+.0085*N+.030*np.clip(Q-.62, 0, 1)[:, None])[..., None]*Z
-    v = HEAT[1]+.004*g.random((nq, na+1))
-    m.grid("SrGlass", fire_, np.stack([.1+.2*np.broadcast_to(A[None], v.shape), v], -1), np.array([.30, .05, .015]), True)
-    c = np.clip(.10+.10*g.random((nq, na+1, 1))+.22*np.clip(Q-.55, 0, 1)[:, None, None], 0, 1)*np.array([1., .95, .92])
-    m.grid(DARK.mat, crust, np.stack([crust[..., 0]*.9+.3, float(DARK.v("beam0", .5))+crust[..., 1]*.12], -1), c, True)
-    for i in range(n):
-        a, q = i*2.39996+R.uniform(-.2, .2), ((i+.5)/n)**.62
-        r = R.uniform(.017, .034)*(1.15-.30*q)
-        coal(m, sq(a, q*.93)+Z*(z+h(q)+r*(.45+.7*(R.random() < .3)*(q < .7))), r, max(.10, R.uniform(.45, .95)*(1.05-q)), i+seed*50, .15+.45*q)
-    for i in range(4 if NEAR[0] else 1):          # sticks burnt through at their ends
-        a = i*1.57+R.uniform(-.4, .4)
-        p, e = sq(a, .92)+Z*(z+.045), sq(a+.5, .20)+Z*(z+.090)
-        beasts.bone(m, [p, (p+e)/2+Z*.004, e], [.016, .015, .009], DARK, "beam0", 7, step=.07, col=.20, seed=i)
-        coal(m, e, .014, 1.1, i+900, 0.)
+def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
+    """A bed of live coals under ash, w by d across, its foot at z, with `logs` burnt through laid into it: lite/hearth.py, drawn out to the tray it lies in."""
+    from stock import COAL
+    from lite import hearth
+    f, k = Mesh(), min(w, d)
+    hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
+    m.add(f, (*at, z), 0., (w/k, d/k, 1.))
 
 
 def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):

@@ -875,7 +875,7 @@ def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
         for k in (-1, 1):
             works.pole(m, (s*w/2, 0, high-.12), (s*w/2, k*.16, high+.18), .034, who.wood, seed=k, sides=7)
         for z in (high-.10, high-.32) if rich else (high-.10,):
-            craft.bind(m, (s*w/2, 0, z), Z, .055, 5, REED, .014, sides=9, col=.75)
+            craft.bind(m, (s*w/2, 0, z), Z, .055, 4, REED, .016, sides=7, col=.75)
     works.pole(m, (-w/2-.25, 0, high+.05), (w/2+.25, 0, high+.05), .045, who.wood, seed=seed, sides=9)
     n = round(w/(.180 if rich else .25))
     low = (.10, .46, .16, .62, .06, .38, .24)          # looked at close, they hang at every height
@@ -904,7 +904,7 @@ def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):
                 b = R.uniform(.24, .36) if kind == "bones" else R.uniform(.45, .60)
                 e = V((j-1)*.022 if kind == "bones" else 0, .012*(j % 2), 0)
                 beasts.bone(m, [q+e, q+e*1.6-Z*b*.5+V(.01, 0, 0), q+e*1.9-Z*b+V(R.uniform(-.05, .05), 0, 0)], [.018, .013, .019] if kind == "bones" else [.027, .018, .029], old, "tenth", 7 if rich else 5, knob=(1.55, 1.7), step=.12 if rich else .3, seed=i+j, col=R.uniform(.80, 1.)*np.array([1., .92, .78]))
-            craft.bind(m, q-Z*.05, Z, .036 if kind == "bones" else .02, 3, REED, .007, sides=8, col=.7)
+            craft.bind(m, q-Z*.05, Z, .036 if kind == "bones" else .02, 2, REED, .008, sides=7, col=.7)
     for k in range(skulls):          # greater ones on the posts' heads
         s = -1 if k == 0 else 1
         beastskull(m, V(s*w/2, .15, high+.27), V(0, -1, -.12), Z, .36, ("cat", "lizard")[k % 2], k+seed, .95, teeth=True, fine=fine)

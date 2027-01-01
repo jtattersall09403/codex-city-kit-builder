@@ -139,7 +139,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
                 works.pole(m, p+side*.026-Z*.02, p+side*.026+Z*high, r_, who.wood, seed=i+seed+7, sides=6, col=.80, caps=(False, False))
                 if high > 1.2 and 0 < i < n:
                     for t in (.24, .70):
-                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 3, REED, .010, sides=6, col=.85)
+                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 2, REED, .012, sides=6, col=.85)
             else:
                 works.pole(m, p+side*.034-Z*.05, p+side*.034+Z*(high+.02), r_, who.wood, seed=i+seed, sides=5, col=.85, caps=(False, False))
         R_ = chance(("withy", seed, round(L, 2), inside))
@@ -419,7 +419,7 @@ def roof(m, h, z, inside=False, seed=0):
             cover.sarking(m, S, normal, CHAR, (0., .999), col=.80, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
             return
         cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
-    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)
+    peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
         gable(m, h, z, base, f0, inside)
@@ -474,7 +474,7 @@ def roof(m, h, z, inside=False, seed=0):
                 limb(m, line, R.uniform(.034, .041), who.wood, 6, dark_*.95, i*5+t)
                 for e, f in enumerate(fan[:-1]):
                     if np.linalg.norm(line[min(e+1, len(line)-1)]-line[max(e-1, 0)]) > .30:
-                        cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=("near" if t == 1 else t <= 3) if not wide_ else (True if t == 1 else False if t == 2 else None))
+                        cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=("near" if t == 1 and e % 2 else t <= 2) if not wide_ else (False if t <= 2 else None))
         for q in K:
             craft.bind(m, q-Z*.02, Z if len(K) == 1 else K[1]-K[0], r0*2.1, 5, REED, .016, sides=9, col=.85)
         if len(K) > 1:

@@ -316,20 +316,24 @@ def embers(w=2.4, d=1.6, high=.7, seed=0):
     from stock import CLAY
     m = Mesh()
     g = np.random.default_rng(seed)
-    n, k = 13, 9
-    X, Y = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, k))
-    H = high*np.clip(1-(X**2+Y**2)**.9, 0, 1)**.7*(1+.28*np.sin(3*X+seed)*np.cos(4*Y))+g.uniform(-.05, .05, X.shape)*(X**2+Y**2 < .9)
-    H = np.where(X**2+Y**2 >= .98, -.10, np.nan_to_num(H))
+    from stock import COAL
+    from lite import hearth
+    n, k = 25, 17
+    U, T = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, k))
+    X, Y = U*np.sqrt(1-T*T/2), T*np.sqrt(1-U*U/2)          # a square let down on a round: no corner, no point
+    q2 = np.clip(X**2+Y**2, 0, 1)
+    H = high*(1-q2**.9)**.75*(1+.22*np.sin(3*X+seed)*np.cos(4*Y))+.030*np.sin(9*X+seed)*np.sin(8*Y+2)+g.uniform(-.022, .022, X.shape)
+    H = np.where(q2 > .97, -.10, H)
     P = np.stack([X*w/2, Y*d/2, H], -1)
-    c = np.where(H > high*.45, .16, .28)[..., None]*np.array([1., .72, .55])
-    m.grid(CLAY, P, np.stack([X*w/8, Y*d/8], -1), c, True)
-    for i in range(9):
-        a = g.uniform(0, 6.28)
-        q = g.uniform(.15, .55)
-        p = V(math.cos(a)*w/2*q, math.sin(a)*d/2*q, 0)
-        h = high*(1-q**1.8)**.7
-        e = p+V(*g.uniform(-.35, .35, 2), 0)
-        craft.rope(m, [p+Z*(h+.02), (p+e)/2+Z*(h+.03), e+Z*(h-.02)], .035, craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=3, tail=False, col=np.array([1., .40, .14]))
+    hot = np.clip(1.15-1.25*q2**.8+.35*np.sin(5*X+seed)*np.sin(4*Y), 0, 1)          # alive at its heart, a grey crust at its skirt
+    c = np.where(hot > .30, hot, .30)[..., None]*np.array([1., .92, .86])
+    v = .05+.90*np.abs((Y*d/2/COAL.metres/1.15/COAL.tall("coals")+.2) % 2-1)
+    m.grid(COAL.mat, P, np.stack([X*w/2/1.6+.1*Y, np.asarray(COAL.v("coals", v))], -1), c, True)
+    for i in range(34):          # sods broken off it, dead or alive
+        a, q = g.uniform(0, 6.283), g.uniform(.45, 1.12)
+        z = high*max(0., 1-q**1.8)**.75
+        r = g.uniform(.05, .13)
+        hearth.lump(m, V(math.cos(a)*w/2*q, math.sin(a)*d/2*q, z), (r*1.3, r, r*.8), COAL, "cold" if g.random() < .7 else "coals", g, np.array([1., .9, .82])*g.uniform(.5, 1.))
     m.solid((0, 0, high*.35), (w*.8, d*.8, high*.7))
     m.fires = [dict(kind="coals", at=[0, 0, high*.95], width=min(w, d)*.6, light=True, fixture="the burning peat")]
     return m

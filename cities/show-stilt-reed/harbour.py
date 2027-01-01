@@ -244,7 +244,7 @@ def east(s, g):
             ("PlinthRow", lambda: old.column(1.0, .34, True, seed=11), 20.0, -2.2, 0, 0, "the stump of a white column")):
         s.put(key, make, (px, py, g(px, py)+dz), a, what)
     for i, (px, py, r) in enumerate(((22.6, -1.4, 0), (30.6, .4, 1), (31.5, 12.0, 2))):
-        s.put(f"Embers{i}", lambda i=i: gear_embers(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
+        s.put(f"Embers{i}", lambda i=i: peat_bank(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
         if i % 2 == 0: s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
     for i, (px, py, k) in enumerate(((24.4, 2.6, 1), (27.4, -3.4, 2), (31.0, 5.4, 1), (20.6, -4.4, 0))):
         s.put(f"ColH{k}", lambda k=k: old.column((3.0, 2.2, 4.4)[k], .32, k != 2, seed=k+5), (px, py, g(px, py)), i, f"a white column {i}")
@@ -290,7 +290,7 @@ def logs():
     return m
 
 
-def gear_embers(i):
+def peat_bank(i):
     return burnt.embers(2.8+.4*i, 2.0, .75, i)
 
 

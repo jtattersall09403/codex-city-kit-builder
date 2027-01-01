@@ -40,9 +40,9 @@
  },
  "SrSkull": {
   "new": "weathered bone with its sutures, cracks, pits and gum stain where the great skull has them, and creased raw hide",
-  "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head, holds no crack or socket where the form has one, and read as soft clay",
+  "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head and read as soft clay",
   "since": "2026-12-30",
-  "then": "beast.old_bone"
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone and the hide in it are the library's, beast.old_bone and beast.rawhide"
  },
  "SrLit": {
   "by": "hide.panels"
@@ -58,5 +58,16 @@
  },
  "SrHung": {
   "by": "hung.hung"
+ },
+ "SrYarn": {
+  "by": "weave.weave"
+ },
+ "SrEmber": {
+  "by": "embers.embers"
+ },
+ "strips": {
+  "kits/argonian-stilt-reed/burnt.py": {
+   "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  }
  }
 }

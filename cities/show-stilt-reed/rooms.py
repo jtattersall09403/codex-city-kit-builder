@@ -144,7 +144,7 @@ def hut(id, h, slot, key, title, about, high):
         r.held("sorter", "deep basket", "store", dict(fills="nook-3"), "gloves, sorted by the hand")
     else:
         r.held("box", "small chest", "container", dict(fills="nook-2"), "what the guards share", contents="stores", owner="the Hutan-Tzel")
-    r.goods("food", A("rail", "left", .5) if False else W("s", .10), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
+    r.goods("food", W("s", .10) if high else dict(on="table"), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
     for k in "nsew":
         r.free("hut-"+k, "zone:A", "a round wall of hide: spears and beds stand along it and nothing is pierced through it", wall=k)
     r.view("door", (.0, -1.9, 1.7), (.2, 1.4, .9), 13)
@@ -295,7 +295,7 @@ def SkullRoom():
     r.built("table", "top", "TableNaga", lambda: gear.table(1.3, .7, .72, NAGA, "bone"), (-.6, -1.45, 0), math.pi, (1.3, .7, .72))
     r.built("seat", "seat", "SeatBone", lambda: bone.stool(), (-.55, -.62, 0), 1.25, (.5, .5, .44))
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (.30, .38, 0), 0, (.95, .85, .5))
-    r.built("trophy", "wall", "TrophyIn", lambda: bone.trophies(1.7, 2.0, 8, NAGA), (1.0, 0, 0), -math.pi/2, (1.7, .3, 2.2))
+    r.built("trophy", "wall", "TrophyIn", lambda: bone.trophies(1.7, 2.0, 7, NAGA), (1.0, 0, 0), -math.pi/2, (1.7, .3, 2.2))
     r.held("chest", "small chest", "container", dict(fills="s-1"), "what was taken this season", contents="valuables", lock=3, owner="the band's leader", must=True)
     r.held("lamp", "table candle", "light", dict(on="table", where=[.12, .5]), "from a chapel")
     r.held("basket", "small wide basket", "store", A("table", "right", .12), "teeth, sorted")
