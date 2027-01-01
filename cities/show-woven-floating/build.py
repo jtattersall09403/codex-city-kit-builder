@@ -70,7 +70,7 @@ def main(want):
         for r in sc.rooms:
             models[r.id], home[r.id], sig[r.id] = r.mesh, sc.id, "STAT"
             rooms.add(r.id)
-            kinds[r.id] = "hall" if r.kind in ("hall", "inn") else "room"
+            kinds[r.id] = "hall" if r.kind in ("hall", "inn") or r.id == "BasketRoom" else "room"          # a hall as tall as a mill, where a family also sleeps
             f = place.record(sc, r)
             said = place.checked(f).strip().splitlines()
             print("\n".join(q for q in said if "(no fault)" not in q and "0 faults" not in q) or "", end="")

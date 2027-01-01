@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from lite import cover, craft, wares, works
+from lite import cover, craft, wares, works, basketry, drape
 from lite.mesh import Mesh
 from fittings import _pole
 
@@ -96,42 +96,22 @@ def crate(P):
     return m
 
 
-def _woven(m, P, at, prof, n=16, lap=1., col=1., inner=True):
-    """A basket turned from the weave itself. prof: (radius, height) up its side."""
-    A = np.linspace(0, TAU, n+1)
-    G = np.array([[at+spin(a)*r*(1+.018*math.sin(5*a+z*20))+Z*z for a in A] for r, z in prof])
-    s = np.r_[0, np.cumsum([math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(prof, prof[1:])])]
-    c = np.interp(s, [0, s[-1]*.3, s[-1]], [.55, 1., 1.05])[:, None, None]*np.ones((1, n+1, 1))*np.asarray(col, float)*V(1.45, 1.30, 1.10)
-    uv = np.array([[(a/TAU*lap, q/.62) for a in A] for q in s])
-    m.grid(P.wicker, G, uv, np.clip(c, 0, 1.3), True, flip=False)
-    if inner:
-        m.grid(P.wicker, G*[1, 1, 1]-np.array([[spin(a)*.014 for a in A] for _ in prof]), uv, np.clip(c*.40, 0, 1), True, flip=True)
-
-
 def baskets(P):
-    """Three baskets a family has had for years: one with its lid on, tall; one squat and full of reed ends; one on its side."""
-    m, g = Mesh(), np.random.default_rng(8)
-    a = V(-.28, -.34, 0)
-    _woven(m, P, a, [(.21, 0), (.27, .12), (.295, .32), (.28, .50), (.245, .60)], 18, 3., (.92, .84, .76), False)
-    _woven(m, P, a, [(.275, .585), (.285, .62), (.20, .68), (.06, .70), (.004, .705)], 18, 3., (.80, .74, .68), False)
-    for z, r in ((.02, .225), (.585, .268), (.625, .295)):
-        cover.bundle(m, [a+spin(q)*r+Z*z for q in np.linspace(0, TAU, 19)], .017, P.fibre, tie=.12, sides=5, rope=0, col=P.age(.3), pinch=.85)
-    craft.rope(m, [a+V(.07*math.cos(q), 0, .70+.055*math.sin(q)) for q in np.linspace(0, math.pi, 7)], .012, P.fibre, sides=5, tail=False)
-    for s in (-1, 1):
-        craft.rope(m, [a+spin(s*.5-TAU/4)*.285+Z*.46+(spin(s*.5)*.06*math.cos(q)+Z*.05*math.sin(q)+spin(s*.5-TAU/4)*.03*math.sin(q)) for q in np.linspace(0, math.pi, 7)], .011, P.fibre, sides=5, tail=False)
-    b = V(.30, -.30, 0)
-    _woven(m, P, b, [(.20, 0), (.27, .10), (.30, .22), (.31, .30)], 18, 3., (1., .90, .78))
-    cover.bundle(m, [b+spin(q)*.315+Z*.305 for q in np.linspace(0, TAU, 19)], .021, P.fibre, tie=.11, sides=6, rope=0, col=P.age(.2), pinch=.82)
-    m.poly(P.fibre.mat, [b+spin(q)*.27+Z*.20 for q in np.linspace(0, TAU, 14)[:-1]], [(.3+.2*math.cos(q), P.fibre.v("thatch", .5+.4*math.sin(q))) for q in np.linspace(0, TAU, 14)[:-1]], P.age(.4)*.5)
-    for i in range(13):                                     # reed cut for mending
-        o = spin(g.uniform(0, TAU))*g.uniform(.02, .20)
-        cover.bundle(m, [b+o*.6+Z*.16, b+o*1.05+Z*(.36+g.uniform(0, .12)), b+o*1.6+Z*(.50+g.uniform(0, .24))], [.020, .018, .010], P.fibre, tie=9, sides=5, rope=0, col=P.age(g.uniform(0, .5)), pinch=1., brush=(False, i % 2 == 0), seed=i)
-    q = Mesh()
-    _woven(q, P, V(0, 0, 0), [(.13, 0), (.17, .08), (.18, .20), (.17, .28)], 14, 2., (.85, .80, .74))
-    q.poly(P.wicker, [spin(t)*.13+Z*.004 for t in np.linspace(TAU, 0, 13)[:-1]], [(.3*math.cos(t), .3*math.sin(t)) for t in np.linspace(TAU, 0, 13)[:-1]], .6)
-    cover.bundle(q, [spin(t)*.178+Z*.283 for t in np.linspace(0, TAU, 15)], .014, P.fibre, tie=.1, sides=5, rope=0, col=P.age(.3), pinch=.85)
+    """Four baskets a family has had for years: a creel with its lid on, a wide one of reed cut for mending, one of roots, and one on its side."""
     from woven import tilt
-    tilt(m, q, V(.02, -.62, .172), V(1, .25, 0), V(0, 0, 1))
+    m, g, F = Mesh(), np.random.default_rng(8), P.fibre
+    basketry.basket(m, V(-.28, -.33, 0), F, r=.28, h=.62, form="creel", lid=True, col=P.age(.45), band=[(.30, .40, V(.42, .12, .07)), (.70, .76, V(.10, .17, .18))], seed=1, yaw=.5, rows=14, stakes=9)
+    b = V(.28, -.30, 0)
+    top = basketry.basket(m, b, F, r=.29, h=.34, form="pannier", col=P.age(.30), seed=2, worn=.3, rows=8, stakes=9)
+    for i in range(15):                                     # reed cut for mending
+        o = spin(g.uniform(0, TAU))*g.uniform(.02, .19)
+        cover.bundle(m, [b+o*.6+Z*.10, b+o*1.05+Z*(.36+g.uniform(0, .12)), b+o*1.6+Z*(.50+g.uniform(0, .24))], [.020, .018, .010], F, tie=9, sides=5, rope=0, col=P.age(g.uniform(0, .5)), pinch=1., brush=(False, i % 2 == 0), seed=i)
+    c = V(.24, -.68, 0)
+    top = basketry.basket(m, c, F, r=.17, h=.20, form="bowl", col=P.age(.55), seed=3, hoop=True)
+    m.add(wares.heap(P.goods, "roots", .145, .07, seed=3), c+Z*(top-.05))
+    q = Mesh()
+    basketry.basket(q, (0, 0, 0), F, r=.17, h=.26, form="tub", col=P.age(.6), seed=4, worn=.4, rows=7)
+    tilt(m, q, V(-.14, -.72, .165), V(1, .25, 0), V(0, 0, 1))
     return m
 
 
@@ -188,20 +168,10 @@ def rugs(P):
 
 
 def sacks(P):
-    """Three sacks tied at the neck, slumped against one another."""
-    m, g = Mesh(), np.random.default_rng(6)
-    for i, (x, y, h, r) in enumerate(((-.24, -.24, .62, .23), (.22, -.26, .52, .22), (.0, -.60, .40, .20))):
-        A, ph = np.linspace(0, TAU, 21), g.uniform(0, 6)
-        prof = [(.80, 0), (1.04, .07), (1.10, .24), (1.02, .46), (.84, .64), (.52, .76), (.23, .82), (.20, .845), (.34, .92), (.46, 1.0)]
-        lean = V(*(g.uniform(-.10, .10, 2)), 0)
-        G = np.array([[V(x, y, 0)+lean*t*t*h+spin(a)*r*q*(1+.05*math.sin(2*a+ph)+(.10*math.sin(9*a+ph)+.05*math.sin(15*a))*math.exp(-((t-.80)/.16)**2)+.022*math.sin(4*a+t*14+ph))+Z*h*t*(1+.03*math.sin(3*a+ph)*(t < .7)) for a in A] for q, t in prof])
-        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]
-        dark = np.array([.45, .7, .95, 1., .95, .8, .5, .5, .85, 1.])
-        fold = np.array([[.80+.22*math.sin(9*a+ph)*math.exp(-((t-.78)/.2)**2)+.10*math.sin(4*a+t*14+ph) for a in A] for _, t in prof])
-        m.grid(P.fibre.mat, G, np.array([[(a*r/P.fibre.metres*1.6, P.fibre.v("mat", .04+.92*abs((q/.30) % 2-1))) for a in A] for q in s]), (dark[:, None]*fold)[..., None]*V(.92, .84, .70)*(.85, .72, .95)[i], True, flip=bool(np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0]) @ (G[2, 0]-V(x, y, .2)) < 0))
-        c = V(x, y, 0)+lean*.68*h+Z*h*.832
-        craft.bind(m, c, Z, r*.21, 4, P.fibre, .010, sides=10)
-        _cord(m, P, [c+V(0, -r*.24, 0), c+V(.04, -r*.5, -.05), c+V(.05, -r*.86, -.16)], .007)
+    """Three sacks tied at the neck, slumped against one another, and a fourth that lies before them."""
+    m = Mesh()
+    for i, (x, y, h, r, lean) in enumerate(((-.24, -.26, .64, .225, (.05, .10)), (.23, -.27, .56, .215, (-.10, .08)), (.02, -.62, .40, .19, (.04, .22)))):
+        drape.sack(m, (x, y, 0), P.weave, h=h, r=r, col=((.86, .78, .64), (.72, .66, .56), (.92, .80, .62))[i], tie=P.fibre, slump=(.25, .4, .6)[i], full=(.95, .85, .7)[i], lean=lean, yaw=i*1.3, seed=i+6)
     return m
 
 
@@ -239,5 +209,15 @@ def shells(P):
     return m
 
 
-DRESS = dict(Shells=shells, Jars=jars, Crate=crate, Baskets=baskets, Coils=coils, Mats=mats, Rugs=rugs, Sacks=sacks, Netting=netting)
+def clams(P):
+    import lived
+    return lived.clams(P, 1.0, 2, 3)
+
+
+def wet_shell(P):
+    import lived
+    return lived.filled(P, "shell", .24, .24, 1, "tub")
+
+
+DRESS = dict(Clams=clams, WetShell=wet_shell, Shells=shells, Jars=jars, Crate=crate, Baskets=baskets, Coils=coils, Mats=mats, Rugs=rugs, Sacks=sacks, Netting=netting)
 FLOOR = dict(Jars=(1.05, .95, .74), Crate=(.90, .66, .54), Baskets=(1.15, .85, .72), Sacks=(.95, .85, .64))          # how much floor each takes: wide, deep, high

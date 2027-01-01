@@ -13,7 +13,7 @@ import woven as W
 from items import ITEMS, TITLES
 from place import Room, Scene, Yard, islets, r3, spin, table
 from stock import BASE, INN as P, THREE, mesh
-from lite import cover, craft, wares, works
+from lite import cover, craft, drape, wares, works
 
 TAU, RAFT = math.tau, A.RAFT
 Z = np.array([0, 0, 1.])
@@ -290,13 +290,9 @@ def lantern_room():
     for i, (q, what) in enumerate(((1.12, ("gourd", "gourd", "coil", "gourd")), (1.78, ("bag", "gourd", "gourd")), (2.46, ("gourd", "coil", "bag", "gourd")), (3.14, ("net", "gourd", "gourd")))):          # rails of gourds, flasks and guests' gear under the gallery's edge
         m.add(L_.pegs(P, 1.45, what, 11+i), hang(q, zg-.42, 1.10), q-TAU/4)
     for i, (q, k) in enumerate(((.75, "red"), (1.30, "teal"), (2.05, "bark"), (2.62, "red"), (3.35, "ochre"))):          # and blankets airing over the rail above
-        w_ = L_.WOOL[k]
-        cell = L_._cell(w_[0])
-        c_ = W.spin(q)*(T.radius(zg)-1.10)+Z*(zg+.90)
-        x_, o_ = W.spin(q+TAU/4), -W.spin(q)
-        G_ = np.array([[c_+x_*(u-.5)*.82+o_*(.030+.03*math.sin(u*11+i))*(1 if v < .5 else -1)*min(1, abs(v-.5)*9)-Z*abs(v-.5)*1.45*(1. if v < .5 else .8) for u in np.linspace(0, 1, 9)] for v in np.linspace(0, 1, 11)])
-        uv_ = np.array([[cell(u, .02+1.7*v if v < .5 else .02+1.7*(1-v)) for u in np.linspace(0, 1, 9)] for v in np.linspace(0, 1, 11)])
-        m.grid(P.soft, G_, uv_, np.array(w_[1])*.8, True)
+        c_, x_ = W.spin(q)*(T.radius(zg)-1.10)+Z*(zg+.90), W.spin(q+TAU/4)
+        wool, band = L_.DYES[k]
+        drape.over(m, c_-x_*.42, c_+x_*.42, .62, P.weave, col=wool, seed=i, stripes=[(.44, .48, band), (.51, .54, band)])
     L_.swag(m, P, hang(3.12, zg+.86), hang(3.55, zg+.86), .7, .5, 3)
     m.add(L_.pegs(P, 1.5, ("gourd", "gourd", "bag", "coil"), 4), hang(4.36, zg-.55, 1.02), 4.36-TAU/4)
     for i, (q, d) in enumerate(((.12, 2.55), (.30, 3.05), (.62, 3.15), (2.30, 1.62), (2.80, 1.55))):

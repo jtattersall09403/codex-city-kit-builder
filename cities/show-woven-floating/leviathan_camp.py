@@ -489,7 +489,7 @@ def rib_hall():
     r.goods("skins", dict(on="skinning"), "tools", ITEMS["hunt"], "a knife, claws and tusks sorted by size", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "household", ITEMS["bowls"], "bowls and a drum of oil", "full")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["curios"], "a skull that nobody will explain", "full")
-    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("murk jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
+    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .385, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("murk jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
         p, f, l, w, h = path.at(u)
         r.by_wall(f"store{i+1}", n, math.atan2(l[1]*s, l[0]*s), why, start=p[:2], skip=.8)
     r.left = [dict(id="way", at="zone:A", why="the way down the middle stays open: they go out at night without a lamp")]

@@ -19,7 +19,7 @@ FORMS = dict(bowl=((0, .55), (.10, .72), (.40, .93), (.75, 1.), (1., .99)), tub=
 def basket(m, at, S, r=.24, h=.30, form='bowl', col=1., band=None, lid=False, ears=True, hoop=False, squash=1., yaw=0., seed=0, worn=.15, row='cane', rows=None, stakes=None):
     """A basket of outer radius r, h high, its foot at `at`. band: (from, to, colour) in shares of its height, or several: dyed withies. worn: how many withies have sprung. squash: an oval one.
     1,100 to 1,500 triangles. Returns the height of its rim."""
-    g = np.random.default_rng([abs(int(seed)), 103]); O = np.array(FORMS[form] if isinstance(form, str) else form, float); at = np.asarray(at, float); k = stakes or max(9, 2*round(TAU*r/.16/2)+1); n = 2*k; rows = rows or max(5, round(h/.034)); A = np.linspace(0, TAU, n+1)+yaw; bump = min(.0085, .030*r+.002); P, C, V = [], [], []; bands = [] if band is None else [band] if np.ndim(band[0]) == 0 else band
+    g = np.random.default_rng([abs(int(seed)), 103]); O = np.array(FORMS[form] if isinstance(form, str) else form, float); at = np.asarray(at, float); k = stakes or max(9, 2*round(TAU*r/.16/2)+1); n = 2*k; rows = rows or max(5, round(h/.034)); A = np.linspace(0, TAU, n+1)+yaw; bump = min(.0085, .030*r+.002); P, C, V = [], [], []; bands = [] if band is None else [band] if np.isscalar(band[0]) else band
     tone = np.broadcast_to(np.asarray(col, float), 3); dir_ = np.stack([np.cos(A), np.sin(A)*squash, 0*A], -1); va, vb = float(S.v(row, .05)), float(S.v(row, .05+min(.9, .034*rows/S.tall(row)*.5)))
     for j in range(rows):
         own = g.uniform(.80, 1.12)*(1.14 if g.random() < .12 else 1)

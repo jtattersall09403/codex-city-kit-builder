@@ -10,7 +10,8 @@ import math
 
 import numpy as np
 
-from lite import cover, craft, wares, works
+from lite import cover, craft, drape, wares, works
+from lite import hearth as fire
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -55,28 +56,18 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
     col = np.array([.80, .95, 1.05, .82, .48, .20, .12, .10])[:, None]*np.ones(n+1)
     run = np.r_[0, np.cumsum([abs(a[0]-b[0])*r+abs(a[1]-b[1]) for a, b in zip(prof, prof[1:])])]
     m.grid(P.earth, G, np.array([[(j/n*2, s/1.5) for j in range(n+1)] for s in run]), col, True)
-    R_, A_ = np.array([0, .30, .52, .70, .80]), np.linspace(0, TAU, 17)          # a bed of ash heaped in it, black at its edge
-    ash = np.array([[spin(a)*q*r+Z*(.135+.055*(1-q/.8)**1.5+.012*math.sin(3*a+q*9+seed)*(q > 0)) for a in A_] for q in R_])
-    ash[:, -1] = ash[:, 0]
-    m.grid(P.earth, ash, np.array([[(a/2, q) for a in A_] for q in R_]), np.array([.62, .55, .40, .16, .07])[:, None, None]*np.ones((1, 17, 1))*V(.95, .92, .88), True, flip=True)
+    A_ = np.linspace(0, TAU, 17)
+    fire.fire(m, (0, 0, .115), r*.66, P.ember, P.wood, logs=5, seed=seed)          # ash, live coals and logs burnt through
     foot = np.array([[spin(a)*r*(q+.09*k*math.sin(5*a+seed)*math.cos(3*a)+.05*k*g.normal())+Z*z for a in A_] for q, z, k in ((1.12, .055, 0), (1.26, .024, .5), (1.46, .004, 1))])          # clay and soot trodden out round its foot
     foot[:, -1] = foot[:, 0]
     m.grid(P.earth, foot, np.array([[(a, q) for a in A_] for q in (0, .1, .25)]), np.array([.16, .22, .20])[:, None]*np.ones(17), True)
-    for i in range(9):                                      # what burns: split logs and branches laid in to the middle, black where the fire has them, and embers between
-        a, k = i*TAU/9+g.uniform(-.25, .25), g.uniform(.62, .86)
-        o, q = spin(a)*r*k+Z*g.uniform(.17, .22), spin(a+g.uniform(-.9, .9))*r*.10+Z*g.uniform(.20, .30)
-        b = o+(q-o)*g.uniform(.30, .5)
-        w = g.uniform(.020, .040)
-        _pole(m, P, o, b, w, i, sides=6, col=g.uniform(.35, .75)), _pole(m, P, b-(q-o)*.02, q, w*.97, i, sides=6, col=.10)
-    for i in range(14):
-        a, k, e = g.uniform(0, TAU), g.uniform(.12, .62), g.uniform(.018, .042)
-        c = spin(a)*r*k+Z*(.175-.03*k)
-        m.tris(P.earth, [q for j in range(5) for q in (c+Z*e*.8, c+spin(j*TAU/5)*e, c+spin((j+1)*TAU/5)*e)], [(0, 0), (.03, 0), (.03, .03)]*5, V(.10, .085, .08)*g.uniform(.6, 2.2))
-    for i in range(stones):                                 # stones set round it, sooty on the side of the fire
+    for i in range(stones):                                 # river stones set round it, sooty on the side of the fire
         a, e = (i+g.uniform(-.2, .2))*TAU/stones, r*math.pi*1.24/stones*g.uniform(.82, 1.08)
-        c = spin(a)*r*1.27+Z*e*.42
-        q = np.array([[c+spin(b+a)*e*math.cos(h)*(1+.14*math.sin(2*b+i)+.08*math.sin(3*b+2*i))+Z*e*.72*math.sin(h) for b in np.linspace(0, TAU, 10)] for h in (-1.2, -.5, .1, .7, 1.2, 1.55)])
-        m.grid(P.earth, q, np.array([[(b/3+i*.3, h/3) for b in np.linspace(0, TAU, 10)] for h in np.linspace(0, 1, 6)]), np.array([[V(.70, .72, .74)*(.72+.12*(i % 4))*(.40+.60*max(0, min(1, .6+.7*math.cos(b))))*(.6+.4*min(1, k/2)) for b in np.linspace(0, TAU, 10)] for k in range(6)]), True)
+        before = len(m.parts.get(P.river, []))
+        fire.lump(m, spin(a)*r*1.27+Z*e*.42, (e*1.05, e*.85, e*.80), P.river, None, g, V(.86, .82, .76)*g.uniform(.72, 1.1), n=9)
+        for k in range(before, len(m.parts[P.river])):
+            p, uv, c, n_ = m.parts[P.river][k]
+            m.parts[P.river][k] = (p, uv, c*(1-.78*np.clip((r*1.30-np.hypot(p[..., 0], p[..., 1]))/(e*1.1), 0, 1)[..., None]), n_)
     if pot:
         top = Z*1.52
         for a in (.3, .3+TAU/3, .3+2*TAU/3):
@@ -517,7 +508,7 @@ def creel(P, h=1.0, r=.32, seed=0, lie=False):
         a, b = (np.interp(z, [p[1] for p in prof], [p[0] for p in prof])*r*.97 for z in (z0, z1))
         for s in (1, -1):
             cover.skin(T, lambda u, t: spin(u*TAU)*(a+(b-a)*t)*(1 if s > 0 else .97)+Z*(z0+(z1-z0)*t)*h, P.fibre, "cane", lambda u, t: spin(u*TAU)*s, wide=.28, col=P.age(.3)*(.8 if s > 0 else .3), seed=seed)
-    cover.bundle(T, [spin(a)*1.08*r for a in np.linspace(0, TAU, 13)], .030, P.fibre, tie=.3, sides=5, col=P.age(.2), rope=.008)
+    cover.bundle(T, [spin(a)*1.08*r for a in np.linspace(0, TAU, 13)], .030, P.fibre, tie=.5, sides=5, col=P.age(.2), rope=.008)
     if not lie:
         m.add(T)
         m.solid((0, 0, h/2), (r*1.5, r*1.5, h))
@@ -654,25 +645,12 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     """A hanging across a long room, drawn part way back: hide, or dyed cloth if row is given. Along x, its rail at z = h."""
     m = Mesh()
     _pole(m, P, (-w/2-.1, 0, h+.04), (w/2+.1, 0, h+.04), .034, seed)
-    x1 = w/2-open_*w
-    n = max(4, round((x1+w/2)/.24))                         # a fold to a hand and a half, deeper toward its foot, the lit side of each paler
-    F = lambda u, t: V(-w/2+(x1+w/2)*u+.03*math.sin(u*n*TAU)*(1-t), (.115-.06*t)*math.sin(u*n*TAU+.5*math.sin(u*7+seed)), .05+.06*math.sin(u*11+seed)*(1-t)+(h-.06)*t-.035*(1-math.cos(u*n*TAU))*(t > .9))
-    U, T_ = np.linspace(0, 1, 8*n+1), np.array([0, .04, .3, .62, .93, 1.])
-    G = np.array([[F(u, t) for u in U] for t in T_])
-    tone = V(.34, .21, .125) if not row else V(*dict(teal=(.10, .24, .24), red=(.40, .11, .07), ochre=(.50, .34, .13), bark=(.26, .18, .12)).get(row, (.34, .21, .125)))
-    fold = np.array([[(.80+.42*math.sin(u*n*TAU+.5*math.sin(u*7+seed)+.9))*(.62+.38*min(1, t/.3))*(.9+.12*math.sin(u*23+t*9)) for u in U] for t in T_])
-    st, k = (P.fibre, "cane") if row else (P.skin, "hide")
-    uv = np.array([[(u*(x1+w/2)*1.5/1.5, st.v(k, .05+.9*abs((t*h/.7) % 2-1))) for u in U] for t in T_])
-    if row and P.soft:                                      # a blanket hung up: its border along the floor
-        from lived import WOOL, _cell
-        at_, tone = _cell(WOOL[row][0]), V(*WOOL[row][1])*.8
-        st = type("q", (), dict(mat=P.soft))
-        uv = np.array([[at_(u, min(1., t*1.6)) for u in U] for t in T_])
-    for s_ in (1,) if st.mat == P.soft else (1, -1):          # wool shows both its sides by its material
-        m.grid(st.mat, G+V(0, -.006*s_, 0), uv, fold[..., None]*tone*(1. if s_ > 0 else .8), True, flip=s_ < 0)
-    for i in range(n+1):
-        p = F(i/n, .985)
-        craft.rope(m, [p, V(p[0], 0, h+.075), V(p[0]+.01, -p[1], h-.02)], .009, P.fibre, sides=3, tail=False)
-    q = [F(u, .42)*[1, 0, 1]+V(0, y, 0) for u, y in ((.86, -.11), (.93, -.15), (1., 0), (.93, .15), (.86, .11))]          # and a tie that gathers its free edge
-    craft.rope(m, q, .014, P.fibre, sides=4, tail=False)
+    a, b, at = V(-w/2, 0, h+.0), V(w/2, 0, h), .48
+    if row:
+        from lived import DYES
+        drape.curtain(m, a, b, h-.05, P.weave, col=DYES[row][0], folds=4.6, deep=.060, open_=open_, seed=seed, rings=P.fibre, gather=at, band=DYES[row][1])
+    else:
+        drape.curtain(m, a, b, h-.05, P.skin, col=(.36, .22, .13), folds=3.4, deep=.085, open_=open_, seed=seed, row="hide", rings=P.fibre, hem=False, gather=at)
+    x1 = -w/2+w*(1-open_)*.38                               # where the tie holds its free edge
+    craft.rope(m, [V(-w/2, .03, h*.56), V((x1-w/2)/2, -.11, h*.51), V(x1+.02, 0, h*.50), V((x1-w/2)/2, .11, h*.51), V(-w/2, .03, h*.56)], .013, P.fibre, sides=5, tail=False)
     return m

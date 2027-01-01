@@ -18,7 +18,7 @@ import math
 import numpy as np
 
 import skins as K
-from lite import cover, craft, works
+from lite import cover, craft, reed, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -150,7 +150,7 @@ class Turn:
 
 
 # ------------------------------------------------------------------------------------------------ skins
-def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thick=.15, planes=None):
+def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thick=.15, planes=None, near=True):
     """One skin on any surface S(u, t), t up it from a foot."""
     F, tone = P.fibre, P.age(age)
     if skin == "thatch":
@@ -160,7 +160,7 @@ def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thi
         def tint(p):
             q = math.sin(p[0]*.9+spots[0, 0])*math.sin(p[1]*.8+spots[0, 1])+.6*math.sin(p[2]*1.7+spots[1, 0]+p[0]*.5)
             return tone if q < .55 else new
-        cover.thatch(m, S, F, thick=thick, seed=seed, fine=fine, under=under, out=out, tint=tint)
+        reed.coat(m, S, F, course=.52 if near else .60, thick=thick, seed=seed, under=under, out=out, tint=tint, age=.25+.5*age, patch=.12, moss=.25*age, rag=.8+.7*age, fine=near)
     elif skin == "woven":                                   # panels between the ribs, two tones in turn, dark at the foot and under the smoke
         a, b = tone, tone*np.array((.50, .45, .42))
         H = max(float(np.asarray(S(.5, t))[2]) for t in (.5, 1.))
@@ -535,14 +535,12 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
     else:
         sides = [((lambda u, t: S(u, a0+(.5-a0)*t)), (lambda u, t: out(u, a0+(.5-a0)*t))), ((lambda u, t: S(1-u, 1-a0-(.5-a0)*t)), (lambda u, t: out(1-u, 1-a0-(.5-a0)*t)))]
     for i, (f, o) in enumerate(sides):
-        lay(m, f, o, P, skin, age, seed+i*7, fine, path.bays, under)
+        lay(m, f, o, P, skin, age, seed+i*7, fine, path.bays, under, near=path.L < 9)          # a great roof is laid in wider bundles
     lift = dict(thatch=.19, turf=.12).get(skin, .05)
     So, _ = path.skin(sec, lift, slump, seed)
     if ridge and skin in ("thatch",) and not slope:
         q = [So(u, .5)-Z*.05 for u in np.linspace(-.0, 1, 2*path.bays+1)]
-        cover.ridge(m, q, P.fibre, r=.27, col=1., seed=seed, tie=1.1)
-        for rows in m.parts[P.fibre.mat][-(len(q)*40):]:
-            pass
+        reed.crest(m, [p+Z*.02 for p in q], P.fibre, skirt=.52, r=.15, col=P.age(age), seed=seed, age=.2+.4*age, slope=(.42, .42), rag=.8+.6*age, bundle=.34 if path.L < 9 else .56, every=None if path.L < 9 else 1.1)
     if bands:
         kind = ribs or ("bone" if P.rib == "bone" and skin == "hide" else "reed" if skin in ("thatch", "hide", "woven") else P.rib)
         for i in range(1, path.bays) if skin == "thatch" else range(0, path.bays+1):

@@ -425,7 +425,7 @@ def shell_room():
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
-        m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
+        r.dress("Clams", W.spin(a)*(w-.42)+Z*-.12, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
     for z_, n_, s_ in ((-.16, 26, 3), (-.55, 34, 5), (-1.15, 26, 8)):          # what grows on the wall of the pool
         TH.moss_on(m, P, [W.spin(q)*R*.975+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
@@ -437,7 +437,7 @@ def shell_room():
     r.dress("Netting", *L_.wall(T, 1.72, 2.25, .16)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
-        m.add(wares.basket(k_, P.fibre, P.goods, r=.24, h=.24, ears=False, seed=i), W.spin(a_)*(R-.46), i*2., tint=.45)
+        r.dress("WetShell", W.spin(a_)*(R-.46), i*2.)
     r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")

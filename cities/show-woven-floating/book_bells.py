@@ -79,7 +79,7 @@ def build():
         works.pole(m, (x, .62, -.1), (x, .60, 1.72), .05, P.wood, seed=int(x*9))
     works.pole(m, (-.78, .55, 1.58), (.78, .55, 1.58), .042, P.wood, seed=4)
     craft.rope(m, [(-.5, .50, 1.58), (-.46, .10, 1.52), (.46, .10, 1.52), (.5, .50, 1.58)], .016, P.fibre)
-    m.box(P.wood.mat, (0, -.03, -.01), (.7, .30, .09), 0., .6)
+    craft.member(m, (-.36, -.03, -.01), (.36, -.03, -.01), .30, .09, P.wood, 'beam0', col=.6)
     sc.put("BladeLeant", m, c+[0, 0, RAFT]+spin(ca) @ np.array([CONE["r"]+.55, 1.9, 0]), ca-TAU/4+.15, "a living rider's raft, leant by the door")
     # ---- between the rafts
     for i, (a, b, ra, rb) in enumerate(((t, c, 4.1, 6.2), (c, v, 6.2, 2.9), (t, u, 4.1, 2.9))):

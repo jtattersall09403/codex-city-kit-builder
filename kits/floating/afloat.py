@@ -298,7 +298,7 @@ def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=Tru
     for s in (-1, 1):
         for d, r, c in ((0, .17, 1.), (-.24, .15, .8)):
             cover.bundle(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016 if d == 0 else 0, brush=(d == 0, d == 0))
-    n = round(l/.42)
+    n = round(l/.46)
     for i in range(n+1):
         x = l*i/n
         works.pole(m, V(x, -w/2-.12, arc(x)-.02), V(x, w/2+.12, arc(x)-.02), .042, P.wood, sides=6, seed=seed+i, col=.85)
@@ -322,9 +322,9 @@ def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=Tru
                 works.pole(m, b, b+Z*1.05+V(0, s*.10, 0), .034, P.wood, sides=6, seed=seed+int(x*3))
                 top.append(b+Z*.98+V(0, s*.10, 0))
             for a, b in zip(top, top[1:]):
-                craft.rope(m, craft.sag(a, b, .07, 5), .018, P.fibre, sides=5, tail=False)
+                craft.rope(m, craft.sag(a, b, .07, 5), .018, P.fibre, sides=4, tail=False)
             for a in top:
-                craft.bind(m, a, Z, .036, 3, P.fibre, .012)
+                craft.bind(m, a, Z, .036, 2, P.fibre, .012)
             for a, b in zip(top, top[1:]):
                 craft.rope(m, craft.sag(a-Z*.42, b-Z*.42, .05, 4), .014, P.fibre, sides=4, tail=False)
     return m

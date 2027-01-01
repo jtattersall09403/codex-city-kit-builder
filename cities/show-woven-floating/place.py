@@ -347,7 +347,7 @@ def take_down(sc):
                 sc.models[key], r.hung[i] = mesh.Mesh().add(sc.models[key], (0, 0, 0), a), (key, at, 0.)
 
 
-KINDS = {FIBRE: "reed", WOOD: "old", SKIN: "cloth", EARTH: "plaster", TURF: "leaf", METAL: "metal", CLOTH: "cloth", GOODS: "glass", SOFT: "cloth"}          # a pane, a lit hide and loose moss take none
+KINDS = {FIBRE: "reed", WOOD: "old", SKIN: "cloth", EARTH: "plaster", TURF: "leaf", METAL: "metal", CLOTH: "cloth", GOODS: "glass", SOFT: "cloth", "WrWeave": "cloth"}          # a pane, a lit hide and loose moss take none
 OUT_OF_DOORS = weather.Climate(damp=1.2, foot=.62, green=.45, runs=.55, moss=.40, bleach=.30, dust=.12, patch=.42, depth=1.9)
 LIVED_IN = weather.Climate(damp=.7, foot=.60, green=.15, dust=.55, soot=.9, patch=.62, depth=2.0)
 

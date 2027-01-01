@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from fittings import _pole, _tie, creel
-from lite import cover, craft, wares, works
+from lite import basketry, cover, craft, drape, wares, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -28,9 +28,6 @@ def V(*q): return np.array(q, float)
 def spin(a): return V(math.cos(a), math.sin(a), 0)
 
 
-WOOL = dict(red=("blanket-a", (1.15, 1.02, .92)), teal=("blanket-b", (.95, 1.05, 1.08)), ochre=("blanket-b", (1.25, .98, .62)), bark=("blanket-a", (.66, .60, .54)))
-
-
 def _cell(name):
     """A cell of sheets/soft.py as a map (across 0..1, down 0..1) to the sheet's own u, v."""
     from sheets.soft import CELLS
@@ -38,36 +35,16 @@ def _cell(name):
     return lambda a, b: (u0+(u1-u0)*(.004+.992*a), 1-(v0+(v1-v0)*(.002+.996*b)))
 
 
+DYES = dict(red=((.50, .13, .09), (.78, .56, .26)), teal=((.11, .24, .32), (.62, .50, .30)), ochre=((.72, .42, .13), (.30, .10, .08)), bark=((.34, .26, .19), (.66, .54, .38)))          # a blanket's wool and its stripes, over the pale weave
+
+
 def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone=None):
-    """A wool blanket as its sleeper left it: over the foot of the berth and down its front to its fringe, its head end pushed into folds that lie on the mat."""
-    m, g = Mesh(), np.random.default_rng(seed)
-    f = g.uniform(0, TAU, 5)
-    x1, x0 = l/2-.05, l/2-.05-l*long
-    n, k = 20, 15
-    run = w-.08+over
-    cell, dye = WOOL[row]
-    at_, dye = _cell(cell), V(*dye)*(1. if tone is None else .72)
-    G, C, UV = [], [], []
-    for j in range(k+1):
-        b = j/k                                              # 0 at the fringe that hangs, 1 at the wall
-        s = run*(1-b)
-        r, cc, uv = [], [], []
-        for i in range(n+1):
-            t = i/n
-            push = max(0., 1-t/.42)**1.4                     # the folds at its head
-            x = x0+(x1-x0)*t+.16*math.sin(2.2*b+f[0])*(1-t)**2+.05*math.sin(5*b+f[4])*(1-t)-.03*t*math.sin(5*b+f[2])
-            fold = max(0., math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])))**1.5*push*.085+max(0., math.sin(9*b+5*t+f[3]))**2*.030+max(0., math.sin(6*t-7*b+f[1]))**3*.026
-            y, z = w/2-.05-s, h+.058+fold
-            if y < -w/2-.01:
-                d = -w/2-.01-y
-                y, z = -w/2-.030-.035*(1+math.sin(15*t+f[0]))*min(1, d/.16), h+.058+fold*.4-d*(.96+.05*math.sin(6*t))
-            r.append(V(x, y, z))
-            cc.append(dye*(.78+.30*math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])+1.2)*max(push, .25)+(.10 if z > h else -.06)))
-            uv.append(at_(t, b*.98))
-        G.append(r), C.append(cc), UV.append(uv)
-    G, C, UV = np.array(G), np.clip(np.array(C), .05, 1.6), np.array(UV)
-    up = np.cross(G[-2, 9]-G[-2, 8], G[-1, 8]-G[-2, 8])[2] > 0
-    m.grid(P.soft, G, UV, C, True, flip=not up)
+    """A wool blanket as its sleeper left it (drape.blanket): turned back at its head, pushed into wrinkles, falling over the front of the berth to its fringe. The berth's head is at -x, its front at -y."""
+    q, m = Mesh(), Mesh()
+    a, b = (np.asarray(c)*(1. if tone is None else .72) for c in DYES[row])
+    drape.blanket(q, (0, 0, h+.062), l-.06, w-.04, P.weave, col=a, part=long+.06*math.sin(seed*2.3), over=over, seed=seed, stripes=[(.10, .16, b), (.19, .22, b), (.27, .33, b)], both=False)
+    for mat, rows in q.parts.items():                        # its head is at +x there: turned about, and the berth's front stays its front
+        m.parts.setdefault(mat, []).extend((p[:, ::-1]*(-1, 1, 1), uv[:, ::-1], c[:, ::-1], n[:, ::-1]*(-1, 1, 1)) for p, uv, c, n in rows)
     return m
 
 
@@ -480,6 +457,13 @@ def rope_ladder(P, h=2.2, w=.36, seed=0):
     return m
 
 
+def filled(P, what, r, h, seed=0, form="bowl", ears=False, **k):
+    """A basket (lite/basketry.py) with a heap of goods in it."""
+    m = Mesh()
+    top = basketry.basket(m, (0, 0, 0), P.fibre, r=r, h=h, form=form, ears=ears, col=P.age(.2+.1*(seed % 5)), seed=seed, **k)
+    return m.add(wares.heap(P.goods, what, r*.86, h*.28, seed=seed), (0, 0, top-h*.20))
+
+
 def clams(P, depth=1.2, n=3, seed=0):
     """Baskets of clams on one rope, under water: its top at z = 0."""
     m = Mesh()
@@ -487,7 +471,7 @@ def clams(P, depth=1.2, n=3, seed=0):
     craft.wrap(m, V(0, 0, .16), V(0, 1, 0), .09, .09, 4, P.fibre, .016)
     for i in range(n):
         z = -depth*(i+1)/n
-        q = wares.basket("shell", P.fibre, P.goods, r=.17, h=.17, ears=False, seed=seed+i)
+        q = filled(P, "shell", .17, .17, seed+i, rows=5, stakes=7, worn=0)          # seen through water
         m.add(q, (0, 0, z), i*1.3, tint=.10)
         for a in np.arange(3)*TAU/3:
             craft.rope(m, [V(0, 0, z+.42), spin(a)*.16+Z*(z+.17)], .013, P.fibre, sides=3, col=1.0, tail=False)
@@ -563,9 +547,11 @@ def cluster(P, seed=0, n=4, what=("jar", "basket", "sack", "jar", "low jar", "bu
                 for z in (.62, .68):
                     craft.rope(q, [spin(a)*r*.92+Z*h*z for a in np.linspace(0, TAU, 13)], .010, P.fibre, sides=4, tail=False)
         elif k == "basket":
-            q = wares.basket(("shell", "rice", "roots")[(seed+i) % 3], P.fibre, P.goods, r=r*1.05, h=h*.66, ears=bool(i % 2), seed=seed+i)
+            q = filled(P, ("shell", "rice", "roots")[(seed+i) % 3], r*1.05, h*.66, seed+i, form=("pannier", "tub", "bowl")[i % 3], ears=bool(i % 2))
         elif k == "sack":
-            q = wares.sack(("rice", "roots")[(seed+i) % 2], P.goods, h=h*.85, r=r*1.02, seed=seed+i)
+            q = Mesh()
+            top = drape.sack(q, (0, 0, 0), P.weave, h=h*.85, r=r, col=(.84, .74, .60), slump=.25, seed=seed+i, open_=True)
+            q.add(wares.heap(P.goods, ("rice", "roots")[(seed+i) % 2], r*.84, .07, seed=seed+i), (0, 0, top-.05))
         else:
             q = Mesh()
             cover.bundle(q, [V(0, 0, 0), V(.02, .01, h*.6), V(.05, .06, h*1.25)], r*.55, P.fibre, tie=.3, sides=8, col=P.age(.3), brush=(False, True), seed=i)

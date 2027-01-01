@@ -36,6 +36,9 @@ class Folk:
     painted: str = ""                           # painted friezes and carved faces on one sheet (sheets/painted.py)
     hung: str = ""                              # fish, joints and herbs, cut out (sheets/hung.py)
     wicker: str = ""                            # withies woven on stakes, 1.2 m a sheet (sheets/root.py wicker)
+    weave: object = None                        # sacking, linen and wool by the yard, dyed by vertex colour (sheets/weave.py)
+    ember: object = None                        # coals, ash and char (sheets/embers.py)
+    river: str = ""                             # the skin of a river stone (sheets/wild.py river_stone)
     mud: str = ""                               # trodden marsh mud (sheets/root.py mud), 2.4 m a sheet
     new: tuple = (1., 1., 1.)
     old: tuple = (.66, .69, .76)
