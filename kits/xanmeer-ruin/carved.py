@@ -172,12 +172,26 @@ def rearing(k=1., col=1.):
 def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, rear=1.):
     """A pier with a serpent round it that rears its head off the stone. It bears weight as a pier of the same height does. thick: the body's; low: how far under the capital it leaves the pier; rear: the size of its neck and head."""
     from scipy.spatial import cKDTree
-    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t); r = w*(.50+.12*np.clip(t*7, 0, 1)); z = .72+(h-1.55-low)*(t+.022*np.sin(t*17+seed*2.)); C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
+    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t); r = w*(.34+.28*np.clip(t*6, 0, 1)); z = .525+(h-1.355-low)*(t+.022*np.sin(t*17+seed*2.)*np.minimum(1,t*10)); C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
     def f(P):
         d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.012+.128*np.clip(q*2.4, 0, 1)**.7)*(1+.07*np.sin(q*31+seed)); body = (d-R).reshape(P.shape[:3]); n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(body, core)
     o = .15*(thick-1); m = sculpt(f, (-w*.95-o, -w*.95-o, .5), (w*.95+o, w*.95+o, h-.42), .036, tris, rough=.002, seed=seed)
-    P, UV, C_, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.016+.136*np.clip(t[i]*2.4, 0, 1)**.7); k = i[g]; tan = C[np.minimum(k+1, 419)]-C[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); Q = P[g]-C[k][:, None]
-    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g]); m._put('XanSnake', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.66, a/math.tau], -1), C_[g]*1.06, N[g])
+    P, UV, C_, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.016+.136*np.clip(t[i]*2.4, 0, 1)**.7)
+    # Use a single scale coordinate for each shared vertex, including across
+    # the inside bend. A frame chosen at the triangle centre tears the grain.
+    _, k = T.query(P[g])
+    tangent = np.gradient(C, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+    radial = C * (1, 1, 0)
+    radial -= tangent * np.sum(radial*tangent, axis=1, keepdims=True)
+    radial /= np.linalg.norm(radial, axis=1, keepdims=True)
+    side = np.cross(tangent, radial)
+    offset = P[g]-C[k]
+    along = s[k]+np.sum(offset*tangent[k], axis=-1)
+    angle = np.arctan2(np.sum(offset*side[k], axis=-1), np.sum(offset*radial[k], axis=-1))
+    angle = np.where((np.ptp(angle, axis=1)[:, None] > math.pi) & (angle < 0), angle+math.tau, angle)
+    m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g])
+    m._put('XanSnake', P[g], np.stack([along*.66, angle/math.tau], -1), C_[g]*1.06, N[g])
     m.add(rearing(rear), tuple(top+(0, .02, .02))); R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd' if z0 < h/2 else '', R=R, rough=.16)
     G4 = [np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]) for c_, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))]; b = w*.42+.012

@@ -59,3 +59,4 @@
 - middle-street baseline 84 / 86.2. Dress the mat, break up paving joints and mend the bare garden edge.
 - The 3 cm setback of the backing stone left a gap above each facing. Took the riser to the soffit joint. In vault_check.py, 893 and 550 rays escaped outside the light well before, zero on both sizes after. The shaft stays open and the triangle counts stay 7100 and 4256.
 - The retaining wall and the coping project by different amounts. Added a root crown following the back joint, nose, underside and wall with forks from actual stem points. All five variants cost 3504 triangles each.
+- Seated each serpent tail in the plinth and shaft and mapped scales by shared vertices so adjacent triangles agree. Both pier variants produced finite data at 6860 triangles each.

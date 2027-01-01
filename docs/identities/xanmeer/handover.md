@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall vault and growth over coping in halls.py, ruins.py and temple.py are built as parts and await new pictures. Next, serpent tails and passage.
+**In hand** — WaterHall roof, roots and coils await new views. Next the submerged passage in halls.py, then a room build and redraw.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
