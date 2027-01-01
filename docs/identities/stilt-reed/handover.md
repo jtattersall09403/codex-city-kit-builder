@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, lake-table scored 76 to 89. All six lake regression checks pass including a new check on outdoor rope clearance. The trunk uses 5394 triangles. Upper room and crane changes are still building separately. Next read the six new interiors and build the separate exterior changes now in lake.py, house.py, lakefront.py and frame.py.
+In hand, The indoor build from 9b4187c6b wrote 1325 models. The 4 weir and 8 bone crossings have no findings. Reading six interiors while incorporating exterior updates from 9ace71401. Next verify remaining doors, outdoor costs, corrected lake-table renders and new inventory.
 
 ## For the lead
 

@@ -14847,12 +14847,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeTread.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
+   -13,
    -36,
    -15,
    149,
-   39,
-   247
+   47,
+   256
   ]
  },
  "ARGSrdLakeBar0": {
@@ -14907,12 +14907,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDSaltHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -37,
    -13,
-   79,
-   42,
+   74,
+   37,
    0,
-   138
+   127
   ]
  },
  "ARGSrdDSaltHouseTools": {
@@ -14955,12 +14955,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDSaltHouseShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -40,
    -17,
    -17,
-   44,
+   40,
    1,
-   17
+   16
   ]
  },
  "ARGSrdDSaltHouseHanks": {
@@ -15051,12 +15051,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDInkHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -37,
    -13,
-   78,
-   43,
+   74,
+   38,
    0,
-   139
+   127
   ]
  },
  "ARGSrdDInkHouseTools": {
@@ -15099,10 +15099,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDInkHouseShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -40,
    -17,
    -17,
-   42,
+   40,
    1,
    17
   ]
@@ -15195,12 +15195,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDSailHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -38,
    -14,
-   79,
-   43,
+   74,
+   38,
    0,
-   139
+   127
   ]
  },
  "ARGSrdDSailHouseTools": {
@@ -15243,12 +15243,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDSailHouseShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -40,
    -17,
    -17,
-   42,
+   40,
    1,
-   17
+   14
   ]
  },
  "ARGSrdDSailHouseHanks": {
@@ -15339,12 +15339,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDReedHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -38,
    -14,
-   79,
-   43,
+   74,
+   38,
    0,
-   139
+   127
   ]
  },
  "ARGSrdDReedHouseTools": {
@@ -15387,10 +15387,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDReedHouseShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -40,
    -17,
    -17,
-   42,
+   40,
    1,
    17
   ]
@@ -15483,12 +15483,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDPearlHouseChart.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -37,
    -14,
-   79,
-   42,
+   74,
+   38,
    0,
-   139
+   127
   ]
  },
  "ARGSrdDPearlHouseTools": {
@@ -15531,10 +15531,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDPearlHouseShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -40,
    -17,
    -17,
-   47,
+   40,
    1,
    18
   ]
@@ -15607,7 +15607,7 @@
    -11,
    -183,
    148,
-   11,
+   82,
    10
   ]
  },
