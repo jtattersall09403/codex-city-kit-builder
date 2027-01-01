@@ -14,7 +14,7 @@ Earlier routes, furnishings, water and pickup checks passed. The updated shared 
 
 The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. On the 13:51 pair the packer accepted the visitor’s lamp in VaultsOfGemin and exited successfully. Both Gemin door directions passed in Chromium. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. The latest independent inspection table below includes views from the ongoing trials.
 
-**1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
+**1 January 01:26 UTC.** Both Gandranen spaces passed the earlier study comparison at 2,560 px. The subsequent individual inspections below found further work. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
 **14:01 UTC.** All 211 stock tests passed on the new source. The published pair has five physical findings addressed in this source, and two underwater reports now cleared by the shared diving check. On the updated checker the two inaccessible vault backs in BookTunnels no longer register as stair crossings.
 
@@ -99,8 +99,8 @@ Each new reading replaces the previous result in the table above. Each space mus
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [arches](studies/own/arches.json) | 0 / 24 | 58 | above the chimney, along the loft eaves, at the broken road end, at the door, at the loft landing, at the pot hook, at the spring, at the washing line, at the weighing bench, at the west shutters, at the yard fire, behind the loft, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, the rear infill, through the creek arch, under the mat, under the porch, up the flight, west gable |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 13 / 16 | 89 | the way out, under the slabs, leaning bed |
-| [library](studies/own/library.json) | 10 / 25 | 83 | across the press, along the worn edge, at the arch, at the sill, crossing ribs, from the split, in the drift, over the buttress, over the key, the earthen path, the east return, the galleries, the rib, under the vault, upper press |
+| [gemin](studies/own/gemin.json) | 15 / 16 | 93 | leaning bed |
+| [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
 

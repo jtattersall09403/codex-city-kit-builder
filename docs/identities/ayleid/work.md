@@ -949,3 +949,9 @@ All 288 squares of the first 24 exterior house views have been seen. The weakest
 ### 16:20 UTC · Two passes at the theatre
 
 The verge trial holds the moss against the kerb and removes the isolated shoots. All 13 views passed and the study reader gave 96 whole and 95.75 mean. The source and inspection of the verge follow the current rebuild, which still has the folded moss. In the occupied arches trial the retaining wall crowded the dogleg by the market. Narrowing its lower relief leaves 2.33 m headroom on the 74.7 m approach. All 71.5 m inside pass too. The road ends, washing, roof and paving have passed targeted geometry tests. Keep the new masonry in its own module so the same broken end can take either orientation.
+
+### 16:32 UTC · Lower stone and rain cut
+
+Gemin has one image short out of sixteen. Rays through the pale points at the base of Leaning Bed hit adjoining Orma and Slate triangles of the same FoldEast0 splinter. The new trial assigns each whole splinter and each sheltered cheek its own finish, with the change at the return.
+
+Six of the 25 library views still need work. Keep the path height and doorway. The east shoulder gets a continuous grain over the steep faces and fragments of the missing dome seated on the clay. The curved patch beside the worn edge was an entire fan of silt. Break the last fans into wet crumbs. The isolated crown trial removes the triangular break. The rib trial saves 2,304 triangles, keeps 84 ferns with at least 93 mm clearance from the ribs, and beds each of fourteen sprays 12 mm into the crest. Both trials await full views and a joint build. Keep the current six-scene export reproducible while its replacement builds.
