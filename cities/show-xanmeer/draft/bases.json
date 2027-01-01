@@ -2127,7 +2127,7 @@
    -3,
    48,
    46,
-   14
+   16
   ],
   "piece": "hearth"
  },
@@ -2140,7 +2140,7 @@
    -3,
    49,
    49,
-   14
+   16
   ],
   "piece": "hearth"
  },
@@ -2552,11 +2552,11 @@
   "sig": "STAT",
   "obnd": [
    32,
-   1,
-   -11,
+   0,
+   -12,
    603,
    409,
-   0
+   1
   ],
   "piece": "joists"
  },
@@ -2733,11 +2733,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanLianas08CD.nif",
   "sig": "STAT",
   "obnd": [
-   -8,
-   -33,
-   -142,
-   75,
-   22,
+   -17,
+   -22,
+   -169,
+   66,
+   29,
    22
   ],
   "piece": "lianas"
@@ -2746,12 +2746,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanLianas4099.nif",
   "sig": "STAT",
   "obnd": [
+   -16,
    -14,
-   -24,
-   -160,
-   37,
-   21,
-   22
+   -183,
+   42,
+   30,
+   23
   ],
   "piece": "lianas"
  },
@@ -2760,11 +2760,11 @@
   "sig": "STAT",
   "obnd": [
    -1,
-   -26,
-   -140,
-   57,
-   35,
-   22
+   -20,
+   -120,
+   84,
+   38,
+   23
   ],
   "piece": "lianas"
  },
@@ -2772,12 +2772,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanLianas90EE.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -16,
-   -145,
-   76,
-   27,
-   22
+   -29,
+   -24,
+   -171,
+   84,
+   24,
+   23
   ],
   "piece": "lianas"
  },
@@ -2785,11 +2785,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanLianasFEAB.nif",
   "sig": "STAT",
   "obnd": [
-   1,
-   -27,
-   -143,
-   54,
-   14,
+   -6,
+   -35,
+   -174,
+   52,
+   26,
    22
   ],
   "piece": "lianas"
@@ -2957,7 +2957,7 @@
    -48,
    -22,
    -1,
-   48,
+   49,
    22,
    31
   ],
@@ -4497,15 +4497,15 @@
   ],
   "piece": "reed_mat"
  },
- "ARGXanReedMat61A0": {
-  "model": "Argonia\\Xanmeer\\ARGXanReedMat61A0.nif",
+ "ARGXanReedMat6A0A": {
+  "model": "Argonia\\Xanmeer\\ARGXanReedMat6A0A.nif",
   "sig": "STAT",
   "obnd": [
-   -92,
-   -39,
+   -71,
+   -38,
    -1,
-   87,
-   39,
+   66,
+   38,
    4
   ],
   "piece": "reed_mat"
@@ -4536,29 +4536,16 @@
   ],
   "piece": "reed_mat"
  },
- "ARGXanRoots0AE0": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots0AE0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -77,
-   -103,
-   -8,
-   87,
-   1,
-   214
-  ],
-  "piece": "roots"
- },
  "ARGXanRoots1972": {
   "model": "Argonia\\Xanmeer\\ARGXanRoots1972.nif",
   "sig": "STAT",
   "obnd": [
-   -89,
    -103,
-   -11,
-   101,
-   1,
-   308
+   -92,
+   -15,
+   86,
+   24,
+   328
   ],
   "piece": "roots"
  },
@@ -4566,12 +4553,25 @@
   "model": "Argonia\\Xanmeer\\ARGXanRoots203F.nif",
   "sig": "STAT",
   "obnd": [
-   -80,
-   -103,
-   -9,
-   70,
-   1,
-   252
+   -92,
+   -56,
+   -12,
+   86,
+   18,
+   272
+  ],
+  "piece": "roots"
+ },
+ "ARGXanRoots4E92": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots4E92.nif",
+  "sig": "STAT",
+  "obnd": [
+   -96,
+   -18,
+   3,
+   107,
+   23,
+   232
   ],
   "piece": "roots"
  },
@@ -4579,12 +4579,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanRoots6158.nif",
   "sig": "STAT",
   "obnd": [
-   -101,
-   -103,
-   -11,
-   89,
-   1,
-   308
+   -97,
+   -102,
+   -16,
+   105,
+   18,
+   329
   ],
   "piece": "roots"
  },
@@ -4592,12 +4592,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanRoots666B.nif",
   "sig": "STAT",
   "obnd": [
-   -151,
-   -145,
-   -9,
-   149,
-   102,
-   309
+   -142,
+   -55,
+   -28,
+   171,
+   120,
+   332
   ],
   "piece": "roots"
  },
@@ -4605,12 +4605,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanRoots6D84.nif",
   "sig": "STAT",
   "obnd": [
-   -89,
-   -119,
-   -11,
-   101,
-   2,
-   322
+   -99,
+   -110,
+   -15,
+   107,
+   22,
+   344
   ],
   "piece": "roots"
  },
@@ -4618,25 +4618,25 @@
   "model": "Argonia\\Xanmeer\\ARGXanRoots6ECE.nif",
   "sig": "STAT",
   "obnd": [
-   -87,
-   -103,
-   -9,
-   77,
-   1,
-   252
+   -89,
+   -90,
+   -15,
+   93,
+   18,
+   270
   ],
   "piece": "roots"
  },
- "ARGXanRoots923F": {
-  "model": "Argonia\\Xanmeer\\ARGXanRoots923F.nif",
+ "ARGXanRoots702F": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots702F.nif",
   "sig": "STAT",
   "obnd": [
-   -80,
-   -103,
-   -8,
-   70,
+   -87,
+   -20,
    1,
-   214
+   75,
+   19,
+   232
   ],
   "piece": "roots"
  },
@@ -4644,25 +4644,25 @@
   "model": "Argonia\\Xanmeer\\ARGXanRootsB520.nif",
   "sig": "STAT",
   "obnd": [
-   -61,
-   -103,
-   -11,
-   69,
-   1,
-   322
+   -74,
+   -69,
+   -12,
+   73,
+   17,
+   340
   ],
   "piece": "roots"
  },
- "ARGXanRootsEE28": {
-  "model": "Argonia\\Xanmeer\\ARGXanRootsEE28.nif",
+ "ARGXanRootsD4B2": {
+  "model": "Argonia\\Xanmeer\\ARGXanRootsD4B2.nif",
   "sig": "STAT",
   "obnd": [
-   -83,
-   -103,
-   -8,
-   94,
-   1,
-   214
+   -78,
+   -28,
+   -9,
+   78,
+   23,
+   235
   ],
   "piece": "roots"
  },
@@ -4670,12 +4670,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanRootsF708.nif",
   "sig": "STAT",
   "obnd": [
-   -188,
-   -145,
-   -9,
-   190,
-   102,
-   309
+   -193,
+   -43,
+   -30,
+   176,
+   123,
+   329
   ],
   "piece": "roots"
  },
@@ -5177,12 +5177,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanStock5979.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
-   -29,
-   0,
-   44,
-   27,
-   53
+   -52,
+   -33,
+   -2,
+   49,
+   32,
+   54
   ],
   "piece": "stock"
  },
@@ -5190,12 +5190,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanStock693C.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -42,
    -23,
    0,
    45,
-   23,
-   30
+   22,
+   27
   ],
   "piece": "stock"
  },
@@ -5203,12 +5203,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanStock9AE6.nif",
   "sig": "STAT",
   "obnd": [
-   -63,
-   -22,
+   -64,
+   -20,
    0,
-   65,
+   66,
    23,
-   36
+   33
   ],
   "piece": "stock"
  },
@@ -5229,11 +5229,11 @@
   "model": "Argonia\\Xanmeer\\ARGXanStockC9B8.nif",
   "sig": "STAT",
   "obnd": [
+   -38,
    -31,
-   -29,
-   0,
-   29,
-   26,
+   -2,
+   36,
+   27,
    37
   ],
   "piece": "stock"

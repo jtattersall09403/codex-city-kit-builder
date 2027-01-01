@@ -98,7 +98,7 @@ class God:
 
 
 def god(pose):
-    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=7600, fine=g.fine, colour=lambda P, k: old(P, k, moss=.42), cells=dict(hide=lambda P: .085+.05*np.clip((2.4-P[:, 2])/2.4, 0, 1), snout=.062), grid=.0165, cell=(0, 0, .5, 1.) if pose == 'bowl' else (.5, 0, .5, 1.))
+    g = God(pose); return cv.Piece(f'god_{pose}', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=7600, fine=g.fine, colour=lambda P, k: old(P, k, moss=.42), cells=dict(hide=lambda P: .085+.05*np.clip((2.4-P[:, 2])/2.4, 0, 1), snout=.062), grid=.0165, cell=(0, 0, 1., 1.))
 
 
 # ---- a feathered snake's head with its jaws open, a metre from neck to snout
@@ -133,7 +133,7 @@ class Head:
         a = np.arctan2(P[..., 2]-.46, X[..., 0]); v = (a/np.pi+.14)/.092; t = np.abs(v-np.rint(v)); rr = np.hypot(X[..., 0], P[..., 2]-.46); outer = rr > .37; barb = np.sin((rr+t*.35)*np.pi*2/.036); out += np.where(near == 2, -.008*(1-ease(t, .03, .075))+np.where(outer | True, .0032*np.sign(barb)*ease(np.abs(barb), 0, .4)*(t > .09), 0), 0)
         out = np.where(near == 0, out+.0045*np.abs(np.sin((P[..., 1]+.1)*np.pi/.045))*(P[..., 2] < .20)*(~lid.astype(bool)), out)
         if self.raw:                                                 # the point's rows on what is not yet cut
-            g = np.where(np.abs(n[:, 0]) > .6, P[..., 1]+P[..., 2]*.7, np.where(np.abs(n[:, 1]) > .6, P[..., 0]+P[..., 2]*.8, P[..., 0]*.8+P[..., 1])); g = g+.012*MID(P*2); h = np.sin(g*np.pi*2/.034); out = np.where(raw, .0050*h*ease(FINE(P*.35)+.5, 0, .5)+.004*FINE(P*.6), out)
+            g = np.where(np.abs(n[:, 0]) > .6, P[..., 1]+P[..., 2]*.7, np.where(np.abs(n[:, 1]) > .6, P[..., 0]+P[..., 2]*.8, P[..., 0]*.8+P[..., 1])); g = g+.045*MID(P*1.4)+.020*BIG(P*3); h = np.sin(g*np.pi*2/.052); out = np.where(raw, .0030*np.minimum(h, .2)*ease(FINE(P*.30)+.55*MID(P*2.1), -.05, .55)+.0062*MID(P*2.6)+.0045*FINE(P*.6)-.004*(FINE(P*.8+4) > .75), out)
         return out+cracks(P*2.6, .03, .008)*(~raw)+.0011*FINE(P*2)+.0006*FINE(P*5)
 
 
@@ -177,78 +177,30 @@ def sun(**k):
     G = drawn()[0]['glyph']
     def polar(P): return np.hypot(P[..., 0], P[..., 2]), np.arctan2(P[..., 2], P[..., 0])
     def high(P):
-        r, a = polar(P); H = .045+.050*ease(.048-np.abs(r-.945), 0, .02)+.022*ease(.014-np.abs(r-.735), 0, .010)+.026*ease(.020-np.abs(r-.33), 0, .012); v = (a/(2*np.pi)*16) % 1-.5; i = np.floor(a/(2*np.pi)*16).astype(int) % 2; long = np.where(i == 0, .70, .585); t = np.clip((r-.31)/(long-.31), 0, 1); bend = np.where(i == 0, 0, .10*np.sin(t*7)); half = np.where(i == 0, .082, .062)*(1-t)**.8*(r > .30); off = np.abs((v+bend)*2*np.pi/16*r); H = H+.055*np.clip(1-off/np.maximum(half, 1e-3), 0, 1)*(r > .33)*(t < 1)*(.45+.55*(1-t)); H = H+.115*np.sqrt(np.clip(1-(r/.29)**2, 0, 1)); return H
+        r, a = polar(P); H = .045+.050*ease(.048-np.abs(r-.945), 0, .02)+.022*ease(.014-np.abs(r-.735), 0, .010)+.026*ease(.020-np.abs(r-.33), 0, .012); v = (a/(2*np.pi)*16) % 1-.5; i = np.floor(a/(2*np.pi)*16).astype(int) % 2; long = np.where(i == 0, .70, .585); t = np.clip((r-.31)/(long-.31), 0, 1); bend = np.where(i == 0, 0, .05*np.sin(t*6)); half = np.where(i == 0, .098, .070)*(1-t)**.85*(r > .30); off = np.abs((v+bend)*2*np.pi/16*r); H = H-.018*(r > .345)*(r < .715); H = H+(.030*(off < half)+.060*np.clip(1-off/np.maximum(half, 1e-3), 0, 1))*(r > .33)*(t < 1)*(.55+.45*(1-t)); H = H+.115*np.sqrt(np.clip(1-(r/.29)**2, 0, 1)); return H
     def solid(P): r, a = polar(P); return np.maximum(np.maximum(r-.995, P[..., 1]), (-P[..., 1]-high(P)*(1+.05*MID(P)))*.6)
     def fine(P, q):
         r, a = polar(P); out = np.zeros(len(P), 'f4'); from scipy.ndimage import map_coordinates; f = q['n'][:, 1] < -.2; m = (r > .755) & (r < .885) & f; h = G.shape[1]*(.13/(2*np.pi*.82))*4; out[m] = 2.0*map_coordinates(G, [(.885-r[m])/.13*(G.shape[0]-1), (a[m]/(2*np.pi) % 1)*round(2*np.pi*.82/(.13*G.shape[1]/G.shape[0]))*G.shape[1] % G.shape[1]], order=1, mode='grid-wrap')
         for rad, n, s in ((.945, 60, .020), (.705, 48, .011), (.33, 28, .013)): v = (a/(2*np.pi)*n) % 1-.5; d = np.hypot(v*2*np.pi/n*rad, r-rad); out += np.where(f, .55*np.sqrt(np.clip(s*s-d*d, 0, 1)), 0)
         x, z = np.abs(P[..., 0]), P[..., 2]; b = r < .28; eye = np.hypot((x-.095)*.8, (z-.045)*1.4); face = np.where(eye < .045, .010*np.sin(eye*np.pi/.045*2.), 0)-.014*((np.abs(z+.105+.6*x*x*4) < .012) & (x < .11))+.018*np.clip(1-np.hypot(x*2.2, (z+.02)*.8)/.055, 0, 1)-.008*(np.abs(np.hypot(x-.09, z-.02)-.095) < .007)*(z > .07); out += np.where(b & f, face, 0); hammer = Noise(12, .05, 1)(P); return out+.0022*hammer+.0009*FINE(P)-.004*(MID(P*2) > .75)
     def colour(P, q):
-        s = ease(q['shade'], .1, .95); f = np.clip(q['fine']*40, -1, 1); g = ease(.50+.55*MID(P*1.2)+.35*BIG(P*2)+.75*(.62-s)-.35*f-.30*ease(-P[..., 1]-.075, 0, .05)+.3*Noise(13, .12, 2)(P*np.array([1, 1, .12], 'f4')), .35, .80)[:, None]; b = np.array([.40, .235, .085], 'f4')*(.35+.85*s*(1+.22*FINE(P))+.25*np.clip(f, 0, 1))[:, None]; v = np.array([.120, .235, .175], 'f4')*(.42+.75*s)[:, None]*(1+.18*FINE(P*1.5))[:, None]; return b*(1-g)+v*g
+        s = ease(q['shade'], .1, .95); f = np.clip(q['fine']*40, -1, 1); low = 1-ease(-P[..., 1], .030, .062); g = ease(.62*low+.55*(.72-s)+.30*MID(P*2.6)+.20*FINE(P)-.30*f-.10+.22*Noise(13, .07, 2)(P*np.array([1, 1, .10], 'f4')), .38, .72)[:, None]*.92; b = np.array([.40, .235, .085], 'f4')*(.35+.85*s*(1+.22*FINE(P))+.25*np.clip(f, 0, 1))[:, None]; v = np.array([.085, .150, .112], 'f4')*(.35+.85*s)[:, None]*(1+.3*MID(P*3))[:, None]*(1+.18*FINE(P*1.5))[:, None]; return b*(1-g)+v*g
     return cv.Piece('sun', solid, (-1., -.30, -1.), (1., 0, 1.), tris=3000, fine=fine, colour=colour, open_='back', grid=.0085, **k)
-
-
-# ---- what broke the stone, and what the stone was full of
-class Tubes:
-    """Roots: paths with a thickness at each point, flowing into one another where they touch."""
-    def __init__(self, paths, step=.045):
-        from scipy.spatial import cKDTree
-        from lite.craft import smooth_path
-        Q, R, A, S = [], [], [], []
-        for K, r0, r1, pw in paths:
-            q = np.asarray(smooth_path([tuple(map(float, v)) for v in K], step)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.gradient(q, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]; Q.append(q); R.append(r0+(r1-r0)*(s/s[-1])**pw); A.append(t); S.append(s)
-        self.Q, self.R, self.A, self.S = map(np.concatenate, (Q, R, A, S)); self.t = cKDTree(self.Q)
-
-    def __call__(self, P, k=.035):
-        d, i = self.t.query(P, k=14); e = d-self.R[i]; e = e.astype('f4'); lo = e.min(-1); w = np.exp(-(e-lo[..., None])/k); return lo-k*.35*np.log(np.maximum(w.sum(-1), 1)/2.6).clip(0), i[np.arange(len(P)), e.argmin(-1)]
-
-    def bark(self, P, n):
-        _, i = self(P); a = self.A[i]; x = np.cross(a, np.where(np.abs(a[:, 2:]) > .8, [[1., 0, 0]], [[0, 0, 1.]])); x /= np.maximum(np.linalg.norm(x, axis=1), 1e-6)[:, None]; y = np.cross(a, x); q = P-self.Q[i]; th = np.arctan2((q*y).sum(1), (q*x).sum(1)); r = self.R[i]; s = self.S[i]; v = th*np.maximum(np.rint(r/.022), 3)+2.2*MID(P*1.5)+s*3; g = 1-np.abs(np.sin(v*.5)); ring = np.sin(s*np.pi*2/.16+3*MID(P)); return -.17*np.minimum(r, .10)*g**2.2+.02*r*ring+.0045*FINE(P*1.2), r
-
-
-def bark(P, q, base=(.215, .165, .110)):
-    s = ease(q['shade'], .08, .95); t = (.30+.85*s)*(1+.20*MID(P)+.16*FINE(P*1.4))*(1+np.clip(q['fine']*26, -.5, .3)); c = np.asarray(base, 'f4')*t[:, None]*(1+np.stack([.10*BIG(P), 0*t, -.12*BIG(P)], 1)); m = ease(MID(P*.9+4)+.6*q['up']-.1, .55, .95)[:, None]; return c*(1-m)+MOSS*(.5+.8*s[:, None])*m
-
-
-def grip(h=2.44, wide=3.6, n=12, seed=2):
-    """A fig's roots over the edge of a step: the edge is y 0, the tree stands at (0, .7, h)."""
-    import random
-    R = random.Random(f'grip{seed}'); b = .13*h; K = []; T = sorted((i+R.uniform(.15, .85))/n*2-1 for i in range(n))
-    for i, t in enumerate(T):
-        big = R.uniform(.55, 1.)*(1.2-.5*abs(t)); x0, x1 = t*.50, t*wide/2; f0, f1, a0 = R.uniform(0, 6), R.uniform(0, 6), R.uniform(.05, .20); far = R.uniform(.5, 1.5); S = np.linspace(0, 1, 7); face = [(x0+(x1-x0)*s**.7+a0*np.sin(3*s*np.pi+f0)*s, -.33-b*s*.9-.06*np.sin(5*s+f1)*(s > .1), (h-.12)*(1-s)+.04) for s in S]; e = np.array(face[-1]); g = np.sign(t+.01)
-        P = [(x0*.55, .66, h+.85*big), (x0*.8, .36, h+.34), (x0, .0, h+.13), (x0, -.27, h+.02), *face[1:], e+(g*R.uniform(-.1, .3), -far*.45, -.02), e+(g*R.uniform(-.1, .6), -far*.8, -.0), e+(g*R.uniform(0, .8), -far, -.16)]; K.append((P, .20*big, .045, .75))
-        for q in range(3):
-            k = R.randrange(4, 9); p = np.array(P[k], float); g = R.choice((-1, 1)); l = R.uniform(.35, .9)*min(1, p[2]/.8+.2); K.append(([p, p+(g*.16*l, -.03, -.22*l), p+(g*.40*l, -.02, -.55*l), p+(g*.52*l, -.03-b*.2, max(-.05-p[2], -1.1*l))], .075*big, .016, .8))
-    for a in np.linspace(0, 6.283, 9)[:-1]: K.append(([(.62*np.cos(a), .72+.55*np.sin(a), h-.12), (.36*np.cos(a), .72+.34*np.sin(a), h+.38), (.21*np.cos(a+.3), .72+.21*np.sin(a+.3), h+1.2), (.15*np.cos(a+.6), .72+.15*np.sin(a+.6), h+2.3), (.13*np.cos(a+.8), .72+.13*np.sin(a+.8), h+3.0)], .17, .13, 1.))
-    U = Tubes(K); solid = lambda P: U(P)[0]
-    return cv.Piece('grip', solid, (-wide/2-1.0, -2.3, -.12), (wide/2+1.0, 1.45, h+2.9), tris=5200, fine=lambda P, q: U.bark(P, q['n'])[0], colour=bark, grid=.026)
-
-
-def hanging(h=4.6, seed=3):
-    """A great root that came through the roof and runs down a wall: the wall is y 0, the room is towards -y, its foot is spread over the floor and over an edge 1.3 m out."""
-    import random
-    R = random.Random(f'hang{seed}'); K = []
-    for i in range(9):
-        a = R.uniform(0, 6.28); o = R.uniform(.05, .22); x0 = R.uniform(-.42, .42); tw = R.uniform(-4.2, 4.2); L = [((x0+o*np.cos(a+tw*s))*(1.15-.55*np.sin(s*2.6))+.16*np.sin(3.1*s+.5), -.09-o*(1+np.sin(a+tw*s))*.45, h*(1-s)+.25*s) for s in np.linspace(0, .93, 8)]; d = (i-4)/4*1.05+R.uniform(-.1, .1); r = R.uniform(.45, 1.); L[-1] = (L[-1][0]*.8+d*.10, L[-1][1]-.03, .55); l = 1.15*r; L += [(d*.28, -.26-.08*r, .20), (d*.62, -.30-.42*l, .07), (d*.95+.1*np.sin(i*2.), -.32-.80*l, .045), (d*1.15, -.34-1.02*l, .02)]
-        if i % 2: L += [(d*1.2, -1.42, -.10), (d*1.24+.06, -1.50, -.65), (d*1.18, -1.47, -1.1-.35*r)]
-        K.append((L, R.uniform(.075, .135), .030, 1.1))
-        for q in range(3): k = R.randrange(1, 7); p = np.array(L[k], float); g = R.choice((-1, 1)); l = R.uniform(.8, 2.0)*min(1., p[2]/2.); w = -.045-p[1]; f = R.uniform(0, 6.); K.append(([p]+[p+(g*(.34*l*t**.6)+.07*np.sin(5*t+f), w*min(1., t*3), -l*t) for t in (.12, .28, .46, .64, .82, 1.)], .040, .009, .8))
-    U = Tubes(K); return cv.Piece('hanging', lambda P: U(P)[0], (-1.65, -1.62, -1.5), (1.65, .04, h), tris=4600, fine=lambda P, q: U.bark(P, q['n'])[0], colour=bark, grid=.024)
 
 
 def torn(L=7.3152, h=2.44, seed=1):
     """What a tier is filled with, where its face has come away: stones of all sizes in earth, bitten back to a hollow. x from 0 to L, the face's foot at y 0."""
     from scipy.spatial import cKDTree
     r = np.random.default_rng(seed); def_ = np.array([1, 1, 1.45]); Q, S = [], []
-    for sz, n in ((.80, 130), (.42, 420), (.20, 2600), (.11, 9000)): Q.append(r.uniform((-.3, -.6, -.3), (L+.3, 3.3, h+.3), (n, 3))); S.append(np.full(n, sz))
+    for sz, n in ((1.10, 60), (.66, 240), (.36, 900), (.18, 3400), (.09, 9000)): Q.append(r.uniform((-.3, -.6, -.3), (L+.3, 3.3, h+.3), (n, 3))); S.append(np.full(n, sz))
     Q, S = np.concatenate(Q), np.concatenate(S); t = cKDTree(Q*def_); keep = np.ones(len(Q), bool)
     for i in range(len(Q)):
         if keep[i]: j = np.array(t.query_ball_point(Q[i]*def_, S[i]*.62)); keep[j[j > i]] = False
     Q, S = Q[keep], S[keep]; t = cKDTree(Q*def_); own = r.uniform(-1, 1, len(Q))**3*1.5; tone = r.uniform(.62, 1.18, len(Q)); kind = r.uniform(size=len(Q))
     def base(P):
-        x, y, z = P[..., 0], P[..., 1], P[..., 2]; w = np.clip(1-((x-L/2)/(L*.47))**2, 0, 1); lip = np.clip(z/h, 0, 1); back = .02+2.05*w**.6*(.16+.90*lip**.7)+.16*BIG(P*1.1); wall = (back-y)*.75; top = z-(h-.04-.55*w*(1+.5*BIG(P*.8+3))*ease(-(y-2.2), 0, 1.2)); heap = egg(P, (L*.5, .75, -.10), (L*.34, 1.30, .80)); return join(np.maximum(wall, top), heap+.10*MID(P*.5), k=.3)
+        x, y, z = P[..., 0], P[..., 1], P[..., 2]; w = np.clip(1-((x-L/2)/(L*.47))**2, 0, 1); lip = np.clip(z/h, 0, 1); back = .02+2.25*w**.5*(.30+.80*lip**.6)+.24*BIG(P*1.1); wall = (back-y)*.75; top = z-(h-.04-.55*w*(1+.5*BIG(P*.8+3))*ease(-(y-2.2), 0, 1.2)); heap = egg(P, (L*.5, .75, -.10), (L*.34, 1.15, .62)); return join(np.maximum(wall, top), heap+.10*MID(P*.5), k=.3)
     def cells(P): d, i = t.query(P*def_+.05*np.stack([MID(P*.9), MID(P*.9+5), MID(P*.9+9)], -1), k=2); return np.clip((d[..., 1]-d[..., 0])/S[i[..., 0]]*1.6, 0, 1), i[..., 0]
-    def solid(P): c, i = cells(P); return base(P)-(.13*(1-(1-c)**2.2)*(S[i]*1.7+.12)+.17*own[i]*np.minimum(S[i]*2.5, 1)*ease(c, 0, .35))+.03
+    def solid(P): c, i = cells(P); return base(P)-(.16*(1-(1-c)**2.2)*(S[i]*1.6+.10)+.27*own[i]*np.minimum(S[i]*2., 1)*ease(c, 0, .35))+.03
     def fine(P, q): c, i = cells(P); q['i'], q['c'] = i, c; return -.030*(1-ease(c, 0, .16))+.010*MID(P*1.6)+.006*FINE(P*.7)+.0035*FINE(P*1.6)+cracks(P*.8, .03, .014)
     def colour(P, q): c, i = cells(P); s = ease(q['shade'], .05, .95); e = 1-ease(c+.25*MID(P*1.3), .05, .30); st = np.where(((kind[i] < .5) | (S[i] > .3))[:, None], STONE*.86, np.array([.150, .122, .084], 'f4'))*(tone[i]*(.22+.88*s)*(1+.16*MID(P)+.16*FINE(P)))[:, None]; ea = np.array([.105, .078, .046], 'f4')*(.4+.8*s*(1+.3*FINE(P)))[:, None]; c_ = st*(1-e[:, None])+ea*e[:, None]; m = ease(MID(P*.8+2)*.6+.8*q['up']-.35+.3*BIG(P), .35, .75)[:, None]; return c_*(1-m)+MOSS*(.45+.9*s[:, None])*m
     return cv.Piece('torn', solid, (0, -1.35, 0), (L, 2.6, h), tris=6000, fine=fine, colour=colour, open_='foot', grid=.036)
@@ -274,7 +226,7 @@ def turtle():
     def fine(P, k):
         D = parts(P); sh = D['shell'] < D['skin']; k['sh'] = sh; c, i = k['plates']; d, _ = k['hide']; X = fold(P); e = length(X-np.array([.026, -.205, .082], 'f4')); ring = np.hypot(P[..., 0]/.118, (P[..., 1]-.01)/.150)
         return np.where(sh, .0045*ease(c, 0, .22)+.0016*np.sin(c*26)*(c > .2)-.004*(1-ease(np.abs(ring-.86), 0, .03)), scaled(d, .003)*(e > .012)-.004*(1-ease(np.abs(e-.008), 0, .003)))
-    return cv.Piece('turtle', solid, (-.17, -.24, 0), (.17, .18, .15), tris=520, fine=fine, colour=lambda P, k: polished(P, k, np.array([.30, .25, .17], 'f4')), cells=dict(plates=(.062, (1, 1, .4)), hide=.014), grid=.0032, open_='foot')
+    return cv.Piece('turtle', solid, (-.17, -.24, 0), (.17, .18, .15), tris=520, fine=fine, colour=lambda P, k: polished(P, k, np.array([.145, .115, .075], 'f4'), .5), cells=dict(plates=(.062, (1, 1, .4)), hide=.014), grid=.0032, open_='foot')
 
 
 def lizard():
@@ -282,10 +234,10 @@ def lizard():
     K = np.array([(.02, .30, .030), (-.03, .22, .034), (-.02, .12, .040), (.01, .02, .046), (.015, -.07, .046), (0, -.14, .042)], 'f4'); R = (.008, .018, .030, .046, .047, .034)
     def body(P): X = P-np.array([.005, 0, 0], 'f4'); legs = [line(P, np.array([(g*.035+.005, y, .035), (g*.085, y+.02*q, .040), (g*.080, y-.035, .012)], 'f4'), (.020, .015, .013)) for g in (-1, 1) for y, q in ((-.075, -1), (.055, 1))]; return join(line(P*np.array([1, 1, 1.15], 'f4'), K, R), *legs, box(P, (0, -.215, .036), (.062, .17, .034), .016), egg(fold(P), (.020, -.165, .062), (.014, .020, .013)), egg(P, (0, -.292, .048), (.022, .014, .010)), k=.014)
     def fine(P, k): c, _ = k['hide']; X = fold(P); m = np.abs(P[..., 2]-.036); ridge = np.abs(np.abs(P[..., 0]-.005)-.014); return scaled(c, .0032)-.004*(1-ease(m, .001, .003))*(P[..., 1] < -.14)+.0035*np.abs(np.sin(P[..., 1]*np.pi/.020))*(1-ease(ridge, .004, .007))*(P[..., 1] > -.12)*(k['n'][:, 2] > .3)-.004*(1-ease(length(X-np.array([.027, -.172, .070], 'f4')), .004, .006))
-    return cv.Piece('lizard', body, (-.13, -.33, 0), (.13, .33, .11), tris=760, fine=fine, colour=lambda P, k: polished(P, k, np.array([.36, .33, .26], 'f4')), cells=dict(hide=.017), grid=.0032, open_='foot')
+    return cv.Piece('lizard', body, (-.13, -.33, 0), (.13, .33, .11), tris=760, fine=fine, colour=lambda P, k: polished(P, k, np.array([.115, .135, .105], 'f4'), .5), cells=dict(hide=.017), grid=.0032, open_='foot')
 
 
-def headlet(): h = Head(); return cv.Piece('headlet', h.solid, (-.60, -1.10, -.05), (.60, .10, 1.10), tris=900, fine=lambda P, k: 1.8*h.fine(P, k), colour=lambda P, k: polished(P, dict(k, fine=k['fine']*.25), np.array([.30, .27, .21], 'f4')), cells=dict(hide=.07), grid=.014)
+def headlet(): h = Head(); return cv.Piece('headlet', h.solid, (-.60, -1.10, -.05), (.60, .10, 1.10), tris=900, fine=lambda P, k: 1.8*h.fine(P, k), colour=lambda P, k: polished(P, dict(k, fine=k['fine']*.25), np.array([.235, .105, .065], 'f4')), cells=dict(hide=.07), grid=.014)
 
 
 class Mask:
@@ -320,7 +272,7 @@ def mask(kind): m = Mask(kind); return cv.Piece(f'mask_{kind}', m.solid, (-.20, 
 def quarter(p, x, y, w=.5, h=.5): p.cell = (x, y, w, h); return p
 
 
-SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., .5), quarter(grip(), 0, .5), quarter(hanging(), .5, .5)], gods=lambda: [god('bowl'), god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [head(), cobra(), head('half', True), sun()])
+SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., 1.)], gods=lambda: [god('bowl')], kneeling=lambda: [god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [quarter(head(), 0, 0, .5, 1.), quarter(cobra(), .5, 0, .5, 1.)], works=lambda: [quarter(head('half', True), 0, 0, .5, 1.), quarter(sun(), .5, 0, .5, 1.)])
 
 
 def main(want):

@@ -8,6 +8,7 @@ import random
 import numpy as np
 
 import xanlook as look
+from lite import grown
 from lite import craft
 from lite.mesh import Mesh
 from outside import TRIM, WALL, batter, profile
@@ -98,19 +99,20 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
     q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
 
 
-def roots(h=2.44, wide=3.4, trunk=True, thick=1., seed=1):
-    """trunk: the roots of a fig that has taken hold on a step: they grip its edge, wander down its face and go in at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
-    Without it: a great root that came through a roof and runs down a wall `h` high at y 0, its foot spread over the floor towards -y. thick: how far it stands out; an odd seed is its mirror image."""
-    import carved
-    from lite import sculpt
-    name = 'grip' if trunk else 'hanging'; m = Mesh(); P, N, U = sculpt._figure(carved.MADE, 'earth', name); full = 2.44 if trunk else P[..., 2].max(); k = h/full; S = np.array((wide/(3.6 if trunk else 2.6), k*thick if trunk else thick, k))
-    if not trunk: q = P[..., 2].min(1) > -.16; P, N, U = P[q], N[q], U[q]
-    if trunk: P = P.copy(); up = P[..., 2] > h/k; P[..., 1] = np.where(up, .7/S[1]+(P[..., 1]-.7), P[..., 1]); over = np.maximum(P[..., 2]*k-h-.45, 0); q = np.clip(1-over/1.9, .22, 1); mid = .7/S[1]; P[..., 0] *= q; P[..., 1] = mid+(P[..., 1]-mid)*q; P[..., 2] = np.where(over > 0, (h+.45+over*.62)/k, P[..., 2])      # it closes round the trunk of the game's own tree
-    W, V = P*S, N/S
-    if seed % 2: W, V, U = W[:, ::-1]*(-1, 1, 1), V[:, ::-1]*(-1, 1, 1), U[:, ::-1]
-    m.tris('XanEarth', W, U, 1., V/np.maximum(np.linalg.norm(V, axis=-1, keepdims=True), 1e-9))
-    if trunk: m.solid((0, .7, h+1.), (.7, .7, 2.1))
-    return weather(m, damp=.6, green=.3)
+def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, seed=1):
+    """trunk: the roots of a fig that has taken hold on a step: buttresses leave its bole, run to the step's edge, come over it and go down the face with all their forks, into the joints and into the ground at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
+    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor."""
+    m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
+    if trunk:
+        land = lambda x, y: h if y > .02 else max(0., h+(y-.02)*h/.16)
+        grown.spread(m, (0, .7, h), S, r=.30*thick, n=9, long=1.5, ground=land, trunk=.24, seed=seed, col=col, moss=.2); n = max(4, round(wide/.72))
+        for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.055+.075*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.34, grip=.62, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
+        m.solid((0, .7, h+1.), (.7, .7, 2.1))
+    else:
+        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.42, grip=.45, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=.10)
+        if foot: grown.spread(m, (R.uniform(-.1, .1), -.10, .02), S, r=.11*thick, n=4, long=min(1.3, wide*.45), ground=lambda x, y: 0., trunk=.08, seed=seed+3, col=col, facing=(-math.pi/2, 1.25))
+        grown.hang(m, [(x, -.06, h-.05-R.uniform(0, .3)) for x in np.linspace(-wide*.32, wide*.32, 9)], S, long=.55, seed=seed, out=(0, -1, 0))
+    return m
 
 
 def curtain(L=2.4, drop=1.0, y=-.30, seed=1, tone=1.):
@@ -123,12 +125,23 @@ def curtain(L=2.4, drop=1.0, y=-.30, seed=1, tone=1.):
 
 
 def lianas(L=3.6, drop=2.6, n=9, seed=1):
-    """Roots that have come through a roof and hang: along x from the origin, from z 0 down."""
-    m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}')
+    """Roots that have come through a roof and hang: along x from the origin, from z 0 down, each with the hair it has put out to find water."""
+    m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}'); S = look.BARK; tips = []
     for i in range(n):
-        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); p = [(x, y, .3)]+[(x+q*.6*t+.10*math.sin(5*t+i*2.1), y+q*.4*t+.09*math.sin(4.3*t+i*1.3), -d*t) for t in (.12, .28, .44, .60, .78, 1.)]; tone = np.array((.40, .33, .24))*R.uniform(.75, 1.15); tube(m, craft.smooth_path(p, .14), R.uniform(.022, .058), .004, tone, 7, seed=i)
-        for k in range(2): c = p[2+(i+k) % 4]; e = d*R.uniform(.12, .30); a = R.uniform(0, 6.28); tube(m, craft.smooth_path([c, (c[0]+.10*math.cos(a), c[1]+.10*math.sin(a), c[2]-e*.4), (c[0]+.13*math.cos(a+.5), c[1]+.13*math.sin(a+.5), c[2]-e)], .10), .014, .003, tone*.95, 5, seed=i+k)
-    return m
+        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); w = lambda t: (x+q*.6*t+.10*math.sin(5*t+i*2.1), y+q*.4*t+.09*math.sin(4.3*t+i*1.3), -d*t); grown.root(m, [(x, y, .3), *[w(t) for t in np.linspace(.1, 1, 9)]], R.uniform(.030, .062), .005, S, seed=seed*31+i, col=np.array((1., .95, .88))*R.uniform(.8, 1.1), sides=7)
+        for k in range(2): t = R.uniform(.25, .7); c = np.array(w(t)); a = R.uniform(0, 6.28); e = d*R.uniform(.15, .35); grown.root(m, [c, c+(.09*math.cos(a), .09*math.sin(a), -.30*e), c+(.14*math.cos(a+.5), .14*math.sin(a+.5), -.7*e), c+(.11*math.cos(a+.9), .11*math.sin(a+.9), -e)], .016, .003, S, seed=i*7+k, sides=5)
+        tips += [w(t) for t in (.35, .6, .85, .99)]
+    grown.hang(m, tips, S, long=.5, seed=seed, each=2); return m
+
+
+def ragged(L=3.6, seed=1, mat='XanInner'):
+    """The edge of a hole in a stone roof, where slabs broke off: stumps of every length, some hanging by a corner, with the dust and green of years on them. Along x from the origin, the hole towards -y, the roof's face at z 0."""
+    m = Mesh(); R = random.Random(f'ragged{L}{seed}'); x = 0.
+    while x < L:
+        w = R.uniform(.22, .62); d = .12+.52*R.random()**1.7; t = R.uniform(.20, .38); block(m, (x+w/2, .20-d/2, -.06-.10*R.random()), (w*1.04, d+.5, t), rot(R.uniform(-.16, .16), R.uniform(-.13, .05), R.uniform(-.07, .07)), .05, '', SLAB, R.uniform(.55, .85), R, .46)
+        if R.random() < .55: e = R.uniform(.12, .26); block(m, (x+w*R.uniform(.2, .8), -d*.55-.05, -.12-e*.4), (e*1.5, e, e*.8), rot(R.uniform(0, 6), R.uniform(-.5, .5)), e*.16, '', SLAB, .6, R, .5)
+        x += w
+    return weather(m, damp=0., green=.5)
 
 
 def claw(h=3.7, lean=1.35, r=.46, seed=1):
@@ -138,4 +151,4 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
     return weather(m, damp=.8, green=.35)
 
 
-PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit)}
+PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged)}

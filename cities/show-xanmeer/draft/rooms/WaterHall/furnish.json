@@ -18,7 +18,7 @@
    "must": true,
    "pose": [
     4.715,
-    0.375,
+    0.405,
     1.4,
     3.1416
    ],
@@ -35,8 +35,8 @@
    },
    "why": "the divers' line, long enough for the pool",
    "pose": [
-    2.818,
-    0.26,
+    2.816,
+    0.267,
     1.4,
     3.1416
    ],
@@ -54,7 +54,7 @@
    "why": "lowered into the water and drawn up full",
    "pose": [
     -3.088,
-    0.399,
+    0.394,
     1.4,
     3.1416
    ],
@@ -71,8 +71,8 @@
    },
    "why": "packed with moss for the pottery",
    "pose": [
-    -4.762,
-    0.263,
+    -4.764,
+    0.272,
     1.4,
     3.1416
    ],
@@ -89,7 +89,7 @@
    },
    "why": "whoever is on watch sleeps here, away from the damp",
    "pose": [
-    -6.751,
+    -6.743,
     2.018,
     1.4,
     3.1416
@@ -107,7 +107,7 @@
    },
    "why": "where the line is held",
    "pose": [
-    6.967,
+    6.954,
     1.765,
     1.4,
     1.5708
@@ -125,7 +125,7 @@
    },
    "why": "the net that sieves the mud",
    "pose": [
-    7.034,
+    7.029,
     0.901,
     1.4,
     4.7124
@@ -143,7 +143,7 @@
    },
    "why": "drinking water: nobody drinks from the hall",
    "pose": [
-    6.981,
+    6.915,
     2.691,
     1.4,
     4.7124
@@ -177,7 +177,7 @@
    },
    "why": "broken pottery, sorted",
    "pose": [
-    -6.963,
+    -6.964,
     0.632,
     1.4,
     1.5708
@@ -196,7 +196,7 @@
    "why": "what the pool gives to eat",
    "pose": [
     6.046,
-    0.509,
+    0.514,
     1.4,
     3.1416
    ],
@@ -222,7 +222,7 @@
    ],
    "wide": 1.0,
    "pose": [
-    6.948,
+    6.834,
     19.426,
     1.4,
     4.7124
@@ -239,7 +239,7 @@
    },
    "why": "black oil",
    "pose": [
-    7.048,
+    7.041,
     17.915,
     1.4,
     4.7124
@@ -283,8 +283,8 @@
    },
    "why": "temple water was kept in it",
    "pose": [
-    6.59,
-    21.209,
+    6.582,
+    21.101,
     1.4,
     0.0
    ],
@@ -302,7 +302,7 @@
    "why": "its fellow, on the other side of the sun",
    "pose": [
     -6.582,
-    21.219,
+    21.101,
     1.4,
     0.0
    ],
@@ -320,7 +320,7 @@
    "why": "an offering jar, stopped with wax",
    "pose": [
     -4.156,
-    21.452,
+    21.337,
     1.4,
     0.0
    ],
@@ -338,7 +338,7 @@
    "why": "an offering jar, open and dry",
    "pose": [
     4.11,
-    21.453,
+    21.344,
     1.4,
     0.0
    ],
@@ -474,7 +474,7 @@
    "why": "set between the two priests",
    "pose": [
     -12.887,
-    22.55,
+    22.554,
     1.4,
     0.0
    ],
@@ -563,7 +563,9 @@
    "why": "a dish and a shell",
    "items": [
     "ArgonianLakeHouse.esl:000009",
-    "King of the Murkmire.esp:0B7A9B"
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A"
    ]
   },
   {
@@ -578,7 +580,9 @@
    "why": "two cups",
    "items": [
     "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:00000C"
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620"
    ]
   },
   {
@@ -593,7 +597,9 @@
    "why": "a dish of teeth",
    "items": [
     "ArgonianLakeHouse.esl:000009",
-    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D"
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118"
    ]
   },
   {
@@ -608,7 +614,9 @@
    "why": "one feather in a cup",
    "items": [
     "ArgonianLakeHouse.esl:00000B",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4"
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA"
    ]
   },
   {
@@ -623,7 +631,9 @@
    "why": "resin to burn",
    "items": [
     "King of the Murkmire.esp:080CB0",
-    "ArgonianLakeHouse.esl:000009"
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620"
    ]
   },
   {
@@ -637,7 +647,9 @@
    "amount": "few",
    "why": "a turtle shell",
    "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC"
    ]
   },
   {
@@ -652,7 +664,9 @@
    "why": "a bowl",
    "items": [
     "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:01BCBC"
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA"
    ]
   },
   {
@@ -785,6 +799,137 @@
     3.1416
    ],
    "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "niche-1-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "niche-2-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E4"
+   ]
+  },
+  {
+   "id": "niche-5-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-5"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-8-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-8"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-11-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-11"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "niche-13-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-13"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-14-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-14"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:03199A"
+   ]
+  },
+  {
+   "id": "niche-15-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-15"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
   }
  ],
  "left_free": [
@@ -859,46 +1004,6 @@
    "at": "zone:T",
    "wall": "w",
    "why": "the shelves of offerings stand under two niches"
-  },
-  {
-   "id": "empty-niche-1",
-   "at": "niche-1",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-2",
-   "at": "niche-2",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-5",
-   "at": "niche-5",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-8",
-   "at": "niche-8",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-11",
-   "at": "niche-11",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-13",
-   "at": "niche-13",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-14",
-   "at": "niche-14",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
-  },
-  {
-   "id": "empty-niche-15",
-   "at": "niche-15",
-   "why": "a glowing stone stands in it, or it was emptied long ago"
   },
   {
    "id": "bier-1-dead",

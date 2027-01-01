@@ -33,7 +33,7 @@ def bed_ledge(L=2.6, d=1.12, h=.30, who='sleeper', seed=1):
 
 def bench(L=2.2, d=.46, h=.44, who='sleeper', seed=1):
     """A stone seat along a wall at y 0."""
-    m = Mesh(); R = random.Random(f'bench{L}{seed}'); q = cuts(R, L, 1.2); [block(m, ((a+b)/2-L/2, -d/2, h-.14), (b-a-.006, d, .14), None, .03, 'k', R=R, rough=.04) for a, b in zip(q, q[1:])]; n = max(2, round(L/1.1)+1); [block(m, (-L/2+.18+(L-.36)*i/(n-1), -d/2+.03, 0), (.24, d-.08, h-.14), None, .025, 'kdu', R=R) for i in range(n)]; m.solid((0, -d/2, h/2), (L, d, h)); return weather(m, damp=.2, green=0)
+    m = Mesh(); R = random.Random(f'bench{L}{seed}'); q = cuts(R, L, 1.2); [block(m, ((a+b)/2-L/2, -d/2, h-.14), (b-a-.006, d, .14), None, .03, 'k', R=R, rough=.04) for a, b in zip(q, q[1:])]; n = max(2, round(L/1.1)+1); [block(m, (-L/2+.18+(L-.36)*i/(n-1), -d/2+.03, 0), (.24, d-.08, h-.14), None, .025, 'kdu', R=R) for i in range(n)]; block(m, (0, -d/2+.10, .02), (L-.30, d-.22, h-.15), None, .012, 'kdu', R=R, tone=.8); _band(m, 'meander', -L/2+.30, L/2-.30, .07, h-.26, -d+.208); m.solid((0, -d/2, h/2), (L, d, h)); return weather(m, damp=.2, green=0)
 
 
 def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
@@ -41,17 +41,6 @@ def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
     m = Mesh(); R = random.Random(f'counter{L}{seed}'); block(m, (0, -d/2+.12, 0), (L-.14, .22, h-.12), None, .02, 'du', R=R, tone=.9); q = cuts(R, L, 1.3); [block(m, ((a+b)/2-L/2, 0, h-.12), (b-a-.006, d, .12), None, .03, '', R=R, rough=.04) for a, b in zip(q, q[1:])]; _band(m, 'eye', -L/2+.12, L/2-.12, .20, .50, -d/2-.002, 'XanPaint'); block(m, (0, -d/2+.02, 0), (L-.04, .30, .16), None, .025, 'd', R=R)
     for s in (-1, 1): block(m, (s*(L/2-.14), .08, 0), (.20, d-.22, h-.12), None, .02, 'du', R=R, tone=.9)
     block(m, (0, .08, .40), (L-.46, d-.30, .07), None, .015, '', R=R, tone=.8); m.solid((0, 0, h-.06), (L, d, .12)); m.solid((0, -d/2+.12, (h-.12)/2), (L-.04, .30, h-.12)); m.solid((0, .08, .435), (L-.46, d-.3, .07)); m.top = h; return weather(m, damp=.2, green=0)
-
-
-def embers(m, r, seed=1, z=.03, logs=5):
-    """What a fire lies in, r half across: ash heaped to the middle and raked up at the sides, charcoal broken small, and logs burnt through where they meet, their far ends still wood. Dark of itself: the fire's own light shows it."""
-    R = random.Random(f'embers{r:.2f}{seed}'); g = np.random.default_rng(seed); n = 11; X, Y = np.meshgrid(np.linspace(-r, r, n), np.linspace(-r, r, n)); q = np.clip(np.hypot(X, Y)/r, 0, 1); Z = z+.045*(1-q)+.030*np.clip(q-.55, 0, 1)+.011*g.uniform(-1, 1, X.shape); Z[[0, -1]] = Z[:, [0, -1]] = z
-    c = np.clip(.10+.20*np.clip(q-.25, 0, 1)+.09*g.uniform(-1, 1, X.shape)**3, .03, .5)[..., None]*np.array([1., .96, .90]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*1.7, c)
-    for i in range(54):                                          # charcoal, thick in the middle
-        a = R.uniform(0, math.tau); d = r*.90*R.random()**.75; e = R.uniform(.022, .058)*(1.25-.5*d/r); block(m, (d*math.cos(a), d*math.sin(a), z+.045*(1-d/r)-.004), (e*R.uniform(1.2, 2.1), e, e*.9), rot(a*3, R.uniform(-.5, .5), R.uniform(-.4, .4)), e*.16, 'd', 'XanWood' if i % 4 == 0 else 'XanRock', np.array([.11, .10, .10])*R.uniform(.5, 1.5), R, .5)
-    for i in range(logs):
-        a = .4+i*math.tau/logs+R.uniform(-.2, .2); u = np.array((math.cos(a), math.sin(a), 0)); far, mid, end = u*r*.93+(0, 0, z+.045), u*r*.45+(0, 0, z+.085+.012*(i % 3)), u*r*.06+(0, 0, z+.10+.020*(i % 3)); t = R.uniform(.060, .085)
-        craft.member(m, tuple(far), tuple(mid), t, t*.9, look.WOOD, 'beam0', seed=seed+i, col=.55, up=(0, 0, 1)); craft.member(m, tuple(mid), tuple(end), t*.92, t*.8, look.WOOD, 'beam1', seed=seed+i, col=.10, taper=.55)
 
 
 def hearth(w=1.35, seed=1, uprights=False):
@@ -62,7 +51,9 @@ def hearth(w=1.35, seed=1, uprights=False):
         for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.90, 1.0)), A @ rot(R.uniform(-.05, .05), R.uniform(-.02, .02), R.uniform(-.02, .02)), .026, 'd', R=R, rough=.20, tone=np.array([.86, .80, .74])*R.uniform(.8, 1.))
         m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
     for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
-    embers(m, w/2-s+.03, seed)
+    from lite import hearth as fire_
+    r = w/2-s+.03; n_ = 7; X, Y = np.meshgrid(np.linspace(-r, r, n_), np.linspace(-r, r, n_)); m.grid('XanRock', np.stack([X, Y, .012+.010*np.random.default_rng(seed).random(X.shape)], -1), np.stack([X, Y], -1), .16)      # the bed under the ash, black
+    fire_.fire(m, (0, 0, -.015), r*(.74 if w > 1.2 else .90), look.EMBER, look.WOOD, seed=seed, logs=5)
     if uprights:                # two standing stones with a bar across them, sooted on the fire's side, for whatever hangs over it
         for g in (-1, 1): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
         craft.member(m, (-w/2-.02, .04, .665), (w/2+.02, .04, .665), .035, .035, look.BRONZE, 'bar')
@@ -121,7 +112,7 @@ def drying_line(L=2.6, drop=.16, n=7, seed=1):
     for i in range(n):
         x = L*((i+.5)/n-.5)+R.uniform(-.05, .05); q = z(x); d = R.uniform(.08, .20); craft.rope(m, [(x, 0, q), (x, 0, q-d)], .005, look.REED, sides=4, tail=False); q -= d; k = i % 3
         if k == 0:                       # a gourd in a net
-            r = R.uniform(.055, .085); m.lathe('XanGoods', (x, 0, q-2.5*r), [(.003, 0), (r*.8, r*.25), (r, r*.9), (r*.55, r*1.75), (r*.28, r*2.2), (r*.20, r*2.55)], 9, [.55, .7, .9, .95, .8, .6], wraps=1); [craft.rope(m, [(x+r*1.03*math.cos(a+j*.5)*v, r*1.03*math.sin(a+j*.5)*v, q-2.5*r+zz*r) for j, (zz, v) in enumerate(((0., .15), (.9, 1.), (1.75, .60), (2.5, .22)))], .0045, look.REED, sides=4, tail=False) for a in np.linspace(0, math.tau, 6)[:-1]]
+            r = R.uniform(.055, .085); m.lathe('XanGoods', (x, 0, q-2.5*r), [(.003, 0), (r*.48, r*.07), (r*.82, r*.30), (r*.99, r*.72), (r*.97, r*1.10), (r*.76, r*1.50), (r*.46, r*1.84), (r*.29, r*2.15), (r*.22, r*2.55)], 15, [.5, .6, .75, .88, .95, .95, .88, .78, .6], wraps=1); [craft.rope(m, [(x+r*1.03*math.cos(a+j*.5)*v, r*1.03*math.sin(a+j*.5)*v, q-2.5*r+zz*r) for j, (zz, v) in enumerate(((0., .15), (.9, 1.), (1.75, .60), (2.5, .22)))], .0045, look.REED, sides=4, tail=False) for a in np.linspace(0, math.tau, 6)[:-1]]
         elif k == 1:                     # tail feathers bound with thread
             for j in range(3): a = (j-1)*.22+R.uniform(-.06, .06); l_ = R.uniform(.24, .36); c, s = math.sin(a), -math.cos(a); w = .024; P = [(x, 0, q), (x+c*l_*.4-w, .004*j, q+s*l_*.4), (x+c*l_, .004*j, q+s*l_), (x+c*l_*.4+w, .004*j, q+s*l_*.4)]; [m.quad('XanFibre' if False else 'XanMetal', *(P if f else P[::-1]), [(.1, .62), (.12, .66), (.1, .72), (.08, .66)], (.55, .75, .62) if j != 1 else (.9, .55, .35)) for f in (0, 1)]
             craft.turns(m, (x, 0, q-.02), (0, 0, 1), .022, .022, 4, .004, look.REED, 'rope', up=(1, 0, 0))
@@ -162,11 +153,16 @@ def oil_lamp(r=.085, seed=1):
 def stock(kind='sacks', n=3, seed=1):
     """What a store holds and nobody carries off, finished close to: 'sacks' full ones laid in courses, 'bales' cloth or wool roped in matting, 'jars' the people's own, 'crates' open and full, 'casks' open barrels, 'baskets' heaped. n: how many across. Its back lies to +y."""
     from lite import wares
-    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = list(G.heaps)
-    if kind == 'sacks': m.add(wares.pile(G, F, rows=min(n, 3), wide=n, seed=seed), (0, 0, 0), math.pi/2)
+    m = Mesh(); R = random.Random(f'stock{kind}{n}{seed}'); G, W, F = look.GOODS, look.WOOD, look.REED; H = [k for k in G.heaps if k != 'greens']
+    from lite import basketry, drape
+    if kind == 'sacks': drape.stack(m, (0, 0, 0), math.pi/2, look.WEAVE, rows=min(n, 3), wide=n, tie=F, seed=seed); [m.solid((0, 0, i*.225+.13), (.40*(n-i)-.04, .72, .24)) for i in range(min(n, 3))]
     elif kind == 'bales':
         for i in range(n):
             up = i >= (n+1)//2 and n > 2; k = i-(n+1)//2 if up else i; m.add(bale(seed+i), ((k-((n+1)//2-1)/2+(.5 if up and n % 2 == 0 else .5 if up else 0))*.66 if n > 2 else (k-(n-1)/2)*.68, R.uniform(-.02, .02), .40 if up else 0), R.uniform(-.07, .07))
+    elif kind == 'wood':                       # split and stacked, its cut ends to the front, bark on some
+        for k in range(n):
+            for i in range(7): x = (i-3)*.135+(.065 if k % 2 else 0)+R.uniform(-.012, .012); t = R.uniform(.095, .135); craft.member(m, (x, -.24+R.uniform(-.03, .03), .065+k*.115), (x+R.uniform(-.02, .02), .24, .065+k*.115+R.uniform(-.008, .008)), t, t*R.uniform(.7, 1.), W, f'beam{R.randrange(2)}', seed=seed+k*9+i, col=R.uniform(.6, 1.05))
+        m.solid((0, 0, n*.0575), (1.05, .50, n*.115))
     elif kind == 'jars':
         for i in range(n): h = R.uniform(.52, .92); m.add(wares.jar(G, 'ware1', h, h*R.uniform(.31, .38), lid=W if R.random() < .5 else None, seed=seed+i), ((i-(n-1)/2)*.54+R.uniform(-.03, .03), R.uniform(-.06, .06), 0), R.uniform(0, 6))
     elif kind == 'crates':
@@ -174,14 +170,15 @@ def stock(kind='sacks', n=3, seed=1):
     elif kind == 'casks':
         for i in range(n): m.add(wares.barrel(H[(seed+i*3) % len(H)], W, G, look.BRONZE if 'strap' in look.BRONZE.rows else F, 'strap' if 'strap' in look.BRONZE.rows else 'bark', seed=seed+i), ((i-(n-1)/2)*.64, R.uniform(-.04, .04), 0), R.uniform(0, 6))
     elif kind == 'baskets':
-        for i in range(n): m.add(wares.basket(H[(seed+i*2) % len(H)], F, G, r=R.uniform(.23, .30), h=R.uniform(.26, .40), seed=seed+i), ((i-(n-1)/2)*.62, R.uniform(-.05, .05), 0), R.uniform(0, 6))
+        for i in range(n):
+            r, h = R.uniform(.24, .30), R.uniform(.26, .40); x, y = (i-(n-1)/2)*.64, R.uniform(-.05, .05); z = basketry.basket(m, (x, y, 0), F, r=r, h=h, form=('bowl', 'tub', 'pannier')[i % 3], yaw=R.uniform(0, 6), seed=seed+i, band=(.45, .62, (.62, .30, .20)) if i % 2 else None); m.add(wares.heap(G, H[(seed+i*2) % len(H)], r*.84, .09, seed=seed+i), (x, y, z-.075)); m.solid((x, y, h/2), (r*1.8, r*1.8, h))
     return m
 
 
 def _iron(m, a, b, w, t, w1=None, R=None):
     """A bar of beaten metal from a to b, w wide at a and w1 at b, t thick; its flat looks to -y."""
     a, b = np.array(a, float), np.array(b, float); d = (b-a)/np.linalg.norm(b-a); s = np.cross(d, (0, 1, 0)); s /= np.linalg.norm(s); y = np.array((0, t/2, 0)); w1 = w if w1 is None else w1
-    P = [a-s*w/2, b-s*w1/2, b+s*w1/2, a+s*w/2]; F = [q-y for q in P]; B = [q+y for q in P]; v = look.BRONZE.v(next(iter(look.BRONZE.rows)), np.array([.2, .8])); L = np.linalg.norm(b-a)/look.BRONZE.metres; U = [(0, v[0]), (L, v[0]), (L, v[1]), (0, v[1])]; c = (.62, .58, .56)
+    P = [a-s*w/2, b-s*w1/2, b+s*w1/2, a+s*w/2]; F = [q-y for q in P]; B = [q+y for q in P]; v = look.BRONZE.v(next(iter(look.BRONZE.rows)), np.array([.2, .8])); L = np.linalg.norm(b-a)/look.BRONZE.metres; U = [(0, v[0]), (L, v[0]), (L, v[1]), (0, v[1])]; c = (.40, .41, .43)
     for q in (F, [F[1], F[0], B[0], B[1]], [F[3], F[2], B[2], B[3]], [F[2], F[1], B[1], B[2]], [F[0], F[3], B[3], B[0]]):
         n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])); o = np.mean(q, 0)-np.mean(P, 0); m.quad(look.BRONZE.mat, *(q if n @ o > 0 else q[::-1]), U, c)
 
@@ -216,6 +213,27 @@ def reed_mat(w=2., d=1.1, seed=1):
     P = np.stack([X, Y, Z], -1); cover.mat_over(m, np.swapaxes(P, 0, 1)[::-1], look.REED, 0., .09, True, .026, float(g.uniform(.86, 1.)), (0, 0, 1), seed); return m
 
 
+def garments(L=1.5, what=(('red', .95), ('dun', .75), ('jade', .6)), seed=1):
+    """Cloths and cloaks hung over a pegged rail, each in the folds it fell in, its middle at the origin and the wall at y 0. They dry here, or hang till they are wanted; the clothes a player takes are goods rows."""
+    from lite import drape
+    m = peg_rail(L, len(what)+1, seed); D = dict(red=(.55, .20, .13), jade=(.20, .40, .32), dun=(.52, .44, .33), straw=(.78, .66, .44), blue=(.20, .26, .40)); n = len(what)
+    for i, (c, l) in enumerate(what): x = -L/2+L*(i+.5)/n; w = L/n*.72; drape.over(m, (x-w/2, -.10, .02), (x+w/2, -.10, .02+.01*(i % 2)), l, look.WEAVE, col=D[c], seed=seed+i, stripes=[(.10, .15, D['straw']), (.19, .21, D['straw'])] if i % 2 == 0 else None, r=.022)
+    return m
+
+
+def drawn_curtain(L=1.9, drop=2.1, dye='dun', seed=1):
+    """A curtain on a pole that shuts a bed off from the room, half drawn: along x from the origin, its pole at z 0, its rings on it."""
+    from lite import drape
+    m = Mesh(); D = dict(red=(.55, .20, .13), jade=(.20, .40, .32), dun=(.52, .44, .33), straw=(.78, .66, .44)); craft.member(m, (-.06, 0, 0), (L+.06, 0, 0), .045, .045, look.WOOD, 'beam0', seed=seed, col=.85); drape.curtain(m, (0, 0, -.03), (L, 0, -.03), drop, look.WEAVE, col=D[dye], open_=.45, seed=seed, rings=look.REED, band=D['straw'])
+    for x in (-.05, L+.05): block(m, (x, 0, -.06), (.07, .10, .22), None, .012, '', 'XanWood', .7, random.Random(seed))
+    return m
+
+
+def board(L=2.1, w=.78, h=.80, seed=1):
+    """A table that people stand or sit at to eat: the same thick planks as the low one, on crossed trestles, its edge cut and worn by knives."""
+    return low_table(L, w, h, seed)
+
+
 def bale(seed=1, w=.62, d=.50, h=.40):
     """Wool or cloth pressed in matting and roped twice each way: its corners round, its sides bulged between the ropes."""
     from lite import cover
@@ -233,13 +251,13 @@ def bale(seed=1, w=.62, d=.50, h=.40):
 def boarded(w, d, wide=.26, seed=1):
     """Split boards over the joists of a low room, seen from below, a corner of the room at the origin and their faces at z 0: no two of one width or tone, gaps of dark between them, soot in the grain."""
     m = Mesh(); R = random.Random(f'boarded{w}{d}{seed}'); S = look.WOOD; y = 0.
-    m.quad('XanRock', (0, 0, .05), (0, d, .05), (w, d, .05), (w, 0, .05), None, .05)
+    m.quad('XanRock', (0, 0, .05), (0, d, .05), (w, d, .05), (w, 0, .05), None, .30)
     while y < d-.03:
         b = min(d-y, wide*R.uniform(.72, 1.28)); b = d-y if d-y-b < .10 else b; x = -R.uniform(0, 1.2)
         while x < w:
-            L = R.uniform(1.7, 2.9); x0, x1 = max(x, 0), min(x+L-.006, w); z = R.uniform(0, .022); row = f'board{R.randrange(4)}'; u = R.random()*3; v0, v1 = (float(S.v(row, t)) for t in (.04, .96)); t = R.uniform(.50, .86)
+            L = R.uniform(1.7, 2.9); x0, x1 = max(x, 0), min(x+L-.003, w); z = R.uniform(0, .012); row = f'board{R.randrange(4)}'; u = R.random()*3; v0, v1 = (float(S.v(row, t)) for t in (.04, .96)); t = R.uniform(.50, .86)
             if x1-x0 > .05:
-                y0, y1 = y+.005, y+b-.005; m.quad(S.mat, (x0, y0, z), (x0, y1, z), (x1, y1, z), (x1, y0, z), [(u, v0), (u, v1), (u+(x1-x0)/S.metres, v1), (u+(x1-x0)/S.metres, v0)], t)
+                y0, y1 = y+.003, y+b-.003; m.quad(S.mat, (x0, y0, z), (x0, y1, z), (x1, y1, z), (x1, y0, z), [(u, v0), (u, v1), (u+(x1-x0)/S.metres, v1), (u+(x1-x0)/S.metres, v0)], t)
                 for yy, f in ((y0, 1), (y1, 0)): q = [(x0, yy, z), (x1, yy, z), (x1, yy, z+.035), (x0, yy, z+.035)]; m.quad(S.mat, *(q if not f else q[::-1]), [(u, v0), (u+1, v0), (u+1, v0+.01), (u, v0+.01)], t*.5)
             x += L
         y += b
@@ -254,4 +272,4 @@ def shutter(w=.66, h=.9, open_=1.9, seed=1):
     return m
 
 
-PIECES = {f.__name__: f for f in (stock, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}
+PIECES = {f.__name__: f for f in (stock, garments, drawn_curtain, board, reed_mat, bale, hung_tools, boarded, shutter, firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}

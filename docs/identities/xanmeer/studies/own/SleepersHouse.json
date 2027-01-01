@@ -1,0 +1,244 @@
+{
+ "renders": [
+  "stair-street-7.jpg",
+  "stair-street-13.jpg"
+ ],
+ "renders_sha": [
+  "8c4d51d250c8605b00c70733e017c6f3bc3bb5331fa834ff550cd5650124ebab",
+  "4570811f6debcce478c81b3c6747716da233a354af1e9581b971fba961558682"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 90,
+   "says": "beds, niches, masonry and frieze are the study level; shelves and corners thinner, hung things broken, one rail runs into a basket"
+  },
+  {
+   "render": 2,
+   "score": 82,
+   "says": "the far end is a bare bench and blank wall, the side wall holds a flat saw and thin sticks, hung things float"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "frieze, wall, rail end and basket top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "hanging lantern, frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ceiling with hung bundles and a basket",
+   "wrong": [
+    "basket pressed to the ceiling with no cord or hook"
+   ],
+   "small": [
+    "stand-in: hung herbs are flat olive slats",
+    "stand-in: hung bundles: flat slats float apart from their stiff rectangular cords"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "ceiling, frieze, hung basket",
+   "wrong": [
+    "basket pressed to the ceiling with no cord or hook"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "dim ashlar wall with basket",
+   "wrong": [
+    "the wooden rail runs into the side of the basket, which hangs on the wall by nothing"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "niche with candle, rope rail, bed",
+   "wrong": [],
+   "small": [
+    "tool rail irons are thin plain bars"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "niches, bed, barrel, shelves, hearth",
+   "wrong": [],
+   "small": [
+    "stand-in: wares are plain bodies",
+    "shelves thinly stocked",
+    "fire is a solid white column"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "hanging, shutter, side wall, baskets",
+   "wrong": [
+    "the near side wall texture is stretched and glossy, like wet plastic",
+    "the shutter and what hangs by it read as a jumble of thin slats stuck flat together"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed on inlaid plinth",
+   "wrong": [],
+   "small": [
+    "stand-in: blanket is a flat stiff slab"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "plinth, mat, flags",
+   "wrong": [],
+   "small": [
+    "mat is a dead flat rectangle"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "stool, mat, table legs, flags",
+   "wrong": [],
+   "small": [
+    "stand-in: stool"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "table against wall with knife and food",
+   "wrong": [],
+   "small": [
+    "stand-in: food is flat discs"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "frieze, beam, tool rail top",
+   "wrong": [
+    "the saw and pick on the rail are flat orange cards"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "beam, basket, hung bundle",
+   "wrong": [
+    "basket pressed to the ceiling with no cord or hook"
+   ],
+   "small": [
+    "stand-in: hung bundles: flat slats float apart from their stiff rectangular cords"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "ceiling with hung bundles",
+   "wrong": [],
+   "small": [
+    "stand-in: hung bundles: flat slats float apart from their stiff rectangular cords"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "frieze and wall, rope tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "saw, stick, plank shutter, window",
+   "wrong": [
+    "the saw is a flat cut-out and the long tool beside it a bare lath hanging from nothing clear"
+   ],
+   "small": [
+    "shutter straps are flat orange strips",
+    "window pane is a plain cream sheet"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "window, hanging, doorway, table and stools",
+   "wrong": [],
+   "small": [
+    "stand-in: table and stools"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "far end with bench, hanging, beds",
+   "wrong": [
+    "the far end is a bare bench and blank wall where people would keep things"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "rope coils, niches",
+   "wrong": [],
+   "small": [
+    "rope coils are perfect rings"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "wall foot kerb, crate, mat",
+   "wrong": [],
+   "small": [
+    "long bare wall foot"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "mat, floor, hearth stones",
+   "wrong": [],
+   "small": [
+    "hearth stones are smooth like bars of soap"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "floor, hearth, bed edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "bed with pillow against wall",
+   "wrong": [],
+   "small": [
+    "stand-in: bedding is flat stiff shapes"
+   ]
+  }
+ ],
+ "enough": "Two views from opposite ends show all four walls, ceiling, beds, hearth, shelves and table large."
+}

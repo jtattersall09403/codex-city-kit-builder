@@ -111,36 +111,10 @@
    "pose": [
     4.572,
     3.511,
-    2.115,
+    2.113,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "jars",
-   "role": "goods",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.885
-   },
-   "goods": "stores",
-   "owner": "the household",
-   "amount": "full",
-   "why": "pickled roots",
-   "items": [
-    "_ResourcePack.esl:000118",
-    "_ResourcePack.esl:000119",
-    "_ResourcePack.esl:00011A",
-    "_ResourcePack.esl:000118"
-   ],
-   "wide": 1.0,
-   "pose": [
-    7.7,
-    5.436,
-    0.0,
-    0.0
-   ]
   },
   {
    "id": "pegs",
@@ -153,7 +127,7 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.901,
+    0.93,
     0.157,
     0.0,
     3.1416
@@ -171,7 +145,7 @@
    },
    "why": "meal",
    "pose": [
-    8.707,
+    8.639,
     1.133,
     0.0,
     4.7124
@@ -224,47 +198,10 @@
    "pose": [
     4.755,
     4.096,
-    2.064,
+    2.061,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
-  },
-  {
-   "id": "board-2",
-   "piece": "mason's tool board",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.72,
-    "height": 1.65
-   },
-   "why": "wedges, picks and saws in order",
-   "pose": [
-    2.758,
-    0.209,
-    1.342,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70EF"
-  },
-  {
-   "id": "armour",
-   "piece": "armour stand",
-   "role": "dressing",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.97
-   },
-   "why": "the steel he trains in",
-   "pose": [
-    8.823,
-    5.23,
-    0.0,
-    4.6588
-   ],
-   "form": "SolsthDungeonPack.esp:165CD5"
   },
   {
    "id": "night",
@@ -283,75 +220,6 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "cloaks",
-   "piece": "cloak pegs",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.44,
-    "height": 1.75
-   },
-   "why": "work clothes, white with dust",
-   "pose": [
-    0.222,
-    2.636,
-    1.165,
-    1.5708
-   ],
-   "form": "ware:CloakRail"
-  },
-  {
-   "id": "shelf-1-all",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1"
-   },
-   "goods": "household",
-   "owner": "the quarry family",
-   "amount": "full",
-   "why": "pots and bottles, and a hammer for sale",
-   "items": [
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:0F2012",
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:0C5348",
-    "King of the Murkmire.esp:0F7A99",
-    "Skyrim.esm:03133B",
-    "Skyrim.esm:0F2013",
-    "_ResourcePack.esl:000119",
-    "Skyrim.esm:05CAE1",
-    "Skyrim.esm:0B9BD2",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:0B9BD4"
-   ]
-  },
-  {
-   "id": "shelf-1-low1-all",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low1"
-   },
-   "goods": "household",
-   "owner": "the quarry family",
-   "amount": "full",
-   "why": "their bowls and plates, and the children's animals",
-   "items": [
-    "Skyrim.esm:03199A",
-    "Skyrim.esm:098620",
-    "King of the Murkmire.esp:19DFC9",
-    "Skyrim.esm:0318FA",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0B9BCC",
-    "ArgonianLakeHouse.esl:00000B",
-    "HearthFires.esm:00C1DE",
-    "Skyrim.esm:0B9BDC",
-    "Journey to Baan Malur.esp:0A91A4",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:07EBC2"
-   ]
   },
   {
    "id": "shelf-1-low0-all",
@@ -405,21 +273,188 @@
    ]
   },
   {
-   "id": "chair-3",
-   "piece": "stool",
-   "role": "seat",
+   "id": "niche-3-all",
+   "role": "goods",
    "put": {
-    "at": "table",
-    "side": "right"
+    "on": "niche-3"
    },
-   "why": "the brother's",
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "the brother's cup and candle",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-4-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "a light by the bed, and her comb",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D"
+   ]
+  },
+  {
+   "id": "shelf-1-low1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "their bowls and plates, and the children's animals",
+   "items": [
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:07EBC2"
+   ]
+  },
+  {
+   "id": "shelf-1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "pots and bottles, and a hammer for sale",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Skyrim.esm:05CAE1"
+   ]
+  },
+  {
+   "id": "crate-2",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "nails and hinges",
    "pose": [
-    3.398,
-    5.285,
+    3.633,
+    0.229,
     0.0,
-    1.5708
+    3.1107
    ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.05
+   },
+   "why": "lamp oil",
+   "pose": [
+    8.536,
+    0.158,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "basket-3",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.655
+   },
+   "why": "wedges of dry wood",
+   "pose": [
+    5.777,
+    5.614,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "herb-1",
+   "piece": "broad-leaved herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.8
+    ]
+   },
+   "why": "for the pot",
+   "pose": [
+    2.842,
+    4.681,
+    2.399,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "herb-2",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.36,
+     0.84
+    ]
+   },
+   "why": "next year's seed",
+   "pose": [
+    3.292,
+    4.916,
+    2.394,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
   }
  ],
  "left_free": [
@@ -450,6 +485,7 @@
  ],
  "table": "7f5db1dcb1d9",
  "fixed": {
+  "ARGXanHungToolsD25F": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
   "ARGXanHungToolsD9D3": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
   "ARGXanHungTools8181": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
   "ARGXanHungToolsC005": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",

@@ -3,25 +3,6 @@
  "kind": "works",
  "things": [
   {
-   "id": "table",
-   "piece": "work table",
-   "role": "table",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.45
-   },
-   "why": "they eat in turn, standing or on a stool",
-   "must": true,
-   "pose": [
-    -13.899,
-    5.209,
-    4.928,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EAC7"
-  },
-  {
    "id": "bench",
    "piece": "narrow workbench",
    "role": "table",
@@ -41,24 +22,6 @@
    "form": "ArgoniaOwn.esp:0F70F8"
   },
   {
-   "id": "seat-1",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "table",
-    "side": "left",
-    "slide": 0
-   },
-   "why": "whoever comes sits",
-   "pose": [
-    -14.919,
-    5.209,
-    4.928,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
    "id": "pot",
    "piece": "cooking pot",
    "role": "station",
@@ -67,9 +30,9 @@
    },
    "why": "the hamlet's one pot",
    "pose": [
-    -16.825,
-    3.231,
-    4.973,
+    -11.668,
+    2.63,
+    4.956,
     3.1416
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -81,15 +44,15 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.12
+    "along": 0.97
    },
    "why": "saltrice",
    "owner": "the hamlet",
    "contents": "food",
    "lock": 0,
    "pose": [
-    -17.833,
-    5.325,
+    -7.806,
+    5.327,
     4.928,
     0.0
    ],
@@ -106,38 +69,12 @@
    },
    "why": "water",
    "pose": [
-    -16.942,
-    5.408,
+    -16.456,
+    5.412,
     4.928,
     0.0
    ],
    "form": "ware:OilJar"
-  },
-  {
-   "id": "jars",
-   "role": "goods",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.82
-   },
-   "goods": "stores",
-   "owner": "the household",
-   "amount": "full",
-   "why": "pickled gourds",
-   "items": [
-    "_ResourcePack.esl:000118",
-    "_ResourcePack.esl:000119",
-    "_ResourcePack.esl:00011A",
-    "_ResourcePack.esl:000118"
-   ],
-   "wide": 1.0,
-   "pose": [
-    -9.666,
-    5.416,
-    4.928,
-    0.0
-   ]
   },
   {
    "id": "lamp",
@@ -152,86 +89,12 @@
    },
    "why": "supper is after dark",
    "pose": [
-    -13.899,
-    5.209,
-    6.913,
+    -15.088,
+    3.35,
+    6.928,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
-  },
-  {
-   "id": "wood",
-   "piece": "firewood",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.92
-   },
-   "why": "a week of it",
-   "pose": [
-    -8.534,
-    5.428,
-    4.928,
-    0.0
-   ],
-   "form": "ware:SplitLogs"
-  },
-  {
-   "id": "baskets",
-   "piece": "wide basket",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.4
-   },
-   "why": "onions",
-   "pose": [
-    -7.366,
-    3.951,
-    4.928,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:08EADD"
-  },
-  {
-   "id": "herbs",
-   "piece": "net and snare rail",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.66,
-    "height": 2.0
-   },
-   "why": "herbs and gourds dry on the net",
-   "pose": [
-    -11.524,
-    5.656,
-    6.563,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70D5"
-  },
-  {
-   "id": "table-goods",
-   "role": "goods",
-   "put": {
-    "on": "table"
-   },
-   "goods": "household",
-   "owner": "the hamlet",
-   "amount": "full",
-   "why": "bowls, cups, a pie and roots",
-   "items": [
-    "ArgonianLakeHouse.esl:00000C",
-    "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:000009",
-    "Skyrim.esm:01BCBC",
-    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
-    "HearthFires.esm:003538"
-   ]
   },
   {
    "id": "bench-goods",
@@ -251,46 +114,6 @@
    ]
   },
   {
-   "id": "hang-1",
-   "piece": "drying elves ear",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.21,
-     0.62
-    ]
-   },
-   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
-   "pose": [
-    -16.985,
-    4.107,
-    6.926,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2D"
-  },
-  {
-   "id": "hang-2",
-   "piece": "drying frost mirriam",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.28,
-     0.7
-    ]
-   },
-   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
-   "pose": [
-    -16.108,
-    4.45,
-    7.136,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2C"
-  },
-  {
    "id": "hang-4",
    "piece": "drying elves ear",
    "role": "store",
@@ -305,50 +128,10 @@
    "pose": [
     -13.852,
     4.364,
-    6.907,
+    6.917,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
-  },
-  {
-   "id": "b-hang-1",
-   "piece": "drying elves ear",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.59,
-     0.6
-    ]
-   },
-   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
-   "pose": [
-    -12.223,
-    4.022,
-    6.911,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2D"
-  },
-  {
-   "id": "b-hang-2",
-   "piece": "drying frost mirriam",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.66,
-     0.68
-    ]
-   },
-   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
-   "pose": [
-    -11.345,
-    4.364,
-    7.147,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "b-hang-4",
@@ -365,44 +148,10 @@
    "pose": [
     -9.089,
     4.279,
-    6.901,
+    6.914,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
-  },
-  {
-   "id": "seat-2",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "table",
-    "side": "right"
-   },
-   "why": "whoever comes sits",
-   "pose": [
-    -12.888,
-    5.209,
-    4.928,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "seat-3",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "table",
-    "side": "front"
-   },
-   "why": "whoever comes sits",
-   "pose": [
-    -13.899,
-    4.527,
-    4.928,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "urn",
@@ -423,59 +172,100 @@
    "form": "King of the Murkmire.esp:0A3261"
   },
   {
-   "id": "sack",
-   "piece": "tied sack",
-   "role": "store",
+   "id": "table-all",
+   "role": "goods",
    "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.985
+    "on": "table"
    },
-   "why": "yams",
-   "pose": [
-    -7.536,
-    5.451,
-    4.928,
-    0.0
-   ],
-   "form": "ware:TiedSack"
+   "goods": "household",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "bowls, cups, flatbread, a pot of stew and roots half cut",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:0319E5",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:0F2014"
+   ]
   },
   {
-   "id": "basket-3",
-   "piece": "wicker basket",
-   "role": "store",
+   "id": "shelf-1-all",
+   "role": "goods",
    "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.12
+    "on": "shelf-1"
    },
-   "why": "gourds from the roof",
-   "pose": [
-    -7.55,
-    4.868,
-    4.928,
-    4.7124
-   ],
-   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "oil, vinegar and the big jugs",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:098620"
+   ]
   },
   {
-   "id": "board-s",
-   "piece": "plate rail",
-   "role": "dressing",
+   "id": "shelf-1-low1-all",
+   "role": "goods",
    "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.8,
-    "height": 1.75
+    "on": "shelf-1-low1"
    },
-   "why": "the hamlet's plates",
-   "pose": [
-    -9.894,
-    5.7,
-    6.422,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70DA"
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "the hamlet's bowls",
+   "items": [
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Skyrim.esm:0B9BCC"
+   ]
+  },
+  {
+   "id": "shelf-1-low0-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "bread, roots and onions",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:023D77"
+   ]
   }
  ],
  "left_free": [
@@ -499,6 +289,8 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungToolsA9FC": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

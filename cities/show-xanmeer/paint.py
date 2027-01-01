@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'kits/xanmeer-stone')]
 import xanlook as look                                                         # noqa: E402
-from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, moss, stone, trim, wood      # noqa: E402
+from sheets import cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood      # noqa: E402
 
 OUT = ROOT/'work/xanmeer/maps'
 CLOTHS = look.DYES
@@ -37,12 +37,16 @@ def own(name):
     if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .28, 81)
     if name == 'XanDry': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*np.array([1.06, 1.02, .96], 'f4'), h, s, m      # the same slab under a roof, where a fire is kept: no moss
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .50, 85)
+    if name == 'XanSnake': c, h, s, m = stone.hide(scale=(.1111, .0909), block=(1., 1.), worn=.12); return mossed((bleach(c, 0., 1)*.95, h*1.25, s, m), .20, 87)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h, s, m
     if name == 'XanPaint': return trim.trim()
     if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h, s, m
     if name == 'XanMetal': return metal.pair(*look.METALS)
-    if name == 'XanWood': return wood.timber(look.TIMBER)
+    if name == 'XanWood': return wood.timber(look.TIMBER, n=2048)
+    if name == 'XanEmber': return embers.embers()
+    if name == 'XanWeave': return weave.weave()
+    if name == 'XanRoot': return root.strand()
     if name == 'XanFibre': return fibre.sheet(look.FIBRE)
     if name == 'XanCloth': return cloth.cloth(CLOTHS)
     if name == 'XanLeaf': return leaf.leaf(look.LEAF)
@@ -61,7 +65,7 @@ def one(name):
         from PIL import Image
         f = ROOT/f'kits/xanmeer-ruin/made/{look.CARVED[name]}'; d, n = (Image.open(f'{f}_{q}.jpg').convert('RGB') for q in 'dn'); d.save(OUT/f'{name}.png', compress_level=1); g = np.asarray(d.convert('L'), 'f4')/255; Image.fromarray(np.dstack([np.asarray(n), np.rint(np.clip(.10+.55*g, 0, 1)*255)]).astype('u1')).save(OUT/f'{name}_n.png', compress_level=1); (OUT/f'{name}.key').write_text(key(name)); return name, g.shape
     r = own(name); kw = {}
-    if name == 'XanGlow': kw['glow'] = r[4] if len(r) > 4 else r[-1]
+    if name in ('XanGlow', 'XanEmber'): kw['glow'] = r[4] if len(r) > 4 else r[-1]
     elif len(r) > 4: kw['alpha'] = r[4]
     field.save(OUT, name, *r[:4], **kw); (OUT/f'{name}_d.png').replace(OUT/f'{name}.png'); (OUT/f'{name}.key').write_text(key(name)); return name, r[0].shape
 

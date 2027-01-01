@@ -17,7 +17,7 @@ from lite.mesh import Mesh
 from stones import SLAB, block, hull, noise, rot, weather
 
 MADE = Path(__file__).resolve().parent/'made'
-SHEET = dict(god_bowl='gods', god_knees='gods', head='beasts', cobra='beasts', half='beasts', sun='beasts', torn='earth', grip='earth', hanging='earth', **dict.fromkeys(('figure', 'turtle', 'lizard', 'headlet', 'mask_scale', 'mask_snake', 'mask_old'), 'small'))
+SHEET = dict(god_bowl='gods', god_knees='kneeling', head='beasts', cobra='beasts', half='works', sun='works', torn='earth', **dict.fromkeys(('figure', 'turtle', 'lizard', 'headlet', 'mask_scale', 'mask_snake', 'mask_old'), 'small'))
 
 
 def box(P, c, s, r=.05, A=None):
@@ -88,7 +88,7 @@ def faces(w=1.24, h=1.0, n=5, seed=1):
     """The faces of the old ones, green stone bedded in the back of a niche or in a wall, each on its own dark plate of slab with four bronze pins. Its foot is z 0, its back y 0. They are set in mortar: nobody takes one."""
     m = Mesh(); R = random.Random(f'faces{w}{n}{seed}'); K = ('old', 'scale', 'snake'); at = {1: [(0, .52, 1.25)], 3: [(-.33, .50, .95), (0, .58, 1.2), (.33, .50, .95)], 5: [(-.40, .28, .78), (-.40, .74, .84), (0, .54, 1.25), (.40, .28, .80), (.40, .74, .84)]}[n]
     for i, (x, z, k) in enumerate(at):
-        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; block(m, (x, -.012, z-e), (1.84*e if K[(i+seed) % 3 if n > 1 else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[(i+seed) % 3 if n > 1 else 0], k, (x, -.034, z-.015*k))
+        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; block(m, (x, -.012, z-e), (1.84*e if K[(i+seed) % 3 if n > 1 else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[(i+seed) % 3 if n > 1 else 0], k, (x, -.034, z-.015*k), deep=1.45)
         for a in (-1, 1):
             for b in (-1, 1): block(m, (x+a*.64*e, -.045, z+b*.86*e-.012), (.024, .03, .024), None, .006, '', 'XanMetal', .7, R)
     return m
@@ -97,7 +97,7 @@ def faces(w=1.24, h=1.0, n=5, seed=1):
 def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
     """L: from the back of the neck to the tip of the snout. The reptile is a sculpt, closed at the neck; whole: it lies loose."""
     if kind == 'reptile':
-        m = Mesh(); laid(m, 'head', L)
+        m = Mesh(); laid(m, 'head', L, col=.82)
         hull(m, [(x*L, -y*L, z*L) for x in (-.26, .26) for y, z in ((0, .1), (.95, .1), (0, .9), (.55, .8), (1., .65))]); return weather(m, green=.40)
     croc = kind == 'crocodile'
     def f(P):
@@ -143,7 +143,7 @@ def rearing(k=1.):
     m = Mesh(); laid(m, 'cobra', k); return m
 
 
-def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.35, low=1.75, rear=1.):
+def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, rear=1.):
     """A pier with a serpent round it that rears its head off the stone. It bears weight as a pier of the same height does. thick: the body's; low: how far under the capital it leaves the pier; rear: the size of its neck and head."""
     from scipy.spatial import cKDTree
     t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t); r = w*.62; z = .72+(h-1.55-low)*t; C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
@@ -151,7 +151,7 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.35, low=1.75, r
         d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.045+.095*np.clip(q*3.2, 0, 1)); body = (d-R).reshape(P.shape[:3]); n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(body, core)
     o = .15*(thick-1); m = sculpt(f, (-w*.95-o, -w*.95-o, .5), (w*.95+o, w*.95+o, h-.42), .036, tris, rough=.002, seed=seed)
     P, UV, C_, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.045+.105*np.clip(t[i]*3.2, 0, 1)); k = i[g]; tan = C[np.minimum(k+1, 419)]-C[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); Q = P[g]-C[k][:, None]
-    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g]); m._put('XanCarve', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.62, a*.155*thick*.62], -1), C_[g]*1.06, N[g])
+    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g]); m._put('XanSnake', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.50, a*.155*thick*.50], -1), C_[g]*1.06, N[g])
     m.add(rearing(rear), tuple(top+(0, .02, .02))); R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd' if z0 < h/2 else '', R=R, rough=.16)
     G4 = [np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]) for c_, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))]; b = w*.42+.012

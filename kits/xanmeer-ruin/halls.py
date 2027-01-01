@@ -87,7 +87,7 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
     if state == 'hung':                                        # by two bronze straps on the edge it was hinged to, and a chain that caught it
         from lite import craft
-        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.30, .11, thick+.52), None, .012, '', 'XanMetal', .42, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
+        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.26, .07, thick+.52), None, .012, '', 'XanMetal', .30, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014); craft.lashing(m, (w/2+hole/2-.16, d/2+s*hole*.30, -thick-.30), (0, 0, 1), .30, .16, 4, .018, look.REED, col=.7)
     if state == 'hung':
         for s in (-1, 1): block(m, (w/2-hole/2-.245, d/2+s*hole*.42, -thick-.27), (.03, .16, .15), None, .008, '', 'XanMetal', .42, R)      # the plate on the beam that the chain is made fast to
         for s in (-1, 1):

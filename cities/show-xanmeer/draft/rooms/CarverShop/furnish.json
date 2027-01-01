@@ -23,12 +23,12 @@
   },
   {
    "id": "stock",
-   "piece": "household chest",
+   "piece": "small chest",
    "role": "container",
    "put": {
-    "against": "s",
+    "against": "n",
     "in": "zone:A",
-    "along": 0.08
+    "along": 0.715
    },
    "why": "the takings and the better stock",
    "owner": "the carver",
@@ -36,12 +36,12 @@
    "lock": 2,
    "must": true,
    "pose": [
-    7.024,
-    0.421,
+    5.588,
+    4.318,
     0.0,
-    3.1416
+    0.0
    ],
-   "form": "ware:OakChestStore"
+   "form": "ware:OakChestSmallStore"
   },
   {
    "id": "lamp",
@@ -92,7 +92,7 @@
    "pose": [
     2.6,
     3.067,
-    0.065,
+    0.021,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -128,7 +128,7 @@
    "pose": [
     3.781,
     1.406,
-    2.281,
+    2.29,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -148,7 +148,7 @@
    "pose": [
     4.344,
     1.781,
-    2.52,
+    2.524,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
@@ -168,7 +168,7 @@
    "pose": [
     5.792,
     1.687,
-    2.285,
+    2.292,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -243,7 +243,7 @@
    "pose": [
     2.172,
     3.093,
-    2.277,
+    2.288,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -283,46 +283,10 @@
    "pose": [
     4.183,
     3.374,
-    2.293,
+    2.297,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
-  },
-  {
-   "id": "basket-t",
-   "piece": "deep basket",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.7
-   },
-   "why": "arrow shafts",
-   "pose": [
-    5.529,
-    4.331,
-    0.0,
-    0.0
-   ],
-   "form": "ware:DeepBasket"
-  },
-  {
-   "id": "crate-s",
-   "piece": "small crate",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.55
-   },
-   "why": "nails",
-   "pose": [
-    7.783,
-    2.139,
-    0.0,
-    4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70BF"
   },
   {
    "id": "shelf-1-all",
@@ -349,54 +313,6 @@
    ]
   },
   {
-   "id": "shelf-1-low1-all",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low1"
-   },
-   "goods": "for sale",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "dolls, turtles and green stone",
-   "items": [
-    "King of the Murkmire.esp:19DFC9",
-    "Skyrim.esm:05ADA1",
-    "King of the Murkmire.esp:0F7AE7",
-    "King of the Murkmire.esp:0B7A9B",
-    "King of the Murkmire.esp:0A3268",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
-    "Skyrim.esm:098620",
-    "King of the Murkmire.esp:0A3267",
-    "Skyrim.esm:05ACE3",
-    "Skyrim.esm:0319E3"
-   ]
-  },
-  {
-   "id": "shelf-1-low0-all",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low0"
-   },
-   "goods": "for sale",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "pots, wax and lamp oil by the cup",
-   "items": [
-    "Skyrim.esm:0318FA",
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:0F2014",
-    "Journey to Baan Malur.esp:0A91A4",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0B9BCC",
-    "Skyrim.esm:0B9BE0",
-    "Dwarfsphere.esp:501865",
-    "Dwarfsphere.esp:501866",
-    "Skyrim.esm:098620",
-    "King of the Murkmire.esp:1AD5D1",
-    "Skyrim.esm:0B9BDC"
-   ]
-  },
-  {
    "id": "counter-all",
    "role": "goods",
    "put": {
@@ -419,6 +335,84 @@
     "Journey to Baan Malur.esp:04EF1F",
     "Skyrim.esm:098620",
     "King of the Murkmire.esp:0F7AE7"
+   ]
+  },
+  {
+   "id": "counter-low-all",
+   "role": "goods",
+   "put": {
+    "on": "counter-low"
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "sand, points and lamp oil, where his hand finds them",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:05CAE1",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:074A19",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0DB5D2"
+   ]
+  },
+  {
+   "id": "shelf-1-low1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "dolls, turtles and green stone",
+   "items": [
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:05ADA1",
+    "King of the Murkmire.esp:0F7AE7",
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E"
+   ]
+  },
+  {
+   "id": "shelf-1-low0-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "pots, wax and lamp oil by the cup",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0318FA",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0B9BE0"
    ]
   }
  ],

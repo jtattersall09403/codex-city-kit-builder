@@ -107,7 +107,7 @@
    "pose": [
     5.6,
     2.081,
-    0.046,
+    0.029,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -143,8 +143,8 @@
    },
    "why": "over the bed",
    "pose": [
-    0.08,
-    3.812,
+    0.248,
+    1.759,
     1.363,
     1.5708
    ],
@@ -201,29 +201,10 @@
    "pose": [
     2.494,
     2.577,
-    2.297,
+    2.302,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
-  },
-  {
-   "id": "rack",
-   "piece": "saxhleel wall rack",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.16,
-    "height": 1.75
-   },
-   "why": "a shawl and a net bag",
-   "pose": [
-    0.188,
-    1.102,
-    1.653,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:0259F4"
   },
   {
    "id": "panel",
@@ -348,7 +329,7 @@
    "pose": [
     4.988,
     3.28,
-    2.852,
+    2.857,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CB"
@@ -368,7 +349,7 @@
    "pose": [
     6.121,
     3.561,
-    2.293,
+    2.297,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
@@ -405,7 +386,7 @@
    "why": "the one chair in the hamlet with a back; people kneel, she sits",
    "must": true,
    "pose": [
-    0.419,
+    0.493,
     1.542,
     0.0,
     4.7124
@@ -447,26 +428,6 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "chimes",
-   "piece": "hanging basket",
-   "role": "dressing",
-   "put": {
-    "over": "trade",
-    "where": [
-     0.5,
-     0.5
-    ]
-   },
-   "why": "dry moss for the shelf of old things",
-   "pose": [
-    9.736,
-    3.286,
-    2.601,
-    0.0
-   ],
-   "form": "ware:HungBasket"
   },
   {
    "id": "pots",
@@ -529,7 +490,7 @@
    "pose": [
     4.874,
     4.311,
-    2.518,
+    2.523,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
@@ -652,32 +613,6 @@
    ]
   },
   {
-   "id": "high-all",
-   "role": "goods",
-   "put": {
-    "on": "high"
-   },
-   "goods": "household",
-   "owner": "the elder",
-   "amount": "full",
-   "why": "little jars of seed and dye, each with its stopper",
-   "items": [
-    "Skyrim.esm:0C5348",
-    "Dwarfsphere.esp:501865",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:0F2014",
-    "Dwarfsphere.esp:501866",
-    "King of the Murkmire.esp:0F7A99",
-    "Journey to Baan Malur.esp:0A91A4",
-    "Dwarfsphere.esp:50186A",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0F2012",
-    "Dwarfsphere.esp:50186B",
-    "Skyrim.esm:0B9BDC",
-    "Skyrim.esm:0B9BD4"
-   ]
-  },
-  {
    "id": "low-all",
    "role": "goods",
    "put": {
@@ -700,6 +635,53 @@
     "Skyrim.esm:023D77",
     "Skyrim.esm:02F44C",
     "Skyrim.esm:0319E5"
+   ]
+  },
+  {
+   "id": "over-bed-all",
+   "role": "goods",
+   "put": {
+    "on": "over-bed"
+   },
+   "goods": "household",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "what she looks at when she wakes",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0F7AE7",
+    "Dwarfsphere.esp:501865",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:9849C8"
+   ]
+  },
+  {
+   "id": "high-all",
+   "role": "goods",
+   "put": {
+    "on": "high"
+   },
+   "goods": "household",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "little jars of seed and dye, each with its stopper",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:098620",
+    "Dwarfsphere.esp:501866",
+    "Journey to Baan Malur.esp:0A91A4",
+    "Dwarfsphere.esp:50186A",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:50186B",
+    "Skyrim.esm:0B9BDC",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Dwarfsphere.esp:501865",
+    "Journey to Baan Malur.esp:0D0B68"
    ]
   }
  ],

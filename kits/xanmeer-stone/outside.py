@@ -29,23 +29,23 @@ def profile(h, who='old', band='fret'):
     if h < 1.5:            # a low step: a plain foot under one framed line of carving
         k = h-COPE; e = k-.34 if h > .9 else k; return [(b, 0, .05, e, w, None)]+([(.05, e, .12, e, SLAB, .5), (.12, e, .12, e+.07, SLAB, None), (.12, e+.07, .03, e+.07, SLAB, .85), (.03, e+.07, .03, k, t, 'meander' if who == 'old' else 'fret')] if h > .9 else []), None
     e = max(.95, .52*h) if band != 'keys' else .33*h; r = .17; k = h-COPE; f0, f1 = e+r, k-r
-    return [(b, 0, .03, e-.03, w, None), (.03, e-.03, .17, e, SLAB, .55), (.17, e, .17, e+r-.03, SLAB, None), (.17, e+r-.03, .14, e+r, SLAB, .95), (.14, e+r, .0, f0, SLAB, .8), (.0, f0, .0, f1, *((t, band) if band != 'keys' else (SLAB, .36))), (.0, f1, .14, f1, SLAB, .42), (.14, f1, .17, f1+.03, SLAB, .8), (.17, f1+.03, .17, k, SLAB, None)], (f0, f1)
+    return [(b, 0, .03, e-.03, w, None), (.03, e-.03, .17, e, SLAB, .55), (.17, e, .17, e+r-.03, SLAB, None), (.17, e+r-.03, .14, e+r, SLAB, .95), (.14, e+r, .0, f0, SLAB, .8), (.0, f0, .0, f1, *((t, band) if band != 'keys' else (w, .70))), (.0, f1, .14, f1, SLAB, .42), (.14, f1, .17, f1+.03, SLAB, .8), (.17, f1+.03, .17, k, SLAB, None)], (f0, f1)
 
 
-def keys(m, a, c, z, H, out=.085, seed=1):
+def keys(m, a, c, z, H, out=.115, seed=1):
     """A row of stepped keys cut deep between a and c, H high from z: the great fret of a pyramid's step. Each key is five squared bars that stand `out` from the ground of the panel."""
-    a, c = np.asarray(a, float), np.asarray(c, float); L = float(np.hypot(*(c-a))); d = (c-a)/L; n = np.array([d[1], -d[0]]); k = max(1, round(L/(H*1.5))); w = L/k; t = H/5.2; R = random.Random(f'keys{L:.2f}{H:.2f}{seed}'); P = lambda u, o, v: (*(a+d*u+n*o), z+v)
+    a, c = np.asarray(a, float), np.asarray(c, float); L = float(np.hypot(*(c-a))); d = (c-a)/L; n = np.array([d[1], -d[0]]); k = max(1, round(L/(H*1.5))); w = L/k; t = H/4.7; R = random.Random(f'keys{L:.2f}{H:.2f}{seed}'); P = lambda u, o, v: (*(a+d*u+n*o), z+v)
     for i in range(k):
         u = i*w; q = w-1.1*t
         for x0, x1, y0, y1 in ((0, t, 0, H), (t, q, H-t, H), (q-t, q, 1.9*t, H-t), (2.*t, q-t, 1.9*t, 2.9*t), (t, w, 0, .8*t)):
             x0, x1 = u+x0+.012, u+x1-.004; c_ = R.uniform(.86, 1.06); o = out*R.uniform(.88, 1.05)
             m.quad(SLAB, P(x0, o, y0+.01), P(x1, o, y0+.01), P(x1, o, y1-.01), P(x0, o, y1-.01), None, c_); m.quad(SLAB, P(x0, o, y1-.01), P(x1, o, y1-.01), P(x1, 0, y1), P(x0, 0, y1), None, c_*1.02)
-            m.quad(SLAB, P(x0, 0, y0), P(x1, 0, y0), P(x1, o, y0+.01), P(x0, o, y0+.01), None, .34); m.quad(SLAB, P(x0, 0, y0), P(x0, o, y0+.01), P(x0, o, y1-.01), P(x0, 0, y1), None, .55); m.quad(SLAB, P(x1, o, y0+.01), P(x1, 0, y0), P(x1, 0, y1), P(x1, o, y1-.01), None, .55)
+            m.quad(SLAB, P(x0, 0, y0), P(x1, 0, y0), P(x1, o, y0+.01), P(x0, o, y0+.01), None, .44); m.quad(SLAB, P(x0, 0, y0), P(x0, o, y0+.01), P(x0, o, y1-.01), P(x0, 0, y1), None, .64); m.quad(SLAB, P(x1, o, y0+.01), P(x1, 0, y0), P(x1, 0, y1), P(x1, o, y1-.01), None, .64)
 
 
 def frieze(L=5*U, H=.62, seed=1):
     """A run of deep keys between two mouldings, to be set on the head of a wall: from the origin along x, its back at y 0."""
-    m = Mesh(); R = random.Random(f'frieze{L}{seed}'); m.quad(SLAB, (0, -.02, 0), (L, -.02, 0), (L, -.02, H), (0, -.02, H), None, .36); keys(m, (.05, -.02), (L-.05, -.02), .10, H-.20, .075, seed); course(m, (0, 0), (L, 0), 0, .10, .15, .15, R, 1.3, .02, '', .004); course(m, (0, 0), (L, 0), H-.10, .10, .17, .17, R, 1.3, .02, '', .004); return weather(m, green=.4)
+    m = Mesh(); R = random.Random(f'frieze{L}{seed}'); m.quad(SLAB, (0, -.02, 0), (L, -.02, 0), (L, -.02, H), (0, -.02, H), None, .62); keys(m, (.05, -.02), (L-.05, -.02), .10, H-.20, .075, seed); course(m, (0, 0), (L, 0), 0, .10, .15, .15, R, 1.3, .02, '', .004); course(m, (0, 0), (L, 0), H-.10, .10, .17, .17, R, 1.3, .02, '', .004); return weather(m, green=.4)
 
 
 def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed=1):
@@ -94,7 +94,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
     for i in range(k):
         z = h-i*r; y = -i*going; q = cuts(R, w, 1.35, .2) if k <= 40 else [0, w]
         for s, e in zip(q, q[1:]):
-            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.7; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random() if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
+            t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.7; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random()+(.13*R.random() if R.random() < .24 else 0) if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
     m.steps = [(0, -(i+.5)*going, h-i*r-.3, w, going, .6, 0.) for i in range(k)]+[(g*(w/2+cheeks/2), -(i+1)*going, h-i*r+.0-.5, cheeks, 2*going, 1.5, 0.) for i in range(0, k, 2) for g in ((-1, 1) if cheeks else ())]       # for a check that reads boxes only
@@ -103,6 +103,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
         for i in range(k):
             y0, y1, z0 = -i*going, -(i+1)*going, h-i*r-.015
             for s in (-1, 1): q = [(s*w/2, y1, h-H), (s*w/2, y0, h-H), (s*w/2, y0, z0), (s*w/2, y1, z0)]; m.quad(WALL[who] if who == 'sleeper' else 'XanInner', *(q if s > 0 else q[::-1]), [(v[1]/4, v[2]/4) for v in (q if s > 0 else q[::-1])], .80)
+        Q = [(w/2, .025, h-H), (-w/2, .025, h-H), (-w/2, .025, h-.02), (w/2, .025, h-.02)]; m.quad(WALL[who] if who == 'sleeper' else 'XanInner', *Q, [(v[0]/4, v[2]/4) for v in Q], .75)      # and its back is a wall: one may stand behind it
     if cheeks:
         for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H)
     return weather(m, foot=min(0, h-H))
@@ -134,7 +135,7 @@ def _hole(m, f, s, h0, w, high, lean, deep, R, who, back=None, door=True, lintel
     for i in ((1, 2, 3) if door else range(4)):
         j = (i+1) % 4; d = np.linalg.norm(O[j]-O[i]); m.quad(SLAB, O[i], O[j], I[j], I[i], [(run/4, 0), ((run+d)/4, 0), ((run+d)/4, deep/4), (run/4, deep/4)], np.array([.8, .8, .5, .5])); run += d
     if back: m.quad(back, *I, [(0, 0), (w, 0), (w, high), (0, high)] if back == 'XanGlow' else None, 1. if back == 'XanGlow' else .12)
-    y = f.yaw(); J = .34 if door else .22; A = rot(y)
+    y = f.yaw(); grand = not door and deep > .48; J = .34 if door or grand else .22; A = rot(y)      # grand: a niche a man could stand in, framed twice
     for g in (-1, 1):
         n = 2 if door else 1
         for i in range(n):
@@ -142,7 +143,11 @@ def _hole(m, f, s, h0, w, high, lean, deep, R, who, back=None, door=True, lintel
     W = 2*(w/2-lean*high)+2*J+.42; tall = .46 if door else .26; block(m, f.at(s, h0+high, .09-.16), (W, .32, tall), A, .035, 'k', R=R, rough=.04)
     if door and lintel:
         v0, v1, z = look.BAND[lintel]; b = tall-.12; k = z/b/4; u = R.random(); m.quad(TRIM[who], *[f.at(s+x*(W/2-.10), h0+high+.06+q*b, .10) for x, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(u, v0), (u+(W-.2)*k, v0), (u+(W-.2)*k, v1), (u, v1)], 1.05)
-    if not door: block(m, f.at(s, h0-.14, .10-.15), (w+.5, .30, .14), A, .03, 'k', R=R)
+    if grand:
+        for g in (-1, 1): x = s+g*(w/2-lean*high/2+J+.09); block(m, f.at(x, h0-.02, .03-.13), (.22, .24, high+.30), A @ np.array([[1, 0, -g*lean], [0, 1, 0], [0, 0, 1.]]), .035, 'k', R=R, rough=.08, tone=.9); block(m, f.at(s+g*(w*.42), h0-.44, .14-.15), (.24, .30, .30), A, .05, 'k', R=R, rough=.12)
+        v0, v1, z = look.BAND['glyph']; u = R.random(); k = z/.18/4; m.quad(TRIM[who], *[f.at(s+x*(W/2-.14), h0+high+.04+q*.18, .105) for x, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(u, v0), (u+(W-.28)*k, v0), (u+(W-.28)*k, v1), (u, v1)], 1.05)
+        block(m, f.at(s, h0+high+.26, .16-.19), (W+.22, .38, .16), A, .045, 'k', R=R, rough=.16); block(m, f.at(s, h0-.16, .22-.21), (W+.16, .42, .16), A, .045, 'k', R=R, rough=.18)
+    elif not door: block(m, f.at(s, h0-.14, .10-.15), (w+.5, .30, .14), A, .03, 'k', R=R)
     return [(s-w/2, h0), (s+w/2, h0), (s+t, h0+high), (s-t, h0+high)]
 
 
@@ -294,8 +299,8 @@ def bed(L=2*U, w=.95, h=.44, seed=1):
         m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2)
     [block(m, (i*(L/2-t/2), j*(w/2-t/2), 0), (t+.12, t+.12, h+.10+.05*R.random()), None, .055, 'd', R=R, rough=.22) for i in (-1, 1) for j in (-1, 1)]; [block(m, (i*(L/2-t/2), j*(w/2-t/2), h+.10), (t*.80, t*.80, .13), None, .05, 'd', R=R, rough=.3) for i in (-1, 1) for j in (-1, 1)]      # its corners step up
     n = max(3, round(L/.24)); X = np.linspace(-L/2+t-.02, L/2-t+.02, n+1); g = np.random.default_rng(seed); P = np.array([[(x, y, h-.10+g.uniform(-.045, .055)) for x in X] for y in np.linspace(-w/2+t-.02, w/2-t+.02, 5)]); m.grid('XanRock', P, P[..., :2]/2, (EARTH*.62)[None, None]*g.uniform(.6, 1.25, P.shape[:2])[..., None], smooth=False)
-    for i in range(int(L*13)):                              # clods and old leaves
-        s = g.uniform(.02, .055); block(m, (g.uniform(-L/2+t, L/2-t), g.uniform(-w/2+t, w/2-t), h-.115), (s*1.8, s*1.2, s), rot(g.uniform(0, 6), g.uniform(-.4, .4)), s*.25, 'd', 'XanRock', EARTH*g.uniform(.45, 1.1), R, .5)
+    for i in range(int(L*34)):                              # clods and old leaves
+        s = g.uniform(.022, .075); block(m, (g.uniform(-L/2+t, L/2-t), g.uniform(-w/2+t, w/2-t), h-.115), (s*1.8, s*1.2, s), rot(g.uniform(0, 6), g.uniform(-.4, .4)), s*.25, 'd', 'XanRock', EARTH*g.uniform(.45, 1.1), R, .5)
     m.solid((0, 0, h/2-.06), (L-.1, w-.1, h-.12)); return weather(m, damp=.3, green=.35)
 
 

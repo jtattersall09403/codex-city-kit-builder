@@ -124,8 +124,8 @@
    },
    "why": "one of the crew",
    "pose": [
-    6.748,
-    5.868,
+    6.731,
+    5.004,
     -3.95,
     0.0
    ],
@@ -166,7 +166,7 @@
    "must": true,
    "pose": [
     5.409,
-    0.573,
+    0.575,
     -3.95,
     3.1416
    ],
@@ -183,7 +183,7 @@
    "why": "one of the crew",
    "pose": [
     6.429,
-    0.573,
+    0.575,
     -3.95,
     1.5708
    ],
@@ -203,7 +203,7 @@
    "why": "the crew's lamp",
    "pose": [
     5.079,
-    0.573,
+    0.575,
     -1.813,
     0.0
    ],
@@ -222,7 +222,7 @@
    "why": "which boats have paid",
    "pose": [
     2.126,
-    0.037,
+    0.056,
     -2.589,
     3.1416
    ],
@@ -240,7 +240,7 @@
    "why": "silk and paper, off a wreck",
    "pose": [
     5.239,
-    0.324,
+    0.321,
     -7.9,
     3.1416
    ],
@@ -296,7 +296,7 @@
    "why": "for lowering jars",
    "pose": [
     7.052,
-    1.359,
+    1.351,
     -7.9,
     4.7124
    ],
@@ -426,54 +426,11 @@
    "why": "one of the crew",
    "pose": [
     5.409,
-    1.255,
+    1.257,
     -3.95,
     3.1416
    ],
    "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "peg-fish",
-   "role": "goods",
-   "put": {
-    "hung": "w",
-    "in": "zone:B",
-    "along": 0.2,
-    "height": 1.7
-   },
-   "goods": "kitchen",
-   "owner": "the smugglers",
-   "amount": "some",
-   "why": "their supper for a week, on pegs",
-   "items": [
-    "King of the Murkmire.esp:0FD88D"
-   ],
-   "wide": 0.8,
-   "pose": [
-    0.092,
-    1.709,
-    -2.6,
-    1.5708
-   ]
-  },
-  {
-   "id": "cloaks",
-   "piece": "cloak pegs",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:B",
-    "along": 0.36,
-    "height": 1.7
-   },
-   "why": "oilskins",
-   "pose": [
-    2.783,
-    7.095,
-    -2.835,
-    0.0
-   ],
-   "form": "ware:CloakRail"
   },
   {
    "id": "coil-b",
@@ -487,7 +444,7 @@
    "why": "for the shaft",
    "pose": [
     0.544,
-    0.27,
+    0.267,
     -3.95,
     3.1416
    ],
@@ -616,7 +573,7 @@
    "why": "wool, for the next boat",
    "pose": [
     6.908,
-    0.346,
+    0.338,
     -3.95,
     3.1416
    ],
@@ -634,7 +591,7 @@
    "why": "saltrice",
    "pose": [
     6.785,
-    3.981,
+    3.549,
     -3.95,
     4.7124
    ],
@@ -691,6 +648,95 @@
     "Skyrim.esm:0B9BD2",
     "Skyrim.esm:098620",
     "Skyrim.esm:0319E4"
+   ]
+  },
+  {
+   "id": "niche-3-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "lamp oil and a wick",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "niche-6-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-6"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "whose bed it is: a flute, a cup, a shell",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0F2012"
+   ]
+  },
+  {
+   "id": "niche-9-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-9"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "dye and resin",
+   "items": [
+    "King of the Murkmire.esp:0A3261",
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:098620",
+    "_ResourcePack.esl:000118"
+   ]
+  },
+  {
+   "id": "niche-10-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-10"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "the better bronzes, for a buyer who is late",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:05ACE3"
+   ]
+  },
+  {
+   "id": "niche-11-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-11"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "candles and string",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:0B9BE0"
    ]
   }
  ],
@@ -766,31 +812,6 @@
    "at": "zone:C",
    "wall": "w",
    "why": "the foot of the shaft's light"
-  },
-  {
-   "id": "n-3",
-   "at": "niche-3",
-   "why": "emptied and sold already"
-  },
-  {
-   "id": "n-6",
-   "at": "niche-6",
-   "why": "emptied and sold already"
-  },
-  {
-   "id": "n-9",
-   "at": "niche-9",
-   "why": "emptied and sold already"
-  },
-  {
-   "id": "n-10",
-   "at": "niche-10",
-   "why": "emptied and sold already"
-  },
-  {
-   "id": "n-11",
-   "at": "niche-11",
-   "why": "emptied and sold already"
   }
  ],
  "table": "7f5db1dcb1d9",

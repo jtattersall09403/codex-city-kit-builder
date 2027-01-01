@@ -1,0 +1,257 @@
+{
+ "renders": [
+  "stair-street-8.jpg",
+  "stair-street-14.jpg"
+ ],
+ "renders_sha": [
+  "e87b6a708c0d5b13d8266be0995f03fb421be280f554bb4195785634cf51e726",
+  "724bc146e2cd91e7d21c6008af1f2d39fb8b358fcd02999b7886d6f7bb150f59"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 91,
+   "says": "niche masks, carved trough, shelves and masonry are near the study; hung things are flat cards and lumps, goods and shelves thinner"
+  },
+  {
+   "render": 2,
+   "score": 83,
+   "says": "far end is sparse and dim with bare wall, one shelf of three huge plain jars by the eye, hung things broken"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "frieze with hung bundles and a line of gourds",
+   "wrong": [
+    "hung net bags are solid faceted orange and green lumps, like paper dice"
+   ],
+   "small": [
+    "stand-in: hung herbs",
+    "stand-in: hung plant bundles are flat cards and slats on a stiff rectangular cord frame, floating apart from it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "line of gourds and feathers, hung bundle",
+   "wrong": [
+    "hung net bags are solid faceted orange and green lumps, like paper dice"
+   ],
+   "small": [
+    "feathers are flat dark blades",
+    "stand-in: hung plant bundles are flat cards and slats on a stiff rectangular cord frame, floating apart from it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ceiling, two baskets, cord line, hung bundle",
+   "wrong": [
+    "basket pressed to the ceiling with no cord or hook",
+    "hung net bags are solid faceted orange and green lumps, like paper dice"
+   ],
+   "small": [
+    "stand-in: hung plant bundles are flat cards and slats on a stiff rectangular cord frame, floating apart from it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "frieze corner, cord end, wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "ashlar wall and niche jamb",
+   "wrong": [],
+   "small": [
+    "a hung cord and slats reach down the wall edge"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "mask niche, woven hanging, jar, chair, table",
+   "wrong": [],
+   "small": [
+    "niche masks are mounted on flat square plates",
+    "stand-in: chair is a plain bench"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "shelves, trough, planter with fern, window",
+   "wrong": [],
+   "small": [
+    "stand-in: wares are plain"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "side wall with window and hanging",
+   "wrong": [],
+   "small": [
+    "near side wall texture stretched and glossy"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "long chest against wall and mat",
+   "wrong": [],
+   "small": [
+    "stand-in: chest is a plain box with two hoops and a square tab"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "chest end, bench, hearth, mat",
+   "wrong": [],
+   "small": [
+    "mat is a dead flat rectangle"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "hearth with pan, mat, bed foot",
+   "wrong": [],
+   "small": [
+    "stand-in: pan is a flat disc"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "wall foot kerb, bed foot, mat, basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "frieze, cord line with hung things, hanging",
+   "wrong": [
+    "hung net bags are solid faceted orange and green lumps, like paper dice"
+   ],
+   "small": [
+    "stand-in: feathers are flat blades"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "cord line with gourds and feathers",
+   "wrong": [
+    "hung net bags are solid faceted orange and green lumps, like paper dice"
+   ],
+   "small": [
+    "stand-in: hung plant bundles are flat cards and slats on a stiff rectangular cord frame, floating apart from it"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "basket on ceiling, hung bundles",
+   "wrong": [
+    "basket pressed to the ceiling with no cord or hook"
+   ],
+   "small": [
+    "stand-in: hung plant bundles are flat cards and slats on a stiff rectangular cord frame, floating apart from it"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "frieze and wall with jar top",
+   "wrong": [],
+   "small": [
+    "near wall stone stretched"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "window, woven hanging",
+   "wrong": [],
+   "small": [
+    "window pane is a plain cream sheet"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "door, baskets, red jar, mats",
+   "wrong": [],
+   "small": [
+    "stand-in: a ring-like flat thing on the floor by the door reads as nothing"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "far end with bed, table, hanging",
+   "wrong": [
+    "the far end is thin: a bare wall with one tiny hanging over an empty bed ledge"
+   ],
+   "small": [
+    "chair frames are thin bent rods"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "stone shelf with three large jars",
+   "wrong": [
+    "the shelf at head height holds three oversized blank faceted bottles and jars that fill the view"
+   ],
+   "small": [
+    "stand-in: jars are plain bodies"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "low bed on log frame",
+   "wrong": [],
+   "small": [
+    "stand-in: bedding is flat stiff shapes"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "floor, mats, table leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "table, two large jars, logs",
+   "wrong": [],
+   "small": [
+    "stand-in: jars are plain faceted bodies",
+    "table wares are sparse"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "ledge with a blue disc and a flat white lid on a tan block",
+   "wrong": [],
+   "small": [
+    "stand-in: gem and jar",
+    "stand-in: a flat blue hexagon and a tan block with a white disc lie on the ledge and read as nothing"
+   ]
+  }
+ ],
+ "enough": "Two views from opposite ends show all four walls, ceiling and its hung things, hearth, niche, shelves, beds and ledges large."
+}

@@ -93,7 +93,7 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     m = Mesh(); R = random.Random(f'tripod{h}{load}{seed}'); top = np.array([0, 0, h])
     for i in range(3): a = i*math.tau/3+.5; p = np.array([math.cos(a)*spread, math.sin(a)*spread, 0]); u = (top-p)/np.linalg.norm(top-p); works.pole(m, p, top+u*.35, .065, look.WOOD, seed=i); m.hull(np.array([p+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]+[top+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]))
     craft.turns(m, top-(0, 0, .02), (0, 0, 1), .26, .26, 5, .022, look.REED, 'rope', up=(1, 0, 0)); end = top-(0, 0, drop)
-    [block(m, top-(g*.07, 0, .62), (.05, .26, .42), None, .02, '', 'XanWood', .7, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.35, .3, h*.45), (spread*.6, .5, .02), (spread*.4, .75, .02), (spread*.15, .62, .02)], .15), .016, look.REED)
+    [block(m, top-(g*.06, 0, .62), (.036, .16, .42), None, .015, '', 'XanWood', .85, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.35, .3, h*.45), (spread*.6, .5, .02), (spread*.4, .75, .02), (spread*.15, .62, .02)], .15), .016, look.REED)
     if load == 'face': q = block(m, end-(0, 0, .95), (.95, .34, .72), rot(.3, .06), .04, '', R=R, rough=.12); hull(m, q); [craft.rope(m, [end, end+rot(.3) @ np.array((s*.36, 0, -.24))], .014, look.REED) for s in (-1, 1)]; [craft.turns(m, end+rot(.3) @ np.array((s*.30, 0, -.60)), rot(.3) @ np.array((1., 0, 0)), .40, .80, 2, .016, look.REED, 'rope') for s in (-1, 1)]
     if load == 'net':
         c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
@@ -107,11 +107,40 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
 
 def hoist(L=2.6, seed=1):
     """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x."""
-    m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.turns(m, (0, 0, 0), (1, 0, 0), .20, .23, 6, .020, look.REED, 'rope'); R = random.Random(seed)
-    for g in (-1, 1): block(m, (g*.055, 0, -.56), (.04, .24, .40), None, .015, '', 'XanWood', .75, R); craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
+    m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.lashing(m, (0, 0, 0), (1, 0, 0), .185, .215, 6, .017, look.REED, col=.72); R = random.Random(seed)
+    for g in (-1, 1): block(m, (g*.055, 0, -.56), (.034, .15, .42), None, .015, '', 'XanWood', .85, R); [block(m, (g*.075, 0, -.56+dz), (.012, .165, .035), None, .003, '', 'XanMetal', .7, R) for dz in (.06, .34)]; craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
     craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); q_ = Mesh(); q_.lathe('XanWood', (0, 0, -.034), [(.004, 0), (.045, 0), (.05, .008), (.115, .008), (.120, .016), (.098, .034), (.120, .052), (.115, .060), (.05, .060), (.045, .068), (.004, .068)], 18, [.5, .8, .5, .95, 1., .45, 1., .95, .5, .8, .5], wraps=1); q_ = {k: [(P @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])+(0, 0, -.36), UV, C, N @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])) for P, UV, C, N in v] for k, v in q_.parts.items()}; [m._put(k, *r) for k, v in q_.items() for r in v]
-    for g in (-1, 1): craft.turns(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .19, .22, 3, .016, look.REED, 'rope')
+    for g in (-1, 1): craft.lashing(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .185, .215, 3, .016, look.REED, col=.72)
     return m
+
+
+def stele(w=1.5, h=2.6, t=.42, panel='serpent', lean=0., roll=0., seed=1):
+    """A great carved slab: a border of signs all round each broad face, a figure in relief within it, signs along its edges. It stands with its foot at 0 and its faces to -y and +y; lean tips it back, roll lays it over to its right, in radians, and it rests on its lowest corner. What the old ones put behind a god, or before a door."""
+    m = Mesh(); R = random.Random(f'stele{w}{h}{panel}{seed}'); hull(m, block(m, (0, 0, 0), (w, t, h), None, .05, '', R=R, rough=.16)); b = .235*min(1., w/1.5); v0, v1, tall = look.BAND['glyph']; k = tall/b/4; x0, y0, x1, y1 = look.PANEL[panel]; e = .006
+    for f in (-1, 1):
+        y = f*(t/2+e); P = lambda x, z, o=0.: (-f*x, y+f*o, z); W, H = w/2-.07, h-.07
+        for (ax, az), (bx, bz) in (((-W, .07), (W, .07)), ((W, .07+b), (W, H-b)), ((W, H), (-W, H)), ((-W, H-b), (-W, .07+b))):
+            d = np.array((bx-ax, bz-az)); L = np.hypot(*d); d = d/L; n = np.array((-d[1], d[0])); q = [(ax, az), (bx, bz), (bx+n[0]*b, bz+n[1]*b), (ax+n[0]*b, az+n[1]*b)]; u = R.random(); m.quad('XanTrim', *[P(*p) for p in q], [(u, v0), (u+L*k, v0), (u+L*k, v1), (u, v1)], .92)
+        iw, ih = 2*(W-b), H-.07-2*b; r = (x1-x0)*2/((y1-y0)*1.); q = min(iw/r, ih); pw, ph = q*r, q; cz = .07+b+ih/2; m.quad('XanRelief', P(-pw/2, cz-ph/2), P(pw/2, cz-ph/2), P(pw/2, cz+ph/2), P(-pw/2, cz+ph/2), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95)
+        for g in (-1, 1): a = W-b+.01; A = lambda x, z: P(x, z, .0); at = [(-a, .07+b), (-a, H-b)] if g < 0 else [(a, H-b), (a, .07+b)]; craft.rope(m, [A(*at[0]), A(*at[1])], .022, craft.Stock('XanSlab', dict(rope=(.1, .2)), 4.), 'rope', sides=4, tail=False)
+    for g in (-1, 1):
+        u = R.random(); kk = tall/(t-.10)/4; q = [(g*(w/2+e), -g*(t/2-.05), .1), (g*(w/2+e), g*(t/2-.05), .1), (g*(w/2+e), g*(t/2-.05), h-.1), (g*(w/2+e), -g*(t/2-.05), h-.1)]; m.quad('XanTrim', *q, [(u, v0), (u, v1), (u+(h-.2)*kk, v1), (u+(h-.2)*kk, v0)], .85)
+    if lean or roll:
+        A = np.array([[1, 0, 0], [0, math.cos(lean), math.sin(lean)], [0, -math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]]); low = min((P @ A.T)[..., 2].min() for rows in m.parts.values() for P, *_ in rows)
+        for rows in m.parts.values():
+            for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P @ A.T-(0, 0, low), UV, C, N @ A.T)
+        m.hulls[:] = [np.asarray(q) @ A.T-(0, 0, low) for q in m.hulls]
+    return weather(m, damp=.3, green=.30)
+
+
+def rubble(w=3.4, d=2.4, h=.55, n=120, seed=1):
+    """What lies between great stones that fell from a height: a bank of broken stone in its own dust, deep in the middle, with pieces of every size bedded in it. Its foot is the floor; a man can walk over it."""
+    from stones import noise
+    m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); nx, ny = max(6, round(w/.30)), max(6, round(d/.30)); X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx+1), np.linspace(-d/2, d/2, ny+1)); q = np.stack([X, Y, 0*X+seed], -1); r = np.sqrt((X/(w/2))**2+(Y/(d/2))**2); Z = h*np.clip(1-r, 0, 1)**.8*(1+.35*noise(q, 1.1).reshape(X.shape))+.05*noise(q, 3.5).reshape(X.shape)*(r < .95)-.02*(r >= 1); z = lambda x, y: float(np.interp(y, Y[:, 0], [np.interp(x, X[0], row) for row in Z]))
+    c = (.62+.25*noise(q, 2.).reshape(X.shape))[..., None]*np.array([.80, .74, .62]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X/2.4, Y/2.4], -1), np.clip(c, .1, 1), True)
+    for i in range(n):
+        a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .07+.42*R.random()**3.2*(1.1-.5*k); block(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.10, 'd' if s < .2 else '', SLAB if R.random() < .75 else 'XanRock', R.uniform(.68, 1.08), R, .42)
+    hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.30)
 
 
 def sledge(L=1.9, w=.85, load=True, seed=1):
@@ -121,10 +150,11 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     for i in range(6): y = L*.44-i*L*.155; craft.member(m, (-w/2, y, .16), (w/2, y, .16), .15, .05, look.WOOD, f'board{i % 4}', seed=i)
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
-        import carved
-        carved.laid(m, 'half', .80, (0, -.42, .30), math.pi); m.solid((0, 0, .5), (.70, 1.05, .70))
-        for i in range(9): x = (i-4)*w*.115; craft.bent(m, [(x, -L*.40, .215), (x+R.uniform(-.04, .04), 0, .225+.02*(i % 2)), (x, L*.42, .205)], .10, .04, look.REED, 'thatch')      # straw under it
-        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.405, y, .45), (-.375, y+.02, .84), (-.29, y, .975), (0, y, 1.005), (.29, y, .975), (.375, y-.02, .84), (.405, y, .45), (.43, y, .17)], .2), .017, look.REED, tail=False)
+        q = block(m, (.01, .04, .30), (.66, 1.04, .36), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); q = block(m, (-.02, .0, .655), (.58, .76, .28), rot(-.05), .045, '', R=R, rough=.24, tone=1.02); hull(m, q); v0, v1, tall = look.BAND['glyph']
+        for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
+        k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
+        for i in range(46): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.16, .30); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .055, .016, look.REED, 'thatch', col=R.uniform(.8, 1.1))      # the straw it is bedded in
+        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.37, y, .36), (-.355, y, .64), (-.33, y+.02, .90), (-.24, y, .955), (0, y, .96), (.24, y, .955), (.31, y-.02, .90), (.36, y, .64), (.375, y, .36), (.43, y, .17)], .2), .017, look.REED, tail=False)
     return m
 
 
@@ -133,4 +163,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw, hoist)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble)}
