@@ -3,14 +3,16 @@ import functools
 
 import lamp
 import pit
+import reservoir
 import street
 import temple
 from place import HERE
 
-OUT = dict(temple=(temple.outdoors, 'morning'), street=(street.outdoors, 'day'), lamp=(lamp.outdoors, 'dusk'), pit=(pit.outdoors, 'day'))
+OUT = dict(temple=(temple.outdoors, 'morning'), street=(street.outdoors, 'day'), lamp=(lamp.outdoors, 'dusk'), pit=(pit.outdoors, 'day'), reservoir=(reservoir.outdoors,'day'))
 ROOM = dict(WaterHall=temple.hall, CarverShop=street.carver, SleepersHouse=street.sleepers, ElderHouse=street.elder, LampRooms=lamp.rooms, QuarryCave=pit.cave, IdolHall=pit.hall)
 SPACES = dict(DiversCamp=('temple', temple.camp), BoatStore=('street', street.store), CookRow=('street', street.cooks), LampLanding=('lamp', lamp.landing), QuarryYard=('pit', pit.ledge), **{k: ('street', f) for k, f in street.STRIPS.items()})                                 # an open space that is furnished: its scene
 PAIR = {'throat': 'LampRooms/throat-in', 'throat-in': 'CrocodileLight/throat', 'cave': 'QuarryCave/cave-in', 'cave-in': 'IdolPit/cave', 'hall': 'IdolHall/hall-in2', 'hall-in2': 'IdolPit/hall', 'carver': 'CarverShop/carver-in', 'carver-in': 'StairStreet/carver', 'sleepers': 'SleepersHouse/sleepers-in', 'sleepers-in': 'StairStreet/sleepers', 'elder': 'ElderHouse/elder-in', 'elder-in': 'StairStreet/elder', 'temple-top': 'WaterHall/hall-in', 'hall-in': 'DrownedTemple/temple-top'}
+PAIR.update({'well':'WellStair/sky','sky':'Reservoir/well','tank':'GateRoom/well-in','well-in':'WellStair/tank'})
 
 
 def space(name): return SPACES[name][1]()

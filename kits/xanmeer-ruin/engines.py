@@ -151,7 +151,7 @@ def marker(signs=('fish','bird','hand','foot'),w=.73,h=1.09):
     return m
 
 
-def leaf(w=1.55,h=3.25,d=.27,subject='serpent',right=False,wet=True,ports=False):
+def gate_leaf(w=1.55,h=3.25,d=.27,subject='serpent',right=False,wet=True,ports=False):
     """Hinge at zero, looking towards -y. Right leaf runs towards -x."""
     m = Mesh()
     s = -1 if right else 1

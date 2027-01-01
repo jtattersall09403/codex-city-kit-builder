@@ -65,7 +65,7 @@ Each call to `engines` makes a separate model. Use metres, right-handed rotation
 | tackle, chain_run | Hang from the axle or the upper pin. Keep the top fixed and swap to a run shorter by exactly the rise. Allow .1 of overlap with the eye and leave at least .25 of straight chain. For a pull station translate a separate free run down .22 and return. |
 | lever | Transverse pin at zero, fit into socket at the same point. Push to −38 degrees about x or pull to +38. The socket stays put. Use the far-side handle to release a shortcut. |
 | marker | Centre of foot about z, four faces at successive +90 degree stops. Leave clearance for the diagonal. Test the whole set before opening the gate. |
-| leaf | Vertical hinge at zero. Place hinges at ±w. Open left leaf to +90 and right to −90 about z. Keep the arc clear. Use ports for a trapped or false front. |
+| gate_leaf | Vertical hinge at zero. Place hinges at ±w. Open left leaf to +90 and right to −90 about z. Keep the arc clear. Use ports for a trapped or false front. |
 | plate | Top edge on x, runs along positive y. Tip to −88 degrees about x and return. For a split floor turn the opposite half by 180 around z before tipping. A plain one with subject=None can instead slide back by d. A falling block uses the same model with greater h, translated down to the floor. |
 | spikes | Bar on x. Place upright inside a recess and swing to +90 degrees towards negative y. Angle the bar for a rising row. The game supplies the hit volume. |
 
