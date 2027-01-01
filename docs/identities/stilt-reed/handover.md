@@ -4,7 +4,7 @@ Eight prior passes stand. Full inherited build complete in cities/show-stilt-ree
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. Verified both corrected packs. Now drawing the nine views
 with wide.py for harbour, PostHouse, RoofHouse, RoseHouse, Vault,
 WeirHouse, HullHouse, skull and SkullRoom. Use wide.py --other for reverse room and yard views. First review is two-harbours.
-PostHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. No new verdicts yet.
+Harbour, PostHouse, WeirHouse and skull main pictures opened. Retry RoseHouse after a browser timeout. No new verdicts yet.
 
 The opening and house import tests below now pass. The 1.7 m hearth test measures
 15,482 triangles before the scene divides it into parts and tints up to 1.315 in
