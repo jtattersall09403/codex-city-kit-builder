@@ -2,10 +2,22 @@
 
 For every city built after Gideon, outside and inside. Owner of this page: the kits lane.
 
+## Use, extend or make new
+
+No kit is made for one place alone. The owner, 1 January 2027: "kits should never be developed exclusively for one place. They can sometimes be primarily for one place, like for one of the major cities, but they should also always be reusable and recombinable ... you can create an almost infinite number of combinations from even a moderate number of kit pieces".
+
+Asked to build a place, settle this first. With skyrim-argonia beside you, `python3 -m tools.newworld.which_kit <place>` there answers most of it: the kits the place's design asks for, whether each exists and on which branch, what it gives and what this place asks of it. A kit still being made reads "planned" on main and is whole on its branch.
+
+1. **Use**: the part is there, or comes from it by other sizes, colours, people, wear or seed. Most of a new place is this: known parts in a combination nobody has made. Look in the place's kits, then in what other kits lend ([every kit](kits.md)), then in the shared library.
+2. **Extend**: the kit is of the right people, material or way of building, and lacks a part. Add the part to that kit, on its own branch while a lane works there. Never start a second kit beside it.
+3. **Make new**: no kit has that people, material or way of building. Give it a row, and read every place that could want it before the first part.
+
+**Whatever you add, ask what its general case is** before you model it: which other places have, or should have, something of this shape, this stuff or these people? Make the part that serves them all, and get this place's version by its arguments. So: sizes, colours, wear and seed are arguments; ends meet on the kit's snap rule; a building is put together from parts and is never one model; nothing of the place's name or story is in a part. Then show it: put the part to use in two unlike combinations, and say in `USE.md` and in the row's `lends` who else can use it. What makes the place itself (its plan, its landmark, its outline, its emblems) is the combination, and is never copied whole.
+
 ## Starting a kit
 1. Find its row: `python tools/register.py show <kit>`, or [every kit](kits.md). No row: add one to `kits/register.json` (its look in one line, its family, its branch, its folders, the places it builds) and push that first, so nobody starts the same kit twice.
 2. Take what each level gives. **a. Code**: all of `kits/core/lite`; a second mesh, model writer, packer, shade or viewer fails the check. **b. Solved materials**: [the library's call](solved-materials.md) for every surface it holds, before anything of your own, over a painter from `kits/core/sheets` for each material, with your own settings. **c. Methods**: joinery, gear, roofs, openings, rooms and weather. **d. Family**: the `parts` of a family your row lists. [Materials and methods](materials-and-methods.md) says which file does what.
-3. Write in `own` what will give this place its outline and character. No other kit may use those pieces, and you may use nobody else's. Gideon's crane stays in Gideon.
+3. Write in `own` what gives its first place its outline and character: the finished landmark, the plan, the emblems. No other place copies those whole. Write in `lends` what the rest of it can build elsewhere and for whom, and list in `parts` the files that others may call. Taking another kit's part is right when its maker lists it there; where it is useful and not listed, make it general and list it.
 4. Use held pieces for what is held: every Hist tree, any other piece that already looks right, and nearly every loose thing a player can take. Whatever looks as if one could take it, one can: a held item, or now and then a new one ([the rule](identities/README.md#what-a-player-can-take)).
 5. Rocks and cliffs: look in "Rocks and cliffs" of [every kit](kits.md) first. Where a kit there looks right for this country, use it. Where none does, you may make one: sculpt it with `kits/core/lite/rock.py`, by Skyrim's methods, and give it its own row (kind `rocks`, with a picture, the pieces, the measured cost and how to take it) in the same push.
 6. Before each push: `python tools/register.py check <kit> --here` (seconds). It fails while a solved material is laid by hand (`tools/solved.py`) or a built space stands bare (`tools/furnished.py`), and the export writes nothing until both are cured. When a piece is exported, write its measured cost and `state` in the row.
