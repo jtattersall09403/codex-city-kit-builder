@@ -153,3 +153,16 @@ assert not missing, missing
 assert 'SrAmber' in paint.LIT
 """
     subprocess.run([sys.executable, "-c", code], cwd=ROOT/"cities/show-stilt-reed", check=True)
+
+
+def test_stair_to_flush_deck_has_no_missing_top_tread():
+    import frame
+    for rise, run in ((1.2, 1.4), (2.4, 2.4), (1.68, 2.1)):
+        stair = frame.stair(rise, run, nosing=True)
+        steps = np.asarray(stair.boxes)
+        ends = steps[:, 0]+steps[:, 3]/2
+        starts = steps[:, 0]-steps[:, 3]/2
+        assert np.isclose(ends[-1], run)
+        assert np.all(starts[1:] <= ends[:-1]+1e-6)
+        assert np.isclose(steps[-1, 2]+steps[-1, 5]/2, rise)
+        assert np.max(np.diff(steps[:, 2])) <= .34

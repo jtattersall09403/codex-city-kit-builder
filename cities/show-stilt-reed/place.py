@@ -174,6 +174,23 @@ def sort_of(k, m, said):
             return kind
 
 
+def model_signature(row):
+    """A moved collision face matters even when every visible vertex is unchanged."""
+    digest = hashlib.sha256()
+    def add(values):
+        array = np.ascontiguousarray(values, dtype="<f4")
+        digest.update(repr(array.shape).encode())
+        digest.update(array)
+    for sheet, arrays in sorted(row["parts"].items()):
+        digest.update(sheet.encode()+b"\0")
+        for array in arrays:
+            add(array)
+    add(row["boxes"])
+    for hull in row["hulls"]:
+        add(hull)
+    return digest.hexdigest()
+
+
 def main(argv):
     t = time.time()
     missing = [k for k in rooms.ALL if not (D/"rooms"/k/"furnish.json").exists()]+[k for k in yards.ALL if not (D/"outdoors"/k/"furnish.json").exists()]
@@ -191,8 +208,7 @@ def main(argv):
     big = {k for k in made if meta[k] == "building"}
     q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": meta[k]} if meta[k] and meta[k] != "building" else {})) for k, m in made.items()]
     quick, seen = "--quick" in argv, D/"maps"/"written.json"          # --quick: only what has changed since, and no far cuts: for the loop of a scene, never for the hand-over
-    sig = {r["path"].stem: hashlib.md5(b"".join(np.asarray(a, "f4").tobytes() for k in sorted(r["parts"]) for a in r["parts"][k])+repr((sorted(r["parts"]), len(r["boxes"]), len(r["hulls"]))).encode()).hexdigest() for r in q}
-    had = json.loads(seen.read_text()) if quick and seen.exists() else {}
+    sig = {r["path"].stem: model_signature(r) for r in q}
     q = [r for r in q if had.get(r["path"].stem) != sig[r["path"].stem] or not r["path"].exists()]
     n = nif.write(q, FOLDER, LOOKS) if q else {}
     seen.write_text(json.dumps(sig))

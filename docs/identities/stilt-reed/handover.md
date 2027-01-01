@@ -2,7 +2,7 @@
 
 Ten of 17 passed including WeirHouse and PostHouse (97 / 96.9). Full inherited build complete in cities/show-stilt-reed/draft.
 Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-All nine read. Room and yard furnishing checks pass after repairs. Full room build wrote 1,154 models. SwimmerGate included. New access work in frame.py, old.py, weir.py and extra.py needs its own build before drawing. Probe steps, loft and quay, then repack and read two-harbours, RoofHouse, RoseHouse, Vault, HullHouse, bone-post and SkullRoom. See studies/own for squares. Alternate-size hearth and trunk tests pass.
+All nine read. Room and yard furnishing checks pass after repairs. Full room build wrote 1,154 models. SwimmerGate included. New access work in frame.py, old.py, weir.py and extra.py needs its own build before drawing. Weir and lookout stair probes are clear. Draw bone-post and SkullRoom from completed pack, then check the quay probe and rebuild access changes before reading two-harbours, RoofHouse, RoseHouse, Vault, HullHouse, bone-post and SkullRoom. See studies/own for squares. Alternate-size hearth and trunk tests pass.
 
 ## For the lead
 
