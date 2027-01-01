@@ -19,22 +19,6 @@
    "form": "ArgoniaOwn.esp:0F70C4"
   },
   {
-   "id": "mat",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "dry"
-   },
-   "why": "roots and peppers dry on it",
-   "pose": [
-    -16.642,
-    -2.4,
-    4.928,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
    "id": "gourds",
    "piece": "wide basket",
    "role": "store",
@@ -56,7 +40,7 @@
    "id": "mat-goods",
    "role": "goods",
    "put": {
-    "on": "dry-top"
+    "on": "mat"
    },
    "goods": "kitchen",
    "owner": "the hamlet",

@@ -3,38 +3,6 @@
  "kind": "works",
  "things": [
   {
-   "id": "mat",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "dry"
-   },
-   "why": "roots and onions dry on it, in reach of the pots",
-   "pose": [
-    -17.374,
-    -0.2,
-    4.928,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
-   "id": "mat-2",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "sort"
-   },
-   "why": "where the fish are split",
-   "pose": [
-    -11.156,
-    -0.2,
-    4.928,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
    "id": "basket",
    "piece": "wide basket",
    "role": "store",
@@ -45,7 +13,7 @@
    },
    "why": "greens from the beds",
    "pose": [
-    -18.813,
+    -18.721,
     -0.2,
     4.928,
     0.0
@@ -64,7 +32,7 @@
    "why": "pickled gourds",
    "pose": [
     -17.374,
-    0.813,
+    0.719,
     4.928,
     0.0
    ],
@@ -81,7 +49,7 @@
    },
    "why": "shells and husks, for the beds",
    "pose": [
-    -9.686,
+    -9.782,
     -0.2,
     4.928,
     0.0
@@ -100,17 +68,17 @@
    "why": "split and dry, for the cooks",
    "pose": [
     -11.156,
-    0.859,
+    0.765,
     4.928,
     0.0
    ],
    "form": "ware:SplitLogsShort"
   },
   {
-   "id": "dry-top-all",
+   "id": "mat-all",
    "role": "goods",
    "put": {
-    "on": "dry-top"
+    "on": "mat"
    },
    "goods": "household",
    "owner": "the cooks",
@@ -131,10 +99,10 @@
    ]
   },
   {
-   "id": "sort-top-all",
+   "id": "mat-2-all",
    "role": "goods",
    "put": {
-    "on": "sort-top"
+    "on": "mat-2"
    },
    "goods": "household",
    "owner": "the cooks",

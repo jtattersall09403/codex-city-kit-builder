@@ -44,6 +44,10 @@ def shade(w=3.4, l=2.6, dye='red', seed=1):
 def ladder(h=3.66): return works.ladder(h, look.WOOD, look.REED)
 
 
+MATS = {'CookEdge': (('mat', -9.5*U, Y2-1.), ('mat-2', -6.1*U, Y2-1.)),
+        'RoofEdge': (('mat', -9.1*U, Y1+5.6),)}
+
+
 def outdoors():
     P = Place('StairStreet', water=0.); u = lambda n: round(n*U, 4); h1, h2 = outside.storey('wave'), outside.storey('eye')
     house = lambda x0, x1, y, z, h, crown, **k: P.put(outside.house, ((x0+x1)/2*U, y+1.5*U, z), 0., w=u(x1-x0), d=u(3), h=h, crown=crown, who='sleeper', **k)
@@ -150,11 +154,14 @@ def outdoors():
     P.put(outside.blocks, (sx-1.7*U+.65*U+.42+.44, o-1.5*U-.42, z3), .06, nx=1, ny=1, nz=2, size=(.62, .60, .46), seed=15); P.put(outside.bed, (sx-1.7*U+.65*U+.42+.50, o-1.5*U-2.1, z3), math.pi/2, L=2.3, w=.72, h=.46, seed=6)
     for x, y, zz, L, q in ((-9.6, Y1, z, 2.6, 1), (-7.3, Y1, z, 2.2, 2), (-1.9, Y1, z, 2.6, 3), (1.3, Y1, z, 2.2, 4), (6.2, Y1, z, 2.4, 5), (9.2, Y1, z, 2.6, 6), (-9.0, Y2, z3, 2.4, 7), (-5.4, Y2, z3, 2.8, 8), (-1.2, Y2, z3, 2.2, 9)): P.put(outside.wall_creeper, (x*U+L, y+.44, zz-.05), math.pi, L=L, h=.72, seed=q, full=.8)      # it comes over the parapet to the inside too
     for i in range(5): seam(P, ((-10.85+1.83*i)*U-.45, Y2-.16), ((-10.85+1.83*i)*U+.45, Y2-.16), z, 3, 90+i, (.16, .34), ('fern', 'leafy'))
+    for edge, pads in MATS.items():
+        for i, (_,x,y) in enumerate(pads):
+            P.put(fittings.reed_mat, (x,y,z+.009), 0., w=1.93,d=.94,seed=47+i,tag=edge)
     # the walk before the cooks: beds along the well, ivy on its walls, a stone table, what the hamlet keeps against the wall
     for x_, y_ in ((-6.06*U, Y1+.02), (5.10*U, Y2+.02)): P.put(outside.paving, (x_-.30, y_, (z if x_ < 0 else z3)-.006), 0., w=.66, d=5.44, seed=7)      # what shuts the joint of roof and parapet
     for x_, y_, L_, q_ in ((-5.98*U-.56, Y1+3.55, 3.4, 61), (-5.98*U-.56, Y1+.9, 1.5, 62), (-3.42*U+.60, Y1+3.9, 2.6, 63)):
         P.put(outside.bed, (x_, y_, z), math.pi/2, L=L_, w=.80, h=.42, seed=q_)
-        for k_ in range(int(L_*2.6)): P.plants.append(dict(id=f'well-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'shrub', 'leafy')[(k_+q_) % 4], at=[round(x_+r.uniform(-.14, .14), 2), round(y_-L_/2+.3+(k_+.5)*(L_-.6)/int(L_*2.6), 2), round(z+.34, 2)], tall=round(r.uniform(.45, .85), 2)))
+        for k_ in range(int(L_*2.6)): P.plants.append(dict(id=f'well-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'shrub', 'leafy')[(k_+q_) % 4], at=[round(x_+r.uniform(-.14, .14), 2), round(y_-L_/2+.3+(k_+.5)*(L_-.6)/int(L_*2.6), 2), round(z+.34, 2)], tall=round(r.uniform(.65, .95), 2)))
     for x_, y_, a_, L_, q_ in ((-5.98*U-.03, Y1+5.2, -math.pi/2, 2.2, 1), (-5.98*U-.03, Y1+2.6, -math.pi/2, 2.0, 2), (-3.42*U+.04, Y1+2.4, math.pi/2, 2.4, 3)): P.put(outside.wall_creeper, (x_, y_, z-.04), a_, L=L_, h=.68, seed=q_, full=.7)
     P.put(fittings.garments, (-2.9*U, Y2-.20, z+2.0), 0., L=1.5, seed=91); P.put(fittings.hung_tools, (.35*U, Y2-.20, z+2.0), 0., L=1.4, what=('rope', 'pick', 'hammer', 'rope', 'mallet'), seed=92); P.put(fittings.stock, (-3.95*U, Y2-.42, z+.01), 0., kind='wood', n=4, seed=93); P.put(fittings.stock, (2.35*U, Y2-.50, z+.01), 0., kind='bales', n=3, seed=94)
     for x_, k_, n_, a_, q_ in ((5.15, 'bales', 3, 0., 95),): P.put(fittings.stock, (x_*U, Y1+(1.7 if k_ == 'crates' else 3.6), Q+.02), a_, kind=k_, n=n_, seed=q_)
@@ -264,7 +271,8 @@ def strip(name, box, z, title, about, holder='the hamlet', uses=(), walk=None, *
         P = part(name, box, z+.02, title=title, about=about, holder=holder, arrival=[box[0]-2.6, box[1]+.1, z+.02, -math.pi/2], **k); P.use('walk', (*(walk or ((box[0]+box[2])/2, (box[1]+box[3])/2)), z+.02), (1., .9), 'the way along')
         for n, at, size in uses:
             P.use(n, (*at, z+.02), size, n)
-            if n in ('dry', 'sort'): P.reserve(f'{n}-top', (*at, z+.02), math.pi, extent=[1.7, .8, .03])      # what is laid out on the mat
+        for key,x,y in MATS.get(name, ()):
+            P.reserve(key, (x,y,z+.02), 0., extent=[1.86,.90,.016])
         return P
     return f
 

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall export verified at cc573a4d. Middle street in street.py and furnishing.py. Check the measured mats, paving, flue and bed edges.
+**In hand** — Middle street cooking and roof edge mats in street.py and furnishing.py now carry goods. Next oven, flags, bed edges and collision.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
