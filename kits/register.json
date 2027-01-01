@@ -727,7 +727,29 @@
     "every plant"
    ],
    "use": "kits/wreck-timber/USE.md",
-   "cost": "five scenes and seven rooms of 304 models, 933,000 triangles in all; the heaviest view 185,848 triangles and 34 draws once joined; limit 529,000 and 750. The look is short of its studies: docs/identities/wreck-timber/handover.md"
+   "cost": "five scenes and seven rooms of 304 models, 933,000 triangles in all; the heaviest view 185,848 triangles and 34 draws once joined; limit 529,000 and 750. The look is short of its studies: docs/identities/wreck-timber/handover.md",
+   "score": {
+    "is": 69.6,
+    "passed": 0,
+    "of": 12,
+    "unread": [],
+    "short": {
+     "CaskShop": 55,
+     "KeelHouse": 60.8,
+     "SternHouse": 62.5,
+     "freebooters-berth": 65.1,
+     "SawnStore": 66.2,
+     "broken-ship": 70,
+     "sawn-street": 74,
+     "keel-beach": 74.9,
+     "hung-boats": 75,
+     "BrokenHold": 76.2,
+     "ShipHall": 77.5,
+     "HulkHold": 78
+    },
+    "from": "cities/show-wreck-timber",
+    "at": "2026-12-30"
+   }
   },
   {
    "id": "velothi-stone",
