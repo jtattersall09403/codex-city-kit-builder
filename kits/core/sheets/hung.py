@@ -311,15 +311,17 @@ def _card(m, mat, G, uv, col):
     m.grid(mat, G, uv, col, True)
 
 
-def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5, full=.52, lit=0.):
+def fish(m, mat, at, l=.42, yaw=0., which=0, col=1., slim=1., across=5, full=.52, lit=0., fins=1., thin=1.):
     """slim: Hung.slim, where the sheet is fine. across: points over a side. Hung by its tail: a body with its own thickness, both sides painted, and its fins as a card through the middle.
-    full: half how thick it is, to how deep. lit: over 0, its back darkens and its belly pales by as much, its gill cover stands out, and the two fins behind it stand off its sides."""
-    at, x, y = np.asarray(at, float), _spin(yaw), _spin(yaw+math.pi/2)
+    full: half how thick it is, to how deep. lit: over 0, its back darkens and its belly pales by as much, its gill cover stands out, and the two fins behind it stand off its sides.
+    thin: its whole width, fins and all, against what is painted.
+    fins: how far its tail and the fins along its back and belly are drawn out past it; over 1 they are paler too, as they are seen with the light through them."""
+    at, x, y = np.asarray(at, float), _spin(yaw)*thin, _spin(yaw+math.pi/2)
     u0, v0, u1, v1 = box(f"fish{which % 2}")
     k = l/1.56                                                # the cell's width in metres, its height twice that
     T = np.linspace(0, 1, 9)
-    P = np.array([[at+x*(e*.5*k)-Z*(q*2*k-.02*k)+y*.0 for e in (-1, 1)] for q in (0, .5, 1)])
-    _card(m, mat, P, np.array([[(u, v) for u in (u0, u1)] for v in (v0, (v0+v1)/2, v1)]), np.full((3, 2, 3), .8)*col)
+    P = np.array([[at+x*(e*.5*k*fins)-Z*(q*2*k-.02*k)+y*.0 for e in (-1, 1)] for q in (0, .5, 1)])
+    _card(m, mat, P, np.array([[(u, v) for u in (u0, u1)] for v in (v0, (v0+v1)/2, v1)]), np.full((3, 2, 3), .8 if fins <= 1 else 1.35)*col)
     for s in (1, -1):
         G, UV, C = [], [], []
         for t in T:

@@ -155,6 +155,32 @@ def ring(r0, r1, who=RIVER, open_=(), seed=0, posts=8, edge=True):
     return m
 
 
+def lookout(r0, r1, well, up=(0, 180), who=RIVER, seed=0):
+    """A round deck r1 about a post of radius r0 that a wound stair comes up through: between the angles `up` (degrees) the deck begins at `well`, so that whoever climbs has the sky over his head, and the well has a rail of its own
+    but for the last of it, where the stair is stepped off."""
+    m = Mesh()
+    a0, a1 = up
+    P = [(0, 0)]+[(3*r1*math.cos(math.radians(a)), 3*r1*math.sin(math.radians(a))) for a in np.linspace(a0, a1, 13)]
+    pt = shapely.Point(0, 0)
+    q = pt.buffer(r1, 8)-pt.buffer(r0, 4)-(shapely.Polygon(P).buffer(0) & pt.buffer(well, 8))
+    cover.boards_over(m, q, (1, 0), 0., who.wood, .22, THICK, .95, (0, .06), seed=seed)
+    for i, s in enumerate(np.linspace(-r1+.25, r1-.25, 6)):
+        for p in shapely.get_parts(shapely.LineString([(s, -3*r1), (s, 3*r1)]) & q):
+            if p.length > .4:
+                (x0, y0), (x1, y1) = p.coords[0], p.coords[-1]
+                craft.member(m, (x0, y0, -.17), (x1, y1, -.17), .13, .22, who.wood, f"beam{i % 2}", col=.86, seed=i)
+    at = lambda r, t: [r*math.cos(math.radians(t)), r*math.sin(math.radians(t))]
+    for r, A in ((r1-.09, np.linspace(0, 360, 13)), (well+.06, np.linspace(a0, a1-42, 6))):
+        for a, b in zip(A, A[1:]):
+            rail(m, [at(r, a), at(r, b)], who, seed=(seed, r, a), every=3.)
+    for a, b in zip(np.linspace(a0, a1, 10), np.linspace(a0, a1, 10)[1:]):          # the edge of the well
+        craft.member(m, (*at(well, a), -.11), (*at(well, b), -.11), .07, .16, who.wood, "beam1", col=.9, seed=3)
+    for p in shapely.get_parts(shapely.constrained_delaunay_triangles(shapely.simplify(q, .02))):
+        c = np.array(p.exterior.coords)[:-1]
+        m.hull([(*a, z) for a in c for z in (-.16, 0)])
+    return m
+
+
 def walk(l=4.8, w=1.8, who=RIVER, rails="", seed=0, worn=0., rise=0., sag=0.):
     """A plank walk along x from 0 to l, its boards across it. rails: n, s or both. rise: how much higher its far end is. It ends square on a beam."""
     m = Mesh()
@@ -259,7 +285,7 @@ def mooring(high=1.3, foot=-3., who=RIVER, seed=0):
     """A mooring post with its rope and, for a people that has one, its mark at the head. z = 0 is the deck it stands by."""
     m = Mesh()
     b = pile(m, 0, 0, high, foot, .15, who, foot+2., seed=seed)
-    craft.bind(m, (0, 0, high-.35), Z, .15, 5, REED, .022)
+    craft.bind(m, (0, 0, high-.32), Z, .140, 5, REED, .014, sides=10)
     head(m, b, .15, who, seed)
     return m
 

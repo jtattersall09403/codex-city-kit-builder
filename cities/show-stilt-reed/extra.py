@@ -4,11 +4,16 @@ import math
 import base  # noqa: F401
 from base import *  # noqa: F403
 import hang
+import lodge
 import handworn
 import shore
 import fittings
 import mason
 from lite import tideline
+import trove
+import carved
+from lite import joinery  # noqa: E402
+import weave
 
 
 def potplants(s, name, spots, z, seed=0):
@@ -21,20 +26,49 @@ def potplants(s, name, spots, z, seed=0):
 
 
 def weir(s, g):
-    s.put("Y_FishMend", lambda: hang.line(3.2, ["fish", "fish", "gourd", "fish"], 15, 3), (12, -2.85, 2.2+2.12), 0, "fish under the mending roof")
-    s.put("Y_FloatMend", lambda: hang.line(3.0, ["float", "float", "gourd"], 14, 5, False, .16), (9.98, -.9, 2.2+2.05), math.pi/2, "floats under the mending roof")
+    s.put("Y_FishMend", lambda: hang.line(3.2, ["fish", "fish", "gourd", "fish"], 15, 3), (12, -2.85, 2.2+2.27), 0, "fish under the mending roof")
+    s.put("Y_FloatMend", lambda: hang.line(3.0, ["float", "float", "gourd"], 14, 5, False, .16), (9.98, -.9, 2.2+2.20), math.pi/2, "floats under the mending roof")
     s.put("Y_WashWeir", lambda: hang.washing(2.6, 5, 4), (6.4, -5.06, 2.2+1.35), 0, "washing on the walk's rail")
     s.put("Y_Mat", lambda: hang.garment(.9, .8, "sail", (1.05, .82, .52), 3), (.6, -5.08, 2.2+1.02), 0, "a blanket airing on the rail")
     # what the river and the work leave: weed and shell on the piles, creels and floats where they were put down, sticks at the bank
     for i, (x, y) in enumerate([(sx, sy) for sy in (-8.3, -10.6, -13.15) for sx in (-8.25, -6.15)]):
-        s.put(f"Y_Growth{i % 3}", lambda i=i: riverside.growth(.150, i), (x, y, 0), i*1.1, f"weed and shell on a pile of the landing {i}")
+        s.put(f"Y_Growth{i}", lambda i=i: riverside.growth(.158, i, .46, riverside.girth([(s.made["Jetty"], (0, 0, 0))]+[(s.made["Moor"], q) for q in ((-6.0, -12.9, 1.0), (-8.4, -10.4, 1.0))], (x, y))), (x, y, 0), 0, f"weed and shell on a pile of the landing {i}")
     for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
-        s.put(f"Y_GrowthP{i % 3}", lambda i=i: riverside.growth(.125, i+5, .30, 40), (x, y, 0), i*.9, f"weed and shell on a leg {i}")
+        s.put(f"Y_GrowthP{i}", lambda i=i: riverside.growth(.134, i+5, .42, riverside.girth([(s.made[k], (0, 0, 0)) for k in ("LegsFront", "LegsStair", "LegsEast", "LegsMend")], (x, y)), .8), (x, y, 0), 0, f"weed and shell on a leg {i}")
     ties = lambda r, n, rope, z: base.many([lambda m: craft.bind(m, (0, 0, z), Z, r, n, REED, rope, sides=9)])
     for i, (x, y) in enumerate([(sx, sy) for sy in (-10.6, -13.15) for sx in (-8.25, -6.15)]):          # rope made fast round the piles, turn on turn
-        s.put(f"Y_PileTie{i % 2}", lambda i=i: ties(.151, (10, 13)[i % 2], .021, 1.46), (x, y, 0), i*1.3, f"rope round a pile of the landing {i}")
+        if i == 1: continue          # that pile ends under the boards
+        s.put(f"Y_PileTie{i % 2}", lambda i=i: ties(.139, (5, 6)[i % 2], .0145, 1.52), (x, y, 0), i*1.3, f"rope round a pile of the landing {i}")
     for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
-        s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.141, (8, 11)[i % 2], .020, 1.40), (x, y, 0), i*1.3, f"rope round a leg {i}")
+        s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.126, (5, 7)[i % 2], .0135, 1.46), (x, y, 0), i*1.3, f"rope round a leg {i}")
+    for i, (x, y, a, k) in enumerate(((7.2, -12.6, .1, 0), (10.6, -10.2, -.2, 1), (-1.2, -12.9, .3, 1), (3.2, -7.0, .1, 0), (-3.9, -8.3, -.3, 1), (12.6, -7.0, .2, 0))):
+        s.put(f"Y_Flotsam{k}", lambda k=k: riverside.flotsam((2.8, 1.9)[k], (1.3, .9)[k], k+3, (40, 26)[k]), (x, y, .0), a, f"what the slow water has gathered {i}")
+    for i, (x, y) in enumerate(((-6.0, -12.9), (-8.4, -10.4))):
+        s.put(f"Y_GrowthM{i}", lambda x=x, y=y, i=i: riverside.growth(.17, i+20, .44, riverside.girth([(s.made["Moor"], (x, y, 1.0))], (x, y))), (x, y, 0), 0, f"weed and shell on a mooring post {i}")
+    for i, (x, y, a) in enumerate(((-7.3, -13.7, .1), (-5.2, -13.5, -.15), (-3.6, -9.6, .2), (-8.6, -14.2, .05), (2.6, -6.3, -.1), (-5.2, -16.2, .12), (9.2, -6.0, .1), (13.0, -6.2, -.1))):
+        s.put(f"Y_Duckweed{i % 3}", lambda i=i: riverside.duckweed((1.9, 1.5, 2.3)[i], (.7, .5, .8)[i], i+4), (x, y, .0), a, f"green weed in a drift on the slow water {i}")
+    AT = (-7., 3.)          # what the water leaves against the pens' feet, and weed up the wattle
+    P = np.asarray(back(6, 9.6, 1.8), float)+np.array(AT)
+    for i, (a, b) in enumerate(zip(P, np.roll(P, -1, 0))):
+        u = (b-a)/np.hypot(*(b-a))
+        o = np.array([u[1], -u[0]])
+        if o[1] < -.3:
+            for j in range(max(1, round(np.hypot(*(b-a))/2.2))):
+                n = max(1, round(np.hypot(*(b-a))/2.2))
+                c, L = a+(b-a)*(j+.5)/n+o*.13, float(np.hypot(*(b-a))/n)
+                s.put(f"Y_Foot{i}_{j}", lambda L=L, i=i, j=j: riverside.flotsam(L, .55, i*5+j+40, 22, True), (*c, 0), math.atan2(u[1], u[0]), f"litter and weed at the pens' foot {i} {j}")
+                s.put(f"Y_PenTide{i}_{j}", lambda L=L, i=i, j=j: riverside.footing(L, i*5+j, .26, shells=.25, moss=.8), (*(c-o*.05), 0), math.atan2(u[1], u[0]), f"moss and weed at the pens' foot {i} {j}")
+    for i, (a, b) in enumerate((((-15.4, 1.5), (-13.4, 1.6)), ((8.0, -.45), (10.0, -.15)), ((10.4, -.1), (12.2, .2)), ((12.6, .25), (14.8, .55)))):
+        a, b = np.array(a), np.array(b)
+        u = (b-a)/np.hypot(*(b-a))
+        s.put(f"Y_WeirFoot{i}", lambda a=a, b=b, i=i: riverside.flotsam(float(np.hypot(*(b-a))), .6, i+60, 24, True), (*((a+b)/2+np.array([u[1], -u[0]])*.13), 0), math.atan2(u[1], u[0]), f"litter and weed against the weir {i}")
+        s.put(f"Y_WeirTide{i}", lambda a=a, b=b, i=i: riverside.footing(float(np.hypot(*(b-a))), i+70, .26, shells=.25, moss=.8), (*((a+b)/2+np.array([u[1], -u[0]])*.08), 0), math.atan2(u[1], u[0]), f"moss and weed on the weir's foot {i}")
+    for i, (x, y, h) in enumerate(((8.3, -1.0, .8), (9.3, -.85, 1.0), (11.2, -.6, .7), (13.5, -.35, 1.0), (15.3, -.1, 1.2), (-5.6, -2.0, .6), (-8.4, -2.05, .7), (-3.3, .2, .6))):
+        s.plant("reed", (x, y, max(g(x, y), -.55)-.05), h+.6, "it has seeded against the wattle", i*1.9)
+    for i, (x, y, h) in enumerate(((8.8, -1.1, .30), (10.7, -.9, .34), (12.4, -.8, .28), (14.4, -.5, .32), (-7.0, -2.2, .28), (-4.3, -2.1, .30))):
+        s.plant("lily", (x, y, .045), h, "drifted against the wattle", i*2.3)
+    for i, (x, y, h) in enumerate(((8.9, -.85, .62), (9.6, -.70, .78), (10.9, -.62, .70), (12.0, -.45, .58), (13.0, -.35, .80), (14.3, -.20, .74), (8.1, -1.0, .70), (-5.1, -2.05, .55), (-7.7, -2.15, .60))):
+        s.plant("leafy", (x, y, -.06), h, "broad leaves rooted in the silt at its foot", i*1.7)
     # traps the river sees: lying on the deck's edge, and hung over its side to drain
     for i, (x, z, a) in enumerate(((-6.35, 2.36, .2), (-5.75, 2.30, -.3), (-5.12, 2.38, .1))):
         def hung(i=i):
@@ -48,9 +82,26 @@ def weir(s, g):
         s.put(f"Y_TrapHung{i}", hung, (x, -6.66, z+.62), a*.2, f"an eel trap hung over the rail {i}")
     # what they need by the door of the high house
     s.put("Y_PostTools", lambda: hang.tools(.8, 12, ("mallet", "adze", "awl")), (.72, .94, 4.6+1.72), 0, "tools on the high house's wall")
-    s.put("Y_PostHank", lambda: base.many([lambda m: [fittings.rope_hank(m, V(0, -.05, 0), .15, .60, 7, .016, 1., 2), fittings.rope_hank(m, V(.42, -.05, -.06), .12, .48, 6, .013, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
+    s.put("Y_PostHank", lambda: base.many([lambda m: [hang.loop(m, V(0, -.05, 0), .60, .10, 7, .014, 1., 2), hang.loop(m, V(.42, -.05, -.06), .48, .08, 6, .012, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
+    s.put("Y_PostFloats", lambda: riverside.floats([(-.62, 0, .10), (0, -.03, -.10), (.62, 0, .08)], 8, .070, 21), (.68, .90, 4.6+2.02), 0, "net floats on their line by the door")
+    s.put("Y_PostCloth", lambda: hang.hanging(.46, .92, "sail", (1.2, .74, .36), 4), (.24, .93, 4.6+1.62), 0, "the keepers' ochre by the door")
+    s.put("Y_PostNet", lambda: lodge.netwall(.80, 1.10, 8), (3.10, 1.0, 4.6-.05), 0, "a net on its pegs")
+    s.put("Y_PostRail", lambda: hang.washing(1.7, 4, 9), (.05, -.60, 4.6+1.05), 0, "washing on the high house's rail")
+    for i, (x, y, k) in enumerate(((-.95, -.46, 0), (-.35, -.46, 1), (4.35, -.46, 2))):          # hung from the edge of its deck, over the water
+        def under(k=k):
+            m = Mesh()
+            if k == 2:
+                m.add(water.chimes(.5, 5, 9, (.30, .62)), (0, 0, -.10))
+            elif k == 1:
+                m.add(hang.netbag(.20, .60, .55, 12), (0, 0, -.02))
+            else:
+                m.add(riverside.creel(.70, .25, 44, .62), (0, 0, -1.25))
+                for q in (-1, 1):
+                    craft.rope(m, [V(q*.10, 0, -.57), V(q*.03, 0, -.3), V(0, 0, .02)], .010, REED, sides=4, tail=False)
+            return m
+        s.put(f"Y_PostUnder{k}", under, (x, y, 4.6-.24), .3*i, "what hangs under the high house's deck")
     s.put("Y_PostTrap", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.58, .48)[k], (.21, .18)[k], k+30, .62), (.46*k, 0, 0)) for k in range(2)]), (.25, .62, 4.6), .2, "creels against the wall")
-    for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-8.9, -9.3, .22), (-5.3, -9.7, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
+    for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-10.6, -9.0, .22), (-3.5, -9.0, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
         s.plant("lily", (x, y, .045), h, "it drifts in and stays among the piles", i*1.7)
     for i, (x, y, h) in enumerate(((13.9, -5.4, 2.0), (14.6, -4.2, 2.4), (15.0, -5.6, 1.8), (-13.2, -6.6, 2.2), (-13.9, -7.4, 1.8), (-12.9, -7.8, 2.0))):
         s.plant("reed", (x, y, g(x, y)-.05), h, "the river's edge", i*1.3)
@@ -64,7 +115,7 @@ def weir(s, g):
     s.put("Y_CoilW", lambda: hang.coil(.30, 5), (-7.8, -12.6, 1.0), 0, "a line on the landing")
     s.put("Y_CoilG", lambda: hang.coil(.22, 6, .014, 3, (.55, .95, .80)), (-5.2, -5.9, 2.2), 0, "metal rope of the Kothringi")
     s.put("Y_OarsW", lambda: hang.oars(3, 2.6, 5), (-5.0, -1.92, 2.2), 0, "oars by the wall")
-    s.put("Y_NetFrame", lambda: hang.frame_net(1.8, 1.5, 9), (13.7, .2, 2.2), -math.pi/2, "a net on its frame")
+    s.put("Y_NetFrame", lambda: lodge.netframe(1.8, 1.5, 9), (13.7, .2, 2.2), -math.pi/2, "a net on its frame")
     s.put("Y_ChimeMaze", lambda: base.many([lambda m: [works.pole(m, (0, 0, -2.5), (0, 0, 2.1), .06, RIVER.wood, sides=6), works.pole(m, (0, 0, 2.0), (1.1, 0, 2.1), .03, RIVER.wood, sides=5), m.add(water.chimes(.9, 7, 4, (.2, .6)), (.60, 0, 2.04))]]), (6.2, 3.6, 0), .4, "chimes that say when a gar has come in")
     for i, (x, y) in enumerate(((-13.0, -9.0), (15.4, -16.5), (-14.2, 8.8), (15.2, 9.5))):
         s.plant("mangrove tree", (x, y, g(x, y)-.3), (9.5, 11., 12.5, 10.)[i], "it stood here before the weir", i*2.)
@@ -82,7 +133,44 @@ def spike(s, g):
     for i, (x, y) in enumerate(((19.4, -9.6), (20.0, 3.8), (28.9, -9.4), (-24.6, -2.2))):
         s.put("Y_Bones", bone.bonepile, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
-    s.light("spike/cheek", (18.6, -12.2, 1.4), (1., .46, .18), 6., .6, "firelight through the hide in the skull's cheek")
+    import slough          # the way from the jaw to the skull and the camp, trodden to mud
+    whole = (9.6, -23.4, 22.2, -5.4)
+
+    def low(x, y):          # it lies lower where the planks from the jaw run over it
+        t = min(1, max(0, ((x-14.8)*7.6+(y+10.0)*2.35)/(7.6**2+2.35**2)))
+        return g(x, y)-.17*max(0, min(1, (1.25-math.hypot(x-14.8-7.6*t, y+10.0-2.35*t))/.4))
+    ways = [[(13.6, -16.6), (16.0, -13.4), (18.4, -10.6), (21.0, -8.0)], [(12.4, -14.8), (15.2, -15.0), (18.2, -14.0), (20.8, -14.8)], [(17.0, -18.0), (17.4, -14.5), (18.8, -11.6), (19.6, -7.4)], [(13.4, -17.8), (15.4, -16.4), (17.6, -16.2)]]
+    for i in range(3):
+        for j in range(4):
+            q = (9.6+4.2*i, -23.4+4.5*j, 13.8+4.2*i, -18.9+4.5*j)
+            s.put(f"Y_Mire{i}{j}", lambda q=q: slough.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+    q = chance("tufts")
+    spots = []
+    while len(spots) < 390:          # it keeps to where nobody walks
+        x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
+        if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
+            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .24)*(1.7 if x > 19.6 else 1.)) for _ in range(q.choice((1, 2, 3)))]
+    for i in range(14):
+        s.put(f"Y_MireGrass{i}", lambda i=i: slough.tufts(g, spots[i::14], i, 38, (.15, .30, .11)), (0, 0, 0), 0, f"grass in the mud {i}")
+    def boulder():
+        m = Mesh()
+        with weave.seen(True):
+            weave.rock(m, (0, 0, .10), (.43, .34, .27), slough.FIELD, "all", np.array([.42, .44, .37]), 7, cut=2, n=12, rough=.06)
+        m.hull([V(x, y, z) for x in (-.4, .4) for y in (-.3, .3) for z in (-.2, .4)])
+        return m
+    s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")
+    s.put("Y_MireLitter", lambda: slough.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
+    for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
+        s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)
+    for key, make, x, y, a, what in (
+            ("Y_CampTable", lambda: gear.table(1.5, .7, .70, NAGA, "bone"), 26.8, -2.6, math.pi/2, "the band's table"),
+            ("Y_CampCask", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), 26.9, .6, 0, "a cask of brine"),
+            ("Y_CampCask", None, 25.9, -7.4, 2., "a cask of brine, south"),
+            ("Y_CampMat", lambda: bone.rushmat(1.5, .8, 9), 22.9, -3.2, 1.45, "a mat to sit on"),
+            ("Y_CampSeat", lambda: bone.stool(sides=18), 25.9, -2.7, 2., "a joint to sit on at the table"),
+            ("Y_CampBales", lambda: base.many([lambda m, k=k: m.add(hang.bale(.7, .46, .36, k+7), ((0, .74, .36)[k], 0, (0, 0, .37)[k]), .07*k) for k in range(3)]), 22.3, -7.4, .5, "what they took, roped up"),
+            ("Y_CampWood", lambda: hang.woodstack(.7, .5, 3, 8), 22.3, .3, .2, "wood for the fire")):
+        s.put(key, make, (x, y, z0+.30 if 22.6 < x < 25.5 and key != "Y_CampBales" else max(g(x, y), z0-.02)), a, what)
     s.put("Y_Shield0", lambda: hang.shield(.40, "scraped", True, 3, col=(.9, .45, .32)), (19.86, -6.02, .45+1.6), 2.2, "a shield with the band's face on it")
     for i, (x, y, a) in enumerate(((-19.9, -3.2, 1.2), (-13.2, 4.0, -.6))):
         s.put(f"Y_Mask{i}", lambda i=i: base.many([lambda m: [works.pole(m, (0, 0, -.3), (0, 0, 2.3), .07, DARK, sides=7), m.add(hang.mask(.46, .70, "beast", "black", i+3), (0, -.07, 1.9)), m.add(hang.line(.5, "feather", 3, i+2), (0, -.05, 1.45))]]), (x, y, g(x, y)), a, f"a face on a post {i}")
@@ -112,8 +200,10 @@ def steps(s, g):
     # washing, cargo, pots, what hangs from eaves
     for i, (x, y, z, a, w) in enumerate(((-9.0, -1.05, ZR+1.75, 0, 5.0), (-2.6, -9.2, ZH+1.55, 0, 2.6), (13.6, 1.2, ZL+2.0, math.pi/2, 3.2))):
         s.put(f"Y_Wash{i}", lambda i=i, w=w: hang.washing(w, round(w*1.7), i+20), (x, y, z), a, f"washing {i}")
-        if i != 1:
-            for e in (-1, 1):
+        for e in (-1, 1):
+            if i == 2:          # over open water: its poles are driven into the bed
+                s.put("Y_WashPoleDeep", lambda: base.many([lambda m: works.pole(m, (0, 0, -6.4), (0, 0, .15), .055, WOOD, tide=-3.1, sides=7)]), (x+e*w/2*math.cos(a), y+e*w/2*math.sin(a), z), 0, f"washing pole {i} {e}")
+            else:
                 s.put("Y_WashPole", lambda: base.many([lambda m: works.pole(m, (0, 0, -1.9), (0, 0, .15), .035, WOOD, sides=6)]), (x+e*w/2*math.cos(a), y+e*w/2*math.sin(a), z), 0, f"washing pole {i} {e}")
     s.put("Y_EaveA", lambda: hang.line(4.2, ["gourd", "shell", "float", "herb", "shell"], 15, 31), (1.0, -5.55, ZH+2.35), 0, "shells and gourds under the tavern's eave")
     s.put("Y_EaveB", lambda: hang.line(3.4, ["fish", "fish", "onion"], 14, 32), (4.35, -2.2, ZH+2.35), math.pi/2, "fish under the tavern's eave")
@@ -140,61 +230,109 @@ def steps(s, g):
         R = chance("rubble")
         for k in range(30):
             x = R.uniform(-3.6, 3.6)
+            if abs(x-.8) < 1.15:          # the villa's door is kept clear
+                continue
             brick = k % 3
-            mason.stone(m, (x, -R.uniform(.1, 1.1), -.42+R.uniform(0, .20)), (R.uniform(.2, .5), R.uniform(.2, .45), R.uniform(.25, .5)) if not brick else (.24, .12, .5), R.uniform(0, 3), R.uniform(-.2, .2), mason.STONE if not brick else mason.CLAYS, (lambda P: old._weather(P, .1)) if not brick else R.choice(mason.RED)*.7, k)
+            mason.stone(m, (x, -R.uniform(.1, 1.1), -.42+R.uniform(0, .20)), (R.uniform(.2, .5), R.uniform(.2, .45), R.uniform(.25, .5)) if not brick else (.24, .12, .5), R.uniform(0, 3), R.uniform(-.2, .2), mason.STONE if not brick else mason.CLAYS, (lambda P: old._weather(P, .1)) if not brick else R.choice(mason.RED)*np.array([.44, .46, .42])*R.uniform(.7, 1.1), k)
         return m
     s.put("Y_Rubble", rubble, (0, -4.9, 0), 0, "what has fallen from the villa's wall")
-    # the footings of the street that stood here: just out of the water at the ebb
-    ftone = lambda P: old._weather(P, .16)
-    for i, (line, x, y, a, top) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, .36), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, .08), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.2, -.12, .36))):
-        s.put(f"Y_Footing{i}", lambda i=i, line=line, top=top: mason.footing(line, -.48, top, .54, col=ftone, seed=i+2, gone=.14, course=.28, long=(.40, .78)), (x, y, 0), a, f"the footing of a drowned house {i}")
+    # the street that stood here: walls of coursed stone under the water, corner and course, one corner of each broken above it; fallen blocks and weed at their feet
+    def ftone(P):          # wet and dark at the water's skin, green in the deep, dry and pale above
+        P = np.asarray(P, float).reshape(-1, 3)
+        n = .5+.5*np.sin(P[:, 0]*2.3+P[:, 1]*3.1+P[:, 2]*4)
+        dry = np.clip((P[:, 2]-.10-.05*n)/.14, 0, 1)[:, None]
+        wet = np.array([.50, .52, .46])*(1-np.array([.30, .12, .34])*np.clip(-P[:, 2]/2.2, 0, 1)[:, None])*(.80+.25*n)[:, None]
+        skin = 1-.45*np.exp(-((P[:, 2]-.02)/.09)**2)[:, None]
+        return (wet*(1-dry)+np.array([.86, .82, .74])*(.85+.2*n)[:, None]*dry)*skin
+    ftone_ = lambda P: ftone(np.asarray(P, float).reshape(-1, 3)-V(0, 0, 3.))          # on the bed, whatever its own zero
+    for i, (line, x, y, a, rise) in enumerate(((((0, 4.6), (0, 0), (7.4, 0)), -4.9, -17.4, .04, (0, .36, 0)), (((0, 0), (3.2, 0), (3.2, 2.4)), -10.4, -15.0, .10, (0, .30, 0)), (((0, 2.6), (0, 0), (3.6, 0)), 7.6, -16.6, -.12, (0, .34, 0)))):
+        b_ = min(g(x, y), g(x+3, y))
+        s.put(f"Y_Sunken{i}", lambda i=i, line=line, b_=b_, rise=rise: mason.sunken(line, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, rise=rise, weeds=False, body=False, stock=trove.PITTED, chips=2), (x, y, 0), a, f"the walls of a drowned house {i}")
+        for k in (0, 1):
+            s.put(f"Y_SunkLeg{i}{k}", lambda i=i, k=k, line=line, b_=b_: mason.sunkleg(line, k, (-.20, -.26, -.22)[i], b_, .60, i+2, ftone, stock=trove.PITTED), (x, y, 0), a, f"the wall under it, down to the bed {i} {k}")
+            p, q = (np.array([*v, 0.]) for v in line[k:k+2])
+            u = unit(q-p)
+            o = V(u[1], -u[0], 0)
+            top = (-.20, -.26, -.22)[i]-.64
+            def mossy(p=p, q=q, o=o, top=top, i=i, k=k):
+                m = Mesh()
+                for e in (-1, 1):
+                    m.add(trove.moss(p+o*e*.30+Z*top, q+o*e*.30+Z*top, o*e, 84, i*9+k*3+e, (.05, .32), (.50, .62, .28), (.020, .046), 4), (0, 0, 0))
+                return m
+            s.put(f"Y_Moss{i}{k}", mossy, (x, y, 0), a, f"weed on its ledges {i} {k}")
 
-    def boulders():
+    def boulders(seed, floor, n=3):          # squared blocks that rolled: two or three stand out of the water, the rest lie on the bed
         m = Mesh()
-        R = chance("boulders")
-        for k in range(9):
-            w = R.uniform(.35, .95)
-            mason.rock(m, (R.gauss(0, 1.0), R.gauss(0, .6), -.52), (w*.8, w*R.uniform(.45, .7), .46+w*R.uniform(.04, .24)), R.uniform(0, 3), (R.uniform(-.28, .28), R.uniform(-.28, .28)), ftone, k, 4, R.uniform(5., 9.), .20)
+        R = chance(("boulders", seed))
+        for k in range(n):
+            w = (1.15, .80, .58)[k]*R.uniform(.9, 1.1)
+            x, y = ((-.15, .0), (.95, .35), (-.90, .48))[k]
+            high = w*.95
+            top = (.34, .18, .08)[k]
+            mason.rock(m, (x, y, top-high), (w, w*R.uniform(.66, .84), high), R.uniform(0, 3), (R.uniform(-.24, .24), R.uniform(-.24, .24)), ftone, seed*10+k, 7, 15., .075, trove.PITTED)
+            z = top-high+.10
+            while z > floor:          # what it lies on, down to the bed
+                w = w*R.uniform(1.05, 1.2)
+                mason.rock(m, (x+R.uniform(-.28, .28), y+R.uniform(-.22, .22), z-.8), (w, w*.8, .92), R.uniform(0, 3), (R.uniform(-.06, .06), R.uniform(-.06, .06)), ftone, seed*70+k+int(z*9), 4, 13., .07, trove.PITTED)
+                z -= .80
+        for k in range(7):
+            w = R.uniform(.35, .9)
+            mason.rock(m, (R.gauss(0, 1.3), R.gauss(0, .8), floor-.12), (w, w*R.uniform(.6, .9), w*R.uniform(.5, .8)), R.uniform(0, 3), (R.uniform(-.3, .3), R.uniform(-.3, .3)), ftone, seed*30+k, 3, 9., .10, trove.PITTED)
         return m
-    for i, (x, y, a) in enumerate(((-1.2, -19.6, 0), (-8.6, -18.4, 2.), (5.9, -18.6, 1.))):
-        s.put("Y_Boulders", boulders, (x, y, 0), a, f"fallen blocks {i}")
+    for i, (x, y, a) in enumerate(((-6.2, -19.3, .4), (6.9, -19.4, 1.1))):
+        s.put(f"Y_Blocks{i}", lambda i=i, x=x, y=y: boulders(i+1, g(x, y)), (x, y, 0), a, f"fallen blocks {i}")
+    for i, (x, y) in enumerate(((-2.2, -15.9), (-7.6, -13.2), (9.0, -14.9), (2.6, -15.4), (-7.4, -20.4))):
+        s.put(f"Y_Kelp{i % 2}", lambda i=i: trove.weedbed(1.5, (.5, 1.5), 72, i), (x, y, g(x, y)), i*2., f"weed on the drowned floors {i}")
+    for i, (x, y, a) in enumerate(((-7.25, -14.55, .10+math.pi/2+math.pi), (-4.6, -14.9, -math.pi/2), (-9.0, -15.35, .10), (-1.4, -17.75, .04), (8.9, -16.95, -.12))):
+        s.put(f"Y_Tumble{i % 3}", lambda i=i: mason.tumble(2.8, 1.5, .8, i, ftone_, trove.PITTED), (x, y, g(x, y)), a, f"what came down off the drowned walls {i}")
     def sunkroof():          # what makes a drowned roof a roof: its ridge, a hole with the rafters bare, tiles that slid, weed
         m = Mesh()
         R = chance("sunk")
         ware = craft.Stock("SrClay", dict(all=(.05, .3)), 4., "stone")
+        works.pole(m, (0, -4.1, -.03), (0, 4.1, -.03), .085, WOOD, sides=7, col=.5)
         for k in range(19):
             if k in (6, 7, 13):
                 continue
             y = -4.0+.42*k
             craft.turned(m, V(R.uniform(-.03, .03), y, .02), V(R.uniform(-.05, .05), 1, R.uniform(-.04, .06)), [(0, .135), (.05, .145), (.40, .115), (.46, .12)], ware, "all", sides=9, col=np.array([1., .62, .46])*R.uniform(.55, .95))
         for k in range(34):
-            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 3.8)
+            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 2.6)          # the slopes end where the tiles do
             z = -.10-abs(x)*.50
-            craft.member(m, V(x-.12, y, z+.05), V(x+.12, y+.04, z+R.uniform(.02, .12)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
-        m.add(hang.roots(3.0, 26, .7, 71), V(.6, 0, -.05))
+            craft.member(m, V(x-.12, y, z+.03), V(x+.12, y+.04, z+R.uniform(.0, .06)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
+        for e in (-1, 1):          # weed over the ridge, down its two sides
+            mason.weed(m, (e*.13, -3.9), (e*.13, 3.9), .03, 34, .42, 71+e, (e, 0, 0), (.50, .70, .30))
         return m
     s.put("Y_SunkRoof", sunkroof, (-9.2, 3.4, .92), 0, "the ridge of the drowned roof")
     def moored():          # a slack line from each skiff to the nearest post
         m = Mesh()
-        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((15.75, -9.9, .40), (13.9, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
+        for a, b, sag in (((6.15, -9.75, .42), (7.7, -9.1, 1.7), .42), ((8.75, -12.75, .40), (7.7, -9.1, 1.7), .45), ((5.0, -13.7, .40), (-.4+3.3, -13.6, .6), .30)):
             craft.rope(m, craft.sag(a, b, sag, 9), .024, REED, sides=5, col=(1., .84, .60))
             craft.bind(m, V(*b), Z, .15, 4, REED, .022, sides=9)
         return m
     s.put("Y_Moored", moored, (0, 0, 0), 0, "mooring lines")
     s.put("Y_JarsRose", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, "ware0", (.95, .80, .88)[k], .30, seed=k+23), (.62*k, .06*(k % 2), 0)) for k in range(2)]), (-12.0, -.75, ZR), 0, "the merchant's oil jars at the end of her deck")
-    s.put("Y_NetRose", lambda: water.net([(-1.5, 0, 0), (1.5, 0, 0), (1.3, .15, -1.7), (-1.2, .15, -1.5)], sag=.12, cell=.26, r=.013, seed=5), (-10.6, -1.42, ZR+.95), 0, "a net over her rail")
+    s.put("Y_NetRose", lambda: water.net([(-1.5, 0, 0), (1.5, 0, 0), (1.3, .15, -1.7), (-1.2, .15, -1.5)], sag=.12, cell=.26, r=.013, seed=5), (-10.6, -1.25, ZR-.04), 0, "a net hung from the edge of her deck")
     s.put("Y_CasesLow", lambda: fittings.cases([(0, 0, 0, .1, (.68, .50, .46)), (.02, .02, .48, -.1, (.6, .46, .38))], 21), (10.25, -8.95, ZL), .2, "cases on the water boards")
-    s.put("Y_NetLow", lambda: handworn.seineheap(1.2, .85, .26, 7), (8.7, -8.3, ZL), 1., "a net on the water boards")
-    s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
-    def treads():          # closed boards under each tread: the flight is seen from the water
+    s.put("Y_NetLow", lambda: fittings.netheap(1.2, .85, .38, 7, .15, 7, r=.010), (8.7, -8.3, ZL), 1., "a net on the water boards")
+    def watersteps(rise=2.4, run=2.6, w=3.0, n=10):          # thick treads, no two alike, green where the tide stands and weed on the lowest that are dry
         m = Mesh()
-        for k in range(10):
-            craft.member(m, V(.13+.26*k, -1.45, .12+.24*k), V(.13+.26*k, 1.45, .12+.24*k), .03, .22, WOOD, works.BOARDS[k % 4], up=(1, 0, 0), arris=0, col=.62)
+        R = chance("watersteps")
+        for i in range(1, n+1):
+            x, z = run*(i-.5)/n+.04, rise*i/n
+            wet = z+ZL-rise
+            c = np.array([.92, .90, .84]) if wet > .5 else np.array([.56, .66, .44]) if wet > .02 else np.array([.34, .42, .30])
+            e = R.uniform(-.06, .06)
+            joinery.plank(m, V(x+R.uniform(-.012, .012), -w/2-.06+e, z+R.uniform(-.008, .008)), V(x+R.uniform(-.012, .012), w/2+.06+e, z+R.uniform(-.012, .012)), .29*R.uniform(.93, 1.05), .075, WOOD, col=c*R.uniform(.86, 1.1), seed=i*7, hewn=1.5, nails=2, split=.5)
+            craft.member(m, V(x+.10, -w/2+.06, z-.12), V(x+.10, w/2-.06, z-.12), .026, .13, WOOD, works.BOARDS[i % 4], up=(1, 0, 0), arris=0, col=c*.5)
+            m.solid((x, 0, z-.05), (run/n+.05, w, .10))
+        d = V(run, 0, rise)
+        for y in (-w/2+.10, 0, w/2-.10):
+            joinery.beam(m, V(-.05, y, -.16), d+V(-.02, y, -.17), .10, .24, WOOD, "beam1", col=np.array([.60, .60, .50]), seed=int(y*10)+9)
         return m
-    s.put("Y_Treads", treads, (10.6, -12.2, ZL-2.4), math.pi/2, "the boards behind the treads")
+    s.put("Y_StepsW", watersteps, (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
-    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .30), (-8.4, -13.8, -1.10, .45))):
-        s.put(f"Y_Statue{i}", lambda i=i: hang.statue(3.1, i+8), (x, y, z), a, f"a statue of the drowned street {i}")
+    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-11.6, -7.6, -1.85, 2.4))):
+        s.put(f"Y_Statue{i}", lambda i=i: carved.figure(Mesh(), tall=2.9, col=(.62, .70, .52)) if i else carved.figure(Mesh(), tall=2.9, col=(.72, .74, .60)), (x, y, z), a, f"a statue of the drowned street {i}")
         s.put("Y_Plinth", lambda: base.many([lambda m: [m.box("SrWhite", (0, 0, -1.9), (1.2, 1.2, 1.95), col=(.55, .66, .52)), m.solid((0, 0, -.95), (1.2, 1.2, 1.9))]]), (x, y, z), a, f"its plinth {i}")
 
 

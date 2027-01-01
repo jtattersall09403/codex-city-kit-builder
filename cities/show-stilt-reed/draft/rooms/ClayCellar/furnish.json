@@ -6,18 +6,15 @@
  "narrow": [],
  "fixed": {
   "ARGSrdDClayCellarRawRubber": "dressing, part of the building: a sheet of raw rubber 3, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarScorch0": "dressing, part of the building: where the lightning went into the clay 4, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarSparks0": "dressing, part of the building: blue fire on the bone 5, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarScorch1": "dressing, part of the building: where the lightning went into the clay 6, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarSparks1": "dressing, part of the building: blue fire on the bone 7, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarScorch2": "dressing, part of the building: where the lightning went into the clay 8, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarSparks2": "dressing, part of the building: blue fire on the bone 9, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarRoots0": "dressing, part of the building: roots through the roof 10, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarRoots1": "dressing, part of the building: roots through the roof 11, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarRoots2": "dressing, part of the building: roots through the roof 12, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarMoulds": "dressing, part of the building: hands and feet of wood, dipped and hung to dry 13, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarCandleDish": "dressing, part of the building: a dish with a stub of tallow 14, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarBroken": "dressing, part of the building: a jar that nobody swept up 15, tied, sewn or pegged where it is"
+  "ARGSrdDClayCellarFoot0": "dressing, part of the building: earth heaped about the post, and the roots in it 4, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarFoot1": "dressing, part of the building: earth heaped about the post, and the roots in it 5, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarFoot2": "dressing, part of the building: earth heaped about the post, and the roots in it 6, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRoots0": "dressing, part of the building: roots through the roof 7, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRoots1": "dressing, part of the building: roots through the roof 8, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRoots2": "dressing, part of the building: roots through the roof 9, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarMoulds": "dressing, part of the building: hands and feet of wood, dipped and hung to dry 10, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarCandleDish": "dressing, part of the building: a dish with a stub of tallow 11, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarBroken": "dressing, part of the building: a jar that nobody swept up 12, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -98,7 +95,7 @@
    "pose": [
     -1.75,
     1.2,
-    -0.005,
+    -0.004,
     1.142
    ],
    "form": "ware:TiedSack"
@@ -139,10 +136,10 @@
    "why": "a skull, a bucket and snail slime",
    "wide": 0.8,
    "pose": [
-    -0.755,
-    2.031,
+    -0.617,
+    2.172,
     0.0,
-    0.05
+    0.2677
    ]
   }
  ],

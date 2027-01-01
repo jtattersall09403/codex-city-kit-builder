@@ -1,0 +1,515 @@
+{
+ "renders": [
+  "ClayCellar.jpg",
+  "ClayCellar-1.jpg",
+  "ClayCellar-2.jpg",
+  "ClayCellar-3.jpg"
+ ],
+ "renders_sha": [
+  "555a3c9d0f86ad235a053756577cd3f4e96e85b35ff8ec972103f5d624919552",
+  "913e7d6e2f33f9d455cfb63e40383d11f0efb181105e33eacbc980bc37de8426",
+  "5af96b8b016ff5c3f9a8d9a1ce06466786347a6e98834d9faf5dc2cdb738f47d",
+  "eaa40a9c36f18ce694d334d8fe717eddb702eafd93261f8b9bdf8546ebfbeef0"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 93,
+   "says": "walls, bench, hands and posts near level; ceiling and roots short: flat strip roots, faceted collar, less streaked grain and relief"
+  },
+  {
+   "render": 2,
+   "score": 88,
+   "says": "floating brown rod, bare ceiling patch by the near post, strip roots and stiff rope rings pull it under the study"
+  },
+  {
+   "render": 3,
+   "score": 94,
+   "says": "door wall and log courses near level; logs and sill smoother, roots flat strips"
+  },
+  {
+   "render": 4,
+   "score": 90,
+   "says": "broken rope coil, black needle roots and faceted collar, black wire roots on the floor; ceiling and floor less relief"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "ceiling with a clay rib above the drying rack",
+   "wrong": [],
+   "small": [
+    "rib is a smooth tube, ceiling nearly flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "ceiling, post head and a hanging root cluster",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root",
+    "ceiling round the root heads is hard-edged faceted flaps with loose straight black slivers, like torn card"
+   ],
+   "small": [
+    "radial smear at the ceiling crown"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "two root clusters over the right-hand post",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root",
+    "ceiling round the root heads is hard-edged faceted flaps with loose straight black slivers, like torn card"
+   ],
+   "small": [
+    "brown root shadows read as painted stripes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "ceiling with a clay rib and a root edge",
+   "wrong": [],
+   "small": [
+    "brown root shadows read as painted stripes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "rack of clay hands and meal pots on a bench",
+   "wrong": [],
+   "small": [
+    "wide pot hides a lower hand",
+    "hands are matte, like dough"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "candle, tied sack, roped post and bucket",
+   "wrong": [],
+   "small": [
+    "post foot mound is a smooth disc with a sharp rim",
+    "rope coils stand a little off the post"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "two roped posts with a small chest",
+   "wrong": [],
+   "small": [
+    "stand-in: chest stands well"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "log and clay wall with a jar mouth",
+   "wrong": [],
+   "small": [
+    "stand-in: faceted jar"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bench legs and earth floor",
+   "wrong": [],
+   "small": [
+    "floor under the bench is bare"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "earth floor and a post foot",
+   "wrong": [],
+   "small": [
+    "roots on the floor are flat black lines, like drawn wire",
+    "post foot mound is a smooth disc with a sharp rim"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "earth floor, toppled painted pot and shards",
+   "wrong": [],
+   "small": [
+    "stand-in: toppled pot looks a hair off the floor",
+    "shards are thin flat chips",
+    "roots on the floor are flat black lines, like drawn wire"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "two large jars against the wall",
+   "wrong": [],
+   "small": [
+    "stand-in: faceted jars"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "near post head against the ceiling",
+   "wrong": [
+    "ceiling round the post head is a smooth bare patch with polygon edges and an open slit beside the post"
+   ],
+   "small": [
+    "post head meets the ceiling with no seat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "ceiling crown and root heads",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root",
+    "ceiling round the root heads is hard-edged faceted flaps with loose straight black slivers, like torn card"
+   ],
+   "small": [
+    "radial smear at the ceiling crown"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "hanging roots in front of the door head",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "ceiling and root ends, edge of a post",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root"
+   ],
+   "small": [
+    "ceiling here is broad and plain"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "near post with rope coils and a jar",
+   "wrong": [
+    "a glossy brown straight rod crosses in front of the post and stops in mid-air, held by nothing",
+    "near rope coils are stiff flat stacked rings with pointed edges, standing off the posts"
+   ],
+   "small": [
+    "stand-in: faceted jar"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "jars against the wall and a door post",
+   "wrong": [],
+   "small": [
+    "stand-in: faceted jars",
+    "tip of the brown rod shows at the left edge"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "plank door, its frame and the wall",
+   "wrong": [],
+   "small": [
+    "door handle is a bare bent strip",
+    "door post has a pinched waist"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "rope coils over the rack and pots",
+   "wrong": [
+    "near rope coils are stiff flat stacked rings with pointed edges, standing off the posts"
+   ],
+   "small": [
+    "coils cover much of the rack"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "post foot with rope coils, floor and shards",
+   "wrong": [
+    "near rope coils are stiff flat stacked rings with pointed edges, standing off the posts",
+    "roots on the floor are flat black lines, like drawn wire"
+   ],
+   "small": [
+    "shards are thin flat chips",
+    "post foot mound is a smooth disc with a sharp rim"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "toppled pot, shards and earth floor",
+   "wrong": [],
+   "small": [
+    "shards are thin flat chips",
+    "roots on the floor are flat black lines, like drawn wire"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "open earth floor and a bench leg",
+   "wrong": [],
+   "small": [
+    "floor is broad and bare"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "bench with a meal pot, post and rope ring",
+   "wrong": [],
+   "small": [
+    "rope ring end shows hollow"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "roots hanging before the log wall",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "door lintel, wall and root ends",
+   "wrong": [],
+   "small": [
+    "root ends are flat strips"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "right end of door frame",
+   "wrong": [],
+   "small": [
+    "same bare butt joint"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "log and clay wall under the ceiling",
+   "wrong": [],
+   "small": [
+    "log ribs are smooth with flat butt edges"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "wall and the mouth of a jar",
+   "wrong": [],
+   "small": [
+    "stand-in: faceted jar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "door post and plank door",
+   "wrong": [],
+   "small": [
+    "door handle is a bare bent strip",
+    "door post has a pinched waist"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "door post and plank door",
+   "wrong": [],
+   "small": [
+    "door post has a pinched waist; texture mirrored"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "log and clay wall",
+   "wrong": [],
+   "small": [
+    "same crack patches recur along the logs"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "large jar against the log wall",
+   "wrong": [],
+   "small": [
+    "stand-in: faceted jar"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "door post foot, sill and earth floor",
+   "wrong": [],
+   "small": [
+    "sill is a flat sheet with a straight edge"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "door sill, post foot and earth floor",
+   "wrong": [],
+   "small": [
+    "sill is a flat sheet with a straight edge"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "wall foot, floor and a bench leg",
+   "wrong": [],
+   "small": [
+    "floor meets the wall in a bare line"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "ceiling with rib and a dark log end at the left",
+   "wrong": [],
+   "small": [
+    "the log end at the left edge reads as a stray stub against the ceiling"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "ceiling over the rack with a root tuft",
+   "wrong": [],
+   "small": [
+    "crumpled shading where the roots leave the ceiling"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "ceiling crown, root clusters and post heads",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root",
+    "ceiling round the root heads is hard-edged faceted flaps with loose straight black slivers, like torn card"
+   ],
+   "small": [
+    "radial smear at the ceiling crown"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "near roots against a post head",
+   "wrong": [
+    "hanging roots are flat kinked strips and black needles of one width, ends cut square, not root"
+   ],
+   "small": [
+    "post head meets the ceiling with no seat"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "log and clay wall",
+   "wrong": [],
+   "small": [
+    "same crack patches recur along the logs"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "bench, rack of hands, pots and candle",
+   "wrong": [],
+   "small": [
+    "wide pot hides a lower hand"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "two roped posts and a bucket",
+   "wrong": [],
+   "small": [
+    "post foot mound is a smooth disc with a sharp rim",
+    "rope coils stand a little off the posts"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "near post with rope coils before the wall",
+   "wrong": [
+    "near rope coils are stiff flat stacked rings with pointed edges, standing off the posts"
+   ],
+   "small": [
+    "chest handle at the bottom edge"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "wall foot meeting the earth floor",
+   "wrong": [],
+   "small": [
+    "floor meets the wall in a bare line"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "earth floor under the bench",
+   "wrong": [],
+   "small": [
+    "floor is broad and bare"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "earth floor and post feet",
+   "wrong": [],
+   "small": [
+    "roots on the floor are flat black lines, like drawn wire",
+    "post foot mound is a smooth disc with a sharp rim"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "small chest and a roped post",
+   "wrong": [
+    "lowest rope coil is broken: the turns end in jagged points with a gap between them",
+    "roots on the floor are flat black lines, like drawn wire"
+   ],
+   "small": [
+    "post foot mound is a smooth disc with a sharp rim",
+    "stand-in: chest stands well"
+   ]
+  }
+ ],
+ "enough": "four pictures from both ends and both sides show all that is built in the room"
+}

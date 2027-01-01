@@ -8,6 +8,7 @@ import mason
 from lite import tideline
 
 ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, wall="matband", seed=31)
+ROOF_IN = of(ROOF, who=of(ARCHON, dark=True), tread=WOOD)          # the same house from within: its timber has had forty years of a stove
 NB, BAYW, X0 = 5, 4.8, -26.
 QZ, RZ = 1.2, 4.4
 HULLAT = (17.4, 9.0, 1.3)

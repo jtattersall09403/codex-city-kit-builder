@@ -1,13 +1,14 @@
 """Scene 3: the Lilmoth coast. New houses on the walls of drowned villas, decks at three heights; and squatters in the one villa whose upper floor is still dry."""
 import base  # noqa: F401
+import finery
 from base import *  # noqa: F403
 
-HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.4), Win(3, 7.2), Win(2, 2.0), Win(2, 5.2)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
-ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1, 3.4), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, up=(.9, 1.0, 1.95, 2.55))
+HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.45), Win(3, 7.15), Win(2, 2.0), Win(2, 5.15)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, lining="twill", drawn=True, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
+ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.15, wide=.8), Win(1, 3.45), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, drawn=True, up=(.9, -.12, 1.95, 1.94))
 V1, V2 = (0., 0.), (12.2, 8.4)
 ZH, ZR, ZL = 3.6, 6.0, 1.2
 RO = (-10.2, 4.2)
-VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.6, 1.3, 2.3)], floor=-.62, coats=.30)
+VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.74, 1.3, 2.44)], floor=-.76, coats=.14)
 
 
 def ground(x, y):
@@ -31,7 +32,7 @@ def build():
     # the square before the hall
     dk("DeckSquare", 9.6, 4.8, 0, -7.2, ZH, edges="s", gaps=[("s", 3.6, 5.6)], seed=1)
     legs("LegsSquare", [(x, y) for x in (-4.4, -1.5, 1.5, 4.4) for y in (-9.2, -5.6)], ZH)
-    s.put("LampSquare", lambda: gear.lamp(COAST, "post"), (-2.0, -5.3, ZH), math.pi, "lamp by the tavern")
+    s.put("LampArm", lambda: finery.armlamp(2.35, .55, 2), (-3.05, -5.9, ZH), 0., "lamp by the tavern")
     s.put("HeadSquare", lambda: frame.mooring(1.25, 0, COAST), (2.2, -5.2, ZH), 0, "a post with its shell cap")
     # the way up to the merchant
     dk("DeckTurn", 2.4, 2.4, -6.0, -7.2, ZH, edges="sw", seed=2)
@@ -58,7 +59,7 @@ def build():
     s.put("MarketC", lambda: works.canopy(3.0, 2.3, DYES, "indigo", WOOD, REED, high=2.5, bury=.05), (12.4, -6.5, ZL), 0, "the shell-seller's awning")
     s.put("CounterC", lambda: gear.counter(2.4, .7, COAST, 5, "mat"), (12.4, -7.0, ZL), 0, "the shell-seller's counter")
     s.put("RackC", lambda: water.rack(2.4, 1.9, COAST, seed=4), (8.6, -5.4, ZL), 0, "a fish rack")
-    s.put("Skiff", lambda: water.boat(4.8, 1.3, .5, WOOD, "lapped"), (15.9, -8.2, -.06), 1.5, "a lighter-man's skiff")
+    s.put("Skiff", lambda: water.boat(4.8, 1.3, .5, WOOD, "lapped"), (10.9, -12.5, -.06), .14, "a lighter-man's skiff")
     s.put("Skiff2", lambda: water.boat(4.2, 1.2, .46, WOOD, "smooth", seed=4), (5.6, -11.8, -.06), 1.3, "a diver's skiff")
     s.put("WalkLow", lambda: frame.walk(4.8, 1.8, COAST, "n", seed=5), (10.2, -4.8, ZL), math.pi/2, "low way to the old villa")
     s.put("WalkLow2", lambda: frame.walk(4.8, 1.8, COAST, "", seed=6, worn=.16), (10.2, 0, ZL), math.pi/2, "low way to the old villa, its far end")
@@ -82,7 +83,8 @@ def build():
     s.put("ColFallen", lambda: old.column(3.6, .30, fallen=True, tide=9), (-12., -10.5, g(-12, -10.5)), .4, "a fallen column")
     s.put("LampStone", lambda: old.lampstone(1.5), (3.9, -12.6, g(4, -12)), 0, "a drowned lamp of the old street")
     s.light("steps/drownlamp", (3.9, -12.6, g(4, -12)+1.2), (.45, .95, .85), 5., .9, "the drowned lamp")
-    s.put("TotemHist", lambda: bone.totem(3.0, .22, COAST, "stake", 3), (4.2, -9.2, ZH-1.2), 0, "a grave-stake at the square's corner")
+    deep = g(4.2, -9.2)-.3
+    s.put("CornerPost", lambda: finery.bandpost(ZH+2.3-deep, .235, -deep-.4, 2, tide=-deep), (4.2, -9.2, deep), 0, "the carved post at the square's corner")
     import extra
     extra.steps(s, g)
     base.jungle(s, ground, [(-14, -26, 18, 21)], 12, mid=(0, 14), near=12., trees=110, low=130)
@@ -115,10 +117,10 @@ def fence():
     house.planks(m, (-.78, .02), (-.52, .02), -.1, 2.2, WOOD, 4, ragged=.2)
     house.planks(m, (.58, .02), (.80, .02), -.1, 2.5, DARK, 5, ragged=.2)
     for z, t in ((2.12, .07),):
-        craft.member(m, (-.95, -.24, z), (.95, -.24, z+t), .04, .22, DARK if t < 0 else WOOD, "board1", up=(0, 0, 1), col=.95, seed=int(z*9))
+        craft.member(m, (-.95, .035, z), (.95, .035, z+t), .04, .22, DARK if t < 0 else WOOD, "board1", up=(0, 0, 1), col=.95, seed=int(z*9))
     m.add(leaf(OUTLAW, 1.06, 2.05, "odd", 7), (-.02, .56, .02), 1.25)
     for k in range(3):
-        beasts.bone(m, [V(-.7+.6*k, -.28, 2.2), V(-.68+.6*k, -.30, 1.95)], [.03, .02], BEAST, "bone", 5, knob=(1.5, 1.5), step=.2)
+        beasts.bone(m, [V(-.7+.6*k, -.01, 2.2), V(-.68+.6*k, -.03, 1.95)], [.03, .02], BEAST, "bone", 5, knob=(1.5, 1.5), step=.2)
     m.solid((-.66, 0, 1.1), (.3, .12, 2.2))
     m.solid((.68, 0, 1.1), (.26, .12, 2.4))
     return m

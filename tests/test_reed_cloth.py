@@ -75,11 +75,11 @@ def test_a_thing_out_of_doors_is_lighter_and_hung_food_is_one_model():
 @pytest.mark.parametrize("w,d", [(.44, .71), (1.1, .5)])
 def test_a_bed_of_coals_is_as_wide_as_asked_and_burns(w, d):
     import weave
-    from stock import Mesh
+    from stock import COAL, LOOKS, Mesh
     m = Mesh()
     weave.embers(m, w, d, .2, seed=91)
     e = whole(m)
-    assert abs(e[0]-w) < .08 and abs(e[1]-d) < .08 and "SrGlass" in m.parts and "SrDark" in m.parts
+    assert abs(e[0]-w) < .08 and abs(e[1]-d) < .08 and COAL.mat in m.parts and LOOKS[COAL.mat]["glow"] > .5
 
 
 def test_there_is_one_of_each_name():

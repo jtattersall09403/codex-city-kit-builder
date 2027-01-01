@@ -7,12 +7,14 @@ It runs in a checkout of its own of that very commit, so nothing of yours is tou
 here and not by everybody else. The place is the dressing kit, because it writes its models through the same writer as every
 city: each shape once, and no sheets, since painting takes ten minutes and the tests paint small ones. A push that changes words and pictures alone is let through. nifly has to be built, since a test that is skipped proves nothing.
 """
-import os, re, subprocess, sys, tempfile, time
+import os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = 'cities/dressing/build.py'
 LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|\blite\.')
 TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'studied', 'loose', 'closeup', 'ownlook', 'shared', 'main_check')}
+# Shapes a test makes once: each file's name holds the sum of all the code that makes it, so an old one is never taken for a new one.
+KEPT = ('work/ts',)
 WORDS = ('.md', '.jpg', '.png', '.webp')
 
 
@@ -27,6 +29,13 @@ def on():
 
 
 def words_only(names): return bool(names) and all(n.endswith(WORDS) for n in names)
+
+
+def carry(a, b):
+    """What was made for one checkout serves the next: half a minute less for every push."""
+    for k in KEPT:
+        for f in (a/k).glob('*-*.pkl'):
+            if not (b/k/f.name).exists(): (b/k).mkdir(parents=True, exist_ok=True); shutil.copy2(f, b/k/f.name)
 
 
 def living(tree):
@@ -47,11 +56,13 @@ def main(sha='HEAD', old=''):
         tree = Path(d)/'kit'; got = git('worktree', 'add', '-q', '--detach', str(tree), sha)
         if got.returncode: print(got.stderr); return 1
         try:
+            carry(ROOT, tree)
             env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')} | dict(NIFLY=str(ny.resolve()))
             for what, cmd in (('one place build', [PLACE, '--no-sheets', '--one-make']), ('the tests', ['-m', 'pytest', '-q', '-p', 'no:cacheprovider', *living(tree)])):
                 t = time.time(); r = subprocess.run([sys.executable, *cmd], cwd=tree, env=env, capture_output=True, text=True); out = (r.stdout+r.stderr).strip()
                 print(f'main: {what}: {"passed" if not r.returncode else "FAILED"}, {time.time()-t:.0f} s', flush=True)
                 if r.returncode: print(out[-3500:]+'\nmain: not pushed. Cure it, commit, push again.'); return 1
+            carry(tree, ROOT)
         finally: git('worktree', 'remove', '--force', str(tree))
     return 0
 

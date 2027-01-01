@@ -38,7 +38,7 @@ def pole(m, a, b, r, stock, kind='pole', col=.88, sides=7, taper=.86, tide=None,
         k = 2 if L < .7 else 3 if L < 2.2 else 4 if L < 4 else 5; S = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))/k), 1]; R = r*(1-(1-taper)*S)*np.r_[1, g.uniform(.94, 1.09, k-1), 1]; bend = np.r_[[[0, 0]], g.uniform(-.28, .28, (k-1, 2)), [[0, 0]]]*r
         if tide is not None and abs(f[2]) > .5:
             more = [s for s in ((tide-.10-a[2])/(b[2]-a[2]), (tide+.70-a[2])/(b[2]-a[2])) if .02 < s < .98 and min(abs(S-s)) > .02]; S2 = np.sort(np.r_[S, more]); R, bend, S = np.interp(S2, S, R), np.stack([np.interp(S2, S, bend[:, i]) for i in (0, 1)], 1), S2
-        row, v = f'beam{int(g.integers(2))}', None; dark = np.ones(len(S))
+        row, v = f'beam{int(g.integers(2))}', None; row = stock.pole[int(g.integers(97)) % len(stock.pole)] if getattr(stock, 'pole', ()) else row; dark = np.ones(len(S))
     else:
         sides = min(sides, 6 if r > .06 else 5); n = max(2, round(L/.46)); S, R, dark = [0.], [r], [.9]
         for i in range(1, n): s = (i+g.uniform(-.12, .12))/n; e = min(.012/L, .2/n); S += [s-e, s, s+e]; R += [r*.97, r*1.10, r*.95]; dark += [1., 1.12, .62]

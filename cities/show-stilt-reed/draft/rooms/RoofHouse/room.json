@@ -87,14 +87,14 @@
    "id": "stove-top",
    "role": "top",
    "position": [
-    1.86,
-    -1.86,
-    0.75,
+    1.8,
+    -1.945,
+    0.715,
     1.5707963267948966
    ],
    "extent": [
-    0.5,
-    0.42,
+    0.24,
+    0.24,
     0.03
    ],
    "built": true
@@ -127,22 +127,6 @@
    "extent": [
     0.8899999999999999,
     0.27999999999999997,
-    0.03
-   ],
-   "built": true
-  },
-  {
-   "id": "sill-n",
-   "role": "top",
-   "position": [
-    0.02,
-    2.22,
-    0.97,
-    3.141592653589793
-   ],
-   "extent": [
-    0.72,
-    0.2,
     0.03
    ],
    "built": true
@@ -312,19 +296,19 @@
  "fires": [
   {
    "id": "burner-1",
-   "kind": "coals",
+   "kind": "burner",
    "at": [
-    1.6800000000000002,
-    -1.86,
-    0.23
+    1.6700000000000002,
+    -1.84,
+    0.42
    ],
-   "width": 0.22,
+   "width": 0.26,
    "light": true,
-   "fixture": "the stove's fire mouth",
+   "fixture": "the range's fire door",
    "light_at": [
-    1.27,
+    1.32,
     -1.86,
-    0.45
+    0.48
    ]
   }
  ],
@@ -335,11 +319,95 @@
    "at": [
     2.22,
     0.27,
-    1.05
+    1.04
    ],
-   "tall": 0.24,
+   "tall": 0.4,
    "turn": 0.0,
    "why": "what grows on a pilot's sill"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-b0",
+   "at": [
+    2.24,
+    0.26,
+    1.03
+   ],
+   "tall": 0.28,
+   "turn": 2.1,
+   "why": "and more of it in the same pot"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-1",
+   "at": [
+    -0.24,
+    2.33,
+    1.04
+   ],
+   "tall": 0.36,
+   "turn": 1.3,
+   "why": "what grows on a pilot's sill"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-b1",
+   "at": [
+    -0.22,
+    2.3200000000000003,
+    1.03
+   ],
+   "tall": 0.25,
+   "turn": 3.4000000000000004,
+   "why": "and more of it in the same pot"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-2",
+   "at": [
+    0.01,
+    2.33,
+    1.04
+   ],
+   "tall": 0.3,
+   "turn": 2.6,
+   "why": "what grows on a pilot's sill"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-b2",
+   "at": [
+    0.03,
+    2.3200000000000003,
+    1.03
+   ],
+   "tall": 0.34,
+   "turn": 4.7,
+   "why": "and more of it in the same pot"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-3",
+   "at": [
+    0.27,
+    2.33,
+    1.04
+   ],
+   "tall": 0.38,
+   "turn": 3.9000000000000004,
+   "why": "what grows on a pilot's sill"
+  },
+  {
+   "kind": "leafy",
+   "id": "sill-b3",
+   "at": [
+    0.29000000000000004,
+    2.3200000000000003,
+    1.03
+   ],
+   "tall": 0.26,
+   "turn": 6.0,
+   "why": "and more of it in the same pot"
   }
  ],
  "checks": {},
@@ -417,14 +485,14 @@
  ],
  "bounds": {
   "lo": [
-   -2.621,
-   -2.75,
+   -2.634,
+   -2.628,
    -0.12
   ],
   "hi": [
-   2.621,
-   2.622,
-   5.438
+   2.634,
+   2.628,
+   5.44
   ]
  },
  "refs": [
@@ -625,7 +693,7 @@
   },
   {
    "id": "stilt-reed/3123d2fb32c87ea3",
-   "mesh": "ARGSrdHungFish2",
+   "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -689,7 +757,7 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.32,
+    2.34,
     1.38,
     0.0
    ],
@@ -744,7 +812,52 @@
    "what": "RoofHouse: a pot of earth set into the sill, planted 9"
   },
   {
-   "id": "stilt-reed/673cfb559f7d1d6f",
+   "id": "stilt-reed/82172546690dd2dc",
+   "mesh": "ARGSrdDRoofHousePotN0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.24,
+    2.33,
+    1.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: a pot of earth on the sill over her bed, planted 10"
+  },
+  {
+   "id": "stilt-reed/81447969ace2a704",
+   "mesh": "ARGSrdDRoofHousePotN1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.01,
+    2.33,
+    1.0
+   ],
+   "yaw": 1.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: a pot of earth on the sill over her bed, planted 11"
+  },
+  {
+   "id": "stilt-reed/1a060b8d1779379f",
+   "mesh": "ARGSrdDRoofHousePotN2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.27,
+    2.33,
+    1.0
+   ],
+   "yaw": 2.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: a pot of earth on the sill over her bed, planted 12"
+  },
+  {
+   "id": "stilt-reed/3bd622826a6c0daa",
    "mesh": "ARGSrdDRoofHouseBoat",
    "type": "STAT",
    "slot": null,
@@ -756,40 +869,55 @@
    "yaw": 1.670796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: the boat the hatchling is making 10"
+   "what": "RoofHouse: the boat the hatchling is making 13"
   },
   {
-   "id": "stilt-reed/8b70ac5cb6e7f9c8",
+   "id": "stilt-reed/683e24bdfa1a5723",
    "mesh": "ARGSrdDRoofHouseWood",
    "type": "STAT",
    "slot": null,
    "position": [
     2.02,
-    -1.16,
+    -1.14,
     0.0
    ],
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: split wood for the stove 11"
+   "what": "RoofHouse: split wood for the stove 14"
   },
   {
-   "id": "stilt-reed/89d3da3f4092847d",
+   "id": "stilt-reed/9174f388e6dee1a9",
+   "mesh": "ARGSrdDRoofHouseKindling",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.34,
+    -1.36,
+    0.0
+   ],
+   "yaw": 0.5,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: kindling, dropped where it is wanted 15"
+  },
+  {
+   "id": "stilt-reed/085fcaa4f0bf7acc",
    "mesh": "ARGSrdDRoofHouseIrons",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.53,
-    -1.5,
-    0.66
+    1.47,
+    -1.56,
+    0.655
    ],
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: her shovel and tongs 12"
+   "what": "RoofHouse: her shovel and tongs 16"
   },
   {
-   "id": "stilt-reed/f09a0b3db832138b",
+   "id": "stilt-reed/c2e87a172af77889",
    "mesh": "ARGSrdDRoofHouseBlankR",
    "type": "STAT",
    "slot": null,
@@ -801,10 +929,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: her blanket, striped as her mother wove it 13"
+   "what": "RoofHouse: her blanket, striped as her mother wove it 17"
   },
   {
-   "id": "stilt-reed/1acb59bba04a7a6c",
+   "id": "stilt-reed/4a0ddafd725fa3f3",
    "mesh": "ARGSrdDRoofHouseMatR",
    "type": "STAT",
    "slot": null,
@@ -816,25 +944,25 @@
    "yaw": 0.03,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a mat plaited in the harbour's pattern 14"
+   "what": "RoofHouse: a mat plaited in the harbour's pattern 18"
   },
   {
-   "id": "stilt-reed/208f0e81ef006172",
+   "id": "stilt-reed/b9fb459375ed619d",
    "mesh": "ARGSrdDRoofHouseKettle",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.8,
-    -1.62,
-    0.77
+    1.815,
+    -1.673,
+    0.742
    ],
    "yaw": 1.1,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a kettle on the hob 15"
+   "what": "RoofHouse: a kettle on the hob 19"
   },
   {
-   "id": "stilt-reed/a8fb0c7038c73b6f",
+   "id": "stilt-reed/0232d8c4d073f780",
    "mesh": "ARGSrdDRoofHouseEggBowl",
    "type": "STAT",
    "slot": null,
@@ -846,10 +974,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a bowl by the nest 16"
+   "what": "RoofHouse: a bowl by the nest 20"
   },
   {
-   "id": "stilt-reed/70aa6deeca580b10",
+   "id": "stilt-reed/452c22f14d2d72fe",
    "mesh": "ARGSrdDRoofHouseNest",
    "type": "STAT",
    "slot": null,
@@ -861,10 +989,10 @@
    "yaw": 0.9,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 17"
+   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 21"
   },
   {
-   "id": "stilt-reed/8d5a84a43138b0a6",
+   "id": "stilt-reed/4f1389ed8e477b5f",
    "mesh": "ARGSrdDRoofHouseShells",
    "type": "STAT",
    "slot": null,
@@ -876,10 +1004,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: shells for the hatchling to look at 18"
+   "what": "RoofHouse: shells for the hatchling to look at 22"
   },
   {
-   "id": "stilt-reed/f2f0eca2c728fc2a",
+   "id": "stilt-reed/4e776e298aaa101b",
    "mesh": "ARGSrdDRoofHouseDado",
    "type": "STAT",
    "slot": null,
@@ -891,7 +1019,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a skirting board 19"
+   "what": "RoofHouse: a skirting board 23"
   }
  ]
 }

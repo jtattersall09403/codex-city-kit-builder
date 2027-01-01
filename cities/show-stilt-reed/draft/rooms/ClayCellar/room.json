@@ -284,7 +284,7 @@
   ],
   "hi": [
    2.801,
-   2.916,
+   3.047,
    2.441
   ]
  },
@@ -380,8 +380,8 @@
    "what": "ClayCellar: a sheet of raw rubber 3"
   },
   {
-   "id": "stilt-reed/a78ca17a79f7f436",
-   "mesh": "ARGSrdDClayCellarScorch0",
+   "id": "stilt-reed/83195d34947a69aa",
+   "mesh": "ARGSrdDClayCellarFoot0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -392,26 +392,11 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 4"
+   "what": "ClayCellar: earth heaped about the post, and the roots in it 4"
   },
   {
-   "id": "stilt-reed/70b991f59195b713",
-   "mesh": "ARGSrdDClayCellarSparks0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.4173,
-    0.7743,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 5"
-  },
-  {
-   "id": "stilt-reed/bfc07215b11a1b7e",
-   "mesh": "ARGSrdDClayCellarScorch1",
+   "id": "stilt-reed/e98582b3f7385d16",
+   "mesh": "ARGSrdDClayCellarFoot1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -422,26 +407,11 @@
    "yaw": 1.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 6"
+   "what": "ClayCellar: earth heaped about the post, and the roots in it 5"
   },
   {
-   "id": "stilt-reed/546e88adccc23278",
-   "mesh": "ARGSrdDClayCellarSparks1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.2177,
-    0.9097,
-    0.0
-   ],
-   "yaw": 2.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 7"
-  },
-  {
-   "id": "stilt-reed/545afd7d5c0c3466",
-   "mesh": "ARGSrdDClayCellarScorch2",
+   "id": "stilt-reed/10dcf39c194b44f4",
+   "mesh": "ARGSrdDClayCellarFoot2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -452,25 +422,10 @@
    "yaw": 2.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 8"
+   "what": "ClayCellar: earth heaped about the post, and the roots in it 6"
   },
   {
-   "id": "stilt-reed/81934d13274a337c",
-   "mesh": "ARGSrdDClayCellarSparks2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.1277,
-    1.8005,
-    0.0
-   ],
-   "yaw": 4.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 9"
-  },
-  {
-   "id": "stilt-reed/9f6c2b7a7f99a622",
+   "id": "stilt-reed/b678265241bc602b",
    "mesh": "ARGSrdDClayCellarRoots0",
    "type": "STAT",
    "slot": null,
@@ -482,10 +437,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: roots through the roof 10"
+   "what": "ClayCellar: roots through the roof 7"
   },
   {
-   "id": "stilt-reed/1f436ccb2f815926",
+   "id": "stilt-reed/dc78c2ba984352d3",
    "mesh": "ARGSrdDClayCellarRoots1",
    "type": "STAT",
    "slot": null,
@@ -497,10 +452,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: roots through the roof 11"
+   "what": "ClayCellar: roots through the roof 8"
   },
   {
-   "id": "stilt-reed/d87a6d216c33e4aa",
+   "id": "stilt-reed/92d1064bae980f11",
    "mesh": "ARGSrdDClayCellarRoots2",
    "type": "STAT",
    "slot": null,
@@ -512,10 +467,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: roots through the roof 12"
+   "what": "ClayCellar: roots through the roof 9"
   },
   {
-   "id": "stilt-reed/54add653cf975c0c",
+   "id": "stilt-reed/7d0c08a1dc9ad571",
    "mesh": "ARGSrdDClayCellarMoulds",
    "type": "STAT",
    "slot": null,
@@ -527,10 +482,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 13"
+   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 10"
   },
   {
-   "id": "stilt-reed/4b7286bab304be2a",
+   "id": "stilt-reed/3230154f89cfd2c6",
    "mesh": "ARGSrdDClayCellarCandleDish",
    "type": "STAT",
    "slot": null,
@@ -542,10 +497,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a dish with a stub of tallow 14"
+   "what": "ClayCellar: a dish with a stub of tallow 11"
   },
   {
-   "id": "stilt-reed/c61bf7871727ce24",
+   "id": "stilt-reed/88edac92ae5edb15",
    "mesh": "ARGSrdDClayCellarBroken",
    "type": "STAT",
    "slot": null,
@@ -557,7 +512,7 @@
    "yaw": 0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a jar that nobody swept up 15"
+   "what": "ClayCellar: a jar that nobody swept up 12"
   }
  ]
 }
