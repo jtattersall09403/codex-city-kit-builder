@@ -121,7 +121,7 @@ def carvers_bench(L=.62, seed=1):
     m = Mesh(); R = random.Random(f'carve{L}{seed}'); top = .44
     for g in (-1, 1): block(m, (g*.44, .02, 0), (.24, .66, top-.13), None, .035, 'du', R=R, rough=.16, tone=.9)
     block(m, (0, 0, top-.14), (1.30, .96, .14), None, .032, '', R=R, rough=.10, tone=1.02); carved.laid(m, 'half', L, (.02, .14+L*.42, top+.105*L))
-    for i in range(60):
+    for i in range(54):
         on = i < 40; x, y = (R.uniform(-.58, .58), R.uniform(-.44, .38)) if on else (R.gauss(0, .46), R.gauss(-.10, .42)); s = (.012+.035*R.random()**2.5) if on else .018+.07*R.random()**2.4
         if on and abs(x) < .34 and y > -.18: continue
         block(m, (x, y, top-.002 if on else -.004), (s*R.uniform(1., 1.9), s, s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.2, .2)), s*.16, 'd', R=R, rough=.45, tone=R.uniform(1.05, 1.3))
