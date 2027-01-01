@@ -5,6 +5,7 @@ import base
 from base import inside, gear, COAST, frame
 import finery
 import hang
+import lake
 import lodge
 import dress
 import lakefront as block
@@ -32,6 +33,7 @@ def make(k):
              people=[dict(who=owner,at="counter",side="back",does="sells" if i!=5 else "checks bills")],
              gives=[dict(kind="trade" if i!=5 else "treasure",what=wares)])
     r.shell("In"+k,lambda:inside(h))
+    r.shell("Plates"+k,lambda:lake.lintels(h))
     leaves(r,h,0,"lake/"+k,"LeafLake",block.panel,out=.9 if i==5 else 1.18)
     w,d = h.plan[2]
     r.zone("A",(-w+.1,-d+.1,0),(w-.1,d-.1,h.high-.15))
@@ -44,7 +46,6 @@ def make(k):
         r.held("drawers","chest of drawers","container",W("n",.78,"B"),"ceremonial clothes",contents="clothes",owner=owner)
         r.held("desk","square table","table",W("s",.45 if i==0 else .32,"B"),"private workbench")
         r.held("chair","stool" if i==0 else "saxhleel chair","seat",A("desk","front",.06),"for writing",user=owner)
-        r.held("lamp-b","hanging lantern","light",O(.45,.35,"B"),"for the evening accounts")
         r.held("cloth","small hanging","dressing",H("n",.18,1.78,"B"),"the family weave")
         r.held("sign","small hanging","dressing",H("e",.78,1.78),"a pledge from the boat guild")
         r.goods("private",dict(on="desk"),"household",["ink","pen","book","candle",items[0]],"a tally of the trade")
@@ -76,7 +77,6 @@ def make(k):
             r.built("seat"+str(j),"seat","LakeSettle",lambda:gear.seat(1.6,.42,.45,COAST,"plank"),(-2.15,y,0),j*math.pi,(1.6,.42,.45))
         r.goods("talk",dict(on="table"),"kitchen",["ale","ale","bread","bowl","coin","candle"],"two drinks and the stake")
         r.held("stool","stool","seat",A("counter","front",.1,slide=.3),"waiting for the ferry",user="a guest")
-        r.held("lamp-l","hanging lantern","light",O(.18,.29),"over the private table")
         r.held("shelves","narrow shop shelves","store",W("w",.82),"spare dishes")
         r.goods("dishes",dict(on="shelves"),"kitchen",["ale","bowl","ale","bowl","bread","candle"],"cups and bowls")
         r.view("door",(3.03,.06,1.65),(-1.32,.12,1.16),16)
@@ -91,7 +91,6 @@ def make(k):
         r.view("door",(.02,-1.83,1.65),(-.1,.86,1.15),13)
         r.view("gear",(1.45,1.56,1.65),(-.68,-.62,.95),14)
     r.built("counter","top","LakeBar"+str(i),lambda:gear.counter(length,.62,COAST,i,("mat","shell","plank")[i%3]),pos,yaw,(length,.62,.95))
-    r.held("lamp","hanging lantern","light",dict(over="counter",where=[.43,.5],foot=1.76),"to count change by")
     r.goods("wares",dict(on="counter"),"kitchen" if inn else "for sale",items,wares,amount="full")
     return r
 
@@ -99,6 +98,20 @@ def make(k):
 def dress_room(r):
     i = list(block.HOUSES).index(r.id)
     d = dress.D(r)
+    h = block.HOUSES[r.id]
+    # One hanging point per tie beam. The lower rim stays over the counter.
+    def light(label,x,y,z,drop):
+        d.light(label,lambda:finery.cage(.42,.14,drop,i),(x,y,z-.22),below=.49)
+    if i<5:
+        light("Lower",-.71,1.242,2.6,.26)
+        light("Upper",.02,-1.242,5.2,.34)
+    elif i==6:
+        light("Bar",.93,1.242,2.75,.33)
+        light("Snug",-2.11,-1.242,2.75,.24)
+        d("Pantry",lambda:hang.line(1.42,("herb","onion","fish"),6,seed=27),(1.88,2.51,2.28))
+        d("Net",lambda:lodge.hanks(1.16,n=6,seed=25),(-3.42,1.42,2.02),math.pi/2)
+    else:
+        light("Clerk",-1.41,-.966,2.85,.36)
     if i<5:
         d("Mat",lambda:lodge.rug(1.36,1.96,i),(-.09,-.88,.015))
         d("Chart",lambda:lodge.chart(1.18,seed=i),(-1.98,-.97,0),math.pi/2)

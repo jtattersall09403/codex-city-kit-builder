@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, studies/own/AleHouse.json finds missing lamp suspension, blurred sarking, short upright ends and an indistinct door pull. Next correct all four at the lake producer and inspect the repeated uses.
+In hand, lake.py and lakerooms.py now use forged door hardware, wall plates, tie beams and suspended light cages. These fixes follow the running first full build. Next regenerate all seven rooms and recheck visual evidence.
 
 ## For the lead
 

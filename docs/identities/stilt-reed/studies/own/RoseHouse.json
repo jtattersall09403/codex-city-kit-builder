@@ -2,12 +2,16 @@
  "renders": [
   "RoseHouse.jpg",
   "RoseHouse-room-counter.jpg",
-  "RoseHouse-room-above.jpg"
+  "RoseHouse-room-above.jpg",
+  "RoseHouse-left.jpg",
+  "RoseHouse-right.jpg"
  ],
  "renders_sha": [
   "8bdcee2b4b7e3ae180eda79088b56f27b68d97d66a7b2d63e4e34c6fef006420",
   "fe4c71ea493d32397ffe16c294357d4895f57bdf8f0c87cc01018057b56ac76a",
-  "7e72e1c36ae924a069d4c04697d0dd616c389332b1696c2934202ad0e1ea4f74"
+  "7e72e1c36ae924a069d4c04697d0dd616c389332b1696c2934202ad0e1ea4f74",
+  "4e90e3f8d71cc20d9e039469eec396e4d9644a81e6121f29d7f77099d957136a",
+  "df7313f7b19e403df20bb5804f83e05026f3a784c03f35077b80c34e6b1fdd4c"
  ],
  "levels": [
   {
@@ -24,6 +28,16 @@
    "render": 3,
    "score": 95,
    "says": "Straw strands, braided ties, threaded blinds and fringes give the quieter bedroom comparable depth. The repeated wall damage and regular boards are easier to spot here."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "Individual stones, the carved hair and drapery, linked scale and battered chest straps reward the close view. The painted border shows less rubbing than the reference."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Worn stair noses, bolt heads, wraps, woven hanging and rug fringe maintain detail. The counter pattern and the edges of the steps look more uniform than the study."
   }
  ],
  "squares": [
@@ -288,7 +302,181 @@
    "shows": "Treads between stringers by the wall with rolled rugs visible downstairs",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Exposed bricks between bracket and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Bust framed by arched stone blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Shell strings beside lantern and feathers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Small suspended bones above top shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Green key pattern above cracks",
+   "wrong": [],
+   "small": [
+    "The green paint holds an even edge despite cracks nearby."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Carved drapery and pedestal on ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Scale pan above books and goods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Candle and jars before shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Two pitchers on strapped chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Pitcher packed in straw beside rug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Red and gold weave down to floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Counter corner and lowest shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Shell ties and bone over pottery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Feather tips and cord hung textile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Upper stair run before chipped wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Bolted brace over wrapped post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Book and jars beside candle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Large jar and pointed finial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Stored rugs through stair gaps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Blind and cord around upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Diamond motif across counter",
+   "wrong": [],
+   "small": [
+    "Little variation in strand width across the weave."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Red seat between turned ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Lower treads and rails",
+   "wrong": [],
+   "small": [
+    "The tread edges follow very similar straight lines."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Frames and frayed rolled carpet",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "The front and reverse views show both sides of the counter, the walls and the stairs. The upstairs view covers the upper storey from the desk to the stair opening and roof."
+ "enough": "The front and reverse views show both sides of the counter, the walls and the stairs. The upstairs view covers the upper storey from the desk to the stair opening and roof. The left close view resolves the bust, plaster losses and scale beside the chest. The right shows through the stair treads to the rugs, with the window brace and shelving in view."
 }

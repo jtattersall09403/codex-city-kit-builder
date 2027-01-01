@@ -118,7 +118,12 @@ def tiles(m,h,z,inside=False):
             n = np.cross(along,surface(u,t+.001)-surface(u,t))
             return n/np.linalg.norm(n)
 
-        cover.sarking(m,surface,normal,WOOD,loops,seed=h.seed+k,col=.83)
+        # sarking samples a new board at each corner. Supply a single
+        # timber course per roof face so no UV sweeps across atlas rows.
+        from dataclasses import replace
+        grain = WOOD.rows[WOOD.pole[(h.seed+k)%len(WOOD.pole)]]
+        stock = replace(WOOD,rows={**WOOD.rows,**dict.fromkeys(WOOD.pole,grain)})
+        cover.sarking(m,surface,normal,stock,loops,seed=h.seed+k,col=.83)
         n = round((w if k%2==0 else d)*3)
         for i,(t,T) in enumerate(zip(loops,loops[1:])):
             a,b = corners(t)[k],corners(t)[(k+1)%4]
@@ -239,4 +244,43 @@ def shutters(w=1.5, high=1.05, angle=.4, seed=0):
             craft.member(panel,(0,0,z),(width,0,z),.025,.081,WOOD,"board0",
                          up=(0,sign*.54,1),seed=seed+j,col=.84+.03*(j%3))
         m.add(panel,(sign*(w/2+.036),-.097,0),-angle if sign>0 else math.pi+angle)
+    return m
+
+
+def lintels(h):
+    """The upper wall plate, with pegged ties and carved knees at the two bearings."""
+    w,d = np.ptp(h.plan,axis=0)/2
+    m = Mesh()
+    for floor in range(h.floors):
+        level = (floor+1)*h.high
+        for a,b in zip(h.plan,h.plan[1:]+h.plan[:1]):
+            craft.member(m,V(*a,level-.08),V(*b,level-.08),.33,.27,DARK,"beam1",seed=floor)
+        for y in (-d*.46,d*.46):
+            craft.member(m,(-w,y,level-.12),(w,y,level-.12),.17,.21,WOOD,"beam0",seed=floor)
+            for sign in (-1,1):
+                p = V(sign*(w-.07),y,level-.83)
+                q = V(sign*(w-.76),y,level-.12)
+                craft.member(m,p,q,.14,.16,WOOD,"beam1",seed=floor)
+                weave.lash(m,(sign*(w-.56),y,level-.12),(1,0,0),.136,n=5,rope=.012)
+                for t in (.19,.82):
+                    mid = p+(q-p)*t
+                    works.pole(m,mid-V(0,.096,0),mid+V(0,.096,0),.028,DARK,sides=7)
+    return m
+
+
+def panel(seed=84):
+    """A rope pull through a bolted iron ring, reachable from either side."""
+    import finery
+    from stock import IRON
+    from house import leaf
+    m = leaf(COAST,1.1,2.05,"plank",seed)
+    for s in (-1,1):
+        craft.member(m,(.40,s*.034,.83),(.40,s*.034,1.2),.105,.027,IRON,"plate",up=(0,1,0))
+        for z in (.86,1.10,1.17):
+            craft.turned(m,(.40,s*.04,z),(0,s,0),[(0,.024),(.022,.021),(.029,.012)],IRON,"worn",9)
+        finery.ring(m,(.40,s*.093,.99),.087,.014)
+        for z in (.32,1.64):
+            craft.member(m,(-.54,s*.06,z),(-.16,s*.06,z),.024,.086,IRON,"strap",taper=.41)
+            for x in (-.47,-.21):
+                craft.turned(m,(x,s*.07,z),(0,s,0),[(0,.02),(.015,.018),(.020,.012)],IRON,"worn",8)
     return m

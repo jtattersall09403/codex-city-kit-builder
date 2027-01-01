@@ -1,11 +1,15 @@
 {
  "renders": [
   "PostHouse.jpg",
-  "PostHouse-room-bed.jpg"
+  "PostHouse-room-bed.jpg",
+  "PostHouse-left.jpg",
+  "PostHouse-right.jpg"
  ],
  "renders_sha": [
   "67a0fd64ee241bdbf69e6b9aaa42dc832e7b00b8607b771612132202f5cd4b6f",
-  "21f2369c1f84ef8f610d8dfc736b165192f353e9d468f694ec1593ec5838c00d"
+  "21f2369c1f84ef8f610d8dfc736b165192f353e9d468f694ec1593ec5838c00d",
+  "24970a49f48df5c913df789fd29848bf1dcb3d58ffe04cc4c0bd0681b1ea74b8",
+  "6808467a453c4c154f122c8645f9c74a84ca0e3f4da8fadd15254a91efe3df82"
  ],
  "levels": [
   {
@@ -17,6 +21,16 @@
    "render": 2,
    "score": 96,
    "says": "The return has substantial door bracing, detailed netting, individually bound shafts and deep plank joints. Cloth fold edges and the even finish of the mat are a little behind."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Separate blind cords, braided bed stays, rough boards and the varying tension of the bed cover hold up. The cloth has sharper folds than in the study."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "The curled hooks, bindings, basket ribs, individual fish and fine chime strings match the detail of the study. Wear varies less between adjacent shafts."
   }
  ],
  "squares": [
@@ -195,7 +209,179 @@
    "shows": "Bound rolled goods stacked against wall off the path",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Blind roll suspended on loops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Green braid and teeth above bound post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Hanging lines crossing rear blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Tail hung fish and net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Blind cord ends clear of sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Reed corner behind bed post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Cover gathered below weighted line",
+   "wrong": [],
+   "small": [
+    "A fold on top of the cover turns very sharply."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Rope fan and spreader bar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "End grain on projecting sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Clay pot by chest and post foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Stool and basket below hanging cloth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Slot corner and trap foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Rope across slats by silver fish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Netted bundle and jug shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Herbs and tubes by right blind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Curved gaff points above wraps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Line weight over loose bedding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Bed cords and two trap mouths",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Paired blind pulls over sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Wrapped shafts against rack rail",
+   "wrong": [],
+   "small": [
+    "Bindings on adjacent shafts have nearly identical ridges."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Low cloth edge above plank joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Trim around slot and mat fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Wall footing beside rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Poles seated in lower rail",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "Opposite angles from the entrance and bed cover all walls and floor, including the door, roof ties, bed, racks and both edges of the viewing slot."
+ "enough": "Opposite angles from the entrance and bed cover all walls and floor, including the door, roof ties, bed, racks and both edges of the viewing slot. The left zoom follows the blind loops to the bed foot and pot. The right takes in the fish line, herbs, traps, floor opening and hooks down to their sockets."
 }

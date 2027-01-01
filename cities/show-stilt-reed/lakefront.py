@@ -25,7 +25,7 @@ def ground(x,y):
 
 
 def panel():
-    return leaf(COAST,1.1,2.05,"plank",84)
+    return lake.panel()
 
 
 def build():

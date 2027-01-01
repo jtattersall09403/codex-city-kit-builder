@@ -2,12 +2,16 @@
  "renders": [
   "Vault.jpg",
   "Vault-room-stair.jpg",
-  "Vault-room-flooded.jpg"
+  "Vault-room-flooded.jpg",
+  "Vault-left.jpg",
+  "Vault-right.jpg"
  ],
  "renders_sha": [
   "6fa65a29410a6a4020afcdc2dcf2ab98483d33508ac5f59e1b804efa15730fb0",
   "6fc2732f4a165e56d7b926d838cf27a97335d1e983780a53923119580f6943b5",
-  "fa14d4a2fb4369ca566b353f094d28bfe4adcf57fe775cbf7ebc96fb0249dfcd"
+  "fa14d4a2fb4369ca566b353f094d28bfe4adcf57fe775cbf7ebc96fb0249dfcd",
+  "d8aed3cc9d8d396dfc599a9fdcb3a399cf923bffe68a494dad0b443dc12bbabb",
+  "35791fb2112c83034f34fce08b321f4bdafb80ab5ff047bb4ad7efb52e8f5d15"
  ],
  "levels": [
   {
@@ -24,6 +28,16 @@
    "render": 3,
    "score": 95,
    "says": "The gate has individual wedges, keystone, fastened straps and a ring pull. Lashed rail, eased step ends, damp courses and irregular paving carry the finish through the swimming route. Pier faces and tread ends have less local wear."
+  },
+  {
+   "render": 4,
+   "score": 96,
+   "says": "Deep staggered masonry and damp marks, articulated hoist, lantern fittings and nailed stair opening hold up closely. The floor has less ingrained dirt."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Individual tally cuts, shelf braces, turned rope and pulley hardware give the work wall depth. Near brick faces lose some surface detail beside the arch."
   }
  ],
  "squares": [
@@ -294,7 +308,179 @@
    "shows": "Foot of block pier under the steps and shadowed brick over the edge of paving",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Pocked stone beside the curved brickwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Dark beam end and cage against red vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Riveted lamp frame, timber pulley and hanging chains",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Suspension bar carrying a lamp below the beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Stone courses meeting projecting bricks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Green patches above two clay jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Hook and ring hanging over the stair in the damp corner",
+   "wrong": [],
+   "small": [
+    "Hook bend shows facets up close."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Ladder rail, upright barrel and resting casks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Corded hampers and two baskets of sticks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Clay jars stacked with a separating board beside hamper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Nailed decking framing steps into blue-green shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Stool on staggered boards by cask stack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Paired hoist wheels and links under iron straps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Hanging lantern on rod beneath arched roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Stone band behind scale and raised brick faces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Pale stone meeting projecting bricks",
+   "wrong": [],
+   "small": [
+    "A few projecting bricks have soft, smeared faces."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Hoist ring and open hook above stair pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Hooped barrel and five small casks beside supplies",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Coiled lines, scales on braced shelf and desk light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Pinned tally frame beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Nailed boards and timber steps down the shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Three footed stool next to desk and loose net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Rope coil on bench below tallies, stretcher under desk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Lower board corner and brick returns beside pier",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "The arcade and reverse stair view cover both walls, the door, hoists and work spaces. From below the flooded store shows the full stair, bench, piers and gate."
+ "enough": "The arcade, reverse stair and flooded store show the two levels, gate and door. Left zoom resolves stores, hoist and stair mouth. Right zoom resolves the scale shelf, tally board, coils and desk."
 }
