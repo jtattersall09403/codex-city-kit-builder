@@ -87,3 +87,7 @@ This order comes before every older one that says to wrap up or hand over. Merge
 4. **Furnish and dress every room and outdoor space completely.**
 5. The harbour has not been drawn since its last cures: draw it first. Hang a real hearth (`hearth.fire`) in every room that has a fire.
 6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
+
+## 1 January 2027, 14:20Z: two surfaces that are yours to cure for everybody
+
+The surfaces session has ended with every shared surface ahead of what we had, and four still weak against the studies. Two are at the heart of your kit, so you make them: nets that do not sag, and timber at the water line, bare where the studies have moss, weed and shell. As the surfaces session worked (its `worklog.md`, which also says what it tried and dropped): a call in `kits/core/lite`, read blind beside the old one and the study, sent to main with its line in `docs/identities/surfaces/take.md` once it ranks first. Fit it in where your own scenes need it; your order of work stays as it is.
