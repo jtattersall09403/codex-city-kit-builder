@@ -82,3 +82,4 @@ RoseHouse export verified and sent from 7776eb953. The complete snapshot include
 bone-post export verified and sent from 2bd3de0fa. The complete snapshot includes every previously passed room.
 RoofHouse export verified and sent from 92aa5e3b8. The complete snapshot includes every previously passed room.
 SkullRoom export verified and sent from 2d6f8e990. The complete snapshot includes every previously passed room.
+Vault export verified and sent from 69b0e970e. The complete snapshot includes every previously passed room.
