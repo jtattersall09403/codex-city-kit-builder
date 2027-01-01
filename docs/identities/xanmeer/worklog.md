@@ -150,3 +150,4 @@
 - The sledge carries a carved face between two ropes now, over a second layer of padding with frayed reeds on all four sides. Lashing at the ends binds the slats to the runners. Assembled 4614 triangles.
 - Replace the curtain across the opening with fine sprays attached along the lower seams. Carry mottled growth across the soffits and add thin washes of stone dust with a mix of angular grains to the landing and sled floor.
 - Fourth own scores 97, 96, 95, 98, 96. Layout again zero findings. Root tips, offerings close to the edge and a toe seam are minor notes.
+- Fourth revision closeup whole scores 95, 95, 94. Of the two 95s keep the one with the lower mean, 95. The main remaining limitations are root taper, dense shadows and the shapes of the floor rubble.

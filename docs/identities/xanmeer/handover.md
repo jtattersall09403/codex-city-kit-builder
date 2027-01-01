@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall fourth round views passed inspection. Repeat the closeup comparison on the five new views.
+**In hand** — IdolHall passed. Push the export and take up middle-street in street.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -31,11 +31,11 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | LampRooms | 97 / 96.5 | passed 1 January (97, 97), cured after two readings of 94 |
 | middle-street | 84 / 86.2 | **short**, fresh baseline |
 | drowned-temple | 95 / 95.25 | passed 1 January, middle of three (96, 94, 95) |
-| IdolHall | 94 / 94.25 | short, middle of three (94, 95, 93) |
+| IdolHall | 95 / 95 | passed 1 January, middle of three (95, 95, 94) |
 | QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
-`tools/scores.py` counts 10 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
+`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 
@@ -48,7 +48,6 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## What is left, worst first
 
-3. **IdolHall.** Focus on the sled load, damp growth in roof joints and the deposits between slabs.
 5. **middle-street.** In the new view a stone table stands close on the right and a lamp on the left: move them or the eye. Then fish and roots on the mats, gourds along a bed's rim as `goods`.
 
 ## Other things owed
@@ -108,6 +107,6 @@ python tools/handover.py check show-xanmeer
 ## For the lead
 - A warning in the IdolHall preview comes from kits/core/lite/inside.py:42 drawing a zero-area side on a measured furnishing stand-in. The hall meshes have finite coordinates. Skip degenerate sides in the shared preview when convenient.
 
-Merge is reserved for the lead. WaterHall, QuarryCave and the temple passed. Two original rows remain. The previous headline counted one extra pass.
+Merge is reserved for the lead. Only middle-street remains of the original rows. The previous headline counted one extra pass.
 
 WaterHall review can warn of an invalid divide in `mesh.planar`. Running with `-Werror::RuntimeWarning` traces this to a degenerate side of a measurement block from `Inside.furnish` in kits/core/lite/inside.py. The preview drops zero-area triangles. The kit geometry checked finite. A shared fix could skip collapsed edges before computing UVs. Left the shared renderer unchanged because these preview blocks are outside the export.
