@@ -73,29 +73,6 @@
    "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
-   "id": "spoils",
-   "role": "goods",
-   "put": {
-    "on": "table"
-   },
-   "goods": "household",
-   "owner": "the band's leader",
-   "amount": "full",
-   "items": [
-    "Skyrim.esm:0B91D7",
-    "Skyrim.esm:0C5348",
-    "ArgonianLakeHouse.esl:00000C",
-    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:01397E",
-    "King of the Murkmire.esp:19DFC8",
-    "Skyrim.esm:065C98",
-    "Skyrim.esm:03199A"
-   ],
-   "why": "her supper, among coins and a dagger with another man's mark"
-  },
-  {
    "id": "taken-goods",
    "role": "goods",
    "put": {
@@ -111,6 +88,46 @@
     "Skyrim.esm:01397E"
    ],
    "why": "what the beaten carried, in a heap, waiting to be shared out"
+  },
+  {
+   "id": "supper-back-goods",
+   "role": "goods",
+   "put": {
+    "on": "supper-back"
+   },
+   "goods": "household",
+   "owner": "the band's leader",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0B91D7",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "her drink and what she eats from, pushed back against the wall"
+  },
+  {
+   "id": "supper-goods",
+   "role": "goods",
+   "put": {
+    "on": "supper"
+   },
+   "goods": "household",
+   "owner": "the band's leader",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0B9BDC",
+    "King of the Murkmire.esp:19DFC8",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "King of the Murkmire.esp:19DFC8"
+   ],
+   "why": "her supper, among coins and a dagger with another man's mark"
   }
  ],
  "left_free": [

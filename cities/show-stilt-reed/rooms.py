@@ -309,7 +309,7 @@ def SkullRoom():
         r.rec["lights"].append(dict(kind="daylight", id=f"eye-{s}", at=[-.7, s*1.55, 1.75], radius=4., strength=.34, colour=[1., .52, .34], shadow=False, fixture="the skin over the socket"))
     for i, (x, y, a, w, d) in enumerate(((.62, -1.22, 0, .75, .55), (.75, -1.15, .3, .8, .5), (.78, -.05, math.pi/2, .1, .1), (-2.45, .75, 0, .9, .9))):
         r.reserve(f"s-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
-    r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA, frame=(.52, .46, .36)), (-.75, 1.62, 0), 0, (2.1, .95, .5))
+    r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA, frame=(.34, .285, .215)), (-.75, 1.62, 0), 0, (2.1, .95, .5))
     r.built("table", "top", "TableNaga", lambda: gear.table(1.3, .7, .72, NAGA, "bone"), (-.6, -1.45, 0), math.pi, (1.3, .7, .72))
     r.built("seat", "seat", "SeatBone", lambda: bone.drumseat(), (-.55, -.62, 0), 1.25, (.5, .5, .44))
     r.built("fire", "hearth", "CoalsStone", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals", stone=True), (.30, .38, 0), 0, (.95, .85, .5))
@@ -317,7 +317,6 @@ def SkullRoom():
     r.held("chest", "small chest", "container", dict(fills="s-1"), "what was taken this season", contents="valuables", lock=3, owner="the band's leader", must=True)
     r.held("lamp", "table candle", "light", dict(on="table", where=[.12, .5]), "from a chapel")
     r.held("basket", "small wide basket", "store", A("table", "right", .12), "teeth, sorted")
-    r.goods("spoils", dict(on="table"), "household", ["wedl cyrodilic brandy", "ewer", "bowl", "crocodile meat cooked", "beaker", "beaker#2", "iron dagger", "coin", "bread", "bowl#2"], "her supper, among coins and a dagger with another man's mark", amount="full")
     for k in "nsew":
         r.free("skull-"+k, "zone:A", "bare bone, and it leans in: nothing will hang on it", wall=k)
     r.view("door", (-3.1, .15, 1.65), (.6, -.1, .9), 13)

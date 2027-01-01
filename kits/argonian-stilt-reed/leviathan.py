@@ -57,7 +57,7 @@ def forms(s, u):
     d -= .07*bell(u-.52, .10)*bell(s-.115, .035)
     d -= .075*bell(u-.17, .055)*np.interp(s, [.10, .20, .38, .46], [0, 1, 1, 0])
     jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])
-    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.075*roots(s)-.020)
+    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.105*roots(s)-.030)
     d += (.085*bell(u-.965, .045)-.06*bell(u-.875, .035))*np.interp(s, [.05, .14, .38, .50], [0, 1, 1, 0])          # the cheek bone's rolled edge, the groove over it
     d += (.020*np.sin(61*s+4*np.sin(9*u))*np.sin(23*u+9*s)+.016*np.sin(97*s-5*u)*np.sin(41*u))*np.interp(u, [.55, .75, 1.0, 1.1], [0, 1, 1, .3])*np.interp(s, [.45, .6, .97], [0, 1, 1])          # knuckled over the roots
     d += .030*np.sin(9*s+5*u)*np.sin(7*u-4*s)+.012*np.sin(37*s+3*u)*np.sin(19*u+6*s)
@@ -110,7 +110,7 @@ def whole(h=2048):
     dark = .85*fc+.60*fs+.22*(l1+l2)
     # foramina: a row over the roots, more about the nose, a few by the eye
     pits = [(q+g.normal(0, .010), g.normal(.845, .028), g.uniform(.009, .026)) for q in np.linspace(.46, .97, 34)]+[(g.uniform(.76, .97), g.uniform(.30, .92), g.uniform(.007, .019)) for _ in range(60)]+[(g.uniform(.40, .62), g.uniform(.84, .97), g.uniform(.006, .015)) for _ in range(26)]+[(g.uniform(.03, .45), g.uniform(.08, .95), g.uniform(.006, .015)) for _ in range(40)]
-    pits += [(g.normal(.775, .030), g.normal(.70, .060), g.uniform(.006, .015)) for _ in range(150)]          # the bone before the nostril is all holes, as coral is
+    pits += [(g.normal(.775, .034), g.normal(.70, .070), .005+.030*g.random()**3) for _ in range(70)]          # the bone before the nostril is all holes, as coral is
     pits += [(q+g.normal(0, .007), g.uniform(.86, 1.0), g.uniform(.012, .034)) for q, _ in TEETH for _ in range(4)]          # and eaten out over each root
     pits += [(g.uniform(.02, .985), g.uniform(.03, 1.10), g.uniform(.0035, .0085)) for _ in range(330)]+[(g.normal(q, .022), g.normal(r, .03), g.uniform(.005, .014)) for q, r in ((.42, .90), (.60, .80), (.74, .72), (.93, .60), (.95, .85), (.30, .80), (.14, .50), (.66, .92), (.82, .88)) for _ in range(16)]          # and it is worm-eaten all over, here and there in crowds
     for q, r, a in pits:

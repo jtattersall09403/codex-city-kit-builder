@@ -7,13 +7,13 @@
   "skull-right.jpg"
  ],
  "renders_sha": [
-  "eaaeec30ea49faa45ac1f39d55a70178732556de8d27389aa3791eca3015e89b",
-  "8bbee0d239acf774574174acc73016da8d5c679509f2f92217897ae466bb3165",
-  "b41b95953eca3f7ab27b6cf457443f7c70f30bd64f7ca411469d39a87a7a2f62"
+  "ea8399ac192f011cb9254bca36b406453ac8bec66464a0d97b6728792e522eb8",
+  "334675631bcd10d7de5bceb6c6d9e0aa8874cbb6426d2ab6a9d568b6b3c5600e",
+  "1273526bd1e9ddeb932358cc353e8c57a6677989672f92406046ebd3c7ab65b9"
  ],
  "whole": {
-  "says": "A full, well composed skull and rib hall. The study is clearly richer in the skull's bone relief, edges and moss, the teeth and jaw edge, stitched hides and the ground; ours skull reads smooth and soft with a sawtooth jaw.",
-  "score": 68
+  "says": "Ours matches the composition's fullness: ribbed hall, spine, skull and camp goods are all as built-up. The study is richer in close material: cracked, porous, stained bone with relief against ours' stucco mottle and painted pits, stitched hides, and wet worked ground with a grained rock and planks against ours' flat soil.",
+  "score": 90
  },
  "squares": [
   {
@@ -21,14 +21,14 @@
    "shows": "rib cage and spine spikes, rope lashings, weathered grain",
    "ours": [
     0,
-    1,
-    2.8,
-    4.5
+    0.9,
+    3.1,
+    4.6
    ],
    "render": 1,
-   "there": "Cracked bone ribs with rope lashings, spine behind",
-   "says": "Near equal: ours has lashings, cracks and hung bones; rib surface is blotchy and less grained.",
-   "score": 82
+   "there": "Rib arches with spine, rope lashings and hung bone charms.",
+   "says": "Ours is as full or fuller: more lashings and hanging charms, equal sweep of rib. The study is a little richer in the bone itself, with long grain; ours is an even pebbled mottle, and its vertebrae behind the ribs read less clearly.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Spiked vertebrae, ribs, banded horns",
-   "says": "Study richer: rounded vertebrae with processes and a sawn end with rings; ours vertebrae are faceted blocks and spines smooth cones.",
-   "score": 68
+   "there": "Spiked vertebrae with sawn end, lashed rib and banded horns.",
+   "says": "The study is richer in form and material: rounded vertebrae with knobs and joint creases, grain along bone and spikes, rings on the sawn end. Ours are blocky faceted lumps with one flat stucco grain, a blank end face and smooth spikes.",
+   "score": 84
   },
   {
    "square": "A3",
@@ -54,17 +54,17 @@
     4.5
    ],
    "render": 1,
-   "there": "Skull crown with brow loops, crack, banded horns, hide in socket",
-   "says": "Study somewhat richer: crisper bone edges, fine cracks and pitting; ours crown is polygonal and soft, cracks few.",
-   "score": 70
+   "there": "Skull crown with cracks, brow ridges and banded horns.",
+   "says": "About level: ours has more brow loops, horns and depth. The study is richer in the bone surface (chipped, granular, fine cracks); ours has flat black crack strokes.",
+   "score": 95
   },
   {
    "square": "A4",
    "shows": "trees only",
    "ours": null,
    "render": 1,
-   "there": "No counted thing",
-   "says": "Trees only: free-standing, not counted.",
+   "there": "Nothing built.",
+   "says": "Only free-standing trees: not counted.",
    "score": null
   },
   {
@@ -77,9 +77,9 @@
     8.8
    ],
    "render": 2,
-   "there": "Rib arches, spear rack with banners and hide, brazier post, fire pit, ropes, hung bones",
-   "says": "Close: ours is full. Study richer in sagging ropes, wrapped joints and the fire's clutter; ours sack and wheel are plain.",
-   "score": 80
+   "there": "Rib arches, spear and banner rack with stretched hide, hanging brazier, fire pit, hung charms.",
+   "says": "About level: ours is as full, with rack, hide, hoop and charms. The study has a meat drying rack and logs by the fire where ours is plainer; ours has more hung detail.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -91,9 +91,9 @@
     8.8
    ],
    "render": 2,
-   "there": "Hide screens, jar, casks, bales, table, skull muzzle with spikes",
-   "says": "Study richer: framed, stitched and tied screens and gnarled muzzle; ours screens are flat jagged sheets and the muzzle smooth. Hung shields not counted.",
-   "score": 65
+   "there": "Hide screens, woven mat, jar, barrel, crates, table, hung mask, skull muzzle with spikes.",
+   "says": "The study is a little richer in material and wear: stitched, stained hides with lit translucence and clutter around the bench. Ours has flatter, plainer screens; the furnishings and muzzle spikes are level.",
+   "score": 93
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     8.2
    ],
    "render": 3,
-   "there": "Eye socket with hide panels, lacing strips, cheek with pits",
-   "says": "Study much richer: stitched overlapping patches, dense lacing, rolled lip, deep cracks; ours panels are flat, lacing coarse, cheek pits and cracks painted on.",
-   "score": 53
+   "there": "Great socket with hide panels lit from behind through lacing, pitted lip.",
+   "says": "The study is clearly richer: hides pieced from stitched patches with seams and torn edges, and bone with real chips, cracks and raised rim. Ours has a few plain brown slabs with no stitching, and pits that read as round painted dots.",
+   "score": 85
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     7.8
    ],
    "render": 3,
-   "there": "Flat snout with two nostril holes, painted cracks and dots",
-   "says": "Study much richer: swelling form, grooves, pore relief, broken edges and moss; ours is a broad smooth slab with a straight blunt end.",
-   "score": 52
+   "there": "Snout with two holes, cracks and pits.",
+   "says": "The study is richer in surface and form: branching fine cracks, porous grooving, moss and stain, sharp thin bar over the nostril. Ours scatters soft dark round spots evenly, draws cracks as black strokes and has a blunt, smoother mass.",
+   "score": 86
   },
   {
    "square": "C1",
@@ -133,9 +133,9 @@
     10
    ],
    "render": 1,
-   "there": "Plank walk, smooth rock, mud, strewn bones",
-   "says": "Study richer: separate worn boards and a rough mossy rock; ours planks are thin and flat, rock smooth with a slot and a soft yellow lump. Fern and wet shine not counted.",
-   "score": 58
+   "there": "Plank walk, mossy stone, bone, mud and grass.",
+   "says": "The study is much richer: a grained, lichened rock and broad worn planks with gaps and nails. Ours has a smooth green-black lump with slit-like black cracks on a flat beige slab, and thin, featureless dark planks.",
+   "score": 76
   },
   {
    "square": "C2",
@@ -147,9 +147,9 @@
     9.6
    ],
    "render": 1,
-   "there": "Mud with pits and pebbles, grass blades, jaw end",
-   "says": "Study richer: footprints, thick tufts, a knotted jaw end; ours mud is dull, tufts sparse flat blades, jaw end a smooth lump.",
-   "score": 60
+   "there": "Mud with pebbles and prints, grass tufts, jaw end, planks.",
+   "says": "The study is richer in ground: distinct footprints, puddles and ruts, denser tufts. Ours is a more uniform grainy soil with faint prints and thinner grass; planks are flatter.",
+   "score": 86
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     10
    ],
    "render": 3,
-   "there": "Teeth under a sawtooth jaw edge, grass",
-   "says": "Study much richer: teeth seated in a gnarled, stained jaw with sockets; ours edge is a flat zigzag cut and teeth faceted flat cones.",
-   "score": 43
+   "there": "Teeth in the jaw edge, grass and mud.",
+   "says": "The study is richer: teeth stained and cracked, a root-like bone, water and ruts in the mud. Ours has many smooth, alike teeth with faceted collars, odd bright patches on some, and a blank flat mud floor behind.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     10
    ],
    "render": 3,
-   "there": "Teeth under a sawtooth jaw edge, grass",
-   "says": "Study much richer: ridged teeth in rough bone with reeds; ours teeth are smooth overlapping cones hung from a zigzag edge.",
-   "score": 46
+   "there": "Teeth in the stained jaw, grass.",
+   "says": "Ours has more teeth but the study is richer in them: streaked, worn enamel seated in gums. Ours are smooth and alike in lumpy polygonal sockets, over flat bare mud, with no reeds.",
+   "score": 86
   }
  ],
- "whole_sha": "849d0bc2d9cc59eab8cf463513efa1048cc3b5380212b8978ca3729f1f725307"
+ "whole_sha": "8a0339d89eab5640b7e1733782897dbb342184f414c353291db1ab2e6e3897b3"
 }

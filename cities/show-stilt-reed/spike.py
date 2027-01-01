@@ -150,8 +150,8 @@ def naga(s, g):
     s.put("Jaw", lambda: bone.jaw(6.4, 3.4), (13.4, -11.5, .22), math.pi+.35, "the jaw, their landing")
     for i in range(5):          # the street: planks on the mire
         s.put(f"Street{i % 2}", lambda i=i: frame.deck(2.4, 3.0, who=NAGA, seed=20+i, beams=False), (RIBS, -6.2+2.95*i, z0+.32-.01*(i % 2)), 0, f"the street under the spine {i}")
-    for i, x in enumerate((15.6, 18.0, 20.4)):
-        s.put("Street0", None, (x+.6, -9.6+.8*(i), z0+.12), .3, f"planks from the jaw {i}")
+    import slough
+    s.put("JawWalk", lambda: slough.boardwalk(7.3, 2.9, 3), (15.05, -9.97, z0+.12), .322, "planks from the jaw")
     for i in range(n-1):          # hides laced from rib to rib: whole on the weather side, three on the other
         y = -7.2+2.76*i
         if i < 4:

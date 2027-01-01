@@ -32,6 +32,14 @@
 | A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
 | Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
 | A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |
+| A model over 6,000 triangles, or a sheet whose painter is not listed in `solved.json`, stopped the whole export with no word, and the old pictures were shown | Count the triangles and run the solved check before every round |
+| Hides stretched over a bumpy inside read as lumps of fat | Stretch them over the smoothed form, edges shared, and let `drape.seam` pull folds to each tie |
+| A cloth laid on a closed tube was drawn from its back | Close the cloth itself into a tube |
+| Teeth sunk in the jaw looked blunt, and a collar round each read as a block | Swell the jaw itself round the root and darken it there |
+| A tint on a glowing sheet did nothing | Put the dark in the sheet, or a piece in front of it |
+| A rolled mat drawn as a spiral showed its backs | A solid end with the groove in colour |
+| A mat as a picture on a board read as printed | `bone.rushmat`: strands woven as shape, ends left ragged |
+| Supper on a table of separate boards was offered one narrow board | `d.lay` a top reserved over the boards, at the boards' highest point |
 | One lining of straw from below, however well painted, read as a flat print from the floor | `cover.locks`: ragged tufts row on row over a shaded bed; what says straw is a torn edge against the next lock's shadow |
 | Locks laid straight under a round roof ran into it, and the bed showed through in patches like a jigsaw | Each lock follows the roof: its middle and its tips are measured on the surface |
 | A chart of ink strips modelled on a hide was a few lines from a pace away | Paint it (`sheets/chart.py`): a coast is where a noise goes through a level, so it has bays at every size |

@@ -42,13 +42,15 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, fra
     bone_ = "black" if who.trim == "spike" and frame is None else "bone"          # frame: a colour for pale bone, whoever the people are
     fr = dict(col=np.asarray(frame, float)) if frame is not None else {}
     for s in (-1, 1):
-        beasts.bone(m, **fr, path=[V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], radii=[.044, .038, .044], stock=BEAST, row=bone_, sides=8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(5 if weave.NEAR[0] else 3)))
-        beasts.bone(m, **fr, path=[V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], radii=[.038, .038], stock=BEAST, row=bone_, sides=8, knob=(1.3, 1.3), seed=s+4, step=.3)
+        beasts.bone(m, **fr, path=[V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], radii=[.044, .038, .044], stock=BEAST, row=bone_, sides=10 if frame is not None else 8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(5 if weave.NEAR[0] else 3)))
+        beasts.bone(m, **fr, path=[V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], radii=[.038, .038], stock=BEAST, row=bone_, sides=10 if frame is not None else 8, knob=(1.3, 1.3), seed=s+4, step=.3)
         for q in (-1, 1):
-            beasts.bone(m, **fr, path=[V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], radii=[.052, .042, .046], stock=BEAST, row=bone_, sides=10 if weave.NEAR[0] else 7, knob=(1.25, 1.50 if frame is not None else 1.22), seed=s+q+7, step=.15 if weave.NEAR[0] else .3)
+            beasts.bone(m, **fr, path=[V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], radii=[.052, .042, .046], stock=BEAST, row=bone_, sides=10 if frame is not None else 10 if weave.NEAR[0] else 7, knob=(1.25, 1.50 if frame is not None else 1.22), seed=s+q+7, step=.15 if weave.NEAR[0] else .3)
             weave.lash(m, (s*l/2, q*w/2, .455), Z, .066, 3, .0125, 2, turn=.6*s*q, per=6, sides=3)
-    n = 12 if weave.NEAR[0] else 5                                   # laces a side
-    nx, ny = 2*n+1, 9 if weave.NEAR[0] else 6
+            if frame is not None and weave.NEAR[0]:          # the joint's own head, round and rubbed
+                weave.rock(m, V(s*(l/2-.01), q*w/2, .60), (.068, .066, .036), BEAST, "bone", np.asarray(frame, float), s+q*3, cut=0, n=4, rough=.05)
+    n = 7 if frame is not None else 12 if weave.NEAR[0] else 5                                   # laces a side
+    nx, ny = (2*n+1, 11) if frame is not None and weave.NEAR[0] else (2*n+1, 9 if weave.NEAR[0] else 6)
     pull = lambda t: math.sin(math.pi*t)**2                          # between two laces the edge draws in
     E = lambda u, s: V(-l/2+.085+(l-.17)*u, s*(w/2-.050-.016*pull(u*n)), .462)
     G = []
@@ -58,8 +60,17 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, fra
         G.append([a+(b-a)*t+V((.024*pull(t*4) if i == 0 else -.024*pull(t*4) if i == nx-1 else 0), 0,
                   -.075*(math.sin(math.pi*u)**.7)*math.sin(math.pi*t)**.8+.007*math.cos(2*math.pi*u*n)*math.exp(-min(t, 1-t)*w/.09)+.006*math.sin(9*u+5*t+seed)*math.sin(math.pi*t)) for t in np.linspace(0, 1, ny)])
     G = np.array(G)
+    tone = {}
+    if frame is not None:          # a hide lain on for years: creased across where the sleeper turns, dark with sweat down its middle
+        from sheets import field
+        f1, f2 = field.noise(311+seed, 2, 9, 1.1, stretch=.4, shape=(128, 128)), field.noise(312+seed, 4, 40, 1., shape=(128, 128))
+        I, J = np.meshgrid(np.arange(nx)*127//(nx-1), np.arange(ny)*90//(ny-1), indexing="ij")
+        crease = np.exp(-(f1[I, J]/.22)**2)
+        G[1:-1, 1:-1, 2] -= (.013*crease-.008*f2[I, J])[1:-1, 1:-1]
+        T_ = np.linspace(0, 1, ny)[None]
+        tone = dict(tone=np.clip((1-.48*crease+.20*f2[I, J]-.30*np.exp(-((T_-.5)/.26)**2)), .2, 1.3)[..., None]*np.array([.80, .74, .66]))
     c = np.asarray(col if col is not None else (1., 1., 1.) if woven else (.62, .50, .42), float)
-    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 3.2 if woven else 2.5 if row in ("croc", "scale") else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
+    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 3.2 if woven else 2.5 if row in ("croc", "scale") else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5, **tone)
 
     def lace(e0, e1, out):          # from the hem up over the rail, under it and back
         mid = (e0+e1)/2
