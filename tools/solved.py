@@ -21,7 +21,8 @@ The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py`, `strand.py`, `
    could ever want it. One that is older than a day and neither is a fault.
 
 3. **A surface left plain**, in every kit begun after 1 January 2027 or still in work then: timber that is not `hewn`, thatch without its `coat`, a box of wood. What is meant so says
-   why: `"plain": {"kits/hut/press.py": "the screw press is a town joiner's, planed and waxed"}`.
+   why: `"plain": {"kits/hut/press.py": "the screw press is a town joiner's, planed and waxed"}`. So does a kit that keeps hearths, cloth or roots of its own and never calls the shared
+   ones: `"plain": {"hearth": "..."}`, `"drape"`, `"grown"`.
 
 A row may be cut for a thing that is not that covering at all (a grass blade from the thatch row, the edge of a mat's border). Then the file says
 so in `materials.json`: `"strips": {"kits/hut/growth.py": {"thatch": "single blades of long grass, never a roof or a wall"}}`.
@@ -98,9 +99,31 @@ def plain(text):
             out.append((n.lineno, 'timber that is planed and ruled: say hewn=.6 for house work, 1 for hewn beams, 1.5 for a wreck in craft.Stock(...), and end posts, rails and gables with joinery.finial, bracket, moulding'))
         if c.endswith('fibre.stock') and not said & {'coat', '**'}:
             out.append((n.lineno, 'thatch in ruled steps: fibre.stock(name, coat=True), its sheet through strand.shag(..., hem=strand.FINE) at 2048; a sheet with no thatch says coat=False'))
+        if re.search(r'(^|\.)wares\.(sack|pile)$', c):
+            out.append((n.lineno, 'sacking without folds: drape.sack (open_=True for goods, which wares.heap fills), drape.laid and drape.stack'))
         if re.search(r'(^|\.)box$', c) and n.args and re.search(r'(?i)wood|timber|plank|oak', ast.unparse(n.args[0])):
             out.append((n.lineno, 'a plain box of wood: craft.member, joinery.plank or cover.boards lay it as timber'))
     return sorted(set(out))
+
+
+# what a kit makes of its own though the library has it made well: (a word of its functions' names, the module it must call, what to call)
+OWN = (('hearth|fireplace|firepit|firering|embers', 'hearth', 'hearth.fire, ring, crane, spit and trivet lay live coals, ash, charred logs and irons'),
+       ('bedding|blanket|cushion|pillow|curtain|sacks?', 'drape', 'drape.bed, curtain, over, cushion, sack, laid and stack lay cloth that falls in folds, on one sheet of sheets/weave.py'),
+       ('roots?|rootlets|creepers?|vines?|overgrowth', 'grown', 'grown.grip, spread, hang, root and overgrow lay roots that grip, fork and thin, and leaf where they are thick'))
+
+
+def own(texts):
+    """{word: sentence} for each thing a kit draws in functions of its own without ever calling the shared module for it."""
+    out = {}
+    for names, mod, say in OWN:
+        if any(re.search(rf'(?<!\w){mod}\.\w+\(', t) for t in texts.values()):
+            continue
+        for f, t in sorted(texts.items()):
+            m = re.search(rf'^ *def (?:\w+_)?({names})(?:_\w+)?\(', t, re.M)
+            if m and not any(q in f for q in LOOKED):
+                out[mod] = f"{f}:{t[:m.start()].count(chr(10))+1}: {m[0].strip()}...) is made here, and nothing calls the library's: {say}"
+                break
+    return out
 
 
 def folders(city, ref=None):
@@ -157,6 +180,7 @@ def faults(city, texts, said, worn, owed=None, today=None):
             for n, why in plain(t):
                 by.setdefault(why, []).append(str(n))
             out += [f"{f}:{', '.join(v[:6])}{' and more' if len(v) > 6 else ''}: {why} (docs/solved-materials.md)" for why, v in by.items()]
+        out += [f'{why} (docs/solved-materials.md)' for k, why in own(texts).items() if len(str(said.get('plain', {}).get(k, ''))) <= 24]
     used = painters(texts)
     for s in sorted(worn):
         r = said.get(s)
