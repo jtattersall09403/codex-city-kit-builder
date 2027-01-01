@@ -89,7 +89,7 @@ def courts():
               4.21-.09*j,-29.65+2*j,-P/2,5.89)
     s.put("CourtRibs",lambda:B.ribs(8.,5.1,5.56,5,down=((0,-1),(2,1),(3,-1))),6.34,-29.36,.045,z-.1)
     s.put("CourtHouse",lambda:B.ribs(9.,5.4,4.88,5,roof=1.,seed=18),-9.8,-21.6,P,z-.13)
-    for j,(x,y) in enumerate([(4.08,-28.74),(7.41,-24.5),(-12.9,-22.9),(7,-13.85),
+    for j,(x,y) in enumerate([(5.04,-28.74),(7.41,-24.5),(-12.9,-22.9),(7,-13.85),
                               (18.3,-8),(11.76,4.7),(-2.55,8.45),(-4.17,-2.41)]):
         s.put(f"WebFall{j%3}",lambda j=j:W.fall(1.05,12,32+j,spalled=True),x,y,j,z-.16,big=True)
     # Lay broken tread stones along the old path. Leave a turn into
@@ -108,7 +108,7 @@ def courts():
         if j not in (0,3):
             s.put("RibBeard",lambda:O.cascade(.78,2.38,68),x+.43,-29.48+2*j,-P/2,5.67)
         s.put("RibLoss"+str(j%2),lambda j=j:W.fall(.78,9,68+j%2,big=.61,spalled=True),
-              x-.36,-29.49+2*j,1.1*j,z-.21)
+              x-.94,-29.49+2*j,1.1*j,z-.21)
     s.put("SpinnerApproach",lambda:W.paving([(-2.,0),(2.,0),(2.,6.99),(-2.,6.99)],
           seed=319,gone=.07,kerb=True,thick=.61,cell=1.16),0,-35.39,0,z)
     for j,(x,y,w,d) in enumerate([(-6.8,-28.4,10.56,7.69),(-2.2,-20.71,4.4,3.9),

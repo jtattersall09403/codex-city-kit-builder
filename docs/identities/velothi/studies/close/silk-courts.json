@@ -2,28 +2,28 @@
  "leave": "Turn the gates three ways as at Virtluush. The study lines them up and makes too much of the standing water. The carriers’ baskets and sacks are measured held stand-ins. Compare grouping and presence, leave their proxy materials out.",
  "study_sha": "bc129e327ac813eba076180e76c0243da550cd7b975e16dbffd87e4efcff1716",
  "renders": [
-  "yard200silk-courts-1.jpg",
-  "yard200silk-courts-2.jpg",
-  "yard200silk-courts-3.jpg",
-  "yard200silk-courts-4.jpg",
-  "yard200silk-courts-5.jpg",
-  "yard200silk-courts-6.jpg",
-  "yard200silk-courts-7.jpg",
-  "yard200silk-courts-8.jpg"
+  "yard220silk-courts-1.jpg",
+  "yard220silk-courts-2.jpg",
+  "yard220silk-courts-3.jpg",
+  "yard220silk-courts-4.jpg",
+  "yard220silk-courts-5.jpg",
+  "yard220silk-courts-6.jpg",
+  "yard220silk-courts-7.jpg",
+  "yard220silk-courts-8.jpg"
  ],
  "renders_sha": [
-  "c6291d4f048cc7906dad91d957f4b13e36bc79a0cfb1169220da830177b8d937",
-  "4e33277dcb99a70331061294442c2beaaf6b8a6d8e83e3d95c37cd8b9177cd3b",
-  "0aeadd7e91bb5bf7926820243488b2bd5c52175f5bb2577aca9ffa7405a7a978",
-  "f9ce42ef88b110a41811065ca61ca21455f2ca2caba6ae59e7d43de75608f9a1",
-  "97c38ce1671cb4e0fe42fa88842a43347b8bef0111b747aa81a77ec77ad746f7",
-  "1e535714dc959b14d113429bbcdb972754c2b1a988cd7db1b3720add0734be9e",
-  "463df0cc553921a2f28e3c9a921b74e96f1d25656aded1820c302ef3d81d3b19",
-  "dccadddfc1a92d6bd95bf912420a5cf6d67afb4854fe4ccfb46b9baa01147061"
+  "180c99f4d7a04ba32a271327b668198bc05902147bc34f0e7dbcd1ed9bee6cc5",
+  "a005322e68f38caa359c363d9b02f984c04671cefe89ded0f5c0e670d44b29bc",
+  "7abce4ef28e5ccd40a9d5462e093fca4f5651fe749938489599f0fdd714d5b0a",
+  "61b2c36e8405d0f81ad23d9197e00f7f776881e6b2ef186c13ffbe3494b288f7",
+  "e2e68802c5edddd7f24359415ebfb1e13827a15e370720b23157fbea76ab8833",
+  "555cc0a67811e54c613f099a5f1f7f6751f2b36821e65a4a67f708bdfd5f5cb2",
+  "133abe5b40834f80c511a71eb2a611e071522e443e54cb097ba117dfbdeb7778",
+  "d8ca453f4bd17405a81e6ce9a74715df795f2cfdd41356a189d7a09287399bdb"
  ],
  "whole": {
-  "score": 92,
-  "says": "The carved arches, lanterns, staggered paving and stocked stall carry substantial depth. The overhead silk breaks into isolated angular scraps. The ribs and kerb show more regular edges and sparser growth in the seams than the study."
+  "score": 94,
+  "says": "The large overhead silk loses definition at court scale. Dense clumps interrupt a field of crossed hairlines, with few distinct load-bearing threads to describe the pull of the sheet. Rib tops repeat their clean ridges and the same growth at successive joints. The gates, lamps, stall and paving hold up well."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     9
    ],
    "render": 3,
-   "there": "Caged ruby lamp on a chain in a deep scalloped niche with trailing stems.",
-   "says": "Carved facets, layered sill and intricate cage match the richness of the glass and metalwork.",
-   "score": 99
+   "there": "A chained cage lamp with pierced metalwork, a pointed cap and red panes in a recessed stone hood.",
+   "says": "Cage, chain and deep sill match the richness of the pendant. The rim shows slightly less pitting.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     8
    ],
    "render": 4,
-   "there": "A deep arched reveal with fan-cut stones, stepped sill and suspended lantern.",
-   "says": "The varied block relief and cut rim give comparable depth and detail.",
-   "score": 97
+   "there": "A deep round-headed recess above a stepped sill with a second framed opening and chain lamp.",
+   "says": "Varied stone courses, nested relief and carved side trim carry comparable detail. The surround has less staining.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     5.3
    ],
    "render": 6,
-   "there": "Parallel long cords above the court, with angular gaps, short filaments and separate patches.",
-   "says": "The study has a hanging belly of connected fabric. Threads gather into the anchors and follow rounded tears. Here the outline steps sharply and the fragments scarcely join.",
-   "score": 74
+   "there": "Overlapping stretched veils with dense tufts and a loose mesh of crossing filaments running into a rib.",
+   "says": "The study resolves distinct thick cords around openings and into the corner. Ours loses that structure in a scatter of similar thin lines and cloudy patches.",
+   "score": 89
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     5.3
    ],
    "render": 6,
-   "there": "Fluted rib crowns with offset joints, leafy tufts and pendant stems.",
-   "says": "Strong layered relief, though the undersides have less broken wear and trailing growth.",
-   "score": 94
+   "there": "Pointed rib crowns with stepped fluting, surface carving and growth over the ridges.",
+   "says": "The moulding has depth, but the crisp identical ridges and repeated clusters lack the variation in chipped stone and deposits along the study's crowns.",
+   "score": 93
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     5.5
    ],
    "render": 2,
-   "there": "Layered torn strips on looping lines between posts above the stall, with a hanging lamp.",
-   "says": "The study shows stronger attachment detail where cords wrap supports and cloth pulls into peaks. Here similar loops repeat across long bands.",
-   "score": 88
+   "there": "A slung canopy with lashed supports and a caged pendant. Wisps cross broad torn strips.",
+   "says": "The study has more legible tension along the hem. Dense crossings obscure the thinning and fraying near the corners here.",
+   "score": 93
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     8.3
    ],
    "render": 8,
-   "there": "Deep nested portals with lamps on either side, a suspended central light and silk strands.",
-   "says": "Framed metalwork, deep mouldings and web layers give comparable depth and fullness.",
-   "score": 97
+   "there": "Open leaves, flanking lamps and a webbed arch framing a further recessed door and hanging light.",
+   "says": "The carved arch, thick leaves and nested recesses give comparable layering. The turned approach is intentional.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     10
    ],
    "render": 4,
-   "there": "Patinated metal edge, raised radial bars, ring pull and grainy wooden panels.",
-   "says": "The study shows more varied corrosion around hardware and worn edges. The ring and projecting bars give good depth.",
-   "score": 94
+   "there": "A boarded leaf with projecting bronze web, ring pull, straps, hinges and green oxidation.",
+   "says": "Comparable relief and workmanship, with slightly less variation in the edge patina.",
+   "score": 97
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 5,
-   "there": "Fluted segmented ribs with engraved fans, a shortened rib, foliage and a stepped wall.",
-   "says": "The study varies the wear of each rib more. Identical end cuts and leaf clusters repeat along the upright stones.",
-   "score": 91
+   "there": "A fractured fluted spur between high carved arches beside a stepped wall with webs and trailing growth.",
+   "says": "Deep mouldings, broken profiles and hanging silk offset slightly more uniform weathering along the ribs.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 2,
-   "there": "Jars, basket, sacks and a box grouped around the laden counter.",
-   "says": "The grouping is present. Loose goods and their stand-ins are excluded.",
-   "score": null
+   "there": "Jars flank a furnished counter with a stool, lidded basket, sacks, small wares and a box.",
+   "says": "Equally full grouping at several heights. Only placement and presence count for held goods.",
+   "score": 100
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     8.9
    ],
    "render": 1,
-   "there": "Split slabs with rounded gritty edges, recessed joints and small shoots.",
-   "says": "Comparable relief, fractured edges and wear in the seams.",
-   "score": 97
+   "there": "Thick offset paving with split corners, deep cracks, mottled stone and growth in the seams.",
+   "says": "Comparable variation in the broken profiles. Faces share a more even distribution of wear.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -176,19 +176,19 @@
     10
    ],
    "render": 8,
-   "there": "Raised mottled kerb along split slabs, with small tufts in the joints.",
-   "says": "The study has more varied kerb heights and heavier growth breaking the edge.",
-   "score": 90
+   "there": "A raised line of offset kerb stones with rounded edges and small shoots through gaps.",
+   "says": "Comparable relief and worn outer edges with slightly fewer changes in contour along the run.",
+   "score": 95
   },
   {
    "square": "C4",
    "shows": "Pool and lilies with dense reeds along the bank.",
    "ours": null,
    "render": 1,
-   "there": "No matching built feature.",
-   "says": "Water and independent bank plants are excluded.",
+   "there": "No comparison for the pond.",
+   "says": "Water and free-standing plants are excluded. The small strip of kerb is covered in C3.",
    "score": null
   }
  ],
- "whole_sha": "0be6f6022549aa480753e60c3b4612c6e15b46d9899b811103751fb50d16531d"
+ "whole_sha": "776c8cd3e9fd1322c9d80dd567db8c37a60893dfe6dfeecc21bb2d41b5c49c5a"
 }

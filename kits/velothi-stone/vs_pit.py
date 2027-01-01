@@ -4,7 +4,7 @@ import numpy as np
 
 import vs_made as made
 import vs_tower as tower
-from vs_stock import (Mesh, WALL, FLOOR, TRIM, METAL, LAMP, BRZ, FE, WOOD, DARK, Z,
+from vs_stock import (curve, Mesh, WALL, FLOOR, TRIM, METAL, LAMP, BRZ, FE, WOOD, DARK, Z,
                       Face, damp, egg, craft, faced, parts, rand, row, strip, tube, unit)
 
 STEP = math.tau/16
@@ -22,6 +22,11 @@ def sill(i, depth):
 def _ring(m, c, normal, r=.133):
     t = np.cross(normal, Z)
     boss = c+Z*r
+    # A rolled bronze rim around a recessed keeper and a folded eye.
+    tube(m,METAL,[boss+.008*normal+.113*(math.cos(a)*t+math.sin(a)*Z)
+                  for a in np.linspace(0,math.tau,21)],.014,6,(1.34,1.08,.82))
+    tube(m,METAL,[boss+.053*normal+.059*(math.cos(a)*normal+math.sin(a)*Z)
+                  for a in np.linspace(0,math.tau,17)],.018,6)
     craft.turned(m, boss-normal*.078, normal,
                  [(0, .126), (.076, .131), (.095, .105), (.107, .066), (.136, .053)], BRZ, "plate", 12)
     for side in (-1, 1):
@@ -57,9 +62,14 @@ def _votive(m, f, h):
     m.poly(TRIM, points, np.stack([.1+.098*u, row("web", .5-.48*v)], 1), 1.23)
     for side in (-1, 1):
         for j, dz in enumerate((-.44, -.16, .16, .44)):
-            tube(m, METAL, [at(.058*side, dz*.29, .162),
-                            at((.32 if j in (0,3) else .43)*side, dz*.83+.085, .156),
-                            at((.35 if j in (0,3) else .55)*side, dz, .118)], .026, 4)
+            knee=at((.32 if j in (0,3) else .43)*side,dz*.83+.085,.179)
+            leg=curve([at(.058*side,dz*.29,.162),at(side*.21,dz*.56,.197),
+                       knee,at((.35 if j in (0,3) else .55)*side,dz,.118)],4)
+            tube(m,METAL,leg,np.linspace(.031,.012,len(leg)),6)
+            craft.turned(m,knee-.036*f.out,f.out,[(0,.032),(.04,.048),(.067,.019)],BRZ,"plate",8)
+    for r in (.608,.695):
+        t=np.linspace(0,math.tau,41)
+        tube(m,METAL,at(r*np.cos(t),r*np.sin(t),.114),.014,6,(1.6,1.26,.89))
     for z, r in ((.12,.155), (-.103,.087)):
         craft.turned(m, at(0,z,.103), f.out, [(0,r),(.082,r),(.145,r*.43)],
                      BRZ, "plate", 8, col=1.3)
@@ -124,17 +134,29 @@ def _ramp(m, r, depth, width, R):
                     m.quad(WALL,stripbed[0,0],stripbed[1,0],stripbed[1,1],stripbed[0,1],None,.45)
                 G[:, 2:6] += (G[::-1, 2:6]-G[:, 2:6])*chips.uniform(.008,.022,(2,4,1))
                 G[:, 3:5] -= Z*chips.uniform(.002,.017,(2,2,1))
-                m.poly(material,G[0],None,.56)
-                m.poly(material,G[1,::-1],None,.56)
+                # Fit worn shoulders along the cap, with an occasional
+                # deeper scallop from a chain sliding over the edge.
+                t=np.linspace(0.,1.,8)[:,None,None]
+                cap=G[0]+t*(G[1]-G[0])
+                chip=chips.uniform(.002,.017,(8,2,1))
+                chip[chips.integers(1,7),j%2]+=.023
+                cap[:,3:5]-=chip*Z
+                cap[:,2:4]-=u[0]*chip[:,:1]
+                cap[:,4:6]+=u[1]*chip[:,1:]
+                m.poly(material,cap[0],None,.56)
+                m.poly(material,cap[-1,::-1],None,.56)
             for q in range(6):
                 nxt = (q+1)%6
                 v = math.dist(sec[q], sec[nxt])
                 if k:
                     # The worn coping is floor stone. Carry one metre scale
                     # across all six faces, including the narrow bevels.
-                    u0,u1=steps[j:j+2]*STEP*inner/3.4
+                    u0,u1=steps[j:j+2]*STEP*inner/1.97
                     seam=sum(math.dist(sec[i],sec[i+1]) for i in range(q))
-                    v0,v1=.14+seam/3.4,.14+(seam+v)/3.4
+                    v0,v1=.14+seam/1.97,.14+(seam+v)/1.97
+                    uv=np.stack(np.broadcast_arrays(np.linspace(u0,u1,8)[:,None],[v0,v1]),2)
+                    m.grid(material,cap[:,[q,nxt]],uv,R.uniform(.78,1.01),back=True)
+                    continue
                 else:
                     u0, u1 = steps[j:j+2]*STEP*inner/4
                     v0, v1 = sec[q][1]/4, sec[nxt][1]/4
@@ -146,24 +168,51 @@ def _ramp(m, r, depth, width, R):
                 m.poly(material, G[0], None, .72)
             if j == len(floor)-2 and not k:
                 m.poly(material, G[1, ::-1], None, .72)
-        if j % 5 == 2:
-            # Fold a bronze cramp over the cap at each pair of tether rings.
-            c, v = foot.mean(0), unit(u.sum(0))
-            craft.member(m, c-.123*v+.623*Z, c+.436*v+.623*Z, .133, .058,
-                         BRZ, "plate", arris=.006)
-            for d,off in ((v,.4),(-v,-.096)):
-                shoe=c+off*v
-                craft.member(m,shoe+.647*Z,shoe+.389*Z,.134,.072,
-                             BRZ,"plate",up=d,arris=.007)
-                craft.turned(m,shoe+.533*Z-.123*d,d,[(0,.022),(.156,.026),
-                             (.161,.041),(.173,.04),(.181,.026)],FE,"bar",12)
+        if j in (4,13,21,35):
+            from vs_scarp import _tangle
+            _tangle(m,chips,foot.mean(0)-.052*unit(u.sum(0))+.608*Z,
+                    -unit(u.sum(0)),chips.uniform(.51,.98),chips.uniform(.47,.68))
         rail = np.vstack([foot, foot+.32*u])
         m.hull(np.vstack([rail, rail+.63*Z]))
-        if j % 5 == 2:
-            v = unit(u.sum(0))
-            _ring(m, foot.mean(0)+.34*v+.29*Z, v)
-            _ring(m, foot.mean(0)+.28*Z, -v)
     _landing(m, *floor[0])
+
+
+def tether():
+    """Double-sided bronze saddle. Place on the inner edge of the ramp."""
+    m=Mesh()
+    c,v=np.zeros(3),ray(0)
+    # Bend the strap round the stone on a radiused former. The two
+    # rolled edges follow the same bend as the punched centre plate.
+    path=curve([-.094*v+.391*Z,-.098*v+.536*Z,-.084*v+.602*Z,
+                -.049*v+.632*Z,.038*v+.637*Z,.299*v+.638*Z,
+                .369*v+.626*Z,.397*v+.584*Z,.401*v+.503*Z,.399*v+.398*Z],4)
+    across=np.array([1.,0.,0.])
+    normal=unit(np.cross(np.gradient(path,axis=0),across))
+    arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
+    outline=[(-.066,-.011),(.066,-.011),(.066,.014),(.052,.017),(-.052,.017),(-.066,.014)]
+    skin=np.stack([path+x*across+y*normal for x,y in outline],1)
+    for i in range(6):
+        uv=np.stack(np.broadcast_arrays(arc[:,None]/BRZ.metres,BRZ.v("strap",[.13,.87])[None]),2)
+        m.grid(METAL,skin[:,[i,(i+1)%6]],uv,.96)
+    m.poly(METAL,skin[0],None,.71)
+    m.poly(METAL,skin[-1,::-1],None,.71)
+    for side in (-1,1):
+        tube(m,METAL,path+across*side*.066,.013,7,(1.34,1.14,.81))
+    for d,off in ((v,.4),(-v,-.096)):
+        shoe=c+off*v
+        craft.turned(m,shoe+.423*Z-.084*d,d,[(0,.062),(.084,.077),(.097,.064),
+                     (.107,.042)],BRZ,"plate",16)
+        craft.turned(m,shoe+.533*Z-.123*d,d,[(0,.022),(.134,.026),
+                     (.142,.041),(.153,.04),(.161,.026)],FE,"bar",12)
+        craft.turned(m,shoe+.533*Z+.013*d,d,[(0,.053),(.006,.056),(.013,.049)],
+                     BRZ,"plate",16)
+        for side in (-1,1):
+            pin=shoe+.587*Z+.032*side*across
+            craft.turned(m,pin-.055*d,d,[(0,.013),(.059,.017),(.071,.009)],BRZ,"plate",8)
+    _ring(m,c+.34*v+.29*Z,v)
+    _ring(m,c+.28*Z,-v)
+    return m
+
 
 def well(r=6.15, depth=6.6, width=2.25, seed=0):
     from vs_wall import paving
@@ -172,6 +221,26 @@ def well(r=6.15, depth=6.6, width=2.25, seed=0):
     R = rand(("well", seed))
     corners = np.array([ray(i+.5)*r/math.cos(STEP/2) for i in range(16)])
     m = paving(corners[:, :2], seed=seed, kerb=False, gone=0, cell=1.6)
+    # Inlaid paving. A slight battered rise rims the older bed, leaving
+    # mortar in the joints and a clear contact patch for each object.
+    rng=np.random.default_rng(91)
+    for xi in range(-5,5):
+        for yi in range(-5,5):
+            centre=np.array([xi+.5,yi+.5])*1.06
+            if np.linalg.norm(centre)>5.34:
+                continue
+            ring=[]
+            for side in range(4):
+                v=ray(side*4)[:2]
+                e=ray(side*4+4)[:2]
+                for distance in (-.473,-.29,.12,.47):
+                    ring.append(centre+v*rng.uniform(.502,.527)+distance*e)
+            stone=np.array(ring)
+            top=np.c_[stone+.026*(centre-stone),rng.uniform(.001,.003,len(stone))]
+            base=np.c_[stone,np.full(len(stone),-.006)]
+            m.poly(FLOOR,top,top[:,:2]/2.36,rng.uniform(.68,1.11))
+            wrap=np.stack([base,top])[:,np.r_[0:16,0]]
+            m.grid(FLOOR,wrap,wrap[...,:2]/2.36,.49,False)
     # A low, salt-eaten foot course. Shorter remnants survive at the
     # bottom of the flight, leaving the entry and the last step clear.
     import vs_wall
@@ -272,7 +341,7 @@ def bearing():
         d=axis*sign
         for r in (.24,.34):
             tube(m,METAL,[.151*d+r*np.array([math.cos(a),0.,math.sin(a)])
-                          for a in np.linspace(0.,math.tau,25)],.021,6,(1.52,1.04,.63))
+                          for a in np.linspace(0.,math.tau,41)],.021,6,(1.52,1.04,.63))
         for j in range(8):
             a=j*math.pi/4
             v=np.array([math.cos(a),0.,math.sin(a)])
@@ -308,9 +377,21 @@ def brackets(index):
             vs_wall._spalled(m,tip+.075*c-.11*Z,(.25,.61,.22),j*STEP,.01*side,.84,202+j+side)
             vs_wall._spalled(m,c*6.06+(h-1.32)*Z+side*.49*edge,
                              (.49,.44,.53),j*STEP,.09*side,.57,185+j*5+side)
+        rng=np.random.default_rng(87+j*33)
         for k in range(4):
+            extent=.94+.31*k+rng.uniform(-.17,.12)
             vs_wall._spalled(m,c*(5.74-.16*k)+(h-1.35+.195*k)*Z,
-                             (.51+.082*k,.94+.31*k,.265),j*STEP,0.,.75+.09*k,88+j*7+k)
+                             (.51+.082*k,extent,.265),j*STEP,rng.uniform(-.036,.02),
+                             rng.uniform(.56,.83)+.081*k,88+j*7+k)
+        # A curved drip mould turns down to a boss at the tail. The head
+        # is set into the outermost chipped stone rather than cut flush.
+        path=curve([c*4.18+(h-.68)*Z,c*4.43+(h-.907)*Z,c*4.83+(h-1.01)*Z,
+                    c*5.07+(h-1.29)*Z,c*5.37+(h-1.42)*Z],4)
+        for side in (-1,1):
+            offset=side*edge*.175
+            tube(m,FLOOR,path+offset,.093,8,.81)
+            craft.turned(m,path[-1]+offset+.091*Z,-Z,[(0,.108),(.094,.129),
+                         (.116,.101),(.161,.061),(.184,.024)],made.STONE,"rib",10)
         _ring(m,c*3.89+Z*(h-.31),-c,.157)
     return m
 
@@ -336,13 +417,35 @@ def gossamer(corners,sag,seed):
     # trailing threads follows gravity to the far side of the well.
     rng=np.random.default_rng(seed)
     a,b,c,d=np.asarray(corners,float)
-    m=made.silk([a,b,c,d],sag*.67,"thin",seed,26,burnt=True,cords=False)
-    t=np.linspace(0,1,25)[:,None]
-    for start,end in ((a,c),(b,d),(a,b),(c,d)):
-        for j in range(3):
-            belly=sag*rng.uniform(.52,1.31)
-            line=start+(end-start)*t-Z*belly*4*t*(1-t)
-            tube(m,made.ASH,line,.0047 if not j else .0025,3,(1.29,1.31,1.26))
+    m=Mesh()
+    # A sheet of folded silk drawn tight at four points. The narrow
+    # waist keeps the wheel clear, with open air between separate spans.
+    u,v=np.meshgrid(np.linspace(0,1,37),np.linspace(0,1,21))
+    x=u[...,None]
+    y=v[...,None]
+    left=a+y*(d-a)
+    right=b+y*(c-b)
+    mid=(a+b+c+d)*.25
+    P=(1-x)*left+x*right
+    arch=np.sin(math.pi*u)
+    fold=np.sin(math.pi*v)
+    P+=(mid-P)*(.49*(arch*(1-fold)+fold*(1-arch)))[...,None]
+    pleat=np.sin(33*u+4*v+seed)+.43*np.sin(70*u-5*v)
+    P-=Z*(sag*(.75*arch+.57*fold+.21*pleat*fold*arch))[...,None]
+    uv=np.stack([u*.94+.1*seed+.04*np.sin(v*9)*arch,.476-v*.44],2)
+    uv[...,0]+=u*.82
+    m.grid(made.SILK,P,uv,.69+.17*pleat)
+    t=np.linspace(0,1,17)[:,None]
+    for rim in (P[0],P[-1],P[:,0],P[:,-1]):
+        tube(m,made.ASH,rim,.005,4,(1.49,1.47,1.43))
+        for corner in (0,-1):
+            start=rim[corner]
+            for strand in range(4):
+                end=rim[rng.integers(3,len(rim)-3)]
+                line=start+t*(end-start)-Z*np.sin(math.pi*t)*rng.uniform(.084,.36)
+                tube(m,made.ASH,line,rng.uniform(.002,.005),3,(1.63,1.55,1.43))
+    for j in rng.choice(np.arange(3,34),9,replace=False):
+        tube(m,made.ASH,P[:,j],.003,3,(1.51,1.47,1.38))
     return m
 
 
@@ -392,11 +495,21 @@ def collars(drop,h,opened):
                          (.14,.041),(.152,.05),(.176,.041)],BRZ,"plate",7)
             craft.turned(m,p+.034*d,d,[(0,.025),(.031,.029),(.044,.016)],BRZ,"plate",7)
         t=np.linspace(0,math.pi/2,17)[:,None]
-        tube(m,METAL,.545*np.sin(t)*d-(drop+.45*(1-np.cos(t)))*Z,.03,7)
+        bend=.545*np.sin(t)*d-(drop+.45*(1-np.cos(t)))*Z
+        tube(m,METAL,bend,.03,7)
+        k=8
+        f=unit(bend[k+1]-bend[k-1])
+        craft.turned(m,bend[k]-.044*f,f,[(0,.038),(.012,.048),(.025,.039),
+                     (.059,.039),(.073,.048),(.088,.035)],BRZ,"plate",9)
+    # A continuous hoop locks the ten swaged ribs under their collars.
+    for dz,r in ((.14,.397),(.41,.54),(.494,.548)):
+        tube(m,METAL,[r*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,49)],.017,6)
     for dz in (h-.121,h+.012):
         tube(m,METAL,[.548*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,41)],.028,6)
     for i in range(20):
         d=ray(i*.8)
+        for dz in (.425,.475,h-.093):
+            craft.turned(m,.52*d-(drop+dz)*Z,d,[(0,.015),(.04,.021),(.055,.011)],FE,"bar",7)
         craft.turned(m,.522*d-(drop+h-.06)*Z,d,[(0,.023),(.043,.031),(.065,.014)],BRZ,"plate",7)
     return m
 
@@ -413,7 +526,20 @@ def windlass():
     path.append(.37*x-.38*Z)
     for a in np.linspace(0,math.tau*1.25,36):
         path.append(centre-.239*(math.cos(a)*x+math.sin(a)*Z)+.02*a*y)
-    craft.chain(m,path,FE,"bar",link=.185,bar=.028)
+    # Short links wrap the wheel in two alternating planes. Sample
+    # by arc length so the pitch stays fixed across the turn.
+    P=np.array(path)
+    S=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
+    n=round(S[-1]/.139)
+    at=lambda d:np.array([np.interp(d,S,v) for v in P.T])
+    a=np.linspace(0.,math.tau,21)[:,None]
+    for j in range(n):
+        d=(j+.5)*S[-1]/n
+        f=unit(at(d+.035)-at(d-.035))
+        e=unit(np.cross(f,y))
+        if j%2:
+            e=np.cross(f,e)
+        tube(m,METAL,at(d)+.097*np.cos(a)*f+.052*np.sin(a)*e,.021,6,(1.09,.86,.72))
     craft.turned(m,path[-1]-.057*y,y,[(0,.042),(.027,.055),(.114,.043)],FE,"bar",9)
     for side in (-1,1):
         p=centre+side*.27*y

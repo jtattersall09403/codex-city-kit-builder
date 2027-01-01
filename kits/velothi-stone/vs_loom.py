@@ -12,7 +12,7 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
     m=Mesh()
     rng=np.random.default_rng(seed)
     a,b,c,d=np.array(outline,float)
-    n=40
+    n=76 if np.linalg.norm(b-a)>10 else 40
     if burnt:
         heavy=False
     u,v=np.meshgrid(np.linspace(0,1,n+1),np.linspace(0,1,17))
@@ -36,6 +36,13 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
         rows=slice(0,4) if k==0 else slice(-1,-5,-1)
         p[rows]+=(1-q)**2*(cord-p[k])
     length=np.linalg.norm(b-a)
+    if length>10:
+        # The ragged underside has several load points. Bundles pull the
+        # edge down and inward, taking the adjacent felt with them.
+        draw=np.zeros_like(u)
+        for x0,w0,d0 in ((.22,.067,.29),(.51,.083,.51),(.71,.062,.16)):
+            draw+=d0*np.exp(-((u-x0)/w0)**2)
+        p-=Z*(draw*v**2)[...,None]
     uv=np.stack([u*length/4.8+.13*seed,(.49-.47*v)+(.5 if heavy else 0)],2)
     radius=np.hypot((u-.62)*1.2,v-.55)+.027*np.sin(61*u-23*v)
     # Let the cutout silk carry the little holes. For the burned
@@ -65,9 +72,17 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
         spin(p[i:i+2,j+1],.006)
     for i,j in np.argwhere(keep[:-1]!=keep[1:]):
         spin(p[i+1,j:j+2],.006)
+    if length>10:
+        # Fine fibres are part of the felt sheet itself. The only stout
+        # line is the taut header, buried in the dust at the upper edge.
+        spin(p[0],.006)
+        for start in (0,-1):
+            craft.bind(m,p[0,start],unit(p[0,2 if start==0 else -3]-p[0,start]),
+                       .037,4,ROPE,rope=.009,sides=6)
+        return m
     for k,line in enumerate((p[0],p[-1],p[:,0],p[:,-1])):
         spin(line,.009 if k==0 else .0035)
-    for j in rng.choice(np.arange(2,n-1),6,replace=False):
+    for j in rng.choice(np.arange(2,n-1),4,replace=False):
         mask=keep[:,j-1]|keep[:,j]
         starts=np.flatnonzero(mask & ~np.r_[False,mask[:-1]])
         ends=np.flatnonzero(mask & ~np.r_[mask[1:],False])
@@ -81,6 +96,13 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
             root=p[i,j]
             direction=unit(p[i,2 if j==0 else -3]-root)
             craft.bind(m,root,direction,.048,4,ROPE,rope=.012,sides=6)
+    # The carrying corners narrow into fans of much finer filaments.
+    for anchor in (0,-1):
+        eye=p[0,anchor]
+        t=np.linspace(0,1,17)[:,None]
+        for k in range(6):
+            b=p[-1,(5+k if anchor==0 else -6-k)]
+            spin(eye+t*(b-eye)-rng.uniform(.06,.2)*np.sin(math.pi*t)*Z,.003)
     # Small skeins below the main hem pull between neighbouring knots.
     # Vary their lengths with the spacing and the load on each knot.
     for j in rng.choice(np.arange(3,n-4),2,replace=False):
@@ -117,7 +139,8 @@ def rib_shell(index,side):
     # the springer and crown on the exact stations of the parent rib.
     front=path+(depth[:,None]-.29)*out
     loss=.47 if broken else 0.
-    wear=.012*np.sin(27*t+side*index)+rng.uniform(-.018,.013,len(path))
+    wear=.021*np.sin(27*t+side*index)+rng.uniform(-.031,.017,len(path))
+    wear[rng.integers(2,len(path)-1)]-=.032
     sweep(m,TRIM,front-.07*out,width+.047,.199,out,.69,band="plain",fracture=loss)
     for sign in (-1,1):
         side_axis=np.array([0.,sign,0.])
@@ -125,19 +148,20 @@ def rib_shell(index,side):
         sweep(m,TRIM,face,.36+wear,.135,side_axis,.79,fracture=loss*(1+.3*sign))
     # Carve the unbroken outer arris in one run. Let a few creepers
     # trail round the drip rather than rooting through the relief.
-    sweep(m,TRIM,front,width+.065+wear,.193+wear,out,.91+3*wear,band="scallop",fracture=loss*.65)
+    sweep(m,TRIM,front,width+.065+wear,.193+wear,out,.86+3*wear-.11*np.cos(7*t+index),band=("rib" if broken else "scallop"),fracture=loss*.65)
     # A root runs up from the silt in the wet seam between the outer
     # moulding and the rib. Twigs emerge from this strand, never from ashlar.
     if side<0 or index in (0,2):
         base=path+(.45*depth[:,None]-.044)*out
         base[:,1]-=.4*width+.143
-        base+=.045*np.sin(t[:,None]*17+index)*out
+        base+=.076*np.sin(t[:,None]*17+index)*out
+        base[:,1]-=.066*(1.+np.sin(19*t+index))
         end=len(base)-1 if broken else rng.integers(12,20)
         vine=curve(base[:end],3)
         grown.root(m,vine,.089,.006,DARK,row="beam1",moss=.61,seed=321+index,flare=.35)
-        for j in range(6,len(vine)-3,5):
+        for j in range(6,len(vine)-3,4):
             centre=vine[j]
-            length=rng.uniform(.16,.41)
+            length=rng.uniform(.19,.48)
             u=np.linspace(0,1,7)[:,None]
             branch=centre+length*u*(rng.choice((-1.,1.))*.59*out[j//3]
                      -[0.,.44,.18])-length*.49*u*u*Z

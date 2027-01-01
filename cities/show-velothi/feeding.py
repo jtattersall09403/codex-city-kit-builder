@@ -19,6 +19,11 @@ def pit(s):
     # there sees only the backs of the walls and can turn their faces.
     r.inside = lambda x,y: math.hypot(x,y)<radius-.3
     r.put("WebWell", lambda: well.well(radius, depth, 2.25, 58), big=True)
+    # One removable saddle per five capstones, centred on the chord.
+    for j in range(2,56,5):
+        i=-.5+(j+.5)/4
+        x,y,_=well.ray(i)*(radius-2.25)*math.cos(well.STEP/8)
+        r.put("WellTether",well.tether,x,y,i*well.STEP,depth*min(1.,(13.5-i)/13))
     for j in range(3):
         r.put(f"WellCorbels{j}",lambda j=j:well.brackets(j),big=True)
     for j in range(4):

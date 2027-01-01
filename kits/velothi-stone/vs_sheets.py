@@ -137,7 +137,13 @@ def carved(N=2048):
     L, G = field.grain("dark_rock")
     L, G = (np.asarray(Image.fromarray(np.asarray(v, "f4")).resize((N, N), 3), "f4") for v in (L, G))
     big = n_(31, 2, 12, 1.4, shape=(N, N))
-    h = .012*lift-.010*cut+.0016*G+.0012*big
+    # Only the outward facing fans are exposed to salt. Lose the relief
+    # in patches down to the rough original bed, preserving the inner bands.
+    wear=np.zeros_like(big)
+    lo,hi=map(int,R["scallop"])
+    rough=n_(717,12,114,1.2,shape=(N,N))
+    wear[lo:hi]=field.ease((big+.51*rough)[lo:hi],-.29,.92)
+    h=(.012*lift-.010*cut)*(1.-.96*wear)+.0016*G+.0012*big+wear*(.0028*rough-.004)
     base = f4(.050, .047, .052)
     C = base*np.clip(L, .5, 1.7)[..., None]**.8*(1+.14*big)[..., None]
     edge = np.clip(field.cavity(h, 9), -1, 1)
@@ -145,6 +151,7 @@ def carved(N=2048):
     C = field.mix(C, f4(.014, .013, .013), np.clip(-edge, 0, 1)*.75)
     green = field.ease(n_(37, 3, 30, 1.2, shape=(N, N))-.8*edge, 1.4, 2.4)
     C = field.mix(C, f4(.075, .070, .030), green*.45)
+    C=field.mix(C,f4(.039,.044,.026),.53*wear)
     for y in np.cumsum([0., *TRIM.values()]):               # a joint every metre or so: it is cut from blocks
         pass
     x = np.arange(N)/N*2
@@ -190,15 +197,25 @@ def silk(n=1024):
         x, y = g.uniform(0, n*S), g.uniform(0, n*S)
         L = g.uniform(.15, .5)*n*S
         thread(x, y, x+L, y+g.uniform(-.12, .12)*n*S, 1, int(g.uniform(90, 200)))
+    # Frayed curtains of fibres gathering at the long lower seam. The
+    # second row stays airy enough to see the machinery through it.
+    for knot in range(12):
+        x=g.uniform(0,n*S)
+        y=g.uniform(.32,.46)*n*S
+        for i in range(36):
+            thread(x,y,x+g.normal(0,.12)*n*S,g.uniform(.01,.39)*n*S,
+                   int(g.choice([1,1,2])),int(g.uniform(105,245)))
     T = np.asarray(im.resize((n, n), Image.BOX), "f4")/255
     k = lambda s, *a, **q: n_(s, *a, shape=(n, n), **q)
     felt = field.ease(k(51, 2, 14, 1.2, stretch=.5)+.4*k(52, 14, 80, .8), -1.0, .6)
     y = np.arange(n)[:, None]/n
     thick = y < .5
-    a = np.where(thick, np.clip(.9*felt+T*.9, 0, 1), np.clip(.23*field.ease(k(53, 2, 12, 1.2, stretch=.5), .1, 1.5)+1.29*T, 0, 1))
+    a = np.where(thick, np.clip(.35*felt+T*1.5, 0, 1), np.clip(.23*field.ease(k(53, 2, 12, 1.2, stretch=.5), .1, 1.5)+1.29*T, 0, 1))
     foot = np.where(thick, y/.5, (y-.5)/.5)
     rag = foot+.10*k(54, 3, 40, .9, stretch=9.)[n//2:n//2+1]
     a = np.where(rag > .90, a*np.clip((1.02-rag)/.12, 0, 1), a)
+    hem=np.exp(-((foot-.947)/.032)**2)
+    a=np.where(thick,np.maximum(a,hem*(.35+T)),a)
     dust = field.ease(k(55, 2, 20, 1.1), -.6, 1.4)
     C = field.mix(f4(.40, .39, .37)*np.ones((n, n, 3), "f4"), f4(.17, .155, .135), .65*dust)*(.72+.45*T)[..., None]
     h = .004*T+.003*felt

@@ -19,7 +19,7 @@ def lamp():
     return c, h, s, m, None, g
 
 
-ALL = dict(VsWall=lambda: masonry.stone(K.WALL), VsFloor=lambda: masonry.stone(K.FLOOR), VsMetal=lambda: metal.pair(K.BRONZE, K.IRON), VsPlank=lambda: wood.timber(K.PLANK, n=2048), VsPanel=lambda: wood.timber(K.PANEL, n=2048),
+ALL = dict(VsWall=lambda: masonry.stone(K.WALL), VsFloor=lambda: masonry.stone(K.FLOOR), VsMetal=lambda: metal.pair(K.BRONZE, K.IRON, n=2048), VsPlank=lambda: wood.timber(K.PLANK, n=2048), VsPanel=lambda: wood.timber(K.PANEL, n=2048),
            VsCloth=lambda: cloth.cloth(K.CLOTHS), VsFibre=lambda: fibre.sheet(K.FIBRE), VsLamp=lamp, **K.OWN)
 
 

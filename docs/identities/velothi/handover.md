@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 12:49 UTC
+## Current sitting, 01 January 2027 at 13:32 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier 019de74a snapshot at export 93d30919. Main is merged through 27d85bb5. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1044 files of the earlier cf2e1dad snapshot at export 36151e90. Main is merged through 27d85bb5. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -21,12 +21,12 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | CalfShed | 95 | 95.82 | 11 | equal | Passed the study comparison. |
 | StoneBarn | 96 | 96.42 | 12 | equal | Passed the study comparison. |
 | CuringHouse | 95 | 95.50 | 12 | equal | Passed the study comparison. |
-| silk-courts | 92 | 92.10 | 10 | short | A3 · The study has a hanging belly of connected fabric. Threads gather into the anchors and follow rounded tears. Here the outline steps sharply and the fragments scarcely join. |
+| silk-courts | 94 | 95.27 | 11 | short | A3 · The study resolves distinct thick cords around openings and into the corner. Ours loses that structure in a scatter of similar thin lines and cloudy patches. |
 | FeedingPit | 88 | 87.92 | 12 | short | C4 · The study has distinctly broken slab outlines, granular wear and deep losses along the joints. The ramp surface has little relief. |
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 1 (new pictures). Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 0 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 0. Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -61,6 +61,7 @@ From the repository root, activate the environment printed by tools/codex_setup.
 ```sh
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk
+python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk VsMetal VsTrim
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street
 python cities/show-velothi/thresholds.py street
@@ -86,6 +87,7 @@ Run these from the root after setup. For a single assembly pass its module name 
 ```sh
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk
+python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel VsSilk VsMetal VsTrim
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street sea ash farm silk
 python cities/show-velothi/thresholds.py street sea ash farm silk
@@ -114,13 +116,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 12:49 UTC
+## Checkpoint on 01 January 2027 at 13:32 UTC
 
-The stone coping now uses the floor sheet at a consistent scale and the cramp folds down around it. I retained the hand-spun silk lines but let more light through the thin sheet, because the earlier opaque patches obscured the wheel. Root branches follow a continuous stem up the moulding from the soil. Across the sixteen court and pit views the remaining wrong item is rubble crossing a low wall. The next trial shifts the two heaps clear of the wall, chips the cap shoulders, rounds the return chain, gathers silk on more than one line and doubles the linear resolution of the metal sheet. The first trial of the cap had reversed faces. Its corrected close view shows a closed arris.
+I gave the worn stone fans a salt loss mask, grew stalks from branches and moved the rubble clear of the low wall. The trial with extra exposed lines made the high silk look wired. This build gathers the strands directly into the heavy silk sheet. All eight outside views passed the separate level reading. The comparison came to 94 whole and 95.27 for counted detail. The larger tension lines still need to stand out. Inside, a reusable bronze saddle with folded edges now carries the ring pair at each fifth coping stone. Keeping the hardware separate brought the shaft below the model limit. I raised the metal sheet to 2048, dressed the winches, broke the paving into individual slabs and added jointed bronze legs to the votives. The pit still needs clearer wheel wear and a more distinct edge to the cage bands. New trial pictures stay out of this checkpoint until matched to their build.
 
-15 of 17 last study readings reached 95 on both measures. All 126 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. 3 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
+15 of 17 last study readings reached 95 on both measures. All 126 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. 11 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 869 models, 137 far models and 38 textures. The heaviest block contains 400,922 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,922 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 137 far models and 38 textures. The heaviest block contains 400,953 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,953 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 
