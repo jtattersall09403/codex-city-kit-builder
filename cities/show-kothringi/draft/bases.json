@@ -54,7 +54,7 @@
    1628,
    -1,
    -14,
-   1841,
+   1842,
    479,
    177
   ]
@@ -90,7 +90,7 @@
    857,
    -1,
    -14,
-   1056,
+   1057,
    295,
    184
   ]
@@ -100,7 +100,7 @@
   "sig": "STAT",
   "obnd": [
    1628,
-   -2,
+   -3,
    -14,
    1844,
    499,
@@ -186,7 +186,7 @@
    1655,
    -1,
    -16,
-   1841,
+   1842,
    346,
    177
   ]
@@ -243,36 +243,36 @@
   "model": "Argonia\\Kothringi\\ARGKoWayGate.nif",
   "sig": "STAT",
   "obnd": [
-   -902,
+   -903,
    -5074,
    25,
-   127,
-   -2071,
-   139
+   128,
+   -2070,
+   140
   ]
  },
  "ARGKoWayStreet": {
   "model": "Argonia\\Kothringi\\ARGKoWayStreet.nif",
   "sig": "STAT",
   "obnd": [
-   -106,
+   -107,
    -1811,
-   128,
-   965,
-   -893,
-   301
+   129,
+   966,
+   -892,
+   302
   ]
  },
  "ARGKoWayHouses": {
   "model": "Argonia\\Kothringi\\ARGKoWayHouses.nif",
   "sig": "STAT",
   "obnd": [
-   -1301,
-   -1277,
+   -1302,
+   -1278,
    286,
-   108,
-   358,
-   302
+   109,
+   359,
+   303
   ]
  },
  "ARGKoWayTop": {
@@ -280,11 +280,11 @@
   "sig": "STAT",
   "obnd": [
    -48,
-   -788,
-   289,
-   689,
+   -789,
+   290,
+   690,
    -456,
-   468
+   469
   ]
  },
  "ARGKoGate": {
@@ -615,10 +615,10 @@
   "model": "Argonia\\Kothringi\\ARGKoTriskel.nif",
   "sig": "STAT",
   "obnd": [
-   -182,
+   -183,
    -152,
    -25,
-   164,
+   165,
    116,
    67
   ]
@@ -627,8 +627,8 @@
   "model": "Argonia\\Kothringi\\ARGKoTriskel2.nif",
   "sig": "STAT",
   "obnd": [
-   -107,
-   -82,
+   -108,
+   -83,
    -19,
    116,
    101,
@@ -807,12 +807,12 @@
   "model": "Argonia\\Kothringi\\ARGKoPathMouth.nif",
   "sig": "STAT",
   "obnd": [
-   -574,
-   -2408,
-   37,
-   107,
-   84,
-   64
+   -575,
+   -2409,
+   38,
+   108,
+   85,
+   65
   ]
  },
  "ARGKoMouthDress": {
@@ -1456,7 +1456,7 @@
   "sig": "STAT",
   "obnd": [
    -69,
-   -39,
+   -40,
    -15,
    82,
    49,
@@ -1599,12 +1599,12 @@
   "model": "Argonia\\Kothringi\\ARGKoWayYard.nif",
   "sig": "STAT",
   "obnd": [
-   -693,
+   -694,
    -2399,
    55,
-   135,
-   -198,
-   79
+   136,
+   -197,
+   80
   ]
  },
  "ARGKoHouseIn": {
@@ -1636,7 +1636,7 @@
   "sig": "STAT",
   "obnd": [
    -196,
-   -225,
+   -226,
    -2,
    220,
    259,
@@ -2488,10 +2488,10 @@
   "sig": "STAT",
   "obnd": [
    -211,
-   -210,
+   -211,
    -2,
    200,
-   1313,
+   1314,
    335
   ]
  },
@@ -2583,7 +2583,7 @@
   "model": "Argonia\\Kothringi\\ARGKoTombDress.nif",
   "sig": "STAT",
   "obnd": [
-   -134,
+   -135,
    -183,
    -13,
    221,

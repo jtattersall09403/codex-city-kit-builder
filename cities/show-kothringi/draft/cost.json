@@ -28,10 +28,9 @@
 "big": true
 },
 "ARGKoBank": {
-"triangles": 116896,
+"triangles": 122476,
 "sheets": [
 "KoLeaf",
-"KoMoss",
 "KoRock",
 "KoRoot",
 "KoStone",
@@ -59,7 +58,7 @@
 "radius": 99.3
 },
 "ARGKoBarracksDress": {
-"triangles": 85660,
+"triangles": 86276,
 "sheets": [
 "KoClay",
 "KoLeaf",
@@ -74,7 +73,7 @@
 551.5,
 166.6
 ],
-"radius": 805.9,
+"radius": 806.5,
 "big": true,
 "kind": "hall"
 },
@@ -405,12 +404,11 @@
 "kind": "hall"
 },
 "ARGKoCavernDress": {
-"triangles": 38638,
+"triangles": 45984,
 "sheets": [
 "KoClay",
 "KoDay",
 "KoMetal",
-"KoMoss",
 "KoRock",
 "KoRoot"
 ],
@@ -420,7 +418,8 @@
 340.0
 ],
 "radius": 829.5,
-"big": true
+"big": true,
+"kind": "hall"
 },
 "ARGKoCavernFloor": {
 "triangles": 10672,
@@ -1062,11 +1061,10 @@
 "kind": "hall"
 },
 "ARGKoGalleryDress": {
-"triangles": 21692,
+"triangles": 25210,
 "sheets": [
 "KoClay",
 "KoLeaf",
-"KoMoss",
 "KoRoot",
 "KoStone",
 "KoWood"
@@ -1117,11 +1115,11 @@
 "KoWood"
 ],
 "middle": [
-2372.9,
+2373.3,
 317.4,
 76.0
 ],
-"radius": 348.5,
+"radius": 348.6,
 "big": true
 },
 "ARGKoGateRingLow": {
@@ -1439,13 +1437,12 @@
 "big": true
 },
 "ARGKoHouseDress": {
-"triangles": 15086,
+"triangles": 16996,
 "sheets": [
 "KoDay",
 "KoFibre",
 "KoLeaf",
 "KoMetal",
-"KoMoss",
 "KoReed",
 "KoRoot",
 "KoStone",
@@ -1453,10 +1450,10 @@
 ],
 "middle": [
 11.6,
-17.0,
+16.9,
 219.8
 ],
-"radius": 388.0,
+"radius": 388.1,
 "big": true
 },
 "ARGKoHouseIn": {
@@ -1526,7 +1523,7 @@
 "big": true
 },
 "ARGKoIdol": {
-"triangles": 2918,
+"triangles": 2920,
 "sheets": [
 "KoClay",
 "KoMoon",
@@ -2133,11 +2130,11 @@
 "KoStone"
 ],
 "middle": [
--233.4,
--1161.8,
-50.8
+-233.5,
+-1161.9,
+51.8
 ],
-"radius": 1291.3,
+"radius": 1292.1,
 "big": true
 },
 "ARGKoPaving": {
@@ -2917,11 +2914,11 @@
 "KoWood"
 ],
 "middle": [
-956.4,
+956.8,
 146.8,
 84.6
 ],
-"radius": 203.2
+"radius": 203.4
 },
 "ARGKoTerrace15b": {
 "triangles": 966,
@@ -2933,11 +2930,11 @@
 "KoWood"
 ],
 "middle": [
-951.8,
+952.1,
 139.9,
 84.4
 ],
-"radius": 205.4
+"radius": 205.6
 },
 "ARGKoTerrace15g0": {
 "triangles": 1674,
@@ -2997,11 +2994,11 @@
 "KoWood"
 ],
 "middle": [
-1734.3,
+1734.7,
 238.8,
 81.1
 ],
-"radius": 278.5
+"radius": 278.7
 },
 "ARGKoTerrace26b": {
 "triangles": 1746,
@@ -3013,11 +3010,11 @@
 "KoWood"
 ],
 "middle": [
-1739.2,
+1739.4,
 236.5,
 81.1
 ],
-"radius": 278.7
+"radius": 278.8
 },
 "ARGKoTerrace26g0": {
 "triangles": 2828,
@@ -3046,10 +3043,10 @@
 ],
 "middle": [
 1735.9,
-248.5,
+248.1,
 97.3
 ],
-"radius": 293.8
+"radius": 294.2
 },
 "ARGKoTerrace26g2": {
 "triangles": 2712,
@@ -3093,11 +3090,11 @@
 "KoWood"
 ],
 "middle": [
-1748.0,
+1748.2,
 172.7,
 80.4
 ],
-"radius": 218.6
+"radius": 218.7
 },
 "ARGKoTombDome": {
 "triangles": 57982,
@@ -3145,11 +3142,11 @@
 "KoWood"
 ],
 "middle": [
-43.5,
+43.1,
 6.4,
 124.1
 ],
-"radius": 292.7,
+"radius": 293.0,
 "big": true
 },
 "ARGKoTower12": {
@@ -3241,11 +3238,11 @@
 "KoWood"
 ],
 "middle": [
--8.8,
--17.9,
+-8.9,
+-17.8,
 21.0
 ],
-"radius": 223.0
+"radius": 223.7
 },
 "ARGKoTriskel2": {
 "triangles": 2022,
@@ -3257,11 +3254,11 @@
 "KoWood"
 ],
 "middle": [
-4.3,
-9.4,
+4.2,
+9.1,
 15.9
 ],
-"radius": 147.6
+"radius": 148.3
 },
 "ARGKoWash0": {
 "triangles": 4800,
@@ -3323,10 +3320,10 @@
 ],
 "middle": [
 -387.3,
--3572.4,
-81.9
+-3572.3,
+82.9
 ],
-"radius": 1587.3,
+"radius": 1588.3,
 "big": true
 },
 "ARGKoWayHouses": {
@@ -3336,11 +3333,11 @@
 "KoStone"
 ],
 "middle": [
--596.5,
--459.3,
-293.8
+-596.4,
+-459.5,
+294.9
 ],
-"radius": 1078.4
+"radius": 1080.1
 },
 "ARGKoWayStreet": {
 "triangles": 3318,
@@ -3350,10 +3347,10 @@
 ],
 "middle": [
 429.2,
--1351.8,
-214.5
+-1351.7,
+215.6
 ],
-"radius": 709.7
+"radius": 711.2
 },
 "ARGKoWayTop": {
 "triangles": 2988,
@@ -3363,10 +3360,10 @@
 ],
 "middle": [
 320.9,
--621.8,
-378.3
+-622.4,
+379.4
 ],
-"radius": 413.2
+"radius": 414.2
 },
 "ARGKoWayYard": {
 "triangles": 11556,
@@ -3376,10 +3373,10 @@
 ],
 "middle": [
 -279.4,
--1298.5,
-66.8
+-1298.4,
+67.4
 ],
-"radius": 1175.0,
+"radius": 1176.0,
 "big": true
 },
 "ARGKoWeaverDress": {
@@ -3501,7 +3498,7 @@
 ],
 "middle": [
 6.5,
-5.1,
+4.9,
 29.0
 ],
 "radius": 96.9
