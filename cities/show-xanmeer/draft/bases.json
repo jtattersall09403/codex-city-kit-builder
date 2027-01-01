@@ -3288,14 +3288,14 @@
   ],
   "piece": "flight"
  },
- "ARGXanFlight4DE2": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlight4DE2.nif",
+ "ARGXanFlight2E2F": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight2E2F.nif",
   "sig": "STAT",
   "obnd": [
-   -127,
-   -1171,
+   -176,
+   -1170,
    -220,
-   127,
+   176,
    7,
    595
   ],
@@ -3337,6 +3337,19 @@
    65,
    3,
    252
+  ],
+  "piece": "flight"
+ },
+ "ARGXanFlight6C8D": {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight6C8D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -127,
+   -1168,
+   -220,
+   127,
+   7,
+   597
   ],
   "piece": "flight"
  },
@@ -3456,19 +3469,6 @@
    273
   ],
   "piece": "flight_damp"
- },
- "ARGXanFlightEF9A": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlightEF9A.nif",
-  "sig": "STAT",
-  "obnd": [
-   -176,
-   -1171,
-   -220,
-   176,
-   7,
-   596
-  ],
-  "piece": "flight"
  },
  "ARGXanFlightF344": {
   "model": "Argonia\\Xanmeer\\ARGXanFlightF344.nif",
@@ -5485,6 +5485,19 @@
   ],
   "piece": "moss_skin"
  },
+ "ARGXanMossSkin1A3D": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin1A3D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -19,
+   -17,
+   212,
+   24,
+   6
+  ],
+  "piece": "moss_skin"
+ },
  "ARGXanMossSkin2033": {
   "model": "Argonia\\Xanmeer\\ARGXanMossSkin2033.nif",
   "sig": "STAT",
@@ -5570,6 +5583,19 @@
    4,
    -19,
    -25,
+   200,
+   24,
+   5
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkin5284": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkin5284.nif",
+  "sig": "STAT",
+  "obnd": [
+   4,
+   -19,
+   -13,
    200,
    24,
    5
@@ -5677,6 +5703,19 @@
    53,
    12,
    2
+  ],
+  "piece": "moss_skin"
+ },
+ "ARGXanMossSkinA8D9": {
+  "model": "Argonia\\Xanmeer\\ARGXanMossSkinA8D9.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2,
+   -15,
+   -5,
+   212,
+   24,
+   6
   ],
   "piece": "moss_skin"
  },
@@ -9021,6 +9060,19 @@
   ],
   "piece": "roots"
  },
+ "ARGXanRoots9F36": {
+  "model": "Argonia\\Xanmeer\\ARGXanRoots9F36.nif",
+  "sig": "STAT",
+  "obnd": [
+   -222,
+   -145,
+   -13,
+   160,
+   123,
+   373
+  ],
+  "piece": "roots"
+ },
  "ARGXanRootsA7D1": {
   "model": "Argonia\\Xanmeer\\ARGXanRootsA7D1.nif",
   "sig": "STAT",
@@ -9044,19 +9096,6 @@
    80,
    17,
    316
-  ],
-  "piece": "roots"
- },
- "ARGXanRootsF708": {
-  "model": "Argonia\\Xanmeer\\ARGXanRootsF708.nif",
-  "sig": "STAT",
-  "obnd": [
-   -222,
-   -145,
-   -13,
-   160,
-   123,
-   373
   ],
   "piece": "roots"
  },

@@ -3177,18 +3177,18 @@
 "radius": 120.0,
 "big": true
 },
-"ARGXanFlight4DE2": {
-"triangles": 6732,
+"ARGXanFlight2E2F": {
+"triangles": 10932,
 "sheets": [
 "XanSlab",
 "XanWall"
 ],
 "middle": [
--0.0,
--581.8,
-187.7
+0.1,
+-581.3,
+187.5
 ],
-"radius": 726.8,
+"radius": 736.5,
 "big": true
 },
 "ARGXanFlight5F51": {
@@ -3231,6 +3231,20 @@
 124.2
 ],
 "radius": 189.4,
+"big": true
+},
+"ARGXanFlight6C8D": {
+"triangles": 7122,
+"sheets": [
+"XanSlab",
+"XanWall"
+],
+"middle": [
+-0.0,
+-580.3,
+188.4
+],
+"radius": 726.0,
 "big": true
 },
 "ARGXanFlight7267": {
@@ -3357,20 +3371,6 @@
 134.7
 ],
 "radius": 294.7,
-"big": true
-},
-"ARGXanFlightEF9A": {
-"triangles": 9482,
-"sheets": [
-"XanSlab",
-"XanWall"
-],
-"middle": [
--0.0,
--581.8,
-187.9
-],
-"radius": 737.2,
 "big": true
 },
 "ARGXanFlightF344": {
@@ -5437,6 +5437,19 @@
 ],
 "radius": 38.0
 },
+"ARGXanMossSkin1A3D": {
+"triangles": 664,
+"sheets": [
+"XanFrond",
+"XanTurf"
+],
+"middle": [
+104.7,
+2.8,
+-5.7
+],
+"radius": 109.2
+},
 "ARGXanMossSkin2033": {
 "triangles": 718,
 "sheets": [
@@ -5529,6 +5542,19 @@
 -9.7
 ],
 "radius": 100.6
+},
+"ARGXanMossSkin5284": {
+"triangles": 526,
+"sheets": [
+"XanFrond",
+"XanTurf"
+],
+"middle": [
+101.8,
+2.5,
+-4.1
+],
+"radius": 100.0
 },
 "ARGXanMossSkin62B9": {
 "triangles": 536,
@@ -5632,6 +5658,19 @@
 -2.3
 ],
 "radius": 27.3
+},
+"ARGXanMossSkinA8D9": {
+"triangles": 536,
+"sheets": [
+"XanFrond",
+"XanTurf"
+],
+"middle": [
+104.9,
+4.6,
+0.6
+],
+"radius": 108.1
 },
 "ARGXanMossSkinC415": {
 "triangles": 386,
@@ -7934,7 +7973,7 @@
 "radius": 107.4
 },
 "ARGXanPier0D47": {
-"triangles": 312,
+"triangles": 488,
 "sheets": [
 "XanRelief",
 "XanRock",
@@ -7961,7 +8000,7 @@
 "radius": 90.1
 },
 "ARGXanPier8476": {
-"triangles": 312,
+"triangles": 488,
 "sheets": [
 "XanRelief",
 "XanRock",
@@ -8039,7 +8078,7 @@
 "radius": 38.0
 },
 "ARGXanPortal91AE": {
-"triangles": 462,
+"triangles": 638,
 "sheets": [
 "XanRelief",
 "XanSlab",
@@ -8817,6 +8856,19 @@
 "radius": 153.3,
 "big": true
 },
+"ARGXanRoots9F36": {
+"triangles": 25498,
+"sheets": [
+"XanRoot"
+],
+"middle": [
+-31.2,
+-10.9,
+180.1
+],
+"radius": 301.6,
+"big": true
+},
 "ARGXanRootsA7D1": {
 "triangles": 10934,
 "sheets": [
@@ -8841,19 +8893,6 @@
 152.2
 ],
 "radius": 185.0,
-"big": true
-},
-"ARGXanRootsF708": {
-"triangles": 15900,
-"sheets": [
-"XanRoot"
-],
-"middle": [
--31.2,
--10.9,
-180.1
-],
-"radius": 301.6,
 "big": true
 },
 "ARGXanRopeCoil1404": {
