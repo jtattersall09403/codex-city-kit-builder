@@ -625,7 +625,7 @@
         "kitchen": {
           "assembly": "underroad_ay.furnish",
           "habit": "Keep the mortar and working board in window light. Use sealed jars for flour and spices.",
-          "count": 15,
+          "count": 16,
           "pieces": [
             "AyCookBoard",
             "cup rack",
@@ -633,6 +633,7 @@
             "spools of twine on a rail",
             "short cloak pegs",
             "flat basket",
+            "short cloak pegs",
             "rope coils on a rail",
             "net and snare rail",
             "small lidded basket",
@@ -806,9 +807,10 @@
         "cellar": {
           "assembly": "underroad_ay.furnish",
           "habit": "Store butter in the old press. Keep the beer cool and the saltrice above the floor.",
-          "count": 11,
+          "count": 13,
           "pieces": [
-            "AyCabinet",
+            "AyCellarBench",
+            "mason's tool board",
             "stack of small casks",
             "store barrel",
             "lidded basket",
@@ -818,21 +820,20 @@
             "stack of crates",
             "narrow barrel stand",
             "stack of jars",
-            "tied sack"
+            "tied sack",
+            "deep basket"
           ],
           "dress": [
             {
               "place": {
-                "in": "zone:cellar",
-                "along": 0.87,
-                "hung": "e",
-                "height": 1.78
+                "on": "sorting"
               },
               "items": [
                 "Skyrim.esm:034D22",
                 "Skyrim.esm:064B40",
-                "Skyrim.esm:034D22",
-                "Skyrim.esm:064B40"
+                "Skyrim.esm:064B41",
+                "Skyrim.esm:03199A",
+                "Skyrim.esm:064B3F"
               ],
               "amount": "some",
               "goods": "kitchen"
@@ -855,27 +856,52 @@
             },
             {
               "place": {
-                "on": "rack"
+                "on": "shelf-press-0"
               },
               "items": [
-                "HearthFires.esm:00353C",
-                "Skyrim.esm:03199A",
-                "HearthFires.esm:003043"
+                "Skyrim.esm:064B3F",
+                "Skyrim.esm:064B41",
+                "Skyrim.esm:034D22"
               ],
-              "amount": "some",
+              "amount": "full",
               "goods": "stores"
             },
             {
               "place": {
-                "against": "w",
-                "in": "zone:cellar",
-                "along": 0.84
+                "on": "shelf-press-1"
               },
               "items": [
-                "Skyrim.esm:034CD6",
-                "Skyrim.esm:0319E3"
+                "Skyrim.esm:064B33",
+                "Skyrim.esm:064B31",
+                "HearthFires.esm:00353C",
+                "Skyrim.esm:074A19"
               ],
-              "amount": "few",
+              "amount": "full",
+              "goods": "stores"
+            },
+            {
+              "place": {
+                "on": "shelf-press-2"
+              },
+              "items": [
+                "Skyrim.esm:03133B",
+                "Skyrim.esm:02C35A",
+                "Skyrim.esm:0319E3",
+                "ArgonianLakeHouse.esl:00000B"
+              ],
+              "amount": "full",
+              "goods": "stores"
+            },
+            {
+              "place": {
+                "on": "shelf-press-3"
+              },
+              "items": [
+                "Skyrim.esm:03199A",
+                "Skyrim.esm:064B2E",
+                "Skyrim.esm:064B2F"
+              ],
+              "amount": "full",
               "goods": "stores"
             }
           ]
