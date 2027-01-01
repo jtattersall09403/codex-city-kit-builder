@@ -19,10 +19,10 @@ ROWS = dict(sacking=.62, linen=.50, wool=.62, torn=.26)
 
 @dataclass(frozen=True)
 class Weave:
-    sacking: tuple = (204, 178, 146)
+    sacking: tuple = (222, 200, 172)
     linen: tuple = (208, 196, 170)
     wool: tuple = (200, 188, 166)
-    yarn: tuple = (.0042, .0031, .0068)          # how wide a yarn is: sacking, linen, wool
+    yarn: tuple = (.0054, .0031, .0068)          # how wide a yarn is: sacking, linen, wool
     worn: float = 0.                             # thin and open places with holes in them, 0 to 1: for a wreck's sails and a beggar's roof, not for a sack
     stain: float = .35
     seed: int = 1
@@ -54,7 +54,7 @@ def weave(look=Weave(), n=2048):
     C, H, A = np.zeros((n, n, 3), 'f4'), np.zeros((n, n), 'f4'), np.ones((n, n), 'f4'); y = 0; s = look.seed*997; big, mid, fine = noise(s, 1, 7, 1.3), noise(s+1, 4, 30, 1.1), noise(s+2, 80, 600, .4); big, mid, fine = (np.tile(q, (2, 2))[:n, :n] if q.shape[0] < n else q[:n, :n] for q in (big, mid, fine))
     for k, tall in ROWS.items():
         a = round(y/METRES*n); y += tall; b = round(y/METRES*n); base = k if k != 'torn' else 'sacking'; w = look.yarn[('sacking', 'linen', 'wool').index(base)]; h, tone, gap = _plain(n, tall, w, s+hash_(k), dict(sacking=.34, linen=.16, wool=.24)[base], dict(sacking=.30, linen=.16, wool=.30)[base]); h, tone, gap = (q[:b-a] if len(q) >= b-a else np.pad(q, ((0, b-a-len(q)), (0, 0)), 'edge') for q in (h, tone, gap)); B, M, F = big[a:b], mid[a:b], fine[a:b]
-        c = (.30+.74*h)*tone*(1+.05*F)*(1-look.stain*.34*ease(B+.45*M, .2, 1.7))*(1+.07*M)
+        c = ((.06+1.0*h) if base == 'sacking' else (.30+.74*h))*tone*(1+.05*F)*(1-look.stain*.34*ease(B+.45*M, .2, 1.7))*(1+.07*M)
         if base == 'wool': nap = noise(s+9, 40, 420, .7, stretch=.5); nap = (np.tile(nap, (2, 2))[:n, :n])[a:b]; felt = np.clip(.62+.16*M, .35, .9); h = h*(1-felt)+felt*(.62+.16*nap); c = c*(1-felt*.75)+felt*.75*(.86+.10*nap+.07*tone)*(1+.05*B)
         C[a:b] = lin(getattr(look, base))*np.clip(c, .06, 1.35)[..., None]; H[a:b] = h*w*.52+.0006*M
         if look.worn and base == 'sacking' and k != 'torn': A[a:b] = np.where((gap > .34-.20*look.worn) & (ease(B-.3*M, .9, 1.9)*look.worn > .25) & (h < .30), 0, 1)
