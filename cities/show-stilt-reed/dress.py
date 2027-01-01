@@ -133,7 +133,7 @@ def WeirHouse(r):
         d(f"Ribs{k}", lambda e=e, k=k: house.ribs(weir.WEIR, e, seed=k), (0, 0, 0), 0, "the withies of the walls")
     d("PoolCoil", lambda: hang.hung_coil(.19, 6, .015, .8, 31), (-2.97, 2.2, -.62), W, "a wet line over the ledge")
     d("PoolGaffs", lambda: hang.gaffs(3, .55, 1.55, 32), (-2.92, -1.3, -2.04), W, "gaffs and a rake for the pool")
-    d("PoolBag", lambda: hang.netbag(.17, .5, .9, 33), (-2.45, .55, -.35), 0, "floats over the pool")
+    d("PoolBag", lambda: hang.netbag(.17, .5, .9, 33), (-2.45, -1.33, -.35), 0, "floats over the pool")
     d("PoolBag2", lambda: hang.netbag(.19, .55, .8, 34), (2.35, -2.2, -.35), 0, "a keep-net")
     d("PoolTrap", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .1*k) for k in range(2)]), (2.42, 2.6, -2.04), P2, "gar traps, drying")
     d("PoolLine", lambda: hang.line(2.2, ["float", "shell", "float"], 13, 35, False, .2), (-2.86, -3.2, -.55), W, "floats on the wall")

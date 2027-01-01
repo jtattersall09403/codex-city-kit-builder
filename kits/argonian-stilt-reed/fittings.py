@@ -924,5 +924,5 @@ def proproots(n=9, r=1.3, high=1.3, seed=0, col=(.72, .62, .50)):
             f = P[2]*(1-q)+P[3]*q
             g = e*L*(.50+.4*q)-side*1.3-V(-e[1], e[0], 0)*L*R.uniform(.15, .34)*w_
             grown.root(m, [f, (f+g)/2+Z*.06, V(g[0], g[1], f[2]*.25), V(g[0], g[1], -.15)], t*.62, t*.30, WOOD, "beam0", None, c*R.uniform(.70, 1.), seed=seed*20+k+9)
-    m.solid((0, 0, high*.45), (r*.8, r*.8, high*.9))
+    m.solid((0, 0, high*.45), (r*.33, r*.33, high*.9))
     return m

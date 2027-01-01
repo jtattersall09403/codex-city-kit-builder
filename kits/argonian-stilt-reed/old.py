@@ -188,6 +188,14 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
                 if s < 0:
                     q, uv = q[::-1], uv[::-1]
                 m.quad(TILE, *q, uv, .92)
+                # Roll tiles over the joints. Leave the exposed end of
+                # each broken run under a weathered verge board.
+                if floor is not None:
+                    for yy in np.arange(a+.06,b,.27):
+                        works.pole(m, f+V(0,yy,.016), t+V(0,yy,.016), .044,
+                                   craft.Stock(TILE,dict(beam0=(0,.95),beam1=(0,.95),end=(0,.95)),4.), sides=6, seed=k)
+                    if k == 0:
+                        craft.member(m, f+V(0,a,-.04), t+V(0,a,-.04), .13,.16,WOOD,"beam1",seed=seed)
                 m.quad(WOOD.mat, *[p-Z*.07 for p in q[::-1]], [(p[1]/2, .30+.2*p[0]/w) for p in q[::-1]], .55)
                 m.quad(TILE, q[0]-Z*.07, q[1]-Z*.07, q[1], q[0], [(a/4, 0), (b/4, 0), (b/4, .02), (a/4, .02)], .6) if s > 0 else m.quad(TILE, q[2]-Z*.07, q[3]-Z*.07, q[3], q[2], [(b/4, 0), (a/4, 0), (a/4, .02), (b/4, .02)], .6)
                 m.hull([p+Z*d for p in q for d in (-.08, 0)])
@@ -548,8 +556,14 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
             x, y2, y3 = well[2], well[1], well[3]          # the well's own brick sides, from the vault up to the boards
             arc_ = [(-w/2, floor)]+[(a, b) for a, b in ring[1:k+1]]+[(x, floor)]
             for y, q in ((y2, arc_), (y3, arc_[::-1])):
-                Q = np.array([V(a, y, b) for a, b in q])
-                m.poly(BRICK, Q, None, .62)
+                # The spandrel above the curve is concave. Face the stair
+                # from both ends and carry the bed joints through to the wall.
+                for tri in shapely.get_parts(shapely.constrained_delaunay_triangles(Polygon(q))):
+                    xz = np.asarray(shapely.orient_polygons(tri).exterior.coords)[:3]
+                    if y == y2:
+                        xz = xz[::-1]
+                    pts = np.column_stack((xz[:,0], np.full(3,y), xz[:,1]))
+                    m.tris(BRICK, pts, xz/4, green(pts,tide)*.79, None)
             z = ring[k][1]
             m.quad(BRICK, V(x, y3, z), V(x, y2, z), V(x, y2, floor), V(x, y3, floor), None, .62)
             wet = np.array([.34, .38, .33])          # wet, and some of its bricks stand out

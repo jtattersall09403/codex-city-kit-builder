@@ -343,7 +343,12 @@ def rungs(l=8., w=2.1, rise=1.6, seed=0, every=.52):
     for x in np.linspace(.8, l-.6, 4):
         for s in (-1, 1):
             works.pole(m, V(x, s*(w/2+.22), H(x)-.8), V(x+.03, s*(w/2+.20), H(x)+g.uniform(.20, .46)), .055, WOOD, seed=int(x*7)+s, sides=8, col=.7)
-    m.hull([V(x, y, H(x)+z) for x in (0, l) for y in (-w/2, w/2) for z in (-.3, .11)])
+    # The haulers stand on two continuous strips over the cross logs.
+    # The centre is open for the keel.
+    for s in (-1,1):
+        y = s*(w/2-.27)
+        craft.member(m, (0,y,.125), (l,y,H(l)+.125), .55,.085,WOOD,"board1",seed=seed+s)
+        m.hull([V(x, y+dy, H(x)+z) for x in (0, l) for dy in (-.27,.27) for z in (-.14, .165)])
     return m
 
 

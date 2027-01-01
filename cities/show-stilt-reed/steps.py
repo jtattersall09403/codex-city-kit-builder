@@ -1,6 +1,7 @@
 """Scene 3: the Lilmoth coast. New houses on the walls of drowned villas, decks at three heights; and squatters in the one villa whose upper floor is still dry."""
 import base  # noqa: F401
 import finery
+import handworn
 from base import *  # noqa: F403
 
 HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.45), Win(3, 7.15), Win(2, 2.0), Win(2, 5.15)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, lining="twill", drawn=True, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
@@ -44,7 +45,7 @@ def build():
     s.put("RoseHouse", lambda: outside(ROSE), (*RO, ZR+.02), 0, "the merchant's rose house", kind="building")
     d = ROSE.doors()[0][1]
     s.door("steps/rose", "RoseHouse", "LeafPlank", lambda: leaf(COAST, 1.1, 2.05, "plank", 2), (RO[0]+d[0], RO[1]+d[1], ZR+.03), d[3], "the merchant's door", out=1.2)
-    s.put("AwningRose", lambda: works.canopy(2.6, 1.9, DYES, "rose", WOOD, REED, high=2.4, bury=.05), (-6.9, .8, ZR), -math.pi/2, "the merchant's awning")
+    s.put("AwningRose", lambda: handworn.awning(2.6, 1.9, high=2.4, seed=7, bury=.05, col=(.88,.38,.3)), (-6.9, .8, ZR), -math.pi/2, "the merchant's awning")
     s.put("StallRose", lambda: gear.counter(2.0, .65, COAST, 3), (-7.0, .8, ZR), -math.pi/2, "the merchant's stall")
     s.put("VillaSunk", lambda: old.villa(6.6, 8.4, -3.4, (-.75, -.75, -.75, -.75), wins=[(1, 2.2, -2.4, 1., 1.3), (3, 4., -2.4, 1., 1.3)], roof=(.0, .86), seed=5), (-9.2, 3.4, 0), 0, "the villa sunk to its ridge", kind="building")
     # the bridge to a deck that a storm tipped

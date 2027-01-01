@@ -2,7 +2,7 @@
 
 All 19 rooms and six exteriors passed their studies. The 55 handover views are in cold review.
 
-In hand, All 25 study comparisons pass in studies.json. The last reader noted simpler skiff planks and root growth. Cold and pickup readings continue. Next export the lake and resolve handover findings.
+In hand, The cold readings are in draft/seen.json. The first repairs are in old.py, dress.py, shore.py, fittings.py, gear.py and steps.py. The last isolated build and tests passed before these edits. Next distinguish shop fittings and correct the remaining cold findings before rebuilding.
 
 ## For the lead
 

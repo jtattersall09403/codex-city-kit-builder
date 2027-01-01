@@ -265,7 +265,10 @@ def seat(l=.55, d=.40, high=.44, who=NAGA, kind="vertebra", seed=0):
         rim, mid = lambda a: at(a, S[-1], rad[-1], wing[-1]), V(0, 0, high*.945)          # its worn face, dished by sitting, a ring round the marrow
         weave.disc(m, lambda a, q: mid+(rim(a)-mid)*q*1.06+Z*(-.002*q+(mid-rim(a))[2]*(q**4-q)*-1+.006*math.exp(-((q-.42)/.10)**2)), BEAST, b_, lambda a, q: hue*(.70+.24*q-.22*math.exp(-((q-.30)/.10)**2)), 9)
     elif kind == "log":
-        craft.turned(m, (0, 0, 0), Z, [(0, d*.52), (.05, d*.50), (high-.03, d*.47), (high, d*.44)], who.wood, "beam0", sides=11, col=.95)
+        from stock import BARK
+        import handworn
+        handworn.hewn(m, (0, 0, 0), (0, 0, high), d*.52, BARK,
+                      rows=("bark",), sides=15, seed=seed, steps=4, rough=.065, taper=.86, endgrain=who.wood)
     else:
         craft.member(m, (-l/2, 0, high-.03), (l/2, 0, high-.03), d*.8, .06, who.wood, "board1", arris=.012, col=1.05)
         for s in (-1, 1):

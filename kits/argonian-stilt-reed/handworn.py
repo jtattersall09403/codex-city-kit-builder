@@ -73,7 +73,7 @@ KNOT = netting.stock("SrSeine")          # what is let go and settles
 
 
 # ------------------------------------------------------------------------------------------------- hewn timber
-def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(.74, .56, .40), fresh=WOOD, col=1., bow=.0, rough=.16, strips=0, rows=("beam0", "beam1"), foot=False, head=True):
+def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(.74, .56, .40), fresh=WOOD, col=1., bow=.0, rough=.16, strips=0, rows=("beam0", "beam1"), foot=False, head=True, endgrain=None):
     """A round timber dressed with an axe: every cut is a flat of its own width with its own piece of the grain on it, so no side is another's mirror, and the corners between them stand sharp.
     tip: how long a point it is cut to, its cuts going through to clean wood (fresh, tinted pale). strips: rags of bark still on it. 2 triangles a side a step."""
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -114,14 +114,15 @@ def hewn(m, a, b, r, stock, sides=7, seed=0, taper=.92, steps=2, tip=0., pale=(.
     elif head or foot:
         for on, E, n in ((head, G[-1], f), (foot, G[0], -f)):
             if on:
-                q = stock.tall("end")/stock.metres*.46
-                u0 = math.floor(g.random()*6)*.25*0+.5*stock.tall("end")/stock.metres
+                end = endgrain or stock
+                q = end.tall("end")/end.metres*.46
+                u0 = math.floor(g.random()*6)*.25*0+.5*end.tall("end")/end.metres
                 C = P[-1] if n is f else P[0]
-                uv = lambda p: (u0+(p-C) @ x/r*q, float(stock.v("end", .5+.46*np.clip((p-C) @ y/r, -1, 1))))
+                uv = lambda p: (u0+(p-C) @ x/r*q, float(end.v("end", .5+.46*np.clip((p-C) @ y/r, -1, 1))))
                 for j in range(1, sides-1):
                     T = [E[0], E[j], E[j+1]]
                     T = T if np.cross(T[1]-T[0], T[2]-T[1]) @ n > 0 else T[::-1]
-                    m.tris(stock.mat, T, [uv(p) for p in T], c*.95)
+                    m.tris(end.mat, T, [uv(p) for p in T], c*.95)
     for _ in range(strips):          # bark that came half away
         j, s0 = int(g.integers(sides)), g.uniform(.05, .6)
         q, e = g.uniform(.12, .34), A[j]+math.pi/sides
