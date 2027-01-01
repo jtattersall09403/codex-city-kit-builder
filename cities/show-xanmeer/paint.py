@@ -57,6 +57,8 @@ def own(name):
     if name == 'XanCloth': return cloth.cloth(CLOTHS)
     if name == 'XanLeaf': return leaf.leaf(look.LEAF)
     if name == 'XanMoss': return moss.moss()
+    if name == 'XanFrond':                 # the same moss where it runs out: full at the head of the sheet, single shoots at its foot
+        c, h, s, m = root.cushion(N=1024, metres=.7, seed=149, dark=(22, 25, 11), green=(66, 74, 28), tip=(122, 126, 54), dry=(104, 86, 48)); y = np.linspace(1, 0, len(h), dtype='f4')[:, None]; f = field.noise(150, 6, 40, 1.1, shape=h.shape); a = field.ease(h/h.max()+.22*f, .98-1.25*y, 1.10-1.25*y); return c, h, s, m, a.astype('f4')
     if name == 'XanTurf': return root.cushion(N=1024, metres=.7, seed=147, dark=(22, 25, 11), green=(66, 74, 28), tip=(122, 126, 54), dry=(104, 86, 48))
     if name == 'XanGoods': return goods.goods(look.CLAY)
     if name == 'XanGlow': return glass.window(look.PANE)

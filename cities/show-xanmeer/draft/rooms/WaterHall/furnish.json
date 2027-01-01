@@ -141,9 +141,9 @@
    },
    "why": "one more of the procession",
    "pose": [
-    -5.232,
+    -5.172,
     13.442,
-    1.398,
+    1.4,
     1.5708
    ],
    "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
@@ -335,9 +335,9 @@
    },
    "why": "stands where the procession set it down",
    "pose": [
-    -5.232,
+    -5.172,
     6.639,
-    1.399,
+    1.398,
     1.5708
    ],
    "form": "ArgonianLakeHouse.esl:000004"
@@ -351,9 +351,9 @@
    },
    "why": "the same, still full of black seed",
    "pose": [
-    5.232,
+    5.172,
     6.639,
-    1.397,
+    1.4,
     4.7124
    ],
    "form": "ArgonianLakeHouse.esl:000004"
@@ -367,28 +367,28 @@
    },
    "why": "lamp oil for the bowls outside",
    "pose": [
-    5.232,
+    5.172,
     10.04,
-    1.396,
+    1.398,
     4.7124
    ],
    "form": "King of the Murkmire.esp:0A3261"
   },
   {
    "id": "ledge-urn-5",
-   "piece": "great urn",
+   "piece": "painted urn",
    "role": "store",
    "put": {
     "fills": "bay-6"
    },
    "why": "the largest of the five, too heavy to steal",
    "pose": [
-    5.232,
+    5.172,
     13.442,
-    1.397,
+    1.4,
     4.7124
    ],
-   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "chest",
@@ -405,7 +405,7 @@
    "pose": [
     -16.839,
     16.551,
-    1.395,
+    1.399,
     1.5708
    ],
    "form": "King of the Murkmire.esp:030A3B"

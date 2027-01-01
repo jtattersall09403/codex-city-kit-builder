@@ -108,9 +108,9 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
     q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
 
 
-def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1):
+def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10, seed=1, bole=1.):
     """trunk: the roots of a fig that has taken hold on a step: buttresses leave its bole, run to the step's edge, come over it and go down the face with all their forks, into the joints and into the ground at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there.
-    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. over: how far it comes across the wall's head first."""
+    Without it: a great root that came through a roof and grips a wall `h` high at y 0 all the way down, its foot run out over the floor towards -y. thick: how stout it is; seed: another way it took. foot=False: it ends in the wall, where people need the floor. near=False: for what is only seen from across a pool, at half the cost. bole: how much stouter its one main trunk is than the rest. over: how far it comes across the wall's head first."""
     m = Mesh(); R = random.Random(f'roots{h}{wide}{trunk}{seed}'); S = look.BARK; F = grown.wall((0, -.05 if trunk else 0, 0), (1, 0, 0), (0, -1, 0)); col = (1., .97, .90)
     if trunk:
         grown.spread(m, (0, .7, h), S, r=.15*thick, n=10, long=.95, ground=lambda x, y: h, trunk=.03, seed=seed, col=col, moss=.2); n = max(4, round(wide/.85))
@@ -131,7 +131,7 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
                 len(Q_) > 2 and grown.root(m, grown.smooth(np.array(Q_), 2), rr, rr*.22, S, 'bark', None, np.array(col)*Gr.uniform(.78, 1.), .28, seed*23+i*5+k_, .5)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
-        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
+        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick*(bole if q == 0 else 1.), long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
         if foot: grown.spread(m, (R.uniform(-.1, .1), -.10, .02), S, r=.11*thick, n=4, long=min(1.3, wide*.45), ground=lambda x, y: 0., trunk=.08, seed=seed+3, col=col, facing=(-math.pi/2, 1.25))
         grown.hang(m, [(x, -.06, h-.05-R.uniform(0, .3)) for x in np.linspace(-wide*.32, wide*.32, 9)], S, long=.55, seed=seed, out=(0, -1, 0))
     return m
@@ -142,17 +142,17 @@ def beard(L=2.4, long=.55, n=34, seed=1):
     m = Mesh(); R = random.Random(f'beard{L}{seed}'); grown.hang(m, [(L*(i+R.random())/n, -.02-R.uniform(0, .06), -.01) for i in range(n)], look.BARK, long=long, seed=seed, out=(0, -1, 0), each=3); return m
 
 
-def moss_skin(way, L=2.4, much=.25, thick=.05, seed=1, fringe=0., tone=1.5):
+def moss_skin(way, L=2.4, much=.25, thick=.03, seed=1, fringe=0., tone=1.2):
     """Moss that has grown over an edge, a step or a wall as one thick skin: along x from the origin. way: the (y, z) line of the stone under it, from its top inwards out over the lip (-y) and down; the skin follows that, thick in the middle of each patch and running out to nothing, so that the stone shows between. much: -.5 a few cushions, 0 half, .6 nearly all. fringe: how long it hangs at its lower edge, 0 for a floor. No solid."""
     m = Mesh(); g = np.random.default_rng(seed); W = np.array(way, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(W, axis=0), axis=1))]; nt = max(4, round(s[-1]/.065)); nx = max(4, round(L/.085)); T, X = np.linspace(0, s[-1], nt+1), np.linspace(0, L, nx+1); Y, Z = (np.interp(T, s, W[:, i]) for i in (0, 1)); d = np.stack([np.gradient(Y), np.gradient(Z)], 1); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
-    A, B = np.meshgrid(X, T); q = np.stack([A+seed*7.3, B, 0*A+seed], -1).reshape(-1, 3); N_ = (1.1*noise(q, 2.1, seed)+.6*noise(q, 6.3, 3.)+.28*noise(q, 15., 5.)).reshape(A.shape); low = s[-1]*(.62+.34*noise(np.c_[X*2.6, 0*X+seed, 0*X], 1., 2.)); edge = np.minimum(np.minimum(A, L-A)/.25, np.minimum(B/.12+.2, (low[None]-B)/.16)); w_ = 1.3*np.clip(1-edge, 0, 2); v = np.clip(N_+much+max(0., .45-float((N_+much-w_).max())), -1, 1.1)-w_; H = np.where(v > 0, thick*np.clip(v, 0, 1)**.6+.006, np.clip(v, -1, 0)*.10)+.008*g.uniform(-1, 1, A.shape)*(v > .1)
-    P = np.stack([A, Y[:, None]+d[:, 1:]*H, Z[:, None]-d[:, :1]*H], -1); C = (np.clip(.62+.50*np.clip(v, 0, 1), .5, 1.1)*g.uniform(.86, 1.08, A.shape)*tone)[..., None]*np.ones(3); keep = np.maximum.reduce([v[:-1, :-1], v[1:, :-1], v[:-1, 1:], v[1:, 1:]]) > 0
-    dP = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); dP /= np.maximum(np.linalg.norm(dP, axis=-1, keepdims=True), 1e-9); O = np.stack([0*A, np.broadcast_to(d[:, 1:], A.shape), np.broadcast_to(-d[:, :1], A.shape)], -1); dP *= np.sign((dP*O).sum(-1, keepdims=True)+1e-9); UV = np.stack([A, B], -1)/.7; face = lambda a, b, c: np.dot(np.cross(P[b]-P[a], P[c]-P[a]), O[a]) > 0; I = []
+    A, B = np.meshgrid(X, T); q = np.stack([A+seed*7.3, B, 0*A+seed], -1).reshape(-1, 3); N_ = (1.1*noise(q, 2.1, seed)+.6*noise(q, 6.3, 3.)+.28*noise(q, 15., 5.)).reshape(A.shape); low = s[-1]*(.62+.34*noise(np.c_[X*2.6, 0*X+seed, 0*X], 1., 2.)); edge = np.minimum(np.minimum(A, L-A)/.25, np.minimum(B/.12+.2, (low[None]-B)/.16)); w_ = 1.3*np.clip(1-edge, 0, 2); v = np.clip(N_+much+max(0., .45-float((N_+much-w_).max())), -1, 1.1)-w_; H = .004+np.where(v > 0, thick*np.clip(v, 0, 1)**.7, 0)+.006*g.uniform(-1, 1, A.shape)*(v > .25)
+    P = np.stack([A, Y[:, None]+d[:, 1:]*H, Z[:, None]-d[:, :1]*H], -1); C = (np.clip(.62+.50*np.clip(v, 0, 1), .5, 1.1)*g.uniform(.86, 1.08, A.shape)*tone)[..., None]*np.ones(3); keep = np.maximum.reduce([v[:-1, :-1], v[1:, :-1], v[:-1, 1:], v[1:, 1:]]) > -.26
+    dP = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); dP /= np.maximum(np.linalg.norm(dP, axis=-1, keepdims=True), 1e-9); O = np.stack([0*A, np.broadcast_to(d[:, 1:], A.shape), np.broadcast_to(-d[:, :1], A.shape)], -1); dP *= np.sign((dP*O).sum(-1, keepdims=True)+1e-9); UV = np.stack([A, B], -1)/.7; gA, gB = np.abs(np.gradient(v, axis=1)), np.abs(np.gradient(v, axis=0)); V_ = np.clip((v+.30)/.45, .02, .98); J, JU = [], []; face = lambda a, b, c: np.dot(np.cross(P[b]-P[a], P[c]-P[a]), O[a]) > 0; I = []
     for i, j in zip(*np.nonzero(keep)):
-        a, b, c, e = (i, j), (i, j+1), (i+1, j+1), (i+1, j); I += [t if face(*t) else t[::-1] for t in ((a, b, c), (a, c, e))]
-    from lite.hearth import lump
-    rim = np.argwhere((v > -.28) & (v < .02)); rim = rim[g.permutation(len(rim))[:int(L*16)]]                     # small cushions round its edge, where it is still taking hold
-    for i, j in rim: r_ = g.uniform(.012, .038); c_ = np.array((A[i, j], Y[i], Z[i]))+g.normal(0, .012, 3)*(1, abs(d[i, 0]), abs(d[i, 1])); lump(m, c_, (r_*1.2, r_, r_*.75), 'XanTurf', None, g, float(g.uniform(.6, 1.0)*tone*.8), 6)
+        a, b, c, e = (i, j), (i, j+1), (i+1, j+1), (i+1, j); t_ = [t if face(*t) else t[::-1] for t in ((a, b, c), (a, c, e))]
+        if min(v[a], v[b], v[c], v[e]) > .13: I += t_
+        else: k_ = 1 if gA[a] > gB[a] else 0; J += t_; JU += [[(UV[q_][k_], V_[q_]) for q_ in t] for t in t_]      # the edge of a patch: its sheet thins to single shoots as the growth does
+    if J: J = np.array(J); K = (J[..., 0], J[..., 1]); m.tris('XanFrond', P[K], np.array(JU), C[K], dP[K])
     if I: I = np.array(I); K = (I[..., 0], I[..., 1]); m.tris('XanTurf', P[K], UV[K], C[K], dP[K])
     if fringe:
         for j in range(nx):                                      # what hangs from its lower edge

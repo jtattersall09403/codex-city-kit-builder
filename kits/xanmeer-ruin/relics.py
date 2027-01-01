@@ -52,10 +52,15 @@ def vakka(s=.30, seed=1):
     v0, v1, tall = look.BAND['glyph']; rr = 1.30*s; hh = .62*s; n_ = 20      # the drum under it, its foot at -hh
     m.lathe(SLAB, (0, 0, -hh), [(1.42*s, 0), (1.42*s, .10*s), (1.32*s, .13*s), (1.28*s, .16*s), (1.28*s, .48*s), (1.34*s, .50*s), (1.34*s, .60*s), (1.24*s, .625*s), (.9*s, .63*s)], n_, [.5, .85, .8, .6, .6, .7, 1., 1., .8], wraps=3)
     for i in range(n_): t0, t1 = math.tau*i/n_, math.tau*(i+1)/n_; k_ = tall/(.30*s)/4*math.tau*rr/n_; m.quad('XanTrim', *[(rr*math.cos(t), rr*math.sin(t), -hh+z_*s) for t, z_ in ((t0, .17), (t1, .17), (t1, .47), (t0, .47))], [(k_*i, v0), (k_*(i+1), v0), (k_*(i+1), v1), (k_*i, v1)], .95)
-    V = np.linspace(-.9, math.pi/2, 13); T = np.linspace(0, math.tau, 25); D = lambda v: .52+.30*math.sin(v)+.10*math.cos(2*v); m.grid('XanGlow', [[c+q*np.array((math.cos(v)*math.cos(t), math.cos(v)*math.sin(t), math.sin(v))) for t in T] for v in V], [[(.30+.09*math.cos(v)*math.cos(t), .70+.09*math.cos(v)*math.sin(t)) for t in T] for v in V], np.array([[D(v)*np.array((1., .74, .40))*(1+.05*math.sin(3*t+4*v)) for t in T] for v in V]))
+    g_ = np.random.default_rng(seed); nv, nt = 7, 11; V = np.linspace(-.9, math.pi/2, nv); T = np.linspace(0, math.tau, nt+1); E_ = np.array([[c+q*(1+(.045*g_.normal() if 0 < i < nv-1 else 0))*np.array((math.cos(v)*math.cos(t+.28*(i % 2)), math.cos(v)*math.sin(t+.28*(i % 2)), math.sin(v))) for t in T[:-1]] for i, v in enumerate(V)]); E_ = np.concatenate([E_, E_[:, :1]], 1)      # ground in facets, each with its own light
+    for i in range(nv-1):
+        for j in range(nt):
+            d_ = (.42+.34*(i+.5)/nv+.26*g_.random())*np.array((1., .70, .34)); u_ = .24+.12*g_.random(2)+np.array((0, .36)); tr = [(E_[i, j], E_[i, j+1], E_[i+1, j+1]), (E_[i, j], E_[i+1, j+1], E_[i+1, j])]
+            for p_ in tr:
+                n_2 = np.cross(p_[1]-p_[0], p_[2]-p_[0]); ln = np.linalg.norm(n_2)
+                if ln > 1e-9: m.tris('XanGlow', [p_], [[(u_[0], u_[1]), (u_[0]+.05, u_[1]), (u_[0], u_[1]+.05)]], d_*g_.uniform(.86, 1.12), np.tile(n_2/ln, (1, 3, 1)))
     for i in range(4):                                         # held by four bronze claws that grow from a ring
         t = math.tau*i/4+.4; u = np.array((math.cos(t), math.sin(t), 0)); craft.rope(m, [c+1.05*q*(u*math.cos(v)+(0, 0, math.sin(v))) for v in (-.75, -.35, .05, .42, .70)]+[c+1.16*q*(u*math.cos(.82)+(0, 0, math.sin(.82)))], .050*s, look.BRONZE, 'bar', sides=5, tail=False)
-    craft.rope(m, [c+1.06*q*np.array((math.cos(a_)*math.cos(-.12), math.sin(a_)*math.cos(-.12), math.sin(-.12))) for a_ in np.linspace(0, math.tau, 17)], .032*s, look.BRONZE, 'bar', sides=5, tail=False)
     m.solid((0, 0, c[2]), (1.2*q, 1.2*q, 1.9*q)); m.solid((0, 0, .18*s), (1.8*s, 1.8*s, .38*s)); return m
 
 

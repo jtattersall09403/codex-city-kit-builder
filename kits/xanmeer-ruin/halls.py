@@ -19,7 +19,7 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
             n = max(1, round(L/1.9))
             for j in range(n):
                 x0, x1 = L*j/n, L*(j+1)/n; o = R.random(); q = [(x0, Y(a), z), (x1, Y(a), z), (x1, Y(b), z), (x0, Y(b), z)]; q = q if side else q[::-1]; q = q if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[2] < 0 else q[::-1]; m.quad(mat, *q, None, t*.72)
-            if worn: crept(m, R, L, Y, b, side, z-.02, min(.46, up*.74), t, worn)
+            if worn: crept(m, R, L, Y, b, side, z-.02, min(.46, up*.94), t, worn)
             else: course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .055, 'k', .020, gone=.0, rough=.20, tone=t*np.array((1., .97, .88)))
             f0 = z-.02; e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
     z = spring+rise; c = cuts(R, L, 1.4)
@@ -45,7 +45,7 @@ def crept(m, R, L, Y, b, side, z, high, tone, worn):
     for s, e in zip(q, q[1:]):
         k = R.random(); d = .44; out = .05+worn*R.uniform(-.09, .06); hh = high*R.uniform(1-.16*worn, 1.04); dz = -worn*R.uniform(0, .045)
         if k < .10*worn: d, out, hh = .26, -.06-.06*R.random(), high*R.uniform(.45, .7)          # its face came away
-        y = Y(b)+g*(out-d/2); block(m, ((s+e)/2, y, z+dz), (e-s-R.uniform(.012, .045), d, hh), A0 @ rot(R.uniform(-.03, .03)*worn, R.uniform(-.018, .018)*worn, R.uniform(-.03, .03)*worn), .055, 'k', R=R, rough=.20+.30*worn*R.random(), tone=tone*np.array((1., .97, .88))*R.uniform(.80, 1.10))
+        y = Y(b)+g*(out-d/2); block(m, ((s+e)/2, y, z+dz), (e-s-R.uniform(.008, .012+.03*worn), d, hh), A0 @ rot(R.uniform(-.03, .03)*worn, R.uniform(-.018, .018)*worn, R.uniform(-.03, .03)*worn), .055, 'k', R=R, rough=.20+.30*worn*R.random(), tone=tone*np.array((1., .97, .88))*R.uniform(.80, 1.10))
 
 
 def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1):
