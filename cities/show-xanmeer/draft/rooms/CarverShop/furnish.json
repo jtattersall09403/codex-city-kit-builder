@@ -64,24 +64,6 @@
    "form": "ArgonianLakeHouse.esl:000016"
   },
   {
-   "id": "jar",
-   "piece": "tall jar",
-   "role": "store",
-   "put": {
-    "against": "w",
-    "in": "zone:A",
-    "along": 0.12
-   },
-   "why": "lamp oil, sold by the cup",
-   "pose": [
-    0.386,
-    0.776,
-    0.0,
-    1.5708
-   ],
-   "form": "ware:OilJar"
-  },
-  {
    "id": "pot",
    "piece": "cooking pot",
    "role": "station",

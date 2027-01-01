@@ -67,7 +67,10 @@ def hearth(w=1.35, seed=1, uprights=False, high=False):
     fire_.fire(m, (0, 0, -.015), r*(.74 if w > 1.2 else .90), look.EMBER, look.WOOD, seed=seed, logs=5)
     fire_.trivet(m, (0, 0, .004), look.BRONZE, .235, .126)      # what the pot stands on over the coals: its foot is at .14
     if uprights:                # two standing stones sooted on the fire's side, for whatever hangs over it
-        for g in (-1, 1): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
+        for g in (-1, 1) if uprights != 'corner' else (-1,): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
+    if uprights == 'corner':    # one on its left and a reredos of three behind, where the light has to reach what stands on its right
+        for i, (x_, h_) in enumerate(((-.27, .52), (.0, .62), (.27, .46))): block(m, (x_*w, w/2-s*.40, .05), (.265*w, .22, h_), rot(R.uniform(-.05, .05), R.uniform(-.03, .03)), .045, 'd', R=R, rough=.22, tone=np.array([.64, .60, .56])*R.uniform(.9, 1.1), taper=.10)
+        m.solid((0, w/2-s*.40, .33), (.82*w, .24, .60))
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
 
@@ -209,7 +212,7 @@ def stock(kind='sacks', n=3, seed=1):
         for i in range(n): m.add(wares.barrel(H[(seed+i*3) % len(H)], W, G, look.BRONZE if 'strap' in look.BRONZE.rows else F, 'strap' if 'strap' in look.BRONZE.rows else 'bark', seed=seed+i), ((i-(n-1)/2)*.64, R.uniform(-.04, .04), 0), R.uniform(0, 6))
     elif kind == 'baskets':
         for i in range(n):
-            r, h = R.uniform(.24, .30), R.uniform(.26, .40); x, y = (i-(n-1)/2)*.64, R.uniform(-.05, .05); z = basketry.basket(m, (x, y, 0), F, r=r, h=h, form=('bowl', 'tub', 'pannier')[i % 3], yaw=R.uniform(0, 6), seed=seed+i, band=(.45, .62, (.62, .30, .20)) if i % 2 else None); m.add(wares.heap(G, H[(seed+i*2) % len(H)], r*.84, .15, seed=seed+i), (x, y, z-.075)); m.solid((x, y, h/2), (r*1.8, r*1.8, h))
+            r, h = R.uniform(.24, .30), R.uniform(.26, .40); x, y = (i-(n-1)/2)*.74, R.uniform(-.05, .05); z = basketry.basket(m, (x, y, 0), F, r=r, h=h, form=('bowl', 'tub', 'pannier')[i % 3], yaw=R.uniform(0, 6), seed=seed+i, band=(.45, .62, (.62, .30, .20)) if i % 2 else None); m.add(wares.heap(G, H[(seed+i*2) % len(H)], r*.84, .15, seed=seed+i), (x, y, z-.075)); m.solid((x, y, h/2), (r*1.8, r*1.8, h))
     return m
 
 
@@ -314,8 +317,9 @@ def boarded(w, d, wide=.26, seed=1):
     m.quad('XanRock', (0, 0, .05), (0, d, .05), (w, d, .05), (w, 0, .05), None, .30)
     while y < d-.03:
         b = min(d-y, wide*R.uniform(.72, 1.28)); b = d-y if d-y-b < .10 else b; x = -R.uniform(0, 1.2)
+        z = R.uniform(0, .012)
         while x < w:
-            L = R.uniform(1.7, 2.9); x0, x1 = max(x, 0), min(x+L-.003, w); z = R.uniform(0, .012); row = f'board{R.randrange(4)}'; u = R.random()*3; v0, v1 = (float(S.v(row, t)) for t in (.04, .96)); t = R.uniform(.50, .86)
+            L = R.uniform(1.7, 2.9); x0, x1 = max(x, 0), min(x+L-.001, w); row = f'board{R.randrange(4)}'; u = R.random()*3; v0, v1 = (float(S.v(row, t)) for t in (.04, .96)); t = R.uniform(.50, .86)
             if x1-x0 > .05:
                 y0, y1 = y+.003, y+b-.003; m.quad(S.mat, (x0, y0, z), (x0, y1, z), (x1, y1, z), (x1, y0, z), [(u, v0), (u, v1), (u+(x1-x0)/S.metres, v1), (u+(x1-x0)/S.metres, v0)], t)
                 for yy, f in ((y0, 1), (y1, 0)): q = [(x0, yy, z), (x1, yy, z), (x1, yy, z+.035), (x0, yy, z+.035)]; m.quad(S.mat, *(q if not f else q[::-1]), [(u, v0), (u+1, v0), (u+1, v0+.01), (u, v0+.01)], t*.5)

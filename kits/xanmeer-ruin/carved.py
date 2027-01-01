@@ -140,7 +140,7 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
                 v0, v1, tall = look.BAND[('glyph', 'fret')[i//2 % 2]]; d_ = .0361*L*.40; k_ = tall/(2*d_)/4; x_ = (w_/2-.055)*L; z_ = zz-.085-.035-.012; m.quad('XanTrim', (-x_, -u*L-d_, z_), (-x_, -u*L+d_, z_), (x_, -u*L+d_, z_), (x_, -u*L-d_, z_), [(0, v0), (0, v1), (2*x_*k_, v1), (2*x_*k_, v0)], .82)
     if croc:                       # the corners of its jaws, where the two meet
         for g_ in (-1, 1):
-            for j_ in range(4): block(m, (g_*(.205-.004*j_)*L, -.285*L, (.10+.050*j_)*L), (.10*L, .15*L, .050*L-.01), rot(g_*.06), .04, '', SLAB, R_.uniform(.7, .95), R_, .12)
+            for j_ in range(4): block(m, (g_*(.205-.004*j_)*L, -.285*L, (.10+.050*j_)*L), (.10*L, .15*L, .050*L+.006), rot(g_*.06), .03, '', SLAB, R_.uniform(.7, .95), R_, .12)
     if croc:                       # a course of signs let into each side of the snout, and a key along the jaw
         for name, z0, z1, w0, w1, u0, u1, o in (('glyph', .345, .405, .42, .27, .42, .94, .014), ('fret', .035, .072, .48, .25, .10, .96, .010)):
             for g in (-1, 1):

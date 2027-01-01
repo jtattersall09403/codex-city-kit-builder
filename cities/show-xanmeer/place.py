@@ -42,6 +42,7 @@ def stamp(src):
 def piece(f, kw, wet=None, tide=.35, dry=False):
     """The piece and its key: one for each set of arguments, and one for each height the water stands at on it."""
     s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}{"dry" if dry else ""}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
+    if 'lay' in kw: k += hashlib.sha1(s.encode()).hexdigest()[4:7].upper()      # so many floors that four signs are too few to tell them apart
     if k not in MADE:
         src = inspect.getsourcefile(f); src not in STAMP and STAMP.update({src: stamp(src)}); box = STORE/f'{k}-{STAMP[src]}.pkl'
         if box.exists(): m = pickle.loads(box.read_bytes())
@@ -62,6 +63,7 @@ class Place:
 
     def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
+        if f is outside.paving and abs(yaw) < 1e-6: kw.setdefault('lay', (round(float(at[0]) % 4, 2), round(float(at[1]) % 4, 2)))      # floors that meet share one net of joints
         at = np.asarray(at, float); wet = None if self.water is None or dry or at[2] > self.water+.6 else self.water-at[2]; k, m = piece(f, kw, wet, dry=getattr(self, 'lived', False)); self.refs.append((k, tuple(np.round(at, 4)), float(yaw), 1., tag or self.name))
         if getattr(m, 'fire', None) and fire:
             kind, p, w = m.fire; c, s = math.cos(yaw), math.sin(yaw); self.fires.append(dict(id=f'{self.name}-fire-{len(self.fires)+1}', kind=kind, at=[round(float(v), 3) for v in (at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1], at[2]+p[2])], width=round(w, 2), light=True, fixture=k)); self.reserves.append(dict(id=f'light-{len(self.fires)}', role='light', position=[*self.fires[-1]['at'], round((yaw+math.pi) % math.tau, 4)], extent=[round(w, 2), round(w, 2), .4], built=True))

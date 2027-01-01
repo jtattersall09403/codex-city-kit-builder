@@ -46,12 +46,17 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
 
 
 def vakka(s=.30, seed=1):
-    """A vakka stone: a ball of clear stone that holds daylight, ground true, in a low carved cup that is part of what it stands on, held by four bronze claws. s: across the cup."""
+    """A vakka stone: a ball of clear stone that holds daylight, ground true, in a low carved cup that is part of what it stands on, fit to be guarded by four of `carved.rearing`. s: across the cup."""
     m = Mesh(); R = random.Random(f'vakka{s}{seed}'); m.lathe(SLAB, (0, 0, -.01), [(1.02*s, 0), (1.02*s, .07*s), (.90*s, .10*s), (.84*s, .22*s), (.90*s, .30*s), (.90*s, .38*s), (.76*s, .42*s), (.60*s, .36*s), (.50*s, .22*s)], 20, [.55, .85, .6, .9, .8, 1., 1., .7, .35], wraps=2); q = .60*s; c = np.array((0, 0, .36*s+q*.62))
     for i in range(12): t = math.tau*i/12; block(m, rot(t) @ np.array((.875*s, 0, .115*s)), (.05*s, .24*s, .10*s), rot(t), .012*s, '', R=R, tone=.95)      # a ring of beads round its waist
     V = np.linspace(-.9, math.pi/2, 13); T = np.linspace(0, math.tau, 25); D = lambda v: .52+.30*math.sin(v)+.10*math.cos(2*v); m.grid('XanGlow', [[c+q*np.array((math.cos(v)*math.cos(t), math.cos(v)*math.sin(t), math.sin(v))) for t in T] for v in V], [[(.30+.09*math.cos(v)*math.cos(t), .70+.09*math.cos(v)*math.sin(t)) for t in T] for v in V], np.array([[D(v)*np.array((1., .74, .40))*(1+.05*math.sin(3*t+4*v)) for t in T] for v in V]))
-    for i in range(4): t = math.tau*(i+.5)/4; e = np.array((math.cos(t), math.sin(t), 0)); craft.rope(m, [e*.80*s+(0, 0, .36*s), e*(q*1.16)+(0, 0, c[2]-.18*q), e*(q*1.07)+(0, 0, c[2]+.20*q), e*(q*.93)+(0, 0, c[2]+.44*q), e*(q*.80)+(0, 0, c[2]+.60*q)], .030*s, look.BRONZE, 'bar', sides=6, tail=True)
     m.solid((0, 0, c[2]), (1.2*q, 1.2*q, 1.9*q)); m.solid((0, 0, .18*s), (1.8*s, 1.8*s, .38*s)); return m
+
+
+def niche_god(h=.82, seed=1):
+    """A seated god as tall as an arm is long, cut from the block a niche was made for and set in it with lime: nobody carries it off. It stands on its own plinth with a band of signs; its back is y +.2."""
+    import carved
+    m = Mesh(); R = random.Random(f'nichegod{h}{seed}'); k = (h-.12)/4.02; block(m, (0, 0, 0), (.50*h/.7, .52*h/.7, .12), None, .018, 'd', R=R, rough=.06); _band(m, 'glyph', -.25*h/.7+.02, .25*h/.7-.02, .02, .085, -.26*h/.7-.004); carved.laid(m, 'figure', k, (0, 0, .118), deep=1.3); m.solid((0, 0, h/2), (.50*h/.7, .52*h/.7, h)); return weather(m, damp=.2, green=.2)
 
 
 def bier(L=2.1, w=.86, h=.62, seed=1):
@@ -189,4 +194,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, niche_god, bier, great_lamp, sun_disc, sun_bay, slab_door, jaw_bar, tripod, sledge, saw, hoist, stele, rubble)}

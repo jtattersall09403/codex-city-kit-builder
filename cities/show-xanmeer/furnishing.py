@@ -326,4 +326,6 @@ gone('SleepersHouse', 'ropes-s', 'ropes-n'); gone('IdolHall', 'rope-t')
 next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'chair-1').update(piece='stool')
 add('SleepersHouse', t('basket-e', 'deep basket', 'store', {'against': 'n', 'in': 'zone:A', 'along': .97}, 'reed for the roof'))
 next(r for r in ROOMS['QuarryYard']['things'] if r['id'] == 'wood')['put']['along'] = .63
-gone('IdolHall', 'saws'); next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'sack-w')['put']['along'] = .20
+gone('IdolHall', 'saws'); next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'sack-w')['put']['along'] = .09
+gone('CarverShop', 'jar'); full('SleepersHouse', 'shelf-s', 'the quarrymen', 'whetstones, salt and a light by the window', 'beaker:3', 'crock', 'salt', 'candle', 'bottle:3', 'beaker', 'crock:2')
+gone('ElderHouse', 'bunch-2')

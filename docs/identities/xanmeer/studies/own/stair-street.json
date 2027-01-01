@@ -9,49 +9,49 @@
   "stair-street-11.jpg"
  ],
  "renders_sha": [
-  "ba39376c48eba1bebe1f6809f83e9257ac36bdcbe4703cee6cc0c4e25f541aab",
-  "3fb2ca52cdaf7a44a3219263c263f09da3d0bf5dcb14c3bb15197b020e50f07c",
-  "73c56936ae1b9ab6d8141d83536da65fdc757c9c9207fef2ff7e6b78815c6406",
-  "e040c7456ebf723d1ea55781b2b02309225bc3fa962e43e35282cf6cb789244a",
-  "91a2a52cbff49694a0ab86481a01d2b9ec22a689be7ed2742eb89e9fb2ab4606",
-  "14a44d771c699484251f8e9bd59ab3fe12ca6189d5426eac36f0d3be071de6f2",
-  "92d30981133ac4a19027962f1003a56cd444c3a1ab33a58f47385795b58fde99"
+  "6d4d489016cd42fb2866b40f3b680e121a8edcfec4e872eebd886e8809edd069",
+  "6daaf5b6ea076817facd82d5a9799b57f1c29e9adc1c221cdf5b5c1bb5f59077",
+  "5fa54ef4e59dc0bbd92f97160523ea97c660bcd293c831cc783b0743387e0b63",
+  "d91e47875cbe0521ed48ac3a0c65b2c9863710718d91a89e40e42f5a3f18ca64",
+  "0932de9f19988f479f3fd81ab14661dbaef249b5419bf182a76303b47bc6a6be",
+  "5a718a825c19b4d12e6bbad6945230b6e39c66924a0cf4ea59cc62f98926d052",
+  "2a03aed582e4cad2d11c0e8405f1fa93ad64f5ffd9f10553d246165241b00d2b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "level: terraces, crane, quay and boat as rich as the study; colonnade bays emptier"
+   "score": 97,
+   "says": "Level: same terraces, crane, stairs, boats and friezes, richer in cloth and planting"
   },
   {
    "render": 2,
    "score": 91,
-   "says": "quay is a broad bare paving with goods only along the wall"
+   "says": "Wall and door are level; the quay is a wide even grid of slabs with few things, no net frames or stores"
   },
   {
    "render": 3,
    "score": 94,
-   "says": "stonework, frieze and basin rich; channel walls and water broken, colonnade thin"
+   "says": "Carving, lamps and basin are rich; the window stones and channel kerbs are cruder"
   },
   {
    "render": 4,
    "score": 93,
-   "says": "rich street; bays hold less than the study's, hearth plain"
+   "says": "Rich arcade and beds; upper bays thin, cloths stiff, foliage one repeated card mass"
   },
   {
    "render": 5,
    "score": 95,
-   "says": "level: pavilion carving, steps and frieze"
+   "says": "Pavilion with carved pillars, banded plinth and brazier is level"
   },
   {
    "render": 6,
    "score": 92,
-   "says": "dim flat house back with few goods, bare paving"
+   "says": "Wall, frieze and goods are good; flags broad and plain, frames blind"
   },
   {
    "render": 7,
-   "score": 91,
-   "says": "terrace is mostly bare paving and plain blocks with little lived in"
+   "score": 88,
+   "says": "Large bare flag terraces and a plain straight channel with loose kerbs; little wear or things"
   }
  ],
  "squares": [
@@ -86,33 +86,29 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Treadwheel crane with a hung block, wall behind",
+   "shows": "Crane with hung block and treadwheel before a frieze wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Broad stair, painted parapets, door with washing line in front",
+   "shows": "Stair between walls, hung cloth, doorway and drying line",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Wall with lit windows, jars and basket, falls, upper stair",
+   "shows": "Ashlar house with lit windows, falls and upper stair",
    "wrong": [],
-   "small": [
-    "stand-in: falls start at the wall as flat white sheets"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Colonnade with planted roof, washing posts",
-   "wrong": [
-    "The colonnade bays are empty black hollows, nothing stored or lived in"
-   ],
+   "shows": "Colonnade with planted roof and awning",
+   "wrong": [],
    "small": []
   },
   {
@@ -125,39 +121,41 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Quay wall, boat, water",
+   "shows": "Quay wall with boat",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Quay wall, boat end, water stair",
+   "shows": "Quay stair and boat end",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Water stair end, quay wall, spout",
+   "shows": "Quay stair and spout",
    "wrong": [],
    "small": [
-    "stand-in: the spout is a flat white sheet"
+    "stand-in: falling water is a flat white sheet"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Coping, painted frieze, hanging growth",
+   "shows": "Coping, painted frieze, hanging creeper",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Cloths over the parapet, trees, sky",
+   "shows": "Striped cloths over the parapet, trees",
    "wrong": [],
-   "small": []
+   "small": [
+    "the striped cloth over the parapet is a smooth stiff ribbon"
+   ]
   },
   {
    "render": 2,
@@ -176,26 +174,28 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Ashlar wall and plank door",
+   "shows": "Ashlar wall and framed door",
    "wrong": [],
    "small": [
-    "red mortar lines read as painted on"
+    "red mortar outlines every stone evenly"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Ashlar house front, jars, bench, fall at the colonnade",
+   "shows": "Wall with recessed windows, jars, falls, lamp",
    "wrong": [],
-   "small": []
+   "small": [
+    "window frames show only wall stone inside, so they read blind"
+   ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Quay step, lantern, water's edge",
+   "shows": "Quay end with lamp, posts and blocks",
    "wrong": [],
    "small": [
-    "stand-in: the water spilling at the quay corner is a see-through shell over a tilted stone"
+    "stand-in: spray at the quay edge is a clear hard shell"
    ]
   },
   {
@@ -208,7 +208,7 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "plinth course and paving",
+   "shows": "Wall plinth and mossy flags",
    "wrong": [],
    "small": []
   },
@@ -240,25 +240,23 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Coping and painted frieze from below",
+   "shows": "Coping and painted frieze",
    "wrong": [],
    "small": [
-    "frieze tile grid shows as ruled lines"
+    "two coping stones meet with a step and a notch"
    ]
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Creeper over the coping and painted frieze",
+   "shows": "Heavy creeper over coping and frieze",
    "wrong": [],
-   "small": [
-    "narrow see-through slit between the coping blocks at the right"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Trees and the head of a fall",
+   "shows": "Tree tops and fall lip",
    "wrong": [],
    "small": []
   },
@@ -272,26 +270,24 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Close ashlar with red mortar and a window jamb",
-   "wrong": [],
-   "small": [
-    "red mortar reads as paint, the same on every course"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B2",
-   "shows": "Wall, lit window and stone lantern",
+   "shows": "Ashlar wall and window head",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "B3",
-   "shows": "Fall beside the colonnade",
+   "square": "B2",
+   "shows": "Lit window and stone lamp",
    "wrong": [
-    "The colonnade behind the fall is nearly empty black bays with only a hanging lamp"
+    "Window frame: the two side stones stand on the sill as loose leaning blocks that do not meet the pane or the wall, with an open dark slit between pane and right-hand stone"
    ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Falls before a colonnade with hung lantern",
+   "wrong": [],
    "small": []
   },
   {
@@ -304,50 +300,55 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Close ashlar wall and window sill",
+   "shows": "Wall courses and window sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Stone lantern, potted fern, window sill",
+   "shows": "Stone lamp on post, basket, fern",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: fern fronds pass through the basket"
+   ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Basin under the fall and the channel leaving it",
+   "shows": "Carved basin and stone channel",
    "wrong": [
-    "The water channel's blocks stand apart with open gaps, and the water runs as a thin flat sheet straight through them, showing as a line across their outer faces",
-    "A flat see-through square of water hangs above the channel beside the basin"
+    "A thin dark green sheet runs straight out through the outer faces of the channel kerb stones, like a line ruled through them"
    ],
-   "small": []
+   "small": [
+    "stand-in: basin water is a flat grey plate"
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Channel walls and paving",
+   "shows": "Channel kerbs and flags",
    "wrong": [
-    "The water channel's blocks stand apart with open gaps, and the water runs as a thin flat sheet straight through them, showing as a line across their outer faces"
+    "The channel kerb stones stand apart with open gaps, water surface showing through, and the same thin line crosses their faces: the channel could hold no water"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Frieze, lintel, hung jugs on a rope, vines",
-   "wrong": [],
-   "small": [
-    "pale hair-thin threads hang under the vines against the frieze"
-   ]
+   "shows": "Serpent frieze with cloth over the parapet",
+   "wrong": [
+    "Below the hung cloth a long row of thin needle-like drips hangs in front of the frieze, attached to nothing, reading as broken geometry or running paint"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Parapet with cloth and heavy creeper",
-   "wrong": [],
+   "shows": "Striped cloth and creeper over the coping",
+   "wrong": [
+    "The striped cloth draped over the coping is a smooth stiff curved sheet, like corrugated metal, with no folds or thickness"
+   ],
    "small": []
   },
   {
@@ -367,27 +368,26 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Hearth bay with barrel, sacks, fire",
-   "wrong": [],
-   "small": [
-    "carved band on the near pillar stands off it like a stuck-on strip",
-    "hearth is a few plain stacked blocks"
-   ]
+   "shows": "Open bay with pillar band, barrel, sacks, hearth",
+   "wrong": [
+    "The carved band on the front pillar sticks out past the pillar's edge as a flat loose plate"
+   ],
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Pillars, wall goods, awning",
+   "shows": "Pillars, pole awning, cloths, jars along the walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Awning posts, long hung cloth, stone planters",
+   "shows": "Awning posts and planted beds",
    "wrong": [],
    "small": [
-    "the long red cloth beside the post hangs as a flat stiff strip"
+    "the red hanging on the post is a flat narrow strip"
    ]
   },
   {
@@ -400,10 +400,10 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Baskets, log stack, fern by the pillar",
+   "shows": "Pillar foot, fern, grain baskets, cane stack",
    "wrong": [],
    "small": [
-    "stand-in: fern grows out of the pillar face"
+    "stand-in: fern stands out of the paving joint with no soil"
    ]
   },
   {
@@ -418,18 +418,18 @@
   {
    "render": 4,
    "square": "C3",
-   "shows": "Paving and planter wall",
+   "shows": "Post, fern, planter wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: fern grows out of solid paving at the post foot"
+   ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Planter trough with soil and fronds",
+   "shows": "Planter kerb, soil and fronds",
    "wrong": [],
-   "small": [
-    "moss is painted-on blotches"
-   ]
+   "small": []
   },
   {
    "render": 5,
@@ -471,7 +471,7 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Pavilion plinth, carved pillars, fire bowl",
+   "shows": "Pavilion base, carved pillars, brazier",
    "wrong": [],
    "small": []
   },
@@ -501,23 +501,25 @@
   {
    "render": 5,
    "square": "C2",
-   "shows": "Plinth, paving and plank bench",
+   "shows": "Plank bench, mat, plinth",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Plinth corner, fern and basket",
+   "shows": "Plinth corner, basket and ferns",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: fern overlaps the basket rim"
+   ]
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Paving and low channel walls",
+   "shows": "Flags and kerb stones",
    "wrong": [
-    "The water channel's blocks stand apart with open gaps, and the water runs as a thin flat sheet straight through them, showing as a line across their outer faces"
+    "A thin dark line runs straight through the faces of the row of channel kerb stones and across the gaps between them"
    ],
    "small": []
   },
@@ -533,7 +535,7 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "Frieze, coping and vines",
+   "shows": "Roof corner with creeper and frieze",
    "wrong": [],
    "small": []
   },
@@ -568,57 +570,55 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "Shaded wall with windows, coils, barrels and crates",
+   "shows": "Shaded wall with window frames, coils, barrels, crates",
    "wrong": [],
    "small": [
-    "wall is very dark"
+    "window side stones stand proud with dark gaps and wall stone behind, reading as stuck-on frames"
    ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Cloths on a frame, bench, jars, planter, bank",
+   "shows": "Cloths on a drying line, bench, jars",
+   "wrong": [],
+   "small": [
+    "stand-in: no line or rail is visible under the hung cloths"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Planted bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
-   "square": "B4",
-   "shows": "Earth bank with ferns",
-   "wrong": [],
-   "small": [
-    "bank is smooth bare sand"
-   ]
-  },
-  {
-   "render": 6,
    "square": "C1",
-   "shows": "Flagstones in shade",
+   "shows": "Shaded flags and post feet",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Mossy flagstones",
+   "shows": "Flags and crate feet",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Mossy flagstones, post, planter corner",
+   "shows": "Flags, post, planter end",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Kerb blocks, planter, bank",
+   "shows": "Planter and kerb at the bank",
    "wrong": [],
-   "small": [
-    "kerb blocks are plain long boxes"
-   ]
+   "small": []
   },
   {
    "render": 7,
@@ -646,16 +646,14 @@
   {
    "render": 7,
    "square": "A4",
-   "shows": "Palms, green awning, far shore",
+   "shows": "Two palms and a green awning",
    "wrong": [],
-   "small": [
-    "stand-in: palm fronds are flat combs"
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Red awning, lantern, planter row over the water",
+   "shows": "Red awning, lamp, roof corner",
    "wrong": [],
    "small": []
   },
@@ -665,22 +663,22 @@
    "shows": "Channel running to the terrace edge",
    "wrong": [],
    "small": [
-    "stand-in: the channel ends in a flat white card at the lip"
+    "kerb stones stand separate with gaps and the channel ends open at the edge"
    ]
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Terrace paving and planter wall",
+   "shows": "Terrace flags and planter wall",
    "wrong": [],
    "small": [
-    "wide bare paving"
+    "broad bare paving"
    ]
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Green awning over a walled stair well, stone table",
+   "shows": "Stone table, awning posts, planter wall",
    "wrong": [],
    "small": []
   },
@@ -694,19 +692,19 @@
   {
    "render": 7,
    "square": "C2",
-   "shows": "Paving beside the channel",
-   "wrong": [],
-   "small": [
-    "slabs show hard straight texture seams and overlapping layers"
-   ]
+   "shows": "Flags beside the channel",
+   "wrong": [
+    "Ruler-straight seams of a different shade cut across the middle of paving slabs, as if two floors were laid over each other"
+   ],
+   "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Carved beast head at the channel's head",
+   "shows": "Carved beast head above the channel",
    "wrong": [],
    "small": [
-    "no water comes from the head; it just sits over the channel"
+    "stand-in: nothing pours from the head into the channel"
    ]
   },
   {
@@ -719,5 +717,5 @@
    ]
   }
  ],
- "enough": "Seven views: the whole from the water, the quay, the fall and channel, the middle street, the pavilion, the back yard and the upper terrace show every front and terrace large."
+ "enough": "Between them the seven pictures show the whole front from the river, the quay, the fall and basin, the middle street, the pavilion, the back court and the top terrace with its channel: sound on the whole, but the window frames, channel kerbs, parapet cloths, a pillar band and a paving overlap are wrong up close."
 }

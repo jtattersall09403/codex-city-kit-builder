@@ -80,7 +80,6 @@ def outdoors():
                 if t == 0 and s > 1 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
                 P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.85, long=True, stems=True, face=.10)
             p0, p1 = G(-n/2+.4, half-.60, zz), G(n/2-.4, half-.60, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
-    for x, s, q in ((-7.1, 2.6, 1), (7.2, 2.4, 3)): P.put(ruins.roots, (x*U, TOPS[0][1]/2*U, -B), 0., h=B, wide=s, trunk=False, foot=False, seed=q)
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); HEAPS.append((-3.6*U, 2.0*U, 3., 2., 9, .8, 5))
     P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((-4.3, -3.0, -3*B+1.9), (.9, .5, -3*B+.8), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-2.9*U, 4.95*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
     return P
@@ -121,7 +120,7 @@ def hall():
     P = Place('IdolHall'); HEAPS = []; h = 4.4; g = np.random.default_rng(6)
     P.put(outside.paving, (0, 0, 0), 0., w=round(HW, 4), d=round(HD, 4)); n4 = round(HD/2, 4)
     P.wall((0, 0), (0, HD/2), 0, h, niches=((3.2, 1.1, .9, 1.2, .5),), band='glyph', seed=1); P.wall((0, HD/2), (0, HD), 0, h, niches=((3.6, 1.1, .9, 1.2, .5),), band='glyph', seed=2); P.wall((HW, HD), (HW, HD/2), 0, h, niches=((3.6, 1.1, .9, 1.2, .5),), band='glyph', seed=3); P.wall((HW, HD/2), (HW, 0), 0, h, niches=((4.0, 1.1, .9, 1.2, .5),), band='glyph', seed=4)
-    P.wall((0, HD), (HW, HD), 0, h, band='glyph', seed=5); P.wall((HW, 0), (0, 0), 0, h, band='glyph', seed=6, doors=((round(HW/2, 3),),))
+    P.wall((0, HD), (HW, HD), 0, h, band='glyph', seed=5); P.wall((HW, 0), (0, 0), 0, h, band='glyph', seed=6, bays=(.42, 2.35, 4.35), doors=((round(HW/2, 3),),))
     v = dict(span=round(HW, 4), spring=0, rise=3.0, steps=5, gap=1.6)
     for y, n, o in ((0, 3, False), (3, 2, True), (5, 3, False)): P.put(halls.vault, (HW, y*U, h), math.pi/2, L=round(n*U, 4), open_=o, seed=3+y, **v)
     P.put(halls.gable, (0, HD, h), 0., **v); P.put(halls.gable, (HW, 0, h), math.pi, **v)
@@ -136,7 +135,7 @@ def hall():
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(g.integers(0, 9)))
     for x, y, z, a, l_, q in ((11.2, 2.9, 0, -.9, 1.35, 3), (3.35, 4.75, .22, 1.02, 2.2, 1), (9.35, 5.05, .22, -1.08, 1.95, 2)): fallen_head(P, (x, y, z), a, l_, q)      # heads that broke off, with their faces to the door
     for x, y, z, a, k in ((1.35, 4.05, -.12, .30, dict(w=1.55, h=2.7, panel='serpent', lean=.20, roll=.10, seed=1)), (2.95, 5.35, .35, .12, dict(w=1.35, h=2.9, panel='maze', lean=.16, roll=1.42, seed=2)), (10.15, 4.35, -.10, -.28, dict(w=1.5, h=2.5, panel='keeper', lean=.30, roll=-.16, seed=3)), (11.85, 4.9, -.10, -.55, dict(w=1.4, h=2.7, panel='tree', lean=.18, roll=.20, seed=4))): P.put(relics.stele, (x, y, z), a, **k)
-    for x, y, w_, d_, h_, q in ((2.9, 5.1, 5.2, 3.0, .70, 1), (9.9, 5.4, 4.8, 3.0, .62, 2), (1.9, 8.6, 3.4, 3.6, .75, 3), (11.0, 9.0, 3.4, 3.6, .70, 4), (11.3, 12.3, 2.2, 1.8, .35, 6)): P.put(relics.rubble, (x, y, 0), q*.3, w=w_, d=d_, h=h_, n=70, seed=q)
+    for x, y, w_, d_, h_, q in ((2.9, 5.1, 5.2, 3.0, .70, 1), (9.9, 5.4, 4.8, 3.0, .62, 2), (1.9, 8.6, 3.4, 3.6, .75, 3), (11.0, 9.0, 3.4, 3.6, .70, 4), (11.3, 12.3, 2.2, 1.8, .35, 6)): P.put(relics.rubble, (x, y, 0), q*.3, w=w_, d=d_, h=h_, n=52, seed=q)
     for x, y, a, k in ((HW-.30, 1.25, -math.pi/2+.06, dict(w=1.15, h=2.35, t=.30, panel='serpent', lean=.10, seed=8)), (HW-.30, 3.55, -math.pi/2-.05, dict(w=1.25, h=2.6, t=.32, panel='tree', lean=.09, roll=.03, seed=9)), (.30, 2.65, math.pi/2, dict(w=1.1, h=2.3, t=.30, panel='keeper', lean=.10, seed=10))): P.put(relics.stele, (x, y, -.02), a, **k)      # slabs the thieves stood against the walls to choose from
     for x_, y_, a_, L__, q in ((HW/2-.80, 5*U, -math.pi/2, 2*U, 1), (HW/2+.80, 3*U, math.pi/2, 2*U, 2), (HW/2+.8, 5*U-.02, math.pi, 1.6, 3), (HW/2-.8, 3*U+.02, 0., 1.6, 4)): P.put(ruins.ragged, (x_, y_, h+3.0), a_, L=round(L__, 3), seed=q)
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): HEAPS.append((x, y, 1.9, 1.4, n_, .30, q))      # chips and grit
@@ -155,7 +154,7 @@ def hall():
     P.spots = [dict(id='thief-1', kind='person', at=[3.0, 1.8, 0], **{'for': 'a thief at work on a face'}), dict(id='leader', kind='person', at=[HW-2.4, HD-2.2, 0], **{'for': 'the leader of the thieves'})]
     P.info = dict(title='The hall under the pit', about='The old Argonians threw their gods in here from above until the hall was half full, and closed it. The way across is over the backs of the fallen. Thieves have come to saw the faces off.', kind='temple', by='the Argonians before the Duskfall', holder='nobody', who='nobody', dark='between the fallen', gives=[dict(kind='treasure', what='the offering chest at the feet of the largest god', new=True, at=['chest']), dict(kind='treasure', what='jade and gold in the niches', new=True, at=['niche-1'])])
     P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.2], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
-    P.views = {'the thieves at work': ((5.6, .8, 1.65), (10.6, 3.6, .9), 16), 'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.4, 5.4, 2.75), (HW/2, HD-1, 2.6), 17), 'the largest god': ((4.9, 6.7, 3.0), (HW/2, HD-1.6, 2.6), 17), 'back over the heap': ((HW-.75, HD-.65, 2.1), (2.5, 3.0, 1.0), 17)}
+    P.views = {'the thieves at work': ((5.6, .8, 1.65), (10.6, 3.6, .9), 16), 'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.4, 5.4, 2.75), (HW/2, HD-1, 2.6), 17), 'the largest god': ((4.9, 6.7, 3.0), (HW/2, HD-1.6, 2.6), 17), 'back over the heap': ((6.5, 10.9, 1.65), (3.6, 2.0, 1.1), 17)}
     return P
 
 

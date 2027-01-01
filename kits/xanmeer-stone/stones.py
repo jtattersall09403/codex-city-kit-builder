@@ -88,7 +88,14 @@ def broken(m, at, size, A=None, R=None, mat=SLAB, tone=1., worn=.10, snaps=2):
         c = np.array(c, float); side = np.where([i >> k & 1 for k in range(3)], 1., -1.); p = c*(1-np.array([R.uniform(0, .26) for _ in range(3)]))
         for k in range(3): q = p.copy(); q[k] -= side[k]*(R.uniform(.30, .66) if i in gone_ else worn*R.uniform(.5, 1.5)); Q.append(q)
     Q = np.array(Q); Q[:, 2] -= Q[:, 2].min(); Q = Q*s; h = ConvexHull(Q); T = Q[h.simplices]; n = h.equations[:, :3]; turn = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*n).sum(1) < 0; T[turn] = T[turn][:, ::-1]; k = mesh.TILE.get(mat, 1.); o = np.array([R.random(), R.random()])
-    g = np.abs(n); ax = g.argmax(1); uv = np.stack([T[np.arange(len(T)), :, :][..., [1, 2]], T[..., [0, 2]], T[..., [0, 1]]])[ax, np.arange(len(T))]/k+o; fresh = g.max(1) < .80; col = tone*np.where(fresh, 1.12, 1.)*(.94+.10*n[:, 2])*np.array([R.uniform(.96, 1.04) for _ in range(len(T))]); W = T @ A.T+np.asarray(at, float); N = _blunt(h.simplices, T, n) @ A.T; m.tris(mat, W, uv, np.repeat(col[:, None, None], 3, 1)*np.ones(3), N)
+    if max(s) > .42:                                            # a great one is seen close: its faces are broken again, and dip and swell
+        A1, B1, C1 = T[:, 0], T[:, 1], T[:, 2]; big = np.linalg.norm(np.cross(B1-A1, C1-A1), axis=1) > .035*max(s)**2
+        if big.any():
+            o_ = R.uniform(0, 40); E = [np.stack([x[big] for x in q], 1) for a, b, c, in ((A1, B1, C1),) for q in ((a, (a+b)/2, (a+c)/2), ((a+b)/2, b, (b+c)/2), ((a+c)/2, (b+c)/2, c), ((a+b)/2, (b+c)/2, (a+c)/2))]; near_ = np.round(np.concatenate([(A1+B1)/2, (B1+C1)/2, (A1+C1)/2]), 5); own = {tuple(v) for v in np.round(np.concatenate([(A1[big]+B1[big])/2, (B1[big]+C1[big])/2, (A1[big]+C1[big])/2]), 5)}; cnt = {}
+            for v in np.round(np.concatenate([(A1[big]+B1[big])/2, (B1[big]+C1[big])/2, (A1[big]+C1[big])/2]), 5): cnt[tuple(v)] = cnt.get(tuple(v), 0)+1
+            G = np.concatenate(E); mid = T.reshape(-1, 3).mean(0); flat = G.reshape(-1, 3); key_ = [tuple(v) for v in np.round(flat, 5)]; w_ = np.array([cnt.get(v, 0) == 2 for v in key_]); d_ = (flat-mid)/np.maximum(np.linalg.norm(flat-mid, axis=1), 1e-9)[:, None]; flat = flat+d_*(w_*max(s)*(.050*noise(flat+o_, 4./max(s))-.012))[:, None]
+            G = flat.reshape(-1, 3, 3); T = np.concatenate([T[~big], G]); q_ = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); l_ = np.linalg.norm(q_, axis=1); T, n = T[l_ > 1e-9], (q_/np.maximum(l_, 1e-12)[:, None])[l_ > 1e-9]
+    g = np.abs(n); ax = g.argmax(1); uv = np.stack([T[np.arange(len(T)), :, :][..., [1, 2]], T[..., [0, 2]], T[..., [0, 1]]])[ax, np.arange(len(T))]/k+o; fresh = g.max(1) < .80; col = tone*np.where(fresh, 1.12, 1.)*(.94+.10*n[:, 2])*np.array([R.uniform(.96, 1.04) for _ in range(len(T))]); W = T @ A.T+np.asarray(at, float); N = _blunt(T, T, n) @ A.T; m.tris(mat, W, uv, np.repeat(col[:, None, None], 3, 1)*np.ones(3), N)
     return Q @ A.T+np.asarray(at, float)
 
 

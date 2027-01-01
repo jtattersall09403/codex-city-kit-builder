@@ -58,20 +58,23 @@ def wall(L=4*U, h=3.66, kind='old', doors=(), niches=(), windows=(), bays=(), ba
 
 
 def _rock(m, f, H, R):
-    """A face cut with picks: it swells and dips, but is true at its ends, its foot, its head and round its openings."""
+    """A face cut with picks: it swells and dips in one skin, with the steps where slabs came away and the grooves of the picks, but is true at its ends, its foot, its head and round its openings."""
     import shapely as sh
     from shapely.geometry import Polygon
-    n, k = max(2, round(f.L/.45)), max(2, round(f.H/.45)); S, T = np.meshgrid(np.linspace(0, f.L, n+1), np.linspace(0, f.H, k+1)); g = np.random.default_rng(R.randrange(9999)); D = g.uniform(-.11, .15, S.shape); D[:, [0, -1]] = 0; D[[0, -1]] = 0; O = sh.union_all([Polygon(o).buffer(.30, join_style='mitre') for o in H]) if H else Polygon()
-    keep = ~sh.contains_xy(O.buffer(.25), S.ravel(), T.ravel()).reshape(S.shape) if H else np.ones(S.shape, bool); D = D*keep
+    n, k = max(2, round(f.L/.17)), max(2, round(f.H/.17)); s, t = np.linspace(0, f.L, n+1), np.linspace(0, f.H, k+1); S, T = np.meshgrid(s, t); o = R.uniform(0, 50); holes = [Polygon(q) for q in H]; O = sh.union_all([q.buffer(.10, join_style='mitre') for q in holes]) if H else None
+    def deep(S, T):
+        q = np.stack([S+o, T*1.15, 0*S+o], -1).reshape(-1, 3); g = noise(q, .55); h = .115*g+.045*noise(q, 1.7, 3.)+.016*noise(q, 5., 7.); u = S.ravel()*.55+T.ravel()*1.35+.45*noise(q, .9, 5.); h += .050*np.abs((u % 1.)-.5)*2*np.clip(.6+noise(q, .7, 9.), 0, 1); return h.reshape(S.shape)
+    edge = np.minimum(np.minimum(S, f.L-S), np.minimum(T, f.H-T)); away = sh.distance(O, sh.points(S, T)) if H else np.full(S.shape, 9.); keep = np.clip(edge/.30, 0, 1)*np.clip(away/.30, 0, 1); D = (deep(S, T)-.02)*keep; gs, gt = np.gradient(D, t, s)[::-1]; C = np.clip(.90+1.5*(D-.03)+.05*noise(np.stack([S+o, T, 0*S], -1).reshape(-1, 3), 1.3).reshape(S.shape), .6, 1.08)
+    P = np.array([[f.at(S[i, j], T[i, j], D[i, j]) for j in range(n+1)] for i in range(k+1)]); ax, up, out = f.at(1., 0, 0)-f.at(0, 0, 0), f.at(0, 1., 0)-f.at(0, 0, 0), f.at(0, 0, 1.)-f.at(0, 0, 0); N = out-gs[..., None]*ax-gt[..., None]*up; N /= np.linalg.norm(N, axis=-1, keepdims=True); UV = np.stack([(S+o)/2.6, T/2.6], -1); tri, uv, col, nor = [], [], [], []
     for i in range(k):
         for j in range(n):
-            c = Polygon([(S[i, j], T[i, j]), (S[i, j+1], T[i, j+1]), (S[i+1, j+1], T[i+1, j+1]), (S[i+1, j], T[i+1, j])])
+            c = sh.box(s[j], t[i], s[j+1], t[i+1])
             if H and O.intersects(c):
-                for q in sh.get_parts(c.difference(sh.union_all([Polygon(o) for o in H]))):
-                    if q.geom_type == 'Polygon' and q.area > 1e-4: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; z = lambda s, t: ((1-(s-S[i, j])/(S[i, j+1]-S[i, j]))*(1-(t-T[i, j])/(T[i+1, j]-T[i, j]))*D[i, j]+(s-S[i, j])/(S[i, j+1]-S[i, j])*(1-(t-T[i, j])/(T[i+1, j]-T[i, j]))*D[i, j+1]+(s-S[i, j])/(S[i, j+1]-S[i, j])*(t-T[i, j])/(T[i+1, j]-T[i, j])*D[i+1, j+1]+(1-(s-S[i, j])/(S[i, j+1]-S[i, j]))*(t-T[i, j])/(T[i+1, j]-T[i, j])*D[i+1, j]); m.poly('XanRock', [f.at(s, t, z(s, t)) for s, t in p], p/4)
+                for q in sh.get_parts(c.difference(sh.union_all(holes))):
+                    if q.geom_type == 'Polygon' and q.area > 1e-5: p = np.array(sh.orient_polygons(q).exterior.coords)[:-1]; m.poly('XanRock', [f.at(a, b, 0.) for a, b in p], (p+[o, 0])/2.6, .88)
                 continue
-            q = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; P = [f.at(S[a], T[a], D[a]) for a in q]; uv = [(S[a]/4, T[a]/4) for a in q]; t = R.uniform(.92, 1.04)
-            for a in ((0, 1, 2), (0, 2, 3)): m.tris('XanRock', [P[v] for v in a], [uv[v] for v in a], t)
+            for a in (((i, j), (i, j+1), (i+1, j+1)), ((i, j), (i+1, j+1), (i+1, j))): tri.append([P[v] for v in a]); uv.append([UV[v] for v in a]); col.append([C[v] for v in a]); nor.append([N[v] for v in a])
+    m.tris('XanRock', np.array(tri), np.array(uv), np.array(col)[..., None]*np.ones(3), np.array(nor))
 
 
 def ceiling(w, d, kind='old', beams=0, seed=1):

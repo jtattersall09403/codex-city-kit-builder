@@ -8,14 +8,14 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "317d0050660b265291e0e3af145ac46f076dbdafa54c84d0aff1cf6eb89e83c8",
-  "1f494fc1e5ed3269eb69383330ff4641c449f4580ece008dc43749b70abc0b97",
-  "52b54f015c03f40095ad43bd524cb203e2c14625d991e431640d024b30c62602",
-  "323714f11033d695bfaadb7297adc1e7dc85cc399a1de5aa23e374778a5739b5"
+  "ddb2cb56c594a03f7ee3a46424f2a7a89690bdc60f942cf36455150b4a4256b9",
+  "8b2261c4b5aba946955823bf87101291c529cc7a364f2169d3eeda883287c2b2",
+  "fcdb698039a0f64403da7035d24375b89792e3ae7a84a881aa15b1a25a6296ea",
+  "d44a5bd02482e714d119c7ad1548792f03761386464c45bc7e2eb70f8f266cb3"
  ],
  "whole": {
-  "score": 89,
-  "says": "pyramid, stair, heads, frets and shrine are as rich as the study; ours lacks the heavy gripping roots, hanging and wet growth and stain on the stone, and its boulders are plain"
+  "score": 86,
+  "says": "ours is a full, well-built stepped temple; the study has finer carved bands, a great root mass gripping torn masonry, deeper wear and stain, and drowned steps and blocks"
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: free-standing tree and mist, nothing built",
+   "there": "none",
+   "says": "not counted: jungle only, nothing built",
    "score": null
   },
   {
@@ -37,9 +37,9 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine with two fret bands, door, windows, bowls, stair and fret tiers",
-   "says": "level: ours is as crisp and as carved",
-   "score": 95
+   "there": "shrine with two fret bands, doorway, bowls, stair and balustrades",
+   "says": "study has glyph-carved friezes and carved upper tiers; ours a good fret cornice, plainer shrine walls and no carved tier under it",
+   "score": 90
   },
   {
    "square": "A3",
@@ -51,8 +51,8 @@
     5.4
    ],
    "render": 2,
-   "there": "stair balustrade and fret terraces with creeper",
-   "says": "ours is richer in built detail; jungle and mist are not counted",
+   "there": "balustrade, stair, fret tiers with creeper",
+   "says": "ours fret tiers and stair are as rich as the study corner",
    "score": 96
   },
   {
@@ -60,8 +60,8 @@
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: trees and the left-out house roof",
+   "there": "none",
+   "says": "not counted: jungle and the left-out house",
    "score": null
   },
   {
@@ -74,8 +74,8 @@
     7.0
    ],
    "render": 1,
-   "there": "side stair with balustrade, serpent head, fret block with roots, boulders",
-   "says": "the study is richer: thick gripping roots and a wet mossy ledge; ours has thin stick roots and plain faceted boulders",
+   "there": "balustrade, plain serpent head, stick roots, fallen blocks",
+   "says": "study has a thick root mass gripping torn stone and a crisp crested double head; ours separate stick roots and a small plain head",
    "score": 80
   },
   {
@@ -88,8 +88,8 @@
     7.2
    ],
    "render": 1,
-   "there": "terraces with a rubble breach, roots, blocks and a serpent head",
-   "says": "the study is richer in the torn core, root mass, carved ledges and wet stain; ours is a shallow rubble patch with loose boxes",
+   "there": "fret terraces, rubble breach, loose blocks, serpent head",
+   "says": "study has carved band ledges, torn core and roots bound together; ours rubble core of repeated pebbles, less fine carving, thin roots",
    "score": 86
   },
   {
@@ -102,17 +102,17 @@
     8.6
    ],
    "render": 2,
-   "there": "long stair with balustrades, two serpent heads and fret terraces",
-   "says": "ours is as rich: feathered heads, mossed worn steps and deep frets",
-   "score": 96
+   "there": "long stair, two feathered heads, fret terraces",
+   "says": "stair and head match; study stone is more worn, stained and broken, carved panel beside",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: the house is left out on purpose",
+   "there": "none",
+   "says": "not counted: left out on purpose (ours is a camp)",
    "score": null
   },
   {
@@ -125,8 +125,8 @@
     8.0
    ],
    "render": 1,
-   "there": "fallen blocks and a ledge block at the waterline",
-   "says": "the study has a bare root, tilted mossy drowned blocks and a stepped stone ledge; ours has many-sided boulders and box blocks with thin growth",
+   "there": "row of blocks, two boulders and a hollow ledge at the waterline",
+   "says": "study has big tumbled carved blocks, gnarled root and drowned blocks; ours a neat row of small blocks and two boulders, no root at the water",
    "score": 81
   },
   {
@@ -139,9 +139,9 @@
     7.6
    ],
    "render": 1,
-   "there": "ledge walk of blocks along the wall foot",
-   "says": "the study's ledge is a long worn stained slab walk; ours is broken boxes with an open black slot and little wet staining",
-   "score": 84
+   "there": "ledge with fret face along the water",
+   "says": "study has a worn stone walk with rubble; ours a ledge with fret face and a wire-lined slot, little wear",
+   "score": 88
   },
   {
    "square": "C3",
@@ -153,19 +153,19 @@
     9.8
    ],
    "render": 2,
-   "there": "stair and balustrades running into the water",
-   "says": "level: mossed steps and blocks; what lies under the water is not counted",
-   "score": 95
+   "there": "stair and balustrades into water",
+   "says": "ours stair is well built and mossed; study is more worn with dark wet staining (underwater part not counted)",
+   "score": 91
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: open water and bank",
+   "there": "none",
+   "says": "not counted: water only",
    "score": null
   }
  ],
- "whole_sha": "3344d33d5e27bbfe95b7cbe47247793272c2ddebe57085e8184281610a708136"
+ "whole_sha": "a4c2ee9e18d594d9dbd8d1e22b191f9969abb63d4b0183ad3415565e623c1352"
 }

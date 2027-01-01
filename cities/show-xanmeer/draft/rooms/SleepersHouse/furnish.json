@@ -705,6 +705,26 @@
     0.0
    ],
    "form": "ware:DeepBasket"
+  },
+  {
+   "id": "shelf-s-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-s"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "whetstones, salt and a light by the window",
+   "items": [
+    "Skyrim.esm:098620",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014",
+    "ArgonianLakeHouse.esl:00000B",
+    "_ResourcePack.esl:000119"
+   ]
   }
  ],
  "left_free": [

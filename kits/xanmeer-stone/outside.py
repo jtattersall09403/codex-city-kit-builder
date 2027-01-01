@@ -57,7 +57,7 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
         s, e = (0 if not i else (ends(.22)-DEEP if corner == 'out' else ends(.22))), (np.hypot(*(c-a))+(ends(.22) if corner and i == 0 else 0))
         course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough)
-        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP-.25, 1), (-DEEP-.25, 0))], None, .62)      # it looks up        # the bed the fallen stones have left
+        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP-.55, 1), (-DEEP-.55, 0))], None, .62); state != 'whole' and m.quad('XanRock', *[(*(a+n*(-DEEP-.55)+d*(np.hypot(*(c-a)) if t else 0)), z_) for t, z_ in ((0, h-COPE), (1, h-COPE), (1, h+.01), (0, h+.01))], None, .5)      # it looks up        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
         if panel and band == 'keys': s2, e2 = (0 if not i else (ends(b*.6+.10)-.3 if corner == 'out' else ends(b*.6+.10))), np.hypot(*(c-a))+(ends(b*.6+.10) if corner and i == 0 else 0); course(m, a+d*s2, a+d*e2, .30, panel[0]-.17-.33, b*.6+.10, .30, R, 1.15, .04, 'kd', loose, 0, rough=rough, mat=WALL[who])
@@ -118,10 +118,10 @@ def newel(w=.72, h=.95, who='old', seed=1, panel=None):
     return weather(m)
 
 
-def paving(w=2*U, d=2*U, seed=1, lie=.010):
-    """Flags, a corner at the origin. Laid as one skin that rises and dips a little, as old paving does."""
+def paving(w=2*U, d=2*U, seed=1, lie=.010, lay=None):
+    """Flags, a corner at the origin. Laid as one skin that rises and dips a little, as old paving does. lay: where its corner stands on the sheet, in metres, so that the joints of two floors that meet run on."""
     m = Mesh(); nx, ny = max(1, round(w/U)), max(1, round(d/U)); X, Y = np.meshgrid(np.linspace(0, w, nx+1), np.linspace(0, d, ny+1)); r = np.random.default_rng(seed); Z = r.uniform(-1, .3, X.shape)*lie; Z[[0, -1]] = 0; Z[:, [0, -1]] = 0
-    P = np.stack([X, Y, Z], -1); m.grid('XanFlag', P, np.stack([X/4, Y/4], -1)+r.integers(0, 4, 2)*.25, np.clip(.94+.10*noise(P, .8, seed), 0, 1).reshape(X.shape)[..., None]*np.ones(3)); m.solid((w/2, d/2, -.2), (w, d, .4)); return m
+    P = np.stack([X, Y, Z], -1); m.grid('XanFlag', P, np.stack([X/4, Y/4], -1)+(r.integers(0, 4, 2)*.25 if lay is None else np.asarray(lay)/4), np.clip(.94+.10*noise(P, .8, seed), 0, 1).reshape(X.shape)[..., None]*np.ones(3)); m.solid((w/2, d/2, -.2), (w, d, .4)); return m
 
 
 def parapet(L=2*U, h=.62, w=.34, who='sleeper', seed=1):
@@ -202,8 +202,8 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
             s = g1
     ring = [c[i] for i in range(4)]
     v = look.BAND[crown][2]*.92; z = h-.10; t = TRIM[who]
-    path = ring if len(walls) == 4 else [c[i] for i in walls]+[c[(walls[-1]+1) % 4]]; shut = len(walls) == 4
-    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.10, z+v+.18, -.10, z+v+.18+parapet*.86, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], shut)
+    order = next(([(i+q) % 4 for q in range(len(walls))] for i in range(4) if all((i+q) % 4 in walls for q in range(len(walls)))), walls); path = ring if len(walls) == 4 else [c[i] for i in order]+[c[(order[-1]+1) % 4]]; shut = len(walls) == 4      # the built sides in the order one walks them, from the one after the gap
+    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), *([] if state == 'broken' else [(-.10, z+v+.18, -.10, z+v+.18+parapet*.86, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)])], shut)
     z += v; k = len(path) if shut else len(path)-1
     for i in range(k):
         a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); L = np.hypot(*(e-a)); course(m, a-u*.26*(shut or i > 0), a+u*(L-(.40 if shut or i < k-1 else 0)), z, .26, .26, .66, R, 1.5, .045, 'd', loose, 0, rough=rough)
@@ -258,7 +258,7 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
 def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
     """A dry stone water channel; the water in it, and its fall from the spout, are the game's own. mouth: the clear width between the spout's cheeks, the `notch` that lite.water gives for the fall that stands there (docs/water.md). The lip lies .92 past the end, .14 over the foot."""
     m = Mesh(); R = random.Random(f'channel{L}{seed}{spout}')
-    for s in (-1, 1): course(m, (0, s*(w/2+.17)+.17), (L, s*(w/2+.17)+.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .015, rough=.1); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
+    for s in (-1, 1): course(m, (0, s*(w/2+.17)-.17), (L, s*(w/2+.17)-.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .010, rough=.1, gap=.002); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, np.array([.24, .30, .27])); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
     for s in (-1, 1): y_ = s*w/2; q_ = [(0, y_, .10), (L, y_, .10), (L, y_, .385), (0, y_, .385)]; m.quad(SLAB, *(q_ if s > 0 else q_[::-1]), None, .62)      # its lining, behind the joints of its stones
     from lite.hearth import lump
@@ -302,7 +302,7 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
     n = bays; xs = [w/2+.10+(L-w-.2)*i/n for i in range(n+1)]
     for i, x in enumerate(xs):
         v0_, v1_, tall_ = look.BAND['glyph']; b_ = .22; k_ = tall_/b_/4; o_ = R.random()
-        for A_ in (rot(0), rot(math.pi/2), rot(-math.pi/2)): hw = w*(1-.08*.55)/2+.006; m.quad('XanTrim', *[A_ @ np.array((sx_*hw, -hw, z_))+(x, .28, 0) for sx_, z_ in ((-1, 1.36), (1, 1.36), (1, 1.36+b_), (-1, 1.36+b_))], [(o_, v0_), (o_+2*hw*k_, v0_), (o_+2*hw*k_, v1_), (o_, v1_)], 1.)      # a belt of signs round it
+        for A_ in (rot(0), rot(math.pi/2), rot(-math.pi/2)): hw = w*(1-.08*.55)/2-.004; m.quad('XanTrim', *[A_ @ np.array((sx_*hw, -hw, z_))+(x, .28, 0) for sx_, z_ in ((-1, 1.36), (1, 1.36), (1, 1.36+b_), (-1, 1.36+b_))], [(o_, v0_), (o_+2*hw*k_, v0_), (o_+2*hw*k_, v1_), (o_, v1_)], 1.)      # a belt of signs round it
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
     course(m, (0, 0), (L, 0), low, h-.22-low+.02, .02, .62, R, 1.9, .04, '', .006); v = look.BAND[crown][2]*.92; z = h-.10
     sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
@@ -399,7 +399,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .034, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
-                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
+                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, .37*seed) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .86)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .92)

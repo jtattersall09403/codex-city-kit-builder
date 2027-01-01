@@ -50,8 +50,8 @@
    "why": "the three of them eat here",
    "must": true,
    "pose": [
-    2.614,
-    5.315,
+    2.616,
+    5.327,
     0.0,
     0.0
    ],
@@ -67,8 +67,8 @@
    },
    "why": "his",
    "pose": [
-    1.832,
-    5.315,
+    1.834,
+    5.327,
     0.0,
     4.7124
    ],
@@ -90,7 +90,7 @@
    "must": true,
    "pose": [
     2.028,
-    0.43,
+    0.331,
     0.0,
     3.1416
    ],
@@ -111,7 +111,7 @@
    "pose": [
     4.572,
     3.511,
-    2.113,
+    2.119,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -127,10 +127,10 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.698,
-    0.167,
+    0.701,
+    0.171,
     0.0,
-    3.1732
+    3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },
@@ -176,7 +176,7 @@
    },
    "why": "what he takes off at night",
    "pose": [
-    8.985,
+    8.993,
     0.849,
     0.0,
     4.7124
@@ -336,7 +336,7 @@
    "why": "lamp oil",
    "pose": [
     8.536,
-    0.171,
+    0.17,
     0.0,
     3.1416
    ],
@@ -353,10 +353,10 @@
    },
    "why": "wedges of dry wood",
    "pose": [
-    5.089,
-    5.58,
+    5.079,
+    5.618,
     0.0,
-    6.252
+    0.0
    ],
    "form": "King of the Murkmire.esp:08EADD"
   },
@@ -393,14 +393,14 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.2
+    "along": 0.09
    },
    "why": "meal for the month",
    "pose": [
-    8.135,
-    0.326,
+    8.098,
+    0.262,
     0.0,
-    3.2355
+    3.1416
    ],
    "form": "ware:TiedSack"
   },
@@ -499,10 +499,10 @@
    },
    "why": "picks that want a new haft",
    "pose": [
-    8.18,
-    0.173,
+    6.713,
+    0.092,
     1.592,
-    3.0662
+    3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70EF"
   },
@@ -518,7 +518,7 @@
    },
    "why": "for the crane",
    "pose": [
-    2.793,
+    2.787,
     5.66,
     1.699,
     0.0

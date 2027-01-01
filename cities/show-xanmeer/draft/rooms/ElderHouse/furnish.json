@@ -317,26 +317,6 @@
    "form": "ArgoniaOwn.esp:0F70CB"
   },
   {
-   "id": "bunch-2",
-   "piece": "drying elves ear",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.54,
-     0.76
-    ]
-   },
-   "why": "for sick eggs",
-   "pose": [
-    6.121,
-    3.561,
-    2.297,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2D"
-  },
-  {
    "id": "bunch-3",
    "piece": "hanging basket",
    "role": "store",

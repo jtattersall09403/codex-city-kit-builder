@@ -101,7 +101,7 @@ def hall():
     for g in (-1, 1):
         P.put(outside.parapet, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g); P.put(halls.architrave, (g*(e+.72), 1.95*U, FL+5.33), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3)
-        for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.3, seed=1+i % 2)
+        for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.3, seed=1+i % 2, rear=1.28)
     for g in (-1, 1):
         for y_ in (2*U, 9*U):
             for x_ in (U+.25, e-.02): P.put(outside.newel, (g*x_, y_+(-.02 if y_ > 3*U else .02), FL), 0., w=.56, h=.84, seed=3+(x_ > 3), panel=('serpent', 'maze')[x_ > 3])      # posts where the kerb turns and where the stairs go down
@@ -116,9 +116,9 @@ def hall():
     P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
     for x, y, s in ((-.86, 7.3*U, 1), (.40, 8.6*U, 2)): P.put(ruins.lianas, (x, y, FL+h+4.45), 0., L=.45, drop=2.4, n=3, seed=s)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1., seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.9, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, thick=1.6, trunk=False, seed=7)
-    P.put(ruins.roots, (-e, 3.5*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.1, seed=4)
-    for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.85, near=False, seed=q)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low-.02, 4), wide=2.2, trunk=False, over=.05, thick=1.7, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.9, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, thick=1.6, trunk=False, seed=7)
+    P.put(ruins.roots, (-e, 3.5*U, DEEP), -math.pi/2, h=round(low-.02, 4), wide=2.6, trunk=False, over=.05, thick=1.8, seed=4)
+    for g, y, w_, q in ((-1, 2.55, 1.8, 13), (1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=1.35, seed=q)
     for x_, y_, a_, L__, q in ((-.95, 9*U, -math.pi/2, 2*U, 1), (.95, 7*U, math.pi/2, 2*U, 2)): P.put(ruins.ragged, (x_, y_, FL+h+4.5), a_, L=round(L__, 3), seed=q)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
@@ -132,14 +132,16 @@ def hall():
     P.wall((x1, Y), (x1-POOL, Y), DEEP, low, band=None, plinth=False, seed=11); P.wall((x1-POOL, Y+U), (x1, Y+U), DEEP, low, band=None, plinth=False, seed=12)
     P.put(outside.paving, (X, Y, FL), 0., w=round(5*U-POOL, 4), d=pw, seed=2); P.put(outside.paving, (X, Y+U, FL), 0., w=S, d=round(4*U, 4), seed=6); P.put(outside.kerb, (x1-POOL, Y+U, FL), 0., L=round(POOL, 4), h=.22, w=.30, seed=5)
     P.chamber('Star', S, S, 3.2, at=(X, Y), z=FL, floor=False, roof='vault', seed=21, vaulted=dict(rise=2.4, steps=4, gap=1.3), e=dict(doors=((round(S-2.9*U, 3), 1.5, 2.5),)), n=dict(niches=((round(1.2*U, 3), .62, 1.9, 1.0, .8), (round(3.8*U, 3), .62, 1.9, 1.0, .8))), wst=dict(niches=((round(1.2*U, 3), 1.0, .9, 1.2, .45), (round(3.8*U, 3), 1.0, .9, 1.2, .45))), s=dict(niches=((round(3.9*U, 3), 1.0, .8, 1.1, .45),)))
-    c = (X+2.15*U, Y+2.75*U); P.put(relics.star_table, (*c, FL), 0., w=2.8, as_='star'); P.put(relics.vakka, (*c, FL+.335), 0., s=.42); P.put(relics.offering_shelf, (X+.0, Y+2.5*U, FL), math.pi/2, w=2.4, as_='shelf')
+    c = (X+2.15*U, Y+2.75*U); P.put(relics.star_table, (*c, FL), 0., w=2.8, as_='star'); P.put(relics.vakka, (*c, FL+.335), 0., s=.42); [P.put(carved.rearing, (c[0]+.50*math.cos(t_), c[1]+.50*math.sin(t_), FL+.335), t_+math.pi/2, k=.46) for t_ in (math.pi/4, 3*math.pi/4, 5*math.pi/4, 7*math.pi/4)]; P.put(relics.offering_shelf, (X+.0, Y+2.5*U, FL), math.pi/2, w=2.4, as_='shelf')
     P.put(outside.kerb, (-W2-.02, 10.5*U-.86, FL-.07), math.pi/2, L=1.72, h=.09, w=.62, seed=4)
     P.put(relics.slab_door, (-W2-.32, 10.5*U-.75, FL), math.pi/2, w=1.5, h=2.5, tag='door:star-slab')
-    for x, y, a, p_, q_ in ((X+4.45*U, Y+4.72*U, .12, 'keeper', 11), (X+.42, Y+4.35*U, math.pi/2-.1, 'serpent', 12)): P.put(relics.stele, (x, y, FL-.02), a, w=1.05, h=2.15, t=.30, panel=p_, lean=.10, seed=q_)      # the stones that were turned to the wall when the room was shut
+    for x, y, a, p_, q_ in ((X+2.5*U, Y+4.84*U, .04, 'keeper', 11), (X+.42, Y+4.35*U, math.pi/2-.1, 'serpent', 12)): P.put(relics.stele, (x, y, FL-.02), a, w=1.05, h=2.15, t=.30, panel=p_, lean=.10, seed=q_)      # the stones that were turned to the wall when the room was shut
     P.put(fittings.reed_mat, (X+2.15*U, Y+1.62*U, FL+.004), .05, w=2.3, d=1.1, seed=61)
     for x, y, a in ((X+1.3*U, Y+5*U-.62, 0.), (X+3.5*U, Y+5*U-.62, 0.)): P.put(relics.bier, (x, y, FL), a, as_=f'bier-{1 if x < X+2*U else 2}'); P.slab = dict(slot='star-slab', at=[-W2-.32, 10.5*U-.75, FL], yaw=math.pi/2)
     for x, y, s in ((-1.6, 2.6, 1), (1.2, 7.6, 2)): P.put(ruins.tumble, (x*U, y*U, DEEP), s*2., w=2.0, d=1.5, n=6, seed=s, big=.7)
     for x, y, z, s in ((-W2-.25, 5.45*U, FL+.85, .22), (W2+.25, 6.55*U, FL+.85, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26)): P.put(relics.vakka, (x, y, z), 0., s=s, dry=True)
+    for x, y, a in ((-W2-.44, 3.6*U, math.pi/2), (-W2-.44, 7.35*U, math.pi/2), (W2+.44, 10.5*U, -math.pi/2), (W2+.44, 8.6*U, -math.pi/2), (W2+.44, 5.5*U, -math.pi/2), (W2+.44, 3.6*U, -math.pi/2), (W2+.44, 1.4*U, -math.pi/2), (-W2+1.1*U, 12*U+.44, 0.), (-W2+6.9*U, 12*U+.44, 0.), (W2-1.6*U, -.44, math.pi), (W2-6.4*U, -.44, math.pi)): P.put(relics.niche_god, (x, y, FL+.85), a, seed=int(abs(x*3+y)))      # the gods the niches were cut for
+    for x, y, z_, a in ((X-.22, Y+1.2*U, .9, math.pi/2), (X-.22, Y+3.8*U, .9, math.pi/2), (X+5*U-3.9*U, Y-.22, .8, math.pi)): P.put(relics.niche_god, (x, y, FL+z_), a, h=.66, seed=5)
     P.zone('S', (-W2, 0, FL), (W2, 2*U), 6.); P.zone('N', (-W2, 9*U, FL), (W2, 12*U), 6.); P.zone('W', (-W2, 2*U, FL), (-e, 9*U), 4.6); P.zone('E', (e, 2*U, FL), (W2, 9*U), 4.6); P.zone('Q', (-e, 2*U, DEEP), (e, 9*U), 8.); P.zone('T', (X, Y+U, FL), (x1, Y+5*U), 3.2)
     P.use('arrive', (0, 1.3*U, FL), (3., 1.6), 'way in'); P.use('swim', (0, 5.5*U, DEEP), (4., 3.), 'the flooded floor'); P.use('offer', (0, 10.4*U, FL), (2.6, 1.2), 'the altar'); P.use('stars', (c[0], c[1]-1.95, FL), (2., .9), 'the star table'); P.use('dead', (X+2.4*U, Y+4.2*U, FL), (2.4, .9), 'the priests who shut the room')
     for i, (g, k) in enumerate(((-1, 0), (-1, 1), (-1, 2), (1, 0), (1, 1), (1, 2))): P.reserve(f'bay-{i+1}', (g*(e+1.05), (3.63+1.86*k)*U, FL), -g*math.pi/2, role='urn', extent=[1.25, 1.25, 1.6])
