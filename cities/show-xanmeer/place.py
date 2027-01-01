@@ -35,6 +35,7 @@ def stamp(src):
     """What a piece's file and the kit files it calls hold now: a made piece is thrown away when any of them changes."""
     src = Path(src); more = [ROOT/'kits/xanmeer-stone'/f'{n}.py' for n in CALLS.get(src.stem, ('stones', 'outside', 'inside', 'fittings'))]
     if src.stem in ('carved', 'ruins', 'relics', 'fittings', 'lamp'): more += [ROOT/'kits/xanmeer-ruin/carved.py', *sorted((ROOT/'kits/xanmeer-ruin/made').glob('*.npz'))]
+    more += [ROOT/'kits/core/lite'/f'{n}.py' for n in ('mesh', 'craft', 'drape', 'cover', 'hearth', 'wares', 'basketry', 'works', 'hollow', 'grown', 'climber')]      # the shared hands it is made with
     return hashlib.sha1(b''.join(q.read_bytes() for q in dict.fromkeys((src, *more)))).hexdigest()[:10]
 
 
