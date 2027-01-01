@@ -2,28 +2,28 @@
  "leave": "The level walk must meet the next door without a hump. Keep the broken stone stacked at the top.",
  "study_sha": "f695273f1c687cab3d276715272592a866ac05acd010efcd2b2ac0c91f276cc9",
  "renders": [
-  "surf136sea-tombs-1.jpg",
-  "surf136sea-tombs-2.jpg",
-  "surf136sea-tombs-3.jpg",
-  "surf136sea-tombs-4.jpg",
-  "surf136sea-tombs-5.jpg",
-  "surf136sea-tombs-6.jpg",
-  "surf136sea-tombs-7.jpg",
-  "surf136sea-tombs-8.jpg"
+  "yard237sea-tombs-1.jpg",
+  "yard237sea-tombs-2.jpg",
+  "yard237sea-tombs-3.jpg",
+  "yard237sea-tombs-4.jpg",
+  "yard237sea-tombs-5.jpg",
+  "yard237sea-tombs-6.jpg",
+  "yard237sea-tombs-7.jpg",
+  "yard237sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "1fffba2cd5da31e3d1056d102db67eb8f147f52535b734b6c9a0e0ed999ff396",
-  "ebe2e2256502d7bce80af0108e2b5005961ca9c4c6d7813f65329f2fb2e7566b",
-  "e32657316fe3879e44352d24a3542e3d6249b02dacf5c425c34653710ae654d3",
-  "6e48591ac25e354b16f9f39c4eecefbb77aba5a95754fd97fcc5af7d9e4fd02a",
-  "faa67c2058437f823b0eb1243379b0bb9bdabab597558c75cabd5f6efff1b731",
-  "94b6546babd3cb1468467bb2e42fe291bb23649cc3485113f6c0b523b5b7fcc9",
-  "cb694fe5bc88f0a342b5c88bb33d5892a997e02c8d9f6c8a37286d30018a049c",
-  "a28815792dbc262774fb74555bd6df11321f11ab9dfa8f1c94306c332412659e"
+  "cd1eacf279fbcd0b73805f1b6d2f3210ac53aae05fa317e0378ad4df5998209c",
+  "9306cbb4fe1873b1f4772e2a95a4e83d71c46a76db986d6c0738c5b526a87b83",
+  "d722f941acde11d067aa3d5e7d380863400e737216ff75ebbd227c5a8345b94a",
+  "8d795be5d37b173c739f6f30e95bb2e308453ecfd38afc427669e4a19af28659",
+  "c457e7db0856d935f616010ba737b580faeef4ba44979a2bda21b30cbd890c44",
+  "c5d3c5547d6b864a0c2ca4c50d7ead4b73a53792438bc4df09bdedbcb0497d6a",
+  "9b0c583f203d7f436a305e4bf58bcad9f3845385de5b5b04d5e1f26dbd565a88",
+  "f81e948e0a74c4befdd5ecf3d7faf3e03620b004ae33f51ece128cf92711b640"
  ],
  "whole": {
-  "score": 95,
-  "says": "The three stepped silhouettes, carved parapets, inset windows and bridges at two heights carry comparable architectural detail. The study has more irregular weathering across the tower faces. The landing and approach are visible in the closer views."
+  "score": 96,
+  "says": "The stepped towers, bridges on thick shoulders, carved crowns and recessed windows give the group comparable depth and variety. The landing is fully furnished in the closer views. Weathering on the towers stops in a more uniform band than in the study."
  },
  "squares": [
   {
@@ -31,8 +31,8 @@
    "shows": "Free tree with hanging moss",
    "ours": null,
    "render": 1,
-   "there": "No built element",
-   "says": "Free tree excluded.",
+   "there": "No matching built feature.",
+   "says": "The free tree is outside the kit.",
    "score": null
   },
   {
@@ -45,9 +45,9 @@
     2.4
    ],
    "render": 3,
-   "there": "Curved ribbed horn tips",
-   "says": "Equally distinct taper with extra grooves along the curve.",
-   "score": 99
+   "there": "Curving stone points with longitudinal ribs and transverse joints.",
+   "says": "The extra fluting carries at least as much detail through the taper.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -59,8 +59,8 @@
     3.96
    ],
    "render": 1,
-   "there": "Horns flank a raised arcaded crown above red gridded glass",
-   "says": "The raised stage, carved fans and interrupted parapet give ours greater depth.",
+   "there": "Horned corners, pierced-looking carved roundels and a second tier with a pointed recess and finial above a gridded window.",
+   "says": "Ours has more depth and ornament at the crown.",
    "score": 100
   },
   {
@@ -73,9 +73,9 @@
     4.08
    ],
    "render": 1,
-   "there": "Stair-stepped parapet, fluted corners and recessed grilles beside the door",
-   "says": "The coping breaks less irregularly but the projecting sills, nested recesses and worked door bring comparable detail.",
-   "score": 95
+   "there": "A stepped block parapet behind three ridged points with deep arched windows, a metal door and a wall lamp below.",
+   "says": "The study has more chipped and displaced stones along the skyline. Ours has a very regular stair pattern.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -87,8 +87,8 @@
     6.8
    ],
    "render": 3,
-   "there": "Broken wall with trailing shoots, engraved arch and brazier inside",
-   "says": "Ours has a deeper carved reveal and roots crossing the courses, though moss tufts repeat.",
+   "there": "A thick arch with incised webbing, projecting piers, hanging roots and a brazier just inside.",
+   "says": "The arch carving and reveal add depth comparable to the broken blockwork. Moss repeats on similar ledges.",
    "score": 98
   },
   {
@@ -101,8 +101,8 @@
     7.15
    ],
    "render": 1,
-   "there": "Short tower with raised crown, one red opening and broad stepped braces",
-   "says": "The lower face below the opening is a broad stretch of uniform courses. The study carries more joint wear and patches of growth up the shoulder.",
+   "there": "Broad stepped flanks and salt-streaked foot under a red window and carved upper shrine.",
+   "says": "The upper work is rich but the wide wall below the window has little relief or wear between the buttresses. The study breaks that span with a projecting ledge, slits and patchy lichen.",
    "score": 91
   },
   {
@@ -115,9 +115,9 @@
     6.96
    ],
    "render": 1,
-   "there": "Arched walk on projecting blocks below a metal door and wall lamp",
-   "says": "The study has more stone articulation at the bridge spring and a better defined lip around the landing.",
-   "score": 94
+   "there": "The middle shoulder carries two arch springings at different levels, recessed panels and a lamp beside the door.",
+   "says": "The layered openings and bridge supports give comparable depth, with fewer trails of wear down from the ledges.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -129,9 +129,9 @@
     8.2
    ],
    "render": 7,
-   "there": "Fan frieze above bulging, salt-streaked blocks",
-   "says": "Carved relief and streaking are comparable. The salt ends more abruptly at course boundaries.",
-   "score": 96
+   "there": "Streaks of salt over mossy footings below a band of orange growth, with a projecting stepped corner.",
+   "says": "The study carries ragged colonies up across several courses. Ours has a sharp horizontal cutoff and the streaks stretch sideways over the projecting corner.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -143,9 +143,9 @@
     10
    ],
    "render": 5,
-   "there": "Open wicker trap with a doubled rim, loops and tied ribs",
-   "says": "The intertwined lashings and heavy bound rim give the fishing gear greater depth.",
-   "score": 99
+   "there": "A woven trap with doubled hoop, bindings and loops around the mouth.",
+   "says": "The layered weave and folded ties show more construction detail. The crate is excluded as a stand-in.",
+   "score": 100
   },
   {
    "square": "C2",
@@ -157,9 +157,9 @@
     7.4
    ],
    "render": 5,
-   "there": "Sagging mesh with floats, post lashings and rope coil",
-   "says": "Ours adds individual floats, twisted bindings and visible tension changes across the mesh.",
-   "score": 100
+   "there": "Sagging mesh with knots, floats and wrapped posts above coiled rope.",
+   "says": "Ours has richer attachments and equally detailed strands. The study has more irregular folds.",
+   "score": 99
   },
   {
    "square": "C3",
@@ -171,8 +171,8 @@
     9.9
    ],
    "render": 8,
-   "there": "Pitted paving with chipped corners, staggered edges and moss in joints",
-   "says": "The study varies broken kerb height and edge wear more. The same coarse grain covers nearly every walking surface here.",
+   "there": "Pitted slabs with chipped corners, open joints, scattered shoots and offset kerbs.",
+   "says": "The study has more wear along the edges. Our wide seams form repeated straight runs with little growth between slabs.",
    "score": 93
   },
   {
@@ -185,10 +185,10 @@
     7.9
    ],
    "render": 6,
-   "there": "Offset pier blocks with split corners and orange, white and green deposits",
-   "says": "Broken profiles, individual stains and tide growth are at least as rich.",
+   "there": "Offset blocks with rounded fractured corners and orange, white and green deposits.",
+   "says": "The visible joints, battered corners and streaked surfaces carry at least as much detail as the study piers.",
    "score": 100
   }
  ],
- "whole_sha": "579e6e5264ec22750943928f7df2726ab9b0dd46211684856d26b1698e1a677d"
+ "whole_sha": "129cc8527c025a737ab0339ecb812c56197a117873a07e0013219375f605389a"
 }

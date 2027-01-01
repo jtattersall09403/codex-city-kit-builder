@@ -1,120 +1,120 @@
 {
  "renders": [
-  "yard236sea-tombs-1.jpg",
-  "yard236sea-tombs-2.jpg",
-  "yard236sea-tombs-3.jpg",
-  "yard236sea-tombs-4.jpg",
-  "yard236sea-tombs-5.jpg",
-  "yard236sea-tombs-6.jpg",
-  "yard236sea-tombs-7.jpg",
-  "yard236sea-tombs-8.jpg"
+  "yard242sea-tombs-1.jpg",
+  "yard242sea-tombs-2.jpg",
+  "yard242sea-tombs-3.jpg",
+  "yard242sea-tombs-4.jpg",
+  "yard242sea-tombs-5.jpg",
+  "yard242sea-tombs-6.jpg",
+  "yard242sea-tombs-7.jpg",
+  "yard242sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "dcda0d734bdca46505a2df991256588577af2c06023a735cd9732458ee393b79",
-  "253cb464383a00ae22cb93763c0d275ba9e237488ee4338757921caa425ce0c0",
-  "c5dc0a614a6dc123419e6680145432269383f6b9e8b9bc31cdf793632711bc1e",
-  "c0df711a3262a74eacf54b804aabd5f43f6f73df238bc720ec701c42507eb4fa",
-  "52caed3684464ce077f7463bfaea790dba708987aa069e1ec3c24283f6deb9ad",
-  "0e73300a67443e2a576d9f7efc4732423c2ce0717f70c37304523af267f7cc58",
-  "0c8a80f9237a9bfdbfde7954c15182f57c93405b0c801651da1b32e0a6908032",
-  "82fc353912edc3f43b56cc450aded9b01f4ae187ec2273a10355bb9f0604a3d9"
+  "b0ab993c28118aded53bf3647d76119f0b36f5ed1cf6de70b62307132c427bb6",
+  "29cca02cd4c3189f6c3b04db507344017a2cc8062b46d82b533ec74611ec844b",
+  "5d74a893322573b494e531f323e7a260472c186edaa1f664266ef0039fed465d",
+  "3bd82993868288c5e72b2632b157180e79bffb11372281f19c7f16f15a84aee1",
+  "b1d029b6b4fe46925da443df658d92ebfd14553b13ee11ce9b6a6fe734416809",
+  "5f24e5d33a0f6f87ff83d176431ab904e79262b7356860f4d95dd02ab288ec40",
+  "e7ed8d5a7cb4e80f67ea64d1bc48b4189e8f4db25483df162e4f50c60889063f",
+  "fde79ecae530a64747aba0fadc404303c3261a5ecfebfb97eba64b75703abea3"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Nested grilles, hanging cages, deep bays and two courses of coping carry comparable relief. Metal wear is subtler here."
+   "score": 97,
+   "says": "Linked lamps, carved arch bands, riveted grille and offerings give comparable depth across the hall. Metal wear is subtler."
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "Irregular rounded shoulders, varied joints, a low saddle and a second inset course match the stonework. Mineral streaks are softer."
+   "score": 97,
+   "says": "Individually rounded stones, a worn dip and a separate inner course carry the detail through the opening."
   },
   {
    "render": 3,
-   "score": 95,
-   "says": "Individual links and curling cage bars complement the patterned ribs and exposed masonry. The rib ends are less resolved."
+   "score": 96,
+   "says": "Linked suspension and shaped glass, broken courses and molded arch seats match the architectural detail."
   },
   {
    "render": 4,
-   "score": 95,
-   "says": "Layered brackets, lettering and distinct stone courses give the bays depth. The rib ends leave a visible gap."
+   "score": 97,
+   "says": "Raised leafwork, fluted supports and crusted inscriptions compensate for less finely pitted metal."
   },
   {
    "render": 5,
-   "score": 95,
-   "says": "Deep intrados, carved shelf edge and stepped supports hold up obliquely. The crust has sharper boundaries."
+   "score": 96,
+   "says": "Patina on raised ornament, undercut shelf brackets and fractured wall vary the close surfaces as much as the study."
   },
   {
    "render": 6,
-   "score": 91,
-   "says": "The broken wall shows depth but the end of the rib hangs clear of the arch and several broken stones have flat polygonal faces. The study has more convincing fractured edges."
+   "score": 95,
+   "says": "Deep returns and multiple sizes of rubble maintain relief, though some break faces are regular and brick joins show close up."
   },
   {
    "render": 7,
    "score": 95,
-   "says": "Stepped corbels, fluted folds and clusters of deposits add depth under the carved edge. The deposits are more angular than in the study."
+   "says": "Layered brackets and raised deposits continue under the shelf. The inscription edges soften at this distance."
   },
   {
    "render": 8,
-   "score": 95,
-   "says": "Individually worn caps, deeply stained joints and inset lining retain their relief from the other side. The nearest grain softens."
+   "score": 96,
+   "says": "Irregular crowns, deep narrow joints and pale mineral streaks hold up from behind, with slightly softer grain."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Brick vault and fan trim over niche",
+   "shows": "Floral rib on stepped shoe over arched tomb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Orange lanterns and chains over grille",
+   "shows": "Chain anchored in rib over lamp and grille",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Pendant before damaged rib bay",
+   "shows": "Second chain in front of damaged masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Breach and loose blocks over nearest arch",
+   "shows": "Vault cut open behind rib and niche crown",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Fruit and flowers by urn on inscribed shelf",
+   "shows": "Fruit and trailing leaves beside bronze urn on inscribed ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Back pair of niches and left gate bars",
+   "shows": "Niches and pendants leading to gate",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Small gate within grille and offerings beyond chest",
+   "shows": "Chest hoops breaking surface by gate and shelves",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Shell offering between two urns",
+   "shows": "Flowering offering beside leaf-decorated urn",
    "wrong": [],
    "small": []
   },
@@ -177,7 +177,7 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Rounded outer blocks and lower inset ring",
+   "shows": "Worn tall outer blocks and lower inner lip",
    "wrong": [],
    "small": []
   },
@@ -191,18 +191,16 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Inner lip over dark hollow",
+   "shows": "Recessed course around flooded opening",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Where the two courses draw together",
+   "shows": "Mottled curved shoulder of shaft",
    "wrong": [],
-   "small": [
-    "Stone grain pulls sideways in the deep joint."
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -214,14 +212,14 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Mottled outside faces and splayed joint",
+   "shows": "Two dark-streaked rim stones with worn tops",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Broad stones darkened below shoulders",
+   "shows": "Bleached lower ends at water level",
    "wrong": [],
    "small": []
   },
@@ -263,37 +261,35 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Lamp suspension near gate and wall break",
+   "shows": "Chain before decorated ribs and bars",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Chain and lantern against broken arch bay",
+   "shows": "Caged red globe against fractured vault",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Crown of recess beside square capital",
+   "shows": "Fluted post and adjacent arch shoe",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Rib termination above rounded arch",
-   "wrong": [
-    "The carved vault rib ends square above the niche crown, leaving a strip of brick visible between them."
-   ],
+   "shows": "Stepped shoe on unbroken arch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Distant bowl and lidded urn",
+   "shows": "Low bowl of offerings beside covered vessel",
    "wrong": [],
    "small": []
   },
@@ -328,24 +324,22 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "Fluted post beside urn arch",
+   "shows": "Column grooves beside rising arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Arch crest and block capital",
+   "shows": "Rib foot above niche and lid",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Vault rib above far niche",
-   "wrong": [
-    "The carved vault rib ends square above the niche crown, leaving a strip of brick visible between them."
-   ],
+   "shows": "Engraved molding above second niche",
+   "wrong": [],
    "small": []
   },
   {
@@ -407,17 +401,15 @@
   {
    "render": 5,
    "square": "A1",
-   "shows": "Lantern and grille near broken masonry",
+   "shows": "Grille and lamps by breach",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Rubble over column beside rib end",
-   "wrong": [
-    "The carved vault rib ends square above the niche crown, leaving a strip of brick visible between them."
-   ],
+   "shows": "Broken stone between arch shoulders",
+   "wrong": [],
    "small": []
   },
   {
@@ -444,7 +436,7 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Dish with pale offerings and trailing flowers",
+   "shows": "Bowl and hanging flowers clear of urn",
    "wrong": [],
    "small": []
   },
@@ -465,7 +457,7 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Chest protruding through water",
+   "shows": "Chest partially under water clear of shelving",
    "wrong": [],
    "small": []
   },
@@ -493,85 +485,81 @@
   {
    "render": 6,
    "square": "A1",
-   "shows": "Masonry courses left of rib",
+   "shows": "Brown brick courses near breach",
    "wrong": [],
    "small": [
-    "Straight horizontal breaks interrupt the brick grain."
+    "Two straight texture joins interrupt brick courses at close zoom."
    ]
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Fan frieze and fracture",
+   "shows": "Carved fan band at turn in vault",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Blue cavity edged with loose stone",
+   "shows": "Blue recess beyond projecting stones",
    "wrong": [],
-   "small": [
-    "A few hard rectangular boundaries in the blue stone behind the breach."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Right rib against broken masonry",
+   "shows": "Rib and stone edge over projecting molding",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Wall behind left arch",
+   "shows": "Courses between arch and broken support",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Shattered capital and projecting stones",
+   "shows": "Fractured capital bearing rib end",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Sill rubble over niche",
+   "shows": "Loose-looking stones wedged over arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Decorated rib stopping above curved stone",
-   "wrong": [
-    "The carved vault rib ends square above the niche crown, leaving a strip of brick visible between them."
-   ],
+   "shows": "Stepped molding meeting arch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Rough arch joint",
+   "shows": "Segment joint on niche arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Fractured column with protruding fragments",
+   "shows": "Polygonal broken ends of support",
    "wrong": [],
    "small": [
-    "The projecting chip has a very regular polygonal face."
+    "The largest broken face is unusually regular in outline up close."
    ]
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Near edge of lit arch",
+   "shows": "Rough arch over dark soffit",
    "wrong": [],
    "small": []
   },
@@ -592,14 +580,14 @@
   {
    "render": 7,
    "square": "A2",
-   "shows": "Pale patch over characters",
+   "shows": "Pale deposits across incised shelf edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Raised vines above carved shelf",
+   "shows": "Raised leaves behind eroded rim",
    "wrong": [],
    "small": []
   },
@@ -717,18 +705,16 @@
   {
    "render": 8,
    "square": "B3",
-   "shows": "Broad caps around opening",
+   "shows": "Uneven capstones and flooded shaft",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Lining beneath flooded lip",
+   "shows": "Worn low rim across from inner course",
    "wrong": [],
-   "small": [
-    "A small streak in the grain where the stones meet."
-   ]
+   "small": []
   },
   {
    "render": 8,
@@ -747,16 +733,18 @@
   {
    "render": 8,
    "square": "C3",
-   "shows": "Weathered faces at waterline",
+   "shows": "Front face darkening above water",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Shadow between adjacent blocks",
+   "shows": "Deep joint between two mottled blocks",
    "wrong": [],
-   "small": []
+   "small": [
+    "Grain pinches slightly in the deep joint."
+   ]
   }
  ],
  "enough": "The flooded nave and gate, shaft from both sides, lamps, shelf, memorials and broken vault expose each distinct fitting and kind of damage at player scale."

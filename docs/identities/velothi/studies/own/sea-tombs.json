@@ -1,64 +1,64 @@
 {
  "renders": [
-  "yard233sea-tombs-1.jpg",
-  "yard233sea-tombs-2.jpg",
-  "yard233sea-tombs-3.jpg",
-  "yard233sea-tombs-4.jpg",
-  "yard233sea-tombs-5.jpg",
-  "yard233sea-tombs-6.jpg",
-  "yard233sea-tombs-7.jpg",
-  "yard233sea-tombs-8.jpg"
+  "yard237sea-tombs-1.jpg",
+  "yard237sea-tombs-2.jpg",
+  "yard237sea-tombs-3.jpg",
+  "yard237sea-tombs-4.jpg",
+  "yard237sea-tombs-5.jpg",
+  "yard237sea-tombs-6.jpg",
+  "yard237sea-tombs-7.jpg",
+  "yard237sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "6c1af9e791e4e983ab65df661e684bd0bbec058086fc03ef61a5ed85e0e7735f",
-  "2d6ba8efbc371c8f35d2088d3eb5842d979eecc2aa9649b6527b4f6fba89d0f4",
-  "465eb35b6ab45e83b5976200b822099596627cb871df3993c49e228b1ae3838d",
-  "140085d7e5ea1f42bc0ccc4e14cd021f089f8cedb1fa84fffdf3838c14174919",
-  "482f86842bdb3f201752d58c1e52e023dc3851526518b14a8e2fc66d833895d1",
-  "85248251c7305fccc0ecb0e9fcd2e1fb83e5013d4e4454131f27bbfcf5e85cca",
-  "323bcbead8e2a40b6469c07321df57f82a8cc4ed0ba6329a66a4570dc9ac4d14",
-  "02de40b97718e12cf15e8ea1d952ccdf685a39480fde7634b95e6294c1149057"
+  "cd1eacf279fbcd0b73805f1b6d2f3210ac53aae05fa317e0378ad4df5998209c",
+  "9306cbb4fe1873b1f4772e2a95a4e83d71c46a76db986d6c0738c5b526a87b83",
+  "d722f941acde11d067aa3d5e7d380863400e737216ff75ebbd227c5a8345b94a",
+  "8d795be5d37b173c739f6f30e95bb2e308453ecfd38afc427669e4a19af28659",
+  "c457e7db0856d935f616010ba737b580faeef4ba44979a2bda21b30cbd890c44",
+  "c5d3c5547d6b864a0c2ca4c50d7ead4b73a53792438bc4df09bdedbcb0497d6a",
+  "9b0c583f203d7f436a305e4bf58bcad9f3845385de5b5b04d5e1f26dbd565a88",
+  "f81e948e0a74c4befdd5ecf3d7faf3e03620b004ae33f51ece128cf92711b640"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Stepped feet, multiple bands of growth, carved roof discs and inset windows sustain the distant view despite repetitive colouring at the bases."
+   "says": "Carved discs, ribbed corners and deep blind openings carry across all three towers. Orange weathering is more evenly banded than in the study."
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "Intricate door grilles, projecting lamps and successive layers of arched masonry carry through to the rear."
+   "score": 97,
+   "says": "Grilles, hanging lamps and distinct stepped profiles remain legible on the far sides as well as the occupied landing."
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Worn flags, the carved gate return, layered growing joints and fine trap weave hold up on approach."
+   "score": 98,
+   "says": "Incised webs, uneven flags and basketry give the approach as much close detail as the study's broken masonry."
   },
   {
    "render": 4,
    "score": 95,
-   "says": "Recessed lettering and layered brick trim match the richness, though the growth ends abruptly at the buttress sides."
+   "says": "The fluted trim and inset tablet have depth. Orange growth ends more abruptly at the edges of the supports than in the study."
   },
   {
    "render": 5,
-   "score": 95,
-   "says": "Knots, floats, rim loops, coil and woven crossings supply fine relief, with less weathering on the timber."
+   "score": 98,
+   "says": "The net sags between its lashings and the trap shows individually bound hoops. The paving is less crisp than the weave."
   },
   {
    "render": 6,
-   "score": 86,
-   "says": "The detached stumps show convincing granular wear but the nearby piers have smooth regular blocks and geometric grey patches in place of the same weathering."
+   "score": 95,
+   "says": "Salt, algae and chipped leaning stumps distinguish the old piers. The bridge shoulders have sharper edges than the study's worn stone."
   },
   {
    "render": 7,
-   "score": 91,
-   "says": "Good incised trim and crust over the flat wall, but the projected courses turn into streaks around the buttress and lose the broken granular edges."
+   "score": 95,
+   "says": "Layered courses, shell clusters and leaf growth break up the foot. Staining follows the bevels too closely in places."
   },
   {
    "render": 8,
-   "score": 93,
-   "says": "Broken paving is deeply textured, but even seams, smooth dark parapet remnants and sharply cut pier marks lack the irregular wear of the study."
+   "score": 96,
+   "says": "Uneven edges and distinct broken pilings carry the causeway. The central flag joints have less variation in growth than the study."
   }
  ],
  "squares": [
@@ -93,58 +93,58 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Recessed lights and stepped footing",
+   "shows": "Stepped tower edge against shore",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Arch undersides over blind niches",
+   "shows": "Bridges above blind arches and red lights",
    "wrong": [],
    "small": [
-    "Orange wear repeats at the same height and spacing on multiple feet."
+    "The orange band is nearly the same width on every tower."
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Low tower and horned parapet",
+   "shows": "Roof discs and horns on the lowest tower",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Hoist by ruined gate",
+   "shows": "Hoist and isolated arched wall among ferns",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Western foot in water",
+   "shows": "Water below flared toe",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Mossy foundations reflected",
+   "shows": "Twin reflections below bleached blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Footing beside bank",
+   "shows": "Tower foot against sand and rock",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Rocky landing",
+   "shows": "Angular rocks skirt the hoist",
    "wrong": [],
    "small": []
   },
@@ -179,56 +179,56 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Gate stump and fire",
+   "shows": "Ruin and brazier behind mesh",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Crane beside glowing windows",
+   "shows": "Hoist silhouette alongside tower",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Two lamp-lit bridge doors",
+   "shows": "Two door lamps above bridges",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Far stepped buttress",
+   "shows": "Stepped flank and distant shore",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Low span to bank",
+   "shows": "Low bridge meets sandy bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Rocky bank in sun",
+   "shows": "Rocks below ferns in sun",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Tower shoes in shadow",
+   "shows": "Dark tower feet with reflected slits",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Outer footing and ripples",
+   "shows": "End of tower reflection",
    "wrong": [],
    "small": []
   },
@@ -272,14 +272,14 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Web engraved arch framing sacks",
+   "shows": "Web pattern around arched passage with sacks beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Tied posts and traps by lit door",
+   "shows": "Basket and wrapped poles by gridded door",
    "wrong": [],
    "small": []
   },
@@ -293,32 +293,32 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Raised paving verge",
+   "shows": "Raised kerb stones above sand",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Weathered flagstones",
+   "shows": "Rough staggered paving with green joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Parapet stump and split verge",
+   "shows": "Broken edge by a dark stone post",
    "wrong": [],
-   "small": [
-    "Small grass tips form stiff triangles."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Sprouts by striated rocks",
+   "shows": "Leaf clusters on shoreline rock",
    "wrong": [],
-   "small": []
+   "small": [
+    "The two leaf fans have very similar bends."
+   ]
   },
   {
    "render": 4,
@@ -330,7 +330,7 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "Lit masonry and rib",
+   "shows": "Fluted corner and ashlar setbacks",
    "wrong": [],
    "small": []
   },
@@ -351,58 +351,58 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Fern patch and flowers",
+   "shows": "Flowers between fronds at shore",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Lichen at buried corner",
+   "shows": "Foot of moulding and lichen on angled supports",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Inscribed blind arch",
+   "shows": "Recessed plaque beside stained masonry",
    "wrong": [],
-   "small": []
+   "small": [
+    "The orange stain ends in a straight line on the side block."
+   ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Two foundation courses over water",
+   "shows": "Pale ledges edging the water",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Grass and drooping leaves",
+   "shows": "Grass under fronds",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Tufts on sandy slope",
+   "shows": "Tufts rooted on a sand slope",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Boulder and salt crust",
+   "shows": "Leaves against rock and white stone toe",
    "wrong": [],
-   "small": [
-    "Tiny pale sliver on side of base."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Moss on projecting base",
+   "shows": "Water and mossy corner",
    "wrong": [],
    "small": []
   },
@@ -444,20 +444,16 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Knotted net with weight ring",
+   "shows": "Wooden floats over a sagging net and weight",
    "wrong": [],
-   "small": [
-    "Some cords look frayed to pixels down one column in the middle fold."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Trap rim and rope coil",
+   "shows": "Basket hoops against a lashed post",
    "wrong": [],
-   "small": [
-    "Post grain looks smeared vertically."
-   ]
+   "small": []
   },
   {
    "render": 5,
@@ -469,9 +465,11 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Pitted floor",
+   "shows": "Dark pitted paving",
    "wrong": [],
-   "small": []
+   "small": [
+    "The paving grain softens at this distance."
+   ]
   },
   {
    "render": 5,
@@ -490,7 +488,7 @@
   {
    "render": 5,
    "square": "C4",
-   "shows": "Platform edge by sand",
+   "shows": "Low stone lip beside sand",
    "wrong": [],
    "small": []
   },
@@ -513,19 +511,17 @@
   {
    "render": 6,
    "square": "A3",
-   "shows": "Brazier above landing pier",
-   "wrong": [
-    "The pale stripe breaks into a straight grey ribbon across the foot of the far pier, with triangular ends."
-   ],
+   "shows": "Brazier on a ledge beyond bridge pier",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Low arch behind near pier",
+   "shows": "Shallow span beneath a capped parapet",
    "wrong": [],
    "small": [
-    "A short grey strip is visible under the span."
+    "A narrow horizontal ledge has streaked grain."
    ]
   },
   {
@@ -538,24 +534,22 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "Broken stump joint",
+   "shows": "Off-centre stone stump rising from water",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Lichen and salt streaks",
+   "shows": "Orange flecks on bleached upper block",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Pale patch over dark pier base",
-   "wrong": [
-    "The salt mark looks like a grey cutout with a sharp triangular end crossing the corner of the pier."
-   ],
+   "shows": "Recess in stepped pier under arch",
+   "wrong": [],
    "small": []
   },
   {
@@ -582,14 +576,14 @@
   {
    "render": 6,
    "square": "C4",
-   "shows": "Pier toe at water",
+   "shows": "Foot of green pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Corner rib and stone patch",
+   "shows": "Moulding between corner stones and window",
    "wrong": [],
    "small": []
   },
@@ -603,78 +597,74 @@
   {
    "render": 7,
    "square": "A3",
-   "shows": "Inside corner at moulding",
+   "shows": "Deep return with faint red glints",
    "wrong": [],
    "small": [
-    "Two red flecks shine below the stone in the inside corner."
+    "Two pinpoints of red show under the stone course at right."
    ]
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Grey projecting blocks",
+   "shows": "Grey block overhang above moss",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Leaves at fan frieze",
+   "shows": "Sprouts below orange patches",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Salted stones under carved trim",
+   "shows": "Three bands of tide staining with shell-like bumps",
    "wrong": [],
-   "small": [
-    "A few grey blemishes stand out as smooth blobs."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Green footing at recess",
+   "shows": "Leaves in bed joint beside inner corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Orange and white buttress facing",
-   "wrong": [
-    "The orange and white courses on the buttress stretch into long stripes around bends and flat sliced ends at the sides."
-   ],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C1",
-   "shows": "Notch in white course",
+   "shows": "Flared buttress with stained projecting toe",
    "wrong": [],
    "small": [
-    "Short grey strip exposed under left end of upper course."
+    "The pale streaks pull diagonally across the projecting bevels."
    ]
   },
   {
    "render": 7,
+   "square": "C1",
+   "shows": "Small grey knob over green ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
    "square": "C2",
-   "shows": "Glare on green margin",
+   "shows": "Sun reflected under masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Water in corner",
+   "shows": "Water in wall recess",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Outer foot reflection",
+   "shows": "Toe corner in water",
    "wrong": [],
    "small": []
   },
@@ -695,7 +685,7 @@
   {
    "render": 8,
    "square": "A3",
-   "shows": "Tower entrance beyond fire",
+   "shows": "Red grille above ruined arch and trap",
    "wrong": [],
    "small": []
   },
@@ -709,63 +699,61 @@
   {
    "render": 8,
    "square": "B1",
-   "shows": "Reeds and raised curb",
+   "shows": "Raised kerb stones and reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Flags and ruined rail",
+   "shows": "Low post beside worn road",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Three courses of parapet and piers",
+   "shows": "Stepped post and projecting ends along causeway",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Outer stumps in shallows",
-   "wrong": [
-    "The dark pier has a straight grey band cut off across the blocks, conspicuous beside the crusted stumps."
-   ],
+   "shows": "Two tilted stumps offshore",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Chipped edges in low light",
+   "shows": "Bevelled sunlit paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Leaves in paving joints",
+   "shows": "Leaves in broad joints",
    "wrong": [],
    "small": [
-    "Flat tan backing shows through the broad straight seams."
+    "The fill between flags is uniformly tan here."
    ]
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Paving meeting dark pier",
+   "shows": "Beam ends between paving and pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Pier edge and reflection",
+   "shows": "Stained block beside reflection",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "The three towers and the stairs of bridges from both sides, catchers’ gate and gear, landing and salt line at the stumps and piers and the broken causeway cover the separate construction."
+ "enough": "Both sides of the three towers, the stair of bridges, gate, landing and fishing gear, salt on the pier and buttress, and causeway flagstones cover the distinct work."
 }

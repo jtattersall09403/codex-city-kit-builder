@@ -674,6 +674,13 @@ def bay(w=7.4,seed=1,floor=True,split=False,broken_pier=False):
             rock-=depth[...,None]*[1.,0.,.73]
             uv=np.stack([rock[...,1]*.48,.6+.21*t],2)
             m.grid(BRINE,rock,uv,(.79+.22*wash)[...,None]*[.49,.87,1.42],smooth=False)
+    # The central rib takes its thrust on the keystone of the niche.
+    # Step the capital out into the room until it cradles all three rolls.
+    for side in (-1,1):
+        for j,(z,span,depth) in enumerate(((3.285,.34,.34),(3.358,.49,.41),(3.424,.55,.444))):
+            x=side*(w/2-.087)
+            craft.member(m,(x,1.5-span/2,z),(x,1.5+span/2,z),depth,.092,
+                         M.STONE,"rib" if j!=1 else "names",arris=.012)
     for y in (0.,1.5):
         # Follow the smooth intrados across the central channel.
         t = np.linspace(0,math.pi,21)

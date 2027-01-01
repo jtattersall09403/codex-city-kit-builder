@@ -673,3 +673,20 @@ def test_torn_pennon_stays_finite_through_last_course(span, height, seed):
     assert all(np.isfinite(a).all() for a in (p, uv, col, normals))
     assert p[..., 2].min() < -.65*height
     assert not m.hulls and not m.boxes
+
+
+def test_coastal_tide_follows_the_face_without_cutting_through_the_course():
+    m = stock.Mesh()
+    m.quad(stock.WALL, (0,0,-.5), (2,0,-.5), (2,0,1.1), (0,0,1.1))
+    m.quad(stock.WALL, (0,0,1.1), (2,0,1.1), (2,1,1.1), (0,1,1.1))
+    m.quad(stock.WALL, (0,0,3), (2,0,3), (2,0,4), (0,0,4))
+    coated = stock.Mesh()
+    finish._shore(coated, stock.WALL, *m.merged()[stock.WALL], 0., .3)
+    surfaces = coated.merged()
+    assert set(surfaces) == {stock.WALL, stock.LITTORAL, stock.BRINE}
+    assert coated.count == m.count
+    for p, uv, _, _ in surfaces.values():
+        assert (abs(np.linalg.det(uv[:,1:]-uv[:,:1])) > 1e-8).all()
+    assert np.allclose(surfaces[stock.LITTORAL][0][...,1], 0.)
+    assert np.allclose(surfaces[stock.BRINE][0][...,2], 1.1)
+    assert surfaces[stock.WALL][0][...,2].min() == 3.

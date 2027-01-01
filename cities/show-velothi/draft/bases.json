@@ -2802,7 +2802,7 @@
    -76,
    -75,
    -4,
-   76,
+   75,
    75,
    34
   ]
@@ -2812,11 +2812,11 @@
   "sig": "STAT",
   "obnd": [
    -100,
-   108,
+   107,
    -1,
    151,
-   136,
-   232
+   135,
+   249
   ]
  },
  "ARGVsDrainedWall": {
@@ -3135,10 +3135,10 @@
   "model": "Argonia\\Velothi\\ARGVsFamilyCage.nif",
   "sig": "STAT",
   "obnd": [
-   -38,
+   -36,
    -31,
    -1,
-   38,
+   36,
    31,
    72
   ]
@@ -3375,10 +3375,10 @@
   "model": "Argonia\\Velothi\\ARGVsPilotAltar.nif",
   "sig": "STAT",
   "obnd": [
-   -92,
+   -95,
    -72,
-   -2,
-   92,
+   0,
+   95,
    12,
    184
   ]
@@ -3387,10 +3387,10 @@
   "model": "Argonia\\Velothi\\ARGVsPrayerBench.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
+   -50,
    -26,
    -1,
-   48,
+   50,
    20,
    34
   ]
@@ -3519,10 +3519,10 @@
   "model": "Argonia\\Velothi\\ARGVsOarsmanCage.nif",
   "sig": "STAT",
   "obnd": [
-   -32,
+   -31,
    -31,
    -1,
-   32,
+   31,
    31,
    92
   ]
@@ -5811,10 +5811,10 @@
   "model": "Argonia\\Velothi\\ARGVsDralasCageWoven.nif",
   "sig": "STAT",
   "obnd": [
-   -38,
+   -36,
    -31,
    -1,
-   38,
+   36,
    31,
    72
   ]
@@ -5835,10 +5835,10 @@
   "model": "Argonia\\Velothi\\ARGVsDralasCage48.nif",
   "sig": "STAT",
   "obnd": [
-   -23,
+   -22,
    -22,
    -1,
-   23,
+   22,
    22,
    52
   ]

@@ -36,9 +36,10 @@ def finish(prefix, assembly, colours):
             [(prefix+k, *pose) for k, *pose in refs])
 
 
-def tide(make, z=0., seed=0, *, inland=False):
+def tide(make, z=0., seed=0, *, inland=False, coastal=False):
     """Wrap a maker. z is the origin's height above the sea in metres.
     Use inland for freshwater stains alone. Salt crust below the wrack line, orange lichen on the drier courses.
+    Use coastal on exposed basalt to carry the tide sheet across the whole face and its returns.
     """
     def make_worn():
         m = make()
@@ -60,13 +61,41 @@ def tide(make, z=0., seed=0, *, inland=False):
                     continue
                 salt = np.clip(1-abs(height-.53)/.40, 0, 1)[..., None]
                 c = np.minimum(1., c*(1-wet*[.42, .32, .58])+salt*[.49, .49, .46])
-                _salt(result, mat, p, uv, c, n, z, phase)
+                if coastal:
+                    # The tide sheet already contains the broken salt line.
+                    # Let it run around the stones without cutting ribbons
+                    # out of the walls where two coarse triangles meet.
+                    _shore(result, mat, p, uv, c, n, z, phase)
+                else:
+                    _salt(result, mat, p, uv, c, n, z, phase)
             else:
                 result.parts.setdefault(mat, []).append((p, uv, c, n))
         if stone and not inland:
             _colonies(result, np.concatenate(stone), z, rng)
         return result
     return make_worn
+
+
+def _shore(m, mat, p, uv, c, n, z, phase):
+    from vs_stock import LITTORAL, BRINE
+    normals = unit(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]))
+    low = (p[...,2].min(1)+z < 1.44) & (p[...,2].max(1)+z > -.5)
+    flank = low & (abs(normals[:,2]) < .72)
+    for mask, sheet in ((~low,mat),(flank,LITTORAL),(low & ~flank,BRINE)):
+        if not mask.any():
+            continue
+        a = p[mask]
+        if sheet == mat:
+            tex, tint = uv[mask], c[mask]
+        elif sheet == LITTORAL:
+            direction = unit(np.cross([0.,0.,1.], normals[mask]))
+            u = np.sum(a*direction[:,None],axis=2)
+            h = a[...,2]+z
+            tex = np.stack([u/3+phase,.24+(h+.047*np.sin(6*u+phase))/3],2)
+            tint = np.clip(.32+.62*c[mask],.37,1.12)
+        else:
+            tex, tint = a[...,:2]*.54, c[mask]
+        m.tris(sheet,a,tex,tint,n[mask])
 
 
 def _split(poly, level):

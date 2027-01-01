@@ -2,26 +2,26 @@
  "leave": "Move the glass to the loft so the solid stair does not close across it.",
  "study_sha": "92f1fb9df863ee5e9134d71a9fb06bd5575e1dff217a9e61b3bfa647f022c1ab",
  "renders": [
-  "FirstTomb-pass124-1.jpg",
-  "FirstTomb-pass124-2.jpg",
-  "FirstTomb-pass124-3.jpg",
-  "FirstTomb-pass124-4.jpg",
-  "FirstTomb-pass124-5.jpg",
-  "FirstTomb-pass124-6.jpg",
-  "FirstTomb-pass124-7.jpg"
+  "yard240sea-tombs-1.jpg",
+  "yard240sea-tombs-2.jpg",
+  "yard240sea-tombs-3.jpg",
+  "yard240sea-tombs-4.jpg",
+  "yard240sea-tombs-5.jpg",
+  "yard240sea-tombs-6.jpg",
+  "yard240sea-tombs-7.jpg"
  ],
  "renders_sha": [
-  "65f08108a8c6f86f9142312c0f0138a07c625a9f19123116d74ed6e1241348b6",
-  "1190ee1e613cf83d6e7754b25b3bada0cdbfd4b36959eb202caea8b01aa6a08e",
-  "633500251f159f19d0ce72de9d1ea9c3785f9ac92706b302fb724d3018a8f354",
-  "020da1f3767f1162584874d7eeb9480218791964a8ba9d726f33254a3c48ee40",
-  "159d079e8ec59603dcea2af165150f361cefdb937a344e8b009d068df062edb7",
-  "d8367630766564a234c9f68cd2c2ce76298e83d1c8fd90a20403d381564a0c43",
-  "49eb166eba6febfe14fd6e41c96f1cae7365d559b75aadaaf6e154e269e8eea7"
+  "76a1c1dee1a678aff1705d3677da63a07889c7bd8796ff2b3e5d93f626d925f5",
+  "e7d64acbe07bb3e71874bf2a4fb88932bc7165f5f5d526a80358bfad2b455fba",
+  "c46c99fd08f29764c341ae05eb852db763a97adb38064d5325fee4f875fd0888",
+  "0b99ab9da928fa0b6f59ef337c4667ae472312a329464964dc62e2f27eb04a08",
+  "8560e4566125a8a1556aa4c0801c31cbcefa1743b0208cbe5e8455e8f2303755",
+  "a18964570acff3503e6d549a1030a2c2dc00139705d3ff3f2736cc41efe490b8",
+  "52490ff5ce4c35a1489dbfe076029624ff88ad6bc58ca3f0b099d547b9434cb5"
  ],
  "whole": {
   "score": 95,
-  "says": "Comparable depth, workmanship and fullness across the chamber. Deep lined recesses, metal cages, tiered coping and overgrown stair carry the view. Mineral runs look more regular and less embedded in the stone than in the study."
+  "says": "The deep lined bays, carved ledges, suspended lanterns, root growth and elaborate stair give the room comparable depth and fullness. The study has finer weathering where stone meets paving and on the basin, where the render shows conspicuous separate lumps."
  },
  "squares": [
   {
@@ -34,9 +34,9 @@
     4.4
    ],
    "render": 4,
-   "there": "Moulded arch with jointed soffit around three finial jars with interlinked bands.",
-   "says": "Richer concentric stonework and fittings balance simpler wear on the jar bodies.",
-   "score": 97
+   "there": "Three graduated lids inside a ribbed arch with individually jointed inner courses.",
+   "says": "The deep layered vault and projecting mouldings match the rough arch for richness.",
+   "score": 99
   },
   {
    "square": "A2",
@@ -48,8 +48,8 @@
     6.8
    ],
    "render": 6,
-   "there": "High stair with capped posts, bronze collars, paired bent rods and worn rail beside trailing stems.",
-   "says": "Comparably elaborate assembly and variation of materials. The study has smoother curves.",
+   "there": "Capped posts, collars, bent infill with central bosses and plants over the stair.",
+   "says": "Extra layers on the treads and handrail balance the more angular bends and simpler patina. Glass judged upstairs.",
    "score": 95
   },
   {
@@ -62,9 +62,9 @@
     5.7
    ],
    "render": 2,
-   "there": "Recessed loft glass with scaled panes, vertical bars and inscribed arch on projecting sill.",
-   "says": "Deep return and detailed glazing compensate for cleaner sill. Loft position intentional.",
-   "score": 97
+   "there": "Loft window with overlapping red panes, vertical bars, cut rim and a deep stone lining.",
+   "says": "The layered glazing and worked edge add detail to a reveal of comparable depth.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -76,9 +76,9 @@
     4.25
    ],
    "render": 1,
-   "there": "Fan keystone over a lined bay, three stepped lids and a faceted hanging lamp.",
-   "says": "Added carved crest, multiple rings and fitted metalwork give at least comparable detail.",
-   "score": 99
+   "there": "Fan keystone over a lined recess, pendant in an angular metal cage at its crown.",
+   "says": "The segmented arch, crest and pendant give the crown more relief than the study.",
+   "score": 100
   },
   {
    "square": "B1",
@@ -90,8 +90,8 @@
     9
    ],
    "render": 4,
-   "there": "Bracketed shelf above a large caged jar, offerings and moulded sill.",
-   "says": "Strong relief in the cage and shelf offsets the more even terracotta surface.",
+   "there": "Stepped shelf brackets, repeated cuts along the shelf, pale hanging crust and a lattice around a vessel.",
+   "says": "The corbels and metalwork carry as much detail though the shelf stains repeat.",
    "score": 96
   },
   {
@@ -104,9 +104,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Blockwork under the stair with pale deposits, ivy, hanging moss and a caged pendant.",
-   "says": "Three identical parallel trails recur down the wall, missing the broken runs spreading through block joints in the study.",
-   "score": 89
+   "there": "Moulded stair edge against uneven masonry with trailing roots and a ribbed globe lamp.",
+   "says": "There is less joint staining, balanced by growth at several depths and the elaborate pendant.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -118,9 +118,9 @@
     9.9
    ],
    "render": 4,
-   "there": "Low turned posts with sloping metal caps, paired curves and central boss over edged steps.",
-   "says": "Equivalent layers and joint detail though the curves kink and the posts have less fine patina.",
-   "score": 95
+   "there": "Ball posts with faceted collars and angular double curves between them.",
+   "says": "The study has smoother sweeps and finer green pitting. The render shows abrupt bends and long straight stripes down the posts.",
+   "score": 93
   },
   {
    "square": "B4",
@@ -132,8 +132,8 @@
     8.8
    ],
    "render": 7,
-   "there": "Caged burial vessel beneath inscribed shelf with wall medallions and small offerings.",
-   "says": "Worked bands and raised medallions match the richness of the clustered jars.",
+   "there": "Corbelled shelf with pale trails over star medallions and a projecting looped metal frame.",
+   "says": "Comparable depth with finer metalwork around the lower vessel and less varied wear on the lip.",
    "score": 97
   },
   {
@@ -146,9 +146,9 @@
     9.6
    ],
    "render": 1,
-   "there": "Pitted paving with inset edging at the foot of a stepped sill with moss and mineral deposits.",
-   "says": "Comparable worn joints and added border detail offset the coarser buildup.",
-   "score": 95
+   "there": "Irregular flag joints beside a narrow inset border and crusted base.",
+   "says": "The study has finer pits and more distinct wear on individual flags. Similar soft mottling covers adjacent slabs here.",
+   "score": 93
   },
   {
    "square": "C2",
@@ -160,9 +160,9 @@
     9.2
    ],
    "render": 5,
-   "there": "Tiered basin with proud geometric panel and patterned fascia above a crusted base.",
-   "says": "Richer relief and incisions offset coarser deposits and less nuanced metal.",
-   "score": 96
+   "there": "Thick relief panel beside a marked band, splayed foot and separate clusters of angular deposits.",
+   "says": "The study has finer relief curves and deposits graduating into stains. Here salt looks like loose stones beside a clean plinth.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -174,9 +174,9 @@
     9.1
    ],
    "render": 3,
-   "there": "Clamped rim with chipped edges over a star panel and angular ash flakes.",
-   "says": "Strong rim detail, but the deposits look like separate pebbles and the bent rim texture stretches over chips.",
-   "score": 94
+   "there": "Joint straps across a chipped rim, angular ash fragments, ridged foot and pale nodules.",
+   "says": "The study has finer ash grains among the clumps and more convincing corrosion. The coping grain stretches over its chips and the crust breaks into separate polygonal beads.",
+   "score": 90
   },
   {
    "square": "C4",
@@ -188,10 +188,10 @@
     9.4
    ],
    "render": 1,
-   "there": "Recessed plinths with hanging green tufts and pale banks along the paving trim.",
-   "says": "Repeated tufts and smooth banks have less fine transition into the masonry than the mottled trails in the study.",
-   "score": 93
+   "there": "Layered sill with trailing vegetation and pale heaps along the inlaid floor edge.",
+   "says": "Deposits form repeated aprons at the sill. The study has more varied thin runs connecting the ledge to the encrusted joints.",
+   "score": 92
   }
  ],
- "whole_sha": "2f6c779524e5e1cc5514f7a73a0b74664c1ed529421dae96568cc5949de194e4"
+ "whole_sha": "8c3840a8c2eaee5e82b65e6d39cc82f89efb74e73311c199be24d9292397ac31"
 }

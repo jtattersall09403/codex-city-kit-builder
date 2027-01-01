@@ -423,8 +423,13 @@ def returns(w,level,seed):
                 damp = np.clip(.85-(z+step)*.8+.21*np.sin(11*along+seed),0,1)
                 tint = (1.-damp[...,None]*[.38,.21,.34])*rng.uniform(.59,1.08)
                 if j<2:
-                    v0 = .24+(z+step)/3. if j==0 else .24+(.75+v*1.36)/3.
-                    uv = np.stack([along/3.+seed*.17,v0],2)
+                    # Carry the lichen over the bevel to the bed, measuring
+                    # the actual slope and each curved return in metres.
+                    rise = np.cumsum(np.linalg.norm(np.diff(p,axis=0,prepend=p[:1]),axis=2),axis=0)
+                    run = np.cumsum(np.linalg.norm(np.diff(p,axis=1,prepend=p[:,:1]),axis=2),axis=1)
+                    offset = .13*np.sin(along*8+seed)+.052*np.sin(13*v+2*i)
+                    v0 = .24+((.13 if j==0 else 1.44)+rise-rise[4]+offset)/3.
+                    uv = np.stack([run/3.+seed*.17+i*.37,v0],2)
                     m.grid(LITTORAL,p,uv,tint,flip=not hand)
                 else:
                     m.grid(BRINE,p,np.stack([along,z],2)*.66,tint,flip=not hand)

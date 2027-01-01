@@ -255,12 +255,21 @@ def chart(w=2.28):
     for h,width,depth,rise,band in ((.09,w+.33,1.09,.18,"rib"),(.47,w-.15,.77,.62,"names"),
                                      (.784,w,.86,.136,"rib"),(.9,w+.19,.97,.16,"a")):
         craft.member(m,(-width/2,-.46,h),(width/2,-.46,h),depth,rise,made.STONE,band,arris=.028)
+        # Return the profile down both cheeks of the altar. A bronze
+        # nail closes each corner of the two broad mouldings.
+        for side in (-1,1):
+            x=side*(width/2-.009)
+            craft.member(m,(x,-.46-depth/2,h),(x,-.46+depth/2,h),
+                         .061,rise,made.STONE,band,arris=.014)
+            if rise>.14:
+                for y in (-.46-depth/2+.072,-.46+depth/2-.072):
+                    craft.turned(m,(x,y,h),(side,0,0),[(0,.052),(.041,.047),(.054,.028)],BRZ,"plate",9)
     m.solid((0,-.46,.49),(w+.19,.97,.98))
     for x in (-.94,0,.94):
         craft.member(m,(x,-.87,.137),(x,-.87,.816),.137,.121,made.STONE,"rib",arris=.018)
     for s in (-1,1):
         _wave(m,np.array([s*.07,-.875,.48]),np.array([s*.90,-.875,.48]),.234,.033)
-    for y,z,reach in ((-.948,.911,.261),(-1.004,.056,.142)):
+    for y,z,reach in ((-.945,.911,.094),(-1.005,.056,.084)):
         _efflorescence(m,np.c_[np.linspace(-w/2,w/2,57),np.full(57,y),np.full(57,z)],FRONT,R,reach,z>.5)
     # Keep the writing on the raised border. Set the ship into the dark field.
     f=Face((-w/2,-.012,.98),(w/2,-.012,.98),(-w/2,-.012,2.69),(w/2,-.012,2.69))
@@ -325,8 +334,14 @@ def seat(length=1.36):
         tube(m,CLOTH,edge+[0,-.002,.002],.005,4,.76)
     rng=rand("seat at the sea")
     _efflorescence(m,[(-length*.48,-.231,.383),(.074,-.231,.383)],FRONT,rng,.133,True)
-    for x in (-length*.34,length*.34):
-        _efflorescence(m,[(x-.11,-.169,.064),(x+.11,-.169,.064)],FRONT,rng,.156)
+    for side in (-1,1):
+        x=side*length*.34
+        for z in (.043,.253):
+            craft.member(m,(x,-.184,z),(x,.184,z),.277,.064,made.STONE,"rib",arris=.011)
+        craft.member(m,(side*length*.5,-.231,.357),(side*length*.5,.231,.357),
+                     .049,.137,made.STONE,"rib",arris=.011)
+        craft.turned(m,(x,-.165,.147),FRONT,[(0,.081),(.022,.076),(.028,.061),
+                     (.031,.043),(.056,.024)],BRZ,"plate",12)
     m.add(sailcloth())
     tube(m,ROPE.mat,p[-1],.008,5,.9)
     for y in (.195,-.197):
@@ -406,7 +421,9 @@ def _efflorescence(m,line,normal,R,reach=.16,hanging=False):
     for _ in range(round(length*1.7)):
         a=R.uniform(.02,length-.02)
         seep+=R.uniform(.28,.98)*np.exp(-((t-a)/R.uniform(.038,.142))**2)
-    p=centres[:,None]+normal*depth[:,None]*(.39+v[:,None,None])
+    fade=np.clip(np.minimum(t,length-t)/.11,0,1)
+    seep*=.19+.81*fade
+    p=centres[:,None]+normal*(depth[:,None]*(.39+v[:,None,None])-.037*(1-fade[:,None,None]))
     p+=Z*sign*(seep[:,None]*offsets*reach)[:,:,None]
     uv=np.stack(np.broadcast_arrays(t[:,None]*1.2,offsets[None]*.18),2)
     tone=np.array([.29,.44,.74,.96,.77,.54,.33])
@@ -433,15 +450,22 @@ def urn_mount(woven=False):
     for side in (-1,1):
         tube(m,METAL,[(side*x,0,z) for x,z in ((.342,0),(.358,.129),(r,.291),
              (r,h*.74),(r,.89),(.26,h+.03))],.024,6,1.07)
-        a=np.linspace(-.2,math.pi+.24,15)
-        p=np.c_[side*(r-.09+.117*np.sin(a)),0*a,h-.044+(.076 if woven else .137)*np.cos(a)]
-        tube(m,METAL,p,.021,5,1.31)
+        # Close each grip between the cap and its own upright. The
+        # rowers stand .86 apart, so both hooks stay inside the band.
+        a=np.linspace(0,1,22)
+        x=.251+(r-.251)*(1-(1-a)**3)
+        z=h+.024+.03*np.sin(math.pi*a)-.239*a*a
+        p=np.c_[side*x,.069*np.sin(math.pi*a),z]
+        tube(m,METAL,p,.019,7,1.31)
+        for u in (p[0],p[-1]):
+            craft.turned(m,u-[0,.034,0],(0,1,0),[(0,.023),(.01,.032),(.059,.032),(.073,.019)],
+                         BRZ,"plate",9,1.29)
     lid=Mesh()
     craft.turned(lid,0*Z,Z,[(0,.269),(.036,.285),(.058,.237),(.096,.221),
                     (.144,.119),(.148,.065),(.206,.07),(.233,.026)],BRZ,"plate",16,1.21)
     for z,rad in ((.04,.282),(.103,.222),(.157,.076)):
-        craft.turned(lid,z*Z,Z,[(-.01,rad),(0,rad+.012),(.014,rad-.01)],
-                     BRZ,"strap",16,1.48,cap=False)
+        craft.turned(lid,z*Z,Z,[(-.01,rad),(0,rad+.012),(.009,rad-.023)],
+                     BRZ,"strap",16,1.48,cap=True)
     m.add(lid,h*Z,scale=(1,1,.19 if woven else .93))
     return m
 
@@ -599,11 +623,11 @@ def stair_salt(seed=135):
     rng=rand(seed)
     for j in range(8):
         x=-1.35+j*.416
-        z=.895*(x+2.25)-.34
+        z=.895*(x+2.25)-.088
         low=max(.031,(x+.65)*.964+.07)
         length=min(rng.uniform(.16,.43),z-low-.11)
         a=np.linspace(x-rng.uniform(.063,.16),x+rng.uniform(.058,.21),18)
-        top=np.c_[a,np.full_like(a,1.858),z+.89*(a-x)]
+        top=np.c_[a,np.full_like(a,1.828),z+.89*(a-x)]
         _seep(m,top,top-Z*length*1.81,FRONT,rng)
         bloom(m,top[::4],FRONT,seed+j,.027)
     m.parts[ASH]=[(p,uv,c*[.45,.49,.38],n) for p,uv,c,n in m.parts[ASH]]
@@ -617,7 +641,7 @@ def stair_salt(seed=135):
     # Follow three joints beyond the underside of the string.
     for i in (1,3,6):
         x=-1.35+i*.416
-        z=.895*(x+2.25)-.34
+        z=.895*(x+2.25)-.088
         low=max(.031,(x+.65)*.964+.07)
         t=np.linspace(0,1,22)
         for j in (0,1,2):
@@ -625,11 +649,17 @@ def stair_salt(seed=135):
             spread=rng.uniform(.015,.047)
             end=low+rng.uniform(.01,.27)*(z-low)
             bend=spread*np.sin(t*rng.uniform(6,19)+phase)*np.sin(t*np.pi)
-            line=np.c_[x+.05*j+bend,1.853+.014*np.cos(t*math.tau+phase),z+(end-z)*t]
-            line[[0,-1],1]=1.88
+            line=np.c_[x+.05*j+bend,1.842+.014*np.cos(t*math.tau+phase),z+(end-z)*t]
+            line[[0,-1],1]=1.902
             tube(m,ASH,line,(.012-.007*t)*(1+.38*np.cos(25*t+phase)),4,(.55,.64,.47))
-    for x,z in ((-1.11,.81),(.16,1.84),(1.58,3.12)):
-        m.add(green.fringe(.42,.38,seed+int(20*x),wind=True),(x,1.836,z))
+    for x,z in ((-1.11,1.01),(.16,2.11),(1.58,3.39)):
+        tuft=green.fringe(.42,.38,seed+int(20*x),wind=True)
+        for batch in tuft.parts.values():
+            for p,uv,c,n in batch:
+                p[...,2]+=.895*p[...,0]
+                n[...,0]-=.895*n[...,2]
+                n[:]=unit(n)
+        m.add(tuft,(x,1.82,z))
     return m
 
 

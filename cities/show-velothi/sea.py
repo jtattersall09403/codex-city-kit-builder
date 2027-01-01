@@ -18,7 +18,7 @@ def landing():
     for side in (-1,1):
         s.put("SeaKerb"+str(side+1),lambda side=side:F.causeway(982+side),side*1.97,-44.42,0,z)
         for j in range(5):
-            s.put("WashPier"+str(j),V.tide(lambda j=j:F.stumps(72+j),0,seed=17+j),
+            s.put("WashPier"+str(j),V.tide(lambda j=j:F.stumps(72+j),0,coastal=True,seed=17+j),
                   side*(3.26+.7*math.cos(j*3.7)), -41+j*4.65,.46*j,0)
         for j,v in enumerate((-38.4,-31.05,-26.72)):
             s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(5.33+.54*j),v,.46*j+side*.34,-.057*j)
@@ -37,9 +37,9 @@ def landing():
     for i in range(5):
         s.put("WetFlags"+str(i),lambda i=i:F.flags(471+i),0,-45+i*4.8,0,z)
     for i in range(6):
-        s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74), 0,-45+i*4.8,0,z-5.74)
+        s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74,coastal=True), 0,-45+i*4.8,0,z-5.74)
         if i:
-            s.put("TideArc", V.tide(lambda: T.span(4.8,3.87,.36,1.18,walk=False),z-.24), 0,-45+(i-1)*4.8,P/2,z-.24)
+            s.put("TideArc", V.tide(lambda: T.span(4.8,3.87,.36,1.18,walk=False),z-.24,coastal=True), 0,-45+(i-1)*4.8,P/2,z-.24)
     s.put("GateQuoin",lambda:W.pier(1.02,1.2,3.52,seed=4),-6.41,-20.26,0,z-.04)
     s.put("SeaRock", lambda: W.paving([(-7,-21),(4,-21),(5,-14),(2,-10),(1.6,-7),(-1.6,-7),(-2,-10),(-7,-12)], z+.036, thick=.75, gone=0, seed=76), 0, 0)
     s.put("Footing", F.catcher_gate,-6.6,-20.6,0,z)
@@ -96,12 +96,12 @@ def towers():
                   0,y,k*P/2,0)
             s.put("Revetment"+str(i),lambda width=width,i=i:F.sea_courses(width-.64,41+i),
                   0,y,k*P/2,0)
-            s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,seed=i),
+            s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,coastal=True,seed=i),
                   0,y,k*P/2,0)
         top="open" if i==2 else "shells"
         makers,refs=T.stack("Sea",width,rows,top,gap="n",seed=10+i,over=3.2+i*.6,hook=.68)
         for key,x,v,a,h in refs:
-            s.put(f"Salt{i}"+key,V.tide(makers[key],h-6.4,seed=10+i),x,y+v,a,h-6.4)
+            s.put(f"Salt{i}"+key,V.tide(makers[key],h-6.4,coastal=True,seed=10+i),x,y+v,a,h-6.4)
         level=z+8*i
         sill=y-4
         s.put("SeaLip",lambda:T.lip(deep=1.55),0,sill,0,level)
