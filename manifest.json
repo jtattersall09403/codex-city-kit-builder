@@ -1,0 +1,1397 @@
+{
+ "made_at": "44a4eb99e577a3f93fa88d5cc606d75cf228f699",
+ "files": {
+  "LOD/meshes/Argonia/Kothringi/ARGKoAwnings_lod_0.nif": {
+   "bytes": 35562,
+   "sha256": "0703ca286fbc7159865d20d0840c7b18246bb4ccbe7e6d67d9d4501275442f0a"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoBank_lod_0.nif": {
+   "bytes": 844736,
+   "sha256": "1c72d1b8718cc5adba08436ff0e20a6d3fa8dcfe8ffb827eaf35aeb6c681017b"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoBlade2_lod_0.nif": {
+   "bytes": 98920,
+   "sha256": "0bb2b98bd051d1f27e55e66392dd69e834f5af8324d173a1846fb8cc1aea9a52"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoBladeBroken_lod_0.nif": {
+   "bytes": 69714,
+   "sha256": "e0c9a2132799f8b04e44d79331eca2a5b8679d1f07cb28aa810b2d903969a006"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoBlade_lod_0.nif": {
+   "bytes": 99289,
+   "sha256": "8485a079586cd2b83054b21c0211b744235b6ab2d1a5f5df7401605c506aba8b"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoCliffGreen_lod_0.nif": {
+   "bytes": 479937,
+   "sha256": "3e5c4fa7ff9b8bf898c868ce664e57afd42081d19d2a10d2152c4f2572607efe"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoCliff_lod_0.nif": {
+   "bytes": 303722,
+   "sha256": "dde14825e9b904ef133ebebce994bc6d111bf2d78ff3cb16b26db412cf808669"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoDrowned_lod_0.nif": {
+   "bytes": 88572,
+   "sha256": "5c64a0595b0b60f986912b1d2c6c17e42812e7b95e15eecdea32a40fa032d7f1"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoFront_lod_0.nif": {
+   "bytes": 265903,
+   "sha256": "b3a2548e818545d67f37b0ff1526d61e476be8e392c61982a5cac41f0ed603ac"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoGateRingG_lod_0.nif": {
+   "bytes": 81928,
+   "sha256": "d1caf07f7c58ca98e2f12d17832a2f14010c3528e57785ced4ea24eba6090413"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoGateRingLow_lod_0.nif": {
+   "bytes": 9268,
+   "sha256": "f32e315a16771a1d388c503c324ab9d52bb92ec45c20874cea15dea4dedf33f8"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoGateRing_lod_0.nif": {
+   "bytes": 66767,
+   "sha256": "42b7371c915b84e84ba9d169d72214e4d612b8ad9a115d2471c77c6fbdea2803"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoGuestHouse_lod_0.nif": {
+   "bytes": 692798,
+   "sha256": "f9a84786f1bdeee1081842ff2c80f3770fa26d24dc9ecf68ba4d35b0ef5e97d3"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoHallDome_lod_0.nif": {
+   "bytes": 454238,
+   "sha256": "0c37c45c4c2f0dfc567b99c13027a3bfa5ef7ffa0895e0a6f251b36ef4b600cd"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoHallFloor_lod_0.nif": {
+   "bytes": 54684,
+   "sha256": "861e1ed8dfeebfc383879d6680c28458e5e5348b232901b1c5e94533d4ced89c"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoHallWall_lod_0.nif": {
+   "bytes": 141717,
+   "sha256": "3a5832ce46d864a62b5ae96774a48a7dbe85d17e17cd4b8f0d26015feebad831"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoHouse_lod_0.nif": {
+   "bytes": 397451,
+   "sha256": "b937f897453df699deb4980d8d62fafddba67ca77e3c27ed471007b368239bc9"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoKnightsFront_lod_0.nif": {
+   "bytes": 328655,
+   "sha256": "69253af432ec5cb9a8938ae7cc054374cf3238651cc1aa78dfeb455ebda31f52"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoKnightsRoof_lod_0.nif": {
+   "bytes": 291048,
+   "sha256": "04e3f99de62c478986ca1a5f5c01155ef3e7ae7f01f28f1ead1da41b602cea3e"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLedge_lod_0.nif": {
+   "bytes": 294081,
+   "sha256": "f5e8c922550010107d4f34d389ef162b175ecd33b18602d3bd9fb6aaac5a1548"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLine0_lod_0.nif": {
+   "bytes": 51890,
+   "sha256": "fedbe95f8e5cd88b82e710c9a1918c9dc6b76985cab0eccd318e4179f5302625"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLine1_lod_0.nif": {
+   "bytes": 52674,
+   "sha256": "1e3b5679d2018224e765ec217746c65b4c8b8ac2ae2cb525940d20e7f807e41c"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLine2_lod_0.nif": {
+   "bytes": 52596,
+   "sha256": "aedce6d40b98f7dbe4c5c3106ce50fa81b54d3ee5a4ec8cdfd5bc7c67f73219f"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLine3_lod_0.nif": {
+   "bytes": 52450,
+   "sha256": "4b6bdddafc8c9a0860a3645dedb73956822fcbd88d89f16586976aee11c4aac0"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoLine4_lod_0.nif": {
+   "bytes": 52876,
+   "sha256": "adc4469a6e1ea230fe1eb72458858d0cad56a452cf638b047470be79d5f41e05"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoMooring_lod_0.nif": {
+   "bytes": 230891,
+   "sha256": "13b049a3485742bde41aee2aac2f8a908f3238e132f3d958f9b8145684305f7e"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoOpenHouse_lod_0.nif": {
+   "bytes": 262678,
+   "sha256": "f074694ebd50202d45f251af527ddce58346640ab7d0748958b07bc0f586e7e0"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoPathMouth_lod_0.nif": {
+   "bytes": 118315,
+   "sha256": "37e07a2fbd33b6c4e8174b6c381dbfdf981b3ac1e633b6432df6054985b32fbb"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoPillarStair_lod_0.nif": {
+   "bytes": 152057,
+   "sha256": "f9f23d125c57cecdf33aece723633c7676cb6625e754a56f75f2214576246d9d"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoRuin0_lod_0.nif": {
+   "bytes": 130651,
+   "sha256": "2cccd42d840417f0a06e3a01f810e130f1e7bbcfa181cade708f1be94c7f787e"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoRuin1_lod_0.nif": {
+   "bytes": 116689,
+   "sha256": "e2c42bc94a91b211a5d206f74ab7dc78e4be546a30c9cfe0fdd71ff7d2d45ef5"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoRuin2_lod_0.nif": {
+   "bytes": 57358,
+   "sha256": "1bb3bb538a7746b8c053c810c0e2eec933c0bd4527247b2e073b37bc3d9e4e79"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoShopHouse_lod_0.nif": {
+   "bytes": 680825,
+   "sha256": "b3122b946441e6f552799dd9a7deb6b61972cdc0d14cca743002f18ab4952356"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoSmallHouse_lod_0.nif": {
+   "bytes": 390020,
+   "sha256": "09d9e2822200b46cac1e03ec44ef51472fa1e09490051f53835a781b1c204bf7"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoStreetDeck_lod_0.nif": {
+   "bytes": 221146,
+   "sha256": "73e313af2f0c904c4e9679ad8c615ad2fd030ce7802d1241ee7abb00e6ce3ae4"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoTower12_lod_0.nif": {
+   "bytes": 132767,
+   "sha256": "14bf1d5801581f95aa3af98c7ccd3f1f196031171d1a4d413f7f8b7fc1308530"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoTower15_lod_0.nif": {
+   "bytes": 158449,
+   "sha256": "503f8f8045a75d95aedcec0afcd80309a742aeeedbc4ffc0ed5b66bd34a468e9"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoTower9_lod_0.nif": {
+   "bytes": 88586,
+   "sha256": "cc7bb35d7277e672e8720dc1e24df4efd536112cccf8d3468aeb7ac49aecdc49"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoTowerFallen_lod_0.nif": {
+   "bytes": 83931,
+   "sha256": "68a80a4f5c741bd44472e7e8b12a8d02146080234c9911d1b12fb481a4054831"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoTowerSnapped_lod_0.nif": {
+   "bytes": 59587,
+   "sha256": "7378f0e52148296f40309a80de35485735ece0b3ab98fd1f9506550bee8cf27f"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWayGate_lod_0.nif": {
+   "bytes": 133827,
+   "sha256": "771c6ad0d27fd37dfd03605781f49c27d5b5abee9397b042bdf25a60d2890f96"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWayHouses_lod_0.nif": {
+   "bytes": 41365,
+   "sha256": "92ec7feb0095f3ecc05cc6934487f273293980d3a7188cc0ee671255d9f40e21"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWayStreet_lod_0.nif": {
+   "bytes": 39127,
+   "sha256": "d0142be3af12bfa843769cae227cd793bfe69daa6427a3468a6e0e6c4fbcbfa8"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWayTop_lod_0.nif": {
+   "bytes": 35884,
+   "sha256": "29b7801ad5365a93b7081fdf480fef1e7f39e82a3d2d719509ead9b8bdbac904"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWayYard_lod_0.nif": {
+   "bytes": 130587,
+   "sha256": "5148f69fb04dd4860110ff9e2eb19fa7047588c4a785e3c61a393f368bc81590"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire0_lod_0.nif": {
+   "bytes": 20822,
+   "sha256": "7b5cf66b9748075f6097c2503f89ad35b3f711d52c5e313d99f669caca6cebf3"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire1_lod_0.nif": {
+   "bytes": 20698,
+   "sha256": "6fb4a8e7eaa6bad2f3e98c7e3f040a8f41928826340b9938c7a2368e7f6bfe7d"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire2_lod_0.nif": {
+   "bytes": 21418,
+   "sha256": "79b5cefc19d35fb334a6cc947c7ce790ad5cdf943af68261656b3bd89ad505a8"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire3_lod_0.nif": {
+   "bytes": 21138,
+   "sha256": "7c42456fc000f31325cb1767ae3a73ed853e885f0d95dbea20f943506395d45d"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire4_lod_0.nif": {
+   "bytes": 20354,
+   "sha256": "e174878dcb03403783929598b1fdbbee7d9600e3dbccdf6c5de6cfb9f2e128c5"
+  },
+  "LOD/meshes/Argonia/Kothringi/ARGKoWire5_lod_0.nif": {
+   "bytes": 22322,
+   "sha256": "11de9e48279d1ae53a1569ff0913bcc14e2dddefe699bc2986539bada221148f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoAltar.nif": {
+   "bytes": 17955,
+   "sha256": "b0c87cd5645f481c5e6d4d80790a2e2241d7c106fc83a4148646f16e3d8b286c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoAwnings.nif": {
+   "bytes": 142232,
+   "sha256": "f1eceab3404f4561f010065f2104e3b7c6e73c6affa5497c72e92ea16596ef34"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBank.nif": {
+   "bytes": 2370792,
+   "sha256": "a16c9ac2e2754f577b6831a3d8bed5324f102d6bcfbf67131c618e9488182643"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBar.nif": {
+   "bytes": 3707,
+   "sha256": "afb0b801aa88296f8a723798f6f48e900ea21b17cbbb410023579fabb2a244db"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBarracksDress.nif": {
+   "bytes": 2290913,
+   "sha256": "ff306f857d89048e0d85d9bcbd60b84be3593d9645cccd3357987649e777fdb6"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBehind.nif": {
+   "bytes": 781515,
+   "sha256": "5b27a47f39d2123c4382a53b5e3b1dbd311c5c851ee8f2ff602d3eb9a0151243"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBell.nif": {
+   "bytes": 55408,
+   "sha256": "ddc730d3794131c0b5770821494dd73c7477c00a75c5eb1ab13254842cc4316b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBellFrame.nif": {
+   "bytes": 65711,
+   "sha256": "a1d963407c5974ecde8828649ff734977eeca809ed9313bf59641b1ecb311357"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBenchA.nif": {
+   "bytes": 25153,
+   "sha256": "a02da9e22461e6a65d2d00e370a9b6b0c9b601ddb1f576ffc99688cd6c0bc25d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBenchG.nif": {
+   "bytes": 31175,
+   "sha256": "1244f788483fc7aa2f47f2a27a069c4c4afd291015ed9b47677bb189797cc555"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBier.nif": {
+   "bytes": 30186,
+   "sha256": "7a1300abf4266e648fc94fcea7f223264722ad7ec4f5e439f1a843b9f97ec0e7"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBierShut.nif": {
+   "bytes": 106798,
+   "sha256": "149b1e5ecab5409f2fd5f21d590a637d53205cfd42a0977a5c021ff0285b8b13"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBlade.nif": {
+   "bytes": 392928,
+   "sha256": "e915e3a3ab4d8bfc750e8c78653d259f9de14a913ddb488eae15ed9d42b3e29f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBlade2.nif": {
+   "bytes": 394561,
+   "sha256": "d895ef4bc84658b825f50d1f528a145175c6f7a0f87080c62db04f17aba8bc6c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBladeBroken.nif": {
+   "bytes": 256099,
+   "sha256": "aae4354b7f985d2d93e943083163da853c924d490ac5271afbbaee5babc8b460"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBladeTip.nif": {
+   "bytes": 269779,
+   "sha256": "d968f867ccc67af149cb54efae5a615fd8df1f72aaf4bd3d34813a5285124020"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBoat.nif": {
+   "bytes": 104476,
+   "sha256": "09b3354f703b54bb81d58864bdfd00a14de7a1677971090596714b68ad611af6"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBunk.nif": {
+   "bytes": 45033,
+   "sha256": "3cf50d2a2d3265552e0e2b4665d3dbb29106277c1004e0648e373dc59451c94f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBunk0.nif": {
+   "bytes": 45034,
+   "sha256": "57c994c29b3a5ebc3f2120ff87c27c040237b0aa382c5e7847527574209390a8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBunk1.nif": {
+   "bytes": 45034,
+   "sha256": "e20ecb26219809d21a113c76bd3b42059c74996cc1df613da5e023d0a981cd3b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoBunk2.nif": {
+   "bytes": 45034,
+   "sha256": "39e5d8ee57469448ce59056e42cdc4f0a61e6a08cc26b5766305502db92dbc29"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCairn0.nif": {
+   "bytes": 531038,
+   "sha256": "56432b1d6eba7db5461e63d30f237c04965cb6a2945050e0978ae3093e7ba90c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCairn1.nif": {
+   "bytes": 324718,
+   "sha256": "b2e975f2733400e7232aafa60fb99b3b19aee7fbef1982828740a7ed62e4e756"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCairn2.nif": {
+   "bytes": 313310,
+   "sha256": "8df7d18dd6f397a086158b78d5f1bd5ab1b68c08bdaef83d63bd5bd31a4ccfb7"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCairn3.nif": {
+   "bytes": 251854,
+   "sha256": "06fb7cf1c02df20408c43d691e4ad2de7a067477b02dd2797f97951af509f694"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCairn4.nif": {
+   "bytes": 197210,
+   "sha256": "a2973ff13f8469d632fceb6282ca53411de47d0b728addfefcc9cefcbe9e2f6f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCaptainBier.nif": {
+   "bytes": 362164,
+   "sha256": "6cae5b08f8b68c4c2346e6b12cb1291306aa4af2d1284f6a1e9ae24934d0e555"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCavern.nif": {
+   "bytes": 4367872,
+   "sha256": "0f01892c1e396e89de94dd9996a363fe79f2e792f760a6f5f9d86a42887e3f7a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCavernDress.nif": {
+   "bytes": 1095187,
+   "sha256": "4fe85fca0f99c189c3cccf4443352cf64c272c7ddcd0befb75d8e0965b0f9cf9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCavernFloor.nif": {
+   "bytes": 525011,
+   "sha256": "54e166a8cce51a9eed5d1a9eed509a9c3f456c9fe26ed2cedc80501b685f75a5"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCellarDress.nif": {
+   "bytes": 1956495,
+   "sha256": "26d07a3ea005a1600e9dfcff55ebb183518c40f8335031f93a5476859b2ae18f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCellarIn.nif": {
+   "bytes": 5528110,
+   "sha256": "cfcc5f7ab8f45929a5db212819fd1b5a4236a8f3d09f0aedb8c52994700836ec"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCellarStage.nif": {
+   "bytes": 78175,
+   "sha256": "8003c867b9018802783caa18efc9d8bc4f817f80bc474562ad4cff4973e0ed7c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeDoor.nif": {
+   "bytes": 102284,
+   "sha256": "ef68c7625b21366baf8efe082d75cfa681bd633925ece6d0d6798ac300b9ce12"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeFall0.nif": {
+   "bytes": 341617,
+   "sha256": "d69f96df9880d21219fc484c561f9ae7e34dbe58aa2f5f3142d64322e8e3314a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeFall1.nif": {
+   "bytes": 341617,
+   "sha256": "7bbe9701e997eb03c2f329049843807bf16a10e3a7cc3d70471cc92d9210d7d8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeFall2.nif": {
+   "bytes": 341617,
+   "sha256": "790407d1cb8bcfba964f2a4328a1e9d332123f02805097fc62cd793d22ce2733"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeFrame.nif": {
+   "bytes": 142080,
+   "sha256": "45c27907609cc26d74ca8c4f9dd8526a77264757459f682d7efadd483fdcd2ee"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimeRail.nif": {
+   "bytes": 159551,
+   "sha256": "f53dd066151fc96660a1d96caaebc7cdefd5d5637dc50ed03e2d18f5ee32d46f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimney3.nif": {
+   "bytes": 347476,
+   "sha256": "0a2f06a9dba51f15988bdee105b912cbe65711cef1f75bb6885a85ee870d9259"
+  },
+  "meshes/Argonia/Kothringi/ARGKoChimney5.nif": {
+   "bytes": 449144,
+   "sha256": "ef815004570872aa0226d305f5427fd5a0ba6dd6a22431aadaf054f9aa5e1581"
+  },
+  "meshes/Argonia/Kothringi/ARGKoClayWall.nif": {
+   "bytes": 34220,
+   "sha256": "cdf29d0727c8f0fa3f7bfb24545120e57f41159900f3e368bde1045e5f05b9bd"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCliff.nif": {
+   "bytes": 2290617,
+   "sha256": "d9ea9ad46973c974ecd81474fe960c25549c962db2324155d215f7a866cecdd9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCliffGreen.nif": {
+   "bytes": 1958279,
+   "sha256": "3630d0b7d5935eed0784ccd91bf8aa5c499912775c1344fd4297d353feceb17d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoColumn.nif": {
+   "bytes": 56954,
+   "sha256": "fad655c138b03d52a142033dc9e818b736a1105be47489ae9bff627a0d3b0c3d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoColumnBroken.nif": {
+   "bytes": 17291,
+   "sha256": "83b01fe38de676323d13aa87ac3a6cd0baca5379edd6ada0695e8e3d4ca13a08"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCounter.nif": {
+   "bytes": 41161,
+   "sha256": "3bb3f6d6436b22bd6caf17cb3bf543aa1ad1a28ce03aee6480c42bca11078d46"
+  },
+  "meshes/Argonia/Kothringi/ARGKoCurShelf.nif": {
+   "bytes": 43787,
+   "sha256": "04a2414cf0ca8057646dfce21d74a44dfb4305779cb467edd0286374bb2d430d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoDoorFlap.nif": {
+   "bytes": 14152,
+   "sha256": "09f5efa4173b55e522078380b6a07661b5f63bc064e9d3218cdaebbfc95fab47"
+  },
+  "meshes/Argonia/Kothringi/ARGKoDoorFlapS.nif": {
+   "bytes": 13097,
+   "sha256": "c386e26be89f0b24225ec6c12cfbf3c406d8c6bb62c5dd1dc2edcc4857ddb03d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoDoorOld.nif": {
+   "bytes": 14738,
+   "sha256": "323155e9d42b4a3880c306d7b787831ce54e0d68a1a33c92ccb12201468eff7b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoDoorPlank.nif": {
+   "bytes": 13060,
+   "sha256": "be26782fea8f2f1b6b46cf30328efb30240dbebd4dfe6de2d9d5d08948afe56f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoDrowned.nif": {
+   "bytes": 473410,
+   "sha256": "aa57d0708199eb58b571eea83f9e860f4ea9ae9c1d5f9e23b1b3321e2618c41a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoEelPen.nif": {
+   "bytes": 183135,
+   "sha256": "db0922be2fab4f46c15d3cefddddd8fd23ab3ffdb5ea8a5e54af13478f2d718d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoEndWall.nif": {
+   "bytes": 645051,
+   "sha256": "c6b779b246787aceaf1f202a4c5314ca5efd33b6f3486797d77e6d0b32b9c976"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFaceStone.nif": {
+   "bytes": 63072,
+   "sha256": "9a74a88c1c025ff51e62750d88e6e780648e9df05ba546718c51f820c3314d57"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFaceStone2.nif": {
+   "bytes": 55489,
+   "sha256": "cc79148a845ba837d7cdb63844f6fbc9f56e17e68e4439954c8dd3dec55ce25d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFigure0.nif": {
+   "bytes": 193808,
+   "sha256": "5515e04294d4cf7ed93a213d64ab1a6b37e6fdbf679acdefaeb459b3385b1dc2"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFigure1.nif": {
+   "bytes": 203684,
+   "sha256": "5428a581fa3e806d200106a3ab10cdcf411c888996033d4811597d5bb9153356"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFigure2.nif": {
+   "bytes": 191286,
+   "sha256": "83790766f0534d32b43a461a57c137b6186ec4c2ce4fe22e1c8080a5e1a6d562"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFigure3.nif": {
+   "bytes": 192116,
+   "sha256": "f054e6a2e6a1ef6d181a2a92fd137371dfc0d1d5a917c557fe053f3ac5307b3b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFishPen.nif": {
+   "bytes": 317080,
+   "sha256": "707c2ab4d16e28b3e40946ae833b29b1c06f1d97f993288e509c546d20e5fa34"
+  },
+  "meshes/Argonia/Kothringi/ARGKoForge.nif": {
+   "bytes": 292706,
+   "sha256": "c20aaffbd8a1af1ae3175d82358bfabe2ed2ad299688b2b45a81667029669687"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFounderDress.nif": {
+   "bytes": 646091,
+   "sha256": "7d582eb90c9c5895b221f776b9721a3769cee4125dbe3f84945ca502e88bb3de"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFront.nif": {
+   "bytes": 2147307,
+   "sha256": "80e57044d80688bf730346d8a373bc0bad7e071152ab83f2dfda6a08701f2e61"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFrontHigh.nif": {
+   "bytes": 999937,
+   "sha256": "a819b0cbfd8bc91102f116d2404de233037cb2d3eaa15fa72179e25cb8143783"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFrontIn.nif": {
+   "bytes": 353989,
+   "sha256": "ffef695143ba340db633c6528db7c62223898e52b310a03a6099e1c7521f4608"
+  },
+  "meshes/Argonia/Kothringi/ARGKoFrontLow.nif": {
+   "bytes": 1028650,
+   "sha256": "157e05ff0b67f7deeb28cef542ed4094995e43da6f85dee8b17cac300715986b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGallery0.nif": {
+   "bytes": 2988226,
+   "sha256": "a4450cd21170de1f2d106ccf47af0b8fa1e9342f32dcf9e08748cc8400cbbce8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGallery1.nif": {
+   "bytes": 4255528,
+   "sha256": "0ec86ad67ea79216a1e6a683467a4565822fdbe682a938bb9cdaa32038a02e83"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGallery2.nif": {
+   "bytes": 3130636,
+   "sha256": "70ac480a9f3f5bfb85f5cd07cf7e78702060871901b784414d2c62bb362e9550"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGallery3.nif": {
+   "bytes": 3220532,
+   "sha256": "2e692a61ed253eec16e61d2a0556e3f425fe6956b76f3ab8c024caa45f659021"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGallery4.nif": {
+   "bytes": 3473122,
+   "sha256": "40359339961f431aa1303616101079612c2b03bccdbc35d4aaebc65a27fee86a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGalleryDress.nif": {
+   "bytes": 707125,
+   "sha256": "82773f68d15619e065d0e4f2889248a728f1fc37e311680ffde69e88f236ae19"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGate.nif": {
+   "bytes": 1425307,
+   "sha256": "b4f6b2123b0de112a2193cde04436f1499b7cdd7e6ccdf28cda5a413b4fdb417"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGateRing.nif": {
+   "bytes": 434268,
+   "sha256": "0298ca0372c493ebe75bf73e81f9af54a672b841aa0d45340665477bf347db59"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGateRingG.nif": {
+   "bytes": 533029,
+   "sha256": "84f7d39a987ca996ce78c32e215a4c112001a25e6dd1cea7a3e0e34114c65a16"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGateRingLow.nif": {
+   "bytes": 41227,
+   "sha256": "045e85f909c6572b524e6b0119d7023607db72d87002f06ae0ea80c3edfa7125"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGrave.nif": {
+   "bytes": 106789,
+   "sha256": "922bb37f2fafed8d5ae0bf58d19c05d85d45deb0c0ac9021a27be6d1e5aefbed"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGuestHouse.nif": {
+   "bytes": 3053320,
+   "sha256": "f92d8aded39199281f9cc60ea33093e1235b9fa27329bdade0d183ddc101ec1e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGuestIn.nif": {
+   "bytes": 1668280,
+   "sha256": "88088d8ef9258a64f71c23e5a90d7a2419db4bd88783607f3f34cce3c5a92a7f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoGuestRoof.nif": {
+   "bytes": 1687594,
+   "sha256": "5a8b11e6a840f8c4bf88a9c1fc90e294bdbddb13ebe4984a594c71cbd4ba8295"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHallDome.nif": {
+   "bytes": 522636,
+   "sha256": "10540eaaafb52410f852903b0fe79d9eefdb7a707fa9071b492da32e91e0775e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHallFloor.nif": {
+   "bytes": 85727,
+   "sha256": "cc73a10c70faa9dcecabd3cd1c9f215c684d34c06948179684546f19f34af494"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHallHide.nif": {
+   "bytes": 73017,
+   "sha256": "6c6174f1d340408829e64eb142691226d1cadec836248fe166e91a722d3a8e2d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHallWall.nif": {
+   "bytes": 687200,
+   "sha256": "5766aee0f29574468d9ab7528e7a86af5db4be1ad9b389b45f25e7a38940f6a1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHangings.nif": {
+   "bytes": 473126,
+   "sha256": "98af88e5e50db6f9c793d705da48a02505ba1e0d92f141f0dcc1cfeeca3e87c1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHatchRim.nif": {
+   "bytes": 43470,
+   "sha256": "ffefca6636cc615c801d95500f977bc79a785a434dc79c28db18b46c1afb8de5"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHearth.nif": {
+   "bytes": 181577,
+   "sha256": "d5e5ba20e46b49f861905d984ee6439a1512739e94c4868a6c258da8d702e9d1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHearthCold.nif": {
+   "bytes": 140762,
+   "sha256": "e5cccd4d8301ca5862d07058f72f3cb47ddf52a1b30f423b69fc1bfd4282f2e0"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHearthG.nif": {
+   "bytes": 202550,
+   "sha256": "7f6eead768f0356d4229a8ca575e686ce1ab72d53aec92731da6f6fab0590597"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHearthPot.nif": {
+   "bytes": 196980,
+   "sha256": "a914b870623e092e418366c95c9b6b6b5e7ca7e629a8312d7c804f2f67d686a8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHearthS.nif": {
+   "bytes": 170384,
+   "sha256": "e40fd5b513b8c4c61d4526f6d8841edfb38976aad5d8882d2a7b183489788b20"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHerbBunch0.nif": {
+   "bytes": 5175,
+   "sha256": "ab8d7371f0cde3def7bbbd1e0cb09ff49838b1295639547890caeb431e28ca94"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHerbBunch1.nif": {
+   "bytes": 5175,
+   "sha256": "1aa5b59c374a6f086d86c59dcd9f4aaa9150533e1d205afc546bdd9d97cb26bd"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHerbBunch2.nif": {
+   "bytes": 5175,
+   "sha256": "b7c874ba2b041d092790e1b88c4fea5dbc271e84933ad33fcbd73da0e11eb4d8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHoist.nif": {
+   "bytes": 114410,
+   "sha256": "95ffc997b23a33133e806b2c90d2ca625556c87ff416dee2f1d93377f2f65c56"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHouse.nif": {
+   "bytes": 2259658,
+   "sha256": "1d7872a2fe312d4d2815817ea1532ccbfed974cd1e6f0841a76d1dc20b149914"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHouseDress.nif": {
+   "bytes": 227190,
+   "sha256": "e78fa0fff512dc4685dcfecdfeefbbb4530eb197798c9c980b54973b97500f1b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHouseIn.nif": {
+   "bytes": 4135677,
+   "sha256": "0a12b48f8ab3a621c3c0f2c93ab35519db51e87d3f4c9af7ccfe2aeeb40b9066"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHouseRoof.nif": {
+   "bytes": 1119578,
+   "sha256": "8c0faf76dc4f417b0ca50c460aa00e58a9090c64983a88d34abec3952c24a811"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHung0.nif": {
+   "bytes": 361197,
+   "sha256": "789181598849188ebaa11c01338a58683ec88fc2e83101c11f73ca92b7f9868c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoHung1.nif": {
+   "bytes": 403725,
+   "sha256": "bf61fac600517eeba0dc971ab2f18caae46c1cbb9afec7ae73b40b1697a75b78"
+  },
+  "meshes/Argonia/Kothringi/ARGKoIdol.nif": {
+   "bytes": 103068,
+   "sha256": "cdf252c87f8e3720f5a781b7e6e39bcbfc6c90be61e0b52eb356ab022b2827e6"
+  },
+  "meshes/Argonia/Kothringi/ARGKoJoint.nif": {
+   "bytes": 624845,
+   "sha256": "b6df4bf39a420ab6b9f3cef2812b20ba40583eaaa9c2384a9394b305ab10e268"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKiln.nif": {
+   "bytes": 345698,
+   "sha256": "956433ecfa0c5336621f6acc6632feb672f37ab58834ea36a2ba8d9f60d5ec2c"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKilnCold.nif": {
+   "bytes": 311306,
+   "sha256": "9f22dc6f3971a6acec009cf5fb8f7f5960cabc89b9173a6bf31d2c39ad202635"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKnightsEnds.nif": {
+   "bytes": 772760,
+   "sha256": "90a22e1aa566c327a0f84d674734de009807541327e138c8b3a67b1e4cb96f51"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKnightsFront.nif": {
+   "bytes": 2518805,
+   "sha256": "d6367c5fbc92026c45091c3a0a6821496dab1ab652129be9f7dceb34825023e1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKnightsIn.nif": {
+   "bytes": 7308474,
+   "sha256": "d308795d7f65bcc9bd637719920c8ae2bcf1eaa713d93487bc0633476d1b58ef"
+  },
+  "meshes/Argonia/Kothringi/ARGKoKnightsRoof.nif": {
+   "bytes": 2124861,
+   "sha256": "172b07c26d7bdb730667a1de2060351e579419cf22f22d75f27c5a4a76f0e651"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLadderC.nif": {
+   "bytes": 49997,
+   "sha256": "39ee5cb809a7859543f359d3400b8aa22fa61e52aac0727f963f7b7883381811"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLamp.nif": {
+   "bytes": 118368,
+   "sha256": "d151d388a2350bb5cba8a467a1de6f711cb0a106c864343b892aba5cd559d988"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLamp2.nif": {
+   "bytes": 96769,
+   "sha256": "74c98cdab381b69ab538ff93f02f768b38e89c99f4d864eb02e8a496f7ca3323"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLampArm.nif": {
+   "bytes": 107535,
+   "sha256": "cfb227ff430dfe7cda742955c444e4549c3e53f477d782663621fcd315aa70b3"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLampPost.nif": {
+   "bytes": 90403,
+   "sha256": "27ac8e68962f30268e7cb04218377bdcaf65576ad770233776c2f53157468bf0"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLampR.nif": {
+   "bytes": 105409,
+   "sha256": "f45f229df02fa4fe8344d15af6dc66460b47b1726d5ba1efcd8bad53ba398140"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLampWire.nif": {
+   "bytes": 1004,
+   "sha256": "832e82a90ab48c771f15de6c218e3b43ab8205ee490d0dd74652f24ff2bfb82e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLampWire2.nif": {
+   "bytes": 1005,
+   "sha256": "c16cdc30db6b3968d002d9352d47037246e1c2768dd2da053067b3a30bb9f331"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLandingHigh.nif": {
+   "bytes": 15094,
+   "sha256": "a20005d0a928a195c9bbf918a1ed1044e43f9f65d19c4caae3a5367d86be6c5e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLandingLow.nif": {
+   "bytes": 15093,
+   "sha256": "c074698465a222ba6b8578a5b370aaef5147f543436c6d24e976fffbbc00575f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLedge.nif": {
+   "bytes": 2043354,
+   "sha256": "67cc5df8d7fd33ed16beff5e89f5d542879c70c5d180fba37b9c9453267a1031"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLine0.nif": {
+   "bytes": 177499,
+   "sha256": "561baaaa79d842545cd3362a40c85184eb9c54f51fe114e341c39d254e78d3ea"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLine1.nif": {
+   "bytes": 174539,
+   "sha256": "9828a724a9d9224d333cad5f1eaa271c8ba49719f2170480b097de7e071fd018"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLine2.nif": {
+   "bytes": 175723,
+   "sha256": "89e6262c32324b19dc29137bb82c073f3dc95b2691cbc83c2906dd051dfcd95e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLine3.nif": {
+   "bytes": 177499,
+   "sha256": "512f37560fb1f043401517db0c186da2d3049c7d33e233d3a1042315e2b85b87"
+  },
+  "meshes/Argonia/Kothringi/ARGKoLine4.nif": {
+   "bytes": 174539,
+   "sha256": "da67f935dbba9cb5a378fb76d51488dbb0159b7991b4a5fc5c152eb56eaf2a26"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMenhir0.nif": {
+   "bytes": 16883,
+   "sha256": "d280f62142bd73a4b1eb68029f330b59a6b66e9eb1697156aa0495b81aad37fc"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMenhir1.nif": {
+   "bytes": 7224,
+   "sha256": "608f6e677411525a456e68227cca117ffe8bf3fa746cfca2888ce3a4baf10c46"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMenhir2.nif": {
+   "bytes": 17075,
+   "sha256": "5a67848aca270904dbb80d85de61cefb9b6fff25a1d6f5c5e0360bec9e00ae98"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMenhir3.nif": {
+   "bytes": 17075,
+   "sha256": "0309bff3e39e210d0ddd5a43705f2514454f62ddfb9105ff523768e419291748"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineA.nif": {
+   "bytes": 2191010,
+   "sha256": "5c8959395de239560f9b7f2fbd11b5ad452a0ec18d96db075cae99f62028ce0a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineB.nif": {
+   "bytes": 1142756,
+   "sha256": "48953dedde4079ce6d7e247707c211df2a6aeb6bdd5825fea4ed811007065ebf"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineBeds.nif": {
+   "bytes": 715041,
+   "sha256": "821c882d8823500c2f64b9c6aab1c13d84fe8a6bed19cdf23a34c5bd70ce4a3d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineDress.nif": {
+   "bytes": 409046,
+   "sha256": "0c5cbb66167c82f029eb2cc66bab29856aef941c89b32efcd0acc55140a80493"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineEnd.nif": {
+   "bytes": 526666,
+   "sha256": "ef3a9ebc29676e9e6eec210db277c2c3739fc826d95c0abc5527a95d3c199d40"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineFace.nif": {
+   "bytes": 178798,
+   "sha256": "fd03e8c0d7ea89018cd115189d347e8db9c2c7f9fa06b6f056fc086ee59fbcfb"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineLeaf.nif": {
+   "bytes": 35763,
+   "sha256": "792e79614a6684080df0f007448304ce946ae95abc800541ff30fbdce6857533"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineMouth.nif": {
+   "bytes": 170843,
+   "sha256": "52d889234408f442f2910db90172208910e552610e8e26f14143e4a159fcb4c9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMineRoof.nif": {
+   "bytes": 6693,
+   "sha256": "2f2f3ef366027f2472b5fe1ea31b777bef78883afbb76c3d121343270cfbe1c3"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMooring.nif": {
+   "bytes": 560474,
+   "sha256": "f4b0ba00e880078477abafdaf96008318d9e8fd5620eb15074fdacd0acdd49a1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMoulds.nif": {
+   "bytes": 24951,
+   "sha256": "911c8adcf1fc244e688b2100da36e96fb0b9417a9e235dfcdd1d3bee65d80fb8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoMouthDress.nif": {
+   "bytes": 159358,
+   "sha256": "9f136702e4b44091d727491f1a34acac50e1b35fdfba9550d79b04b223ae376f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoNicheBack.nif": {
+   "bytes": 1325550,
+   "sha256": "3bf60653af1252f4474a7102d32e77efbecfa289b201c304f45d0b908c0962a3"
+  },
+  "meshes/Argonia/Kothringi/ARGKoOldWall.nif": {
+   "bytes": 46872,
+   "sha256": "46b9fc0aa06b6eb0389da3aec6784de9f150a99bfe3aa101ce467a1ea189fc41"
+  },
+  "meshes/Argonia/Kothringi/ARGKoOpenHouse.nif": {
+   "bytes": 905929,
+   "sha256": "5d82dca7c4e5a743b3c9446a75d4007a6ef625be7ede5fd14b60bc34618f8a8f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoOreVein.nif": {
+   "bytes": 46872,
+   "sha256": "143a6010587e5e517c1de54ba4c966ac0fd0925b4b1351092bf6d0fb3209ec3e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPathMouth.nif": {
+   "bytes": 304701,
+   "sha256": "5602e6e2553f23692640d533b4ef2499ad8b9369d8a7f95eccb33b5a60cc52bc"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPaving.nif": {
+   "bytes": 28849,
+   "sha256": "9c89d7bd93279a3a67ec80199d446f7bce314c1d1ac869099fa1dd4d01506aa3"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPillarStair.nif": {
+   "bytes": 876732,
+   "sha256": "c3c252fec33f065df6c4865a1af2a21c3da1837cfe98ed4fe8a2ffacb0600f11"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPillarTop.nif": {
+   "bytes": 260480,
+   "sha256": "1c4f2bb8f92563ce240cd2a8b7032c19032bd595bb47713201a4f75b9dda41f1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPit.nif": {
+   "bytes": 1156917,
+   "sha256": "727d7d6e555c290217aae806e63c3b0630c1615d8e1adc3970e9334b4abd40e9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPropDoor.nif": {
+   "bytes": 83497,
+   "sha256": "b970449ee263c42668b8a2da128cef134c853fe2b56403b89eb3f7686d28c1b9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPropIn.nif": {
+   "bytes": 83975,
+   "sha256": "1f05140cbbef0882cc9b1587c9ea0d7b4664c191cb3384d8f2249f532963e6c9"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPropM.nif": {
+   "bytes": 83494,
+   "sha256": "150992f11d5e7f02a03455ce8868db92041db65cdaa88fb1930155373defd70d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoPropM2.nif": {
+   "bytes": 83495,
+   "sha256": "1d071fce8a95808c12d67c1112f88320f31deb88e69e67151b10df82eb5017ae"
+  },
+  "meshes/Argonia/Kothringi/ARGKoProps.nif": {
+   "bytes": 734334,
+   "sha256": "ea43baec00fcc1a3b7e6e1940b533839f085c73d9441874f25d750e0ea58c74a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoQuay.nif": {
+   "bytes": 33377,
+   "sha256": "f14e53bb34577c7c9d43f772fac0d38075e7fa4a8885b637090f05d1bd6d84cb"
+  },
+  "meshes/Argonia/Kothringi/ARGKoQuaySteps.nif": {
+   "bytes": 72446,
+   "sha256": "41e7cf056ee12400678bd4bf1c5c6d3e3a73e3d817acd0b7e57565119b78f098"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRack.nif": {
+   "bytes": 68375,
+   "sha256": "cd3e23d1bbc4e8fa69d8623ed1687d0ae9e01ef7423c3a6f51e884db3604ae35"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRackS.nif": {
+   "bytes": 68376,
+   "sha256": "49b458ddb06e4ad26c602d5af6e0c79f9e6eee3f09a4019c54369606e98d8963"
+  },
+  "meshes/Argonia/Kothringi/ARGKoReader.nif": {
+   "bytes": 168383,
+   "sha256": "73291d862f3881e8dce003aebf6a2575ec06fc533e857832f397680d1134cd1a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRidge.nif": {
+   "bytes": 93195,
+   "sha256": "6b0991e87d94ef56054da74c647621685dacb05b1ed0643d89e9c5da0fb86ee1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRingWall.nif": {
+   "bytes": 1926986,
+   "sha256": "5ab4f866111370502879b6998189b32826060c1aca7752e8ed15da4b9d2d89bd"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRockHeap.nif": {
+   "bytes": 51497,
+   "sha256": "f2e4ea5d843768e3b85922643d183483d7f3e53725130b9a92994248d7e56b6f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRockRoom.nif": {
+   "bytes": 1689640,
+   "sha256": "e21c8b1978ec4893d58fdb1b9323be0f83fcade3eb9766f3eeab335271b8dbe4"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRubble.nif": {
+   "bytes": 40214,
+   "sha256": "fbf13774676837a5fdcc9fec30e4e1284c27422a49a39d5fa57cc627b1a42f58"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuin0.nif": {
+   "bytes": 528390,
+   "sha256": "aec895e74238de571967476c29ab8454e02ed7d326259eb2d51503e05c899b33"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuin1.nif": {
+   "bytes": 469626,
+   "sha256": "efe3d73d2bbe8a8bcf0b212edc051ad38fa2fdd77d0440ebe7775a165a301a64"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuin2.nif": {
+   "bytes": 339938,
+   "sha256": "b7174e11230f2dd12c6567029eaafd8ab83527d6d0438a5b8a5115242d8dae1b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuinIn0.nif": {
+   "bytes": 196201,
+   "sha256": "4e3004f236ed15829b5ec5605f47fee29e48c436ab505d86359356a8a1f7154b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuinIn1.nif": {
+   "bytes": 195457,
+   "sha256": "a105bafa000ee412f2fc159856106c36341afcc00c03f4d113f1ab0edc5fc99f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoRuinIn2.nif": {
+   "bytes": 196265,
+   "sha256": "5b778b4b347dee38c2e53934d6c550c5d5ee963d493761dde6963fd9a6a97346"
+  },
+  "meshes/Argonia/Kothringi/ARGKoScreen.nif": {
+   "bytes": 77186,
+   "sha256": "abc8b6fc850c2e6f19912d7c1a64dcfd8bb46827a379f6163d9e835ed0427746"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShaft.nif": {
+   "bytes": 10705554,
+   "sha256": "4dc64009bebf75f2b5fd4cc7888f02676ebefc87b234fe562fe0530c72874322"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShaftFloor.nif": {
+   "bytes": 71826,
+   "sha256": "d496945cd2f39050ad2eb86ec3da49beaa5ec301c96103f31fca7875d1110411"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShaftTop.nif": {
+   "bytes": 2790202,
+   "sha256": "2a5d98365a67f9dfebd25cad91d17854273b3e7d312bd3a104cc203de957a50a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfC.nif": {
+   "bytes": 65137,
+   "sha256": "027cda32089a69d520471955f4c3ed8f5fa58a71ebea0ac8e96b31d544f8a460"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfC2.nif": {
+   "bytes": 43786,
+   "sha256": "8a6ada1c3fbd6844e691af70ebb8067d20880d17db4387adaf53812b2916b9a0"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfG.nif": {
+   "bytes": 34537,
+   "sha256": "bd782200d13fe7ba8536f18fc9634ce4adb7aea95e90114b7f449755bcc0d335"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfN.nif": {
+   "bytes": 34537,
+   "sha256": "17e6f7d5b9fd8763834f282b93d08cf83fb18c2134ac6356f07f5701d0fdaf17"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfS2.nif": {
+   "bytes": 24474,
+   "sha256": "cadf0237b7fce9134832f19230819e14011deb210ca7326ea760931d9e36739a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShelfW.nif": {
+   "bytes": 43785,
+   "sha256": "48d5115ce045613be50ad2ce92803326fa077accf10b53faf981046d864c5f15"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShopDress.nif": {
+   "bytes": 460275,
+   "sha256": "9eb190586977fc5c131206adbafd4c84abc054f12615803c0d2aeb8be3d35c2a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShopHouse.nif": {
+   "bytes": 3057959,
+   "sha256": "77645ec689f8d2fee42a7ce329e087cbc9eeadea8d07d546f1ca538512b73f51"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShopIn.nif": {
+   "bytes": 1582810,
+   "sha256": "c00ea16943fc5b7409a9edb41d0822697827436053153fdbd6fff5964e5488c2"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShopRoof.nif": {
+   "bytes": 1683033,
+   "sha256": "0914303f8b4f791ec4454797f138cf2b21fcfc0d06bc641e651d35dd18567902"
+  },
+  "meshes/Argonia/Kothringi/ARGKoShrine.nif": {
+   "bytes": 39606,
+   "sha256": "1a8acd8a3f04b33dd29e1f500e98ddae353fd9e15aad4944125afc38dbc9f69a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSlab4.nif": {
+   "bytes": 3528,
+   "sha256": "598ab7aba30d68c53ed5caf7601ac873634b9444148e776ad9deaea51dda6167"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSlab5.nif": {
+   "bytes": 3528,
+   "sha256": "78961e8af19de8908634be072e674b31478aaedad4e885edabbd624d3ace8b91"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSlab7.nif": {
+   "bytes": 3528,
+   "sha256": "0b4570854ca5063d0d1a05501ef8cd23c560713c63f755902610b17d828d645a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSlag.nif": {
+   "bytes": 94661,
+   "sha256": "ce16c4bdfcb469a021d36b2fdd6b14fbcef751eb80f22d1a5d337a146f1cc651"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSmallHouse.nif": {
+   "bytes": 1850936,
+   "sha256": "2ccba1618c1b753bd9408e3e56c2209982bbdbcc562557a5992fb03914ef14df"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSmallIn.nif": {
+   "bytes": 1255161,
+   "sha256": "b3450ffdb3f4eb568adddd64f6af99a4fe86027b744e5bcf60b300818541ca63"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSmallRoof.nif": {
+   "bytes": 1058354,
+   "sha256": "1668b0c874ac2e2515e492e6feaf2ad255558b9ce1c40c6a36a06154f6cb28ab"
+  },
+  "meshes/Argonia/Kothringi/ARGKoStall.nif": {
+   "bytes": 67489,
+   "sha256": "9db5a37c73099a0c02f24f085631ee89d38113d926eab756ca0e3c4184376794"
+  },
+  "meshes/Argonia/Kothringi/ARGKoStepsHigh.nif": {
+   "bytes": 104510,
+   "sha256": "4562556383a9ce9785fa626da70221da4db1438c067700e4afd8de674526f74d"
+  },
+  "meshes/Argonia/Kothringi/ARGKoStepsLow.nif": {
+   "bytes": 124057,
+   "sha256": "9e93cccf7febb53a56f47e922538b76d921584f4e4e15739ea44c06d6fb1dc4b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoStreetDeck.nif": {
+   "bytes": 480686,
+   "sha256": "e6ebc0fb87b4276e1406c3543c0521ab9995ae5b821c47d3ca0a2e91e99d3a91"
+  },
+  "meshes/Argonia/Kothringi/ARGKoStrings2.nif": {
+   "bytes": 104307,
+   "sha256": "879fb0e9155426d498635dcc580516bd20b146851313fa7e9e79f5baf4839404"
+  },
+  "meshes/Argonia/Kothringi/ARGKoSunkRing.nif": {
+   "bytes": 660112,
+   "sha256": "7fd25f2362abdf2943e2e863ab4ca01054284573f91b1bbefa435dba23eabbfc"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace15.nif": {
+   "bytes": 54985,
+   "sha256": "8c558a3fbe850f0686569e6263912226eefa51246b0b5a812802deb85f5d1519"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace15b.nif": {
+   "bytes": 59050,
+   "sha256": "5ae3fd30ae29f6c4e995c7abdf3844376586724efdae89aa90547b6e58981b0a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace15g0.nif": {
+   "bytes": 89379,
+   "sha256": "b8f9a24ed8cdd64fe2f7e1a23307bc55343b71274525d4277a1f1d454b60df63"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace15g1.nif": {
+   "bytes": 88263,
+   "sha256": "0b50f9f96b55130f74ecb7a19b8b6fe4179209a08ba4fdb8367de6fb7c8ab012"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace15g2.nif": {
+   "bytes": 89359,
+   "sha256": "ab611e4770311009ec6e3c2ee168b168c03eb9d4436f775e28d34c36b2240090"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace26.nif": {
+   "bytes": 102801,
+   "sha256": "b8f55b846d95edff9f56bc660d44a9eb2116db67fe11cbe9f791f36e2dbf7672"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace26b.nif": {
+   "bytes": 103538,
+   "sha256": "0ae83834d4af0ffef3264f964b3809272399c8175b1c2186b9f2e147766b550e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace26g0.nif": {
+   "bytes": 148879,
+   "sha256": "695b04d91a734e5ef6c8eb3342e311782ac8ed3e0ffd630059054fcd16aadae1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace26g1.nif": {
+   "bytes": 158143,
+   "sha256": "a9704c64a755133625831f87d36aeea28d31c4d77d7373128101d16843bfa036"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerrace26g2.nif": {
+   "bytes": 137591,
+   "sha256": "a1127affcde621e09b40f8c070c2e98087a4b6989fc9146a1a4c7a807f66cad3"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerraceEnd15.nif": {
+   "bytes": 131828,
+   "sha256": "57dcdcf8d479b37df50c5935d4aa5565a164dde08afd4b95154a15de5351fe1e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTerraceEnd26.nif": {
+   "bytes": 293890,
+   "sha256": "cc8426d2c1650002903cc38e11274ec3e4fd2f39ec90b680eef5d1516ab16e9b"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTombDome.nif": {
+   "bytes": 4408714,
+   "sha256": "547d03584087cf527b6cfe4dd7aa237bf78c48d2dea396c35e3c4df247b08b78"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTombDoor.nif": {
+   "bytes": 48953,
+   "sha256": "36b2a24412cd16b4f83580bf3709655d9595f1e24518ccaf1cd68f701826c495"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTombDress.nif": {
+   "bytes": 629360,
+   "sha256": "654695144cb1d22b9be0b05f09927efdb25c0ec7dcf0851763be0c517dfaad09"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTower12.nif": {
+   "bytes": 696708,
+   "sha256": "d454b49837cc2e3b02be4dbbe1915428085356e25d8d216d5af1b3fe0d1a4c64"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTower15.nif": {
+   "bytes": 721228,
+   "sha256": "9812eea8bfc5466131af9080d05b26fa100ae3836a034b94eaeca2fe1b1041b7"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTower9.nif": {
+   "bytes": 419083,
+   "sha256": "f7e9325ae81c9fc21407a60917214bac26e3c86aeecdb6f3b0f9eeb1af7e4fd5"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTowerFallen.nif": {
+   "bytes": 622174,
+   "sha256": "6d216e254e0e6b91bca40295349238a73ef337464c513ff47367d5b145473234"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTowerSnapped.nif": {
+   "bytes": 455342,
+   "sha256": "b500ad3d513deafd68e20e0ee5d43596e8fa367ceddff17d39946396fc89a330"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTriskel.nif": {
+   "bytes": 116347,
+   "sha256": "8651a4363dcc9912b71e3619387360d44b648371b3cc7996ec0943ec641a193a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoTriskel2.nif": {
+   "bytes": 102960,
+   "sha256": "c427f418ecb29ee03bef3e7171da7f5d6ea476a2f67197aa4226ca7b29a23fb6"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWash0.nif": {
+   "bytes": 127366,
+   "sha256": "066e01938d604ea3567d61849c7b81d71cdfbd774fc1e2528f26d7df467d850f"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWash1.nif": {
+   "bytes": 105574,
+   "sha256": "e47564e4373ebc93ff253a3d7a6e95108da5ece9484645da440a74827986a6cd"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWash2.nif": {
+   "bytes": 111238,
+   "sha256": "42c77cf004a246c9ba476da0b05cf607e515e9306bc4d952266207cb97943cf8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWash3.nif": {
+   "bytes": 104118,
+   "sha256": "7346f3fdc70239b7c0238b8e013a6a7b550c4b1e29c7a5c5df8186c24bcee6ea"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWayGate.nif": {
+   "bytes": 345147,
+   "sha256": "e253e5ab77ea0cd5545597491e688db3c1448d8f48db5a58b67992f0018365a8"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWayHouses.nif": {
+   "bytes": 105613,
+   "sha256": "622d839a3ae8c0f2f97be41e70710bac94047d2c1c3a27398c16001e0e21fe9e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWayStreet.nif": {
+   "bytes": 97553,
+   "sha256": "3aed58b31c9a2758aad92f49e41fa1b269512b57f1cce090d93579f569cac6f4"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWayTop.nif": {
+   "bytes": 88018,
+   "sha256": "fb60aa6ab232e0c656db1f6c402ae6250c5c1760db2b2adc660eb496f0750e1e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWayYard.nif": {
+   "bytes": 337187,
+   "sha256": "9bf7e76fb9920650281a28a273d8b3b5205c844b09b7817c35fba7279845e244"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWeaverDress.nif": {
+   "bytes": 664470,
+   "sha256": "d3ae719b1b9037a6bcf6b534bdb9ffedc119c39b0ce72abb8fea2132d05a7783"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire0.nif": {
+   "bytes": 83139,
+   "sha256": "7ca34aef6fc760b9805bb274b4f48628319f76b135c67ad534a181522b4ad6a1"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire1.nif": {
+   "bytes": 69727,
+   "sha256": "4269d995452a0c5e8eb69c90f8eedd605f98a7aa3298356817e8c8b0ac883f32"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire2.nif": {
+   "bytes": 83139,
+   "sha256": "b23382cbfc3589d326c83cd1e602d9946d2bfadf561c1b8ddef0c2fe14a3f4ea"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire3.nif": {
+   "bytes": 83139,
+   "sha256": "9d85206b2fe5055db3fb19e9249dd823ba97ffa13d0e793bb0b674052a767807"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire4.nif": {
+   "bytes": 83139,
+   "sha256": "16325b3258e3b46a58ded8d9783ca807a2d47dc0da809fb171bf7d0dcbe10f7e"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWire5.nif": {
+   "bytes": 70927,
+   "sha256": "fc7bb343dd48807f344a976267b20c43ac5b457450026852eede5cc2c2db8862"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWoodPile.nif": {
+   "bytes": 106715,
+   "sha256": "a5a6364f05937a7428cd9bc050661016cb856da15fbc77f2d12da6de529e219a"
+  },
+  "meshes/Argonia/Kothringi/ARGKoWorkBench.nif": {
+   "bytes": 28895,
+   "sha256": "c5f8fd89bd3c23990d70f0d379c6ea13e96121d40fdfeba5ca8141eed405bb25"
+  },
+  "textures/Argonia/Kothringi/KoBead.dds": {
+   "bytes": 699192,
+   "sha256": "3266a2eb9ab77c20e0deb9cd6bead31e029e603973d0ffcb31525af74b3f67ed"
+  },
+  "textures/Argonia/Kothringi/KoBead_g.dds": {
+   "bytes": 699192,
+   "sha256": "97df5ad9e4ccdf4a3726afa5ecff186bf16a60cf8693cead1a735d588b2fe289"
+  },
+  "textures/Argonia/Kothringi/KoBead_n.dds": {
+   "bytes": 1398256,
+   "sha256": "4065bd65e981f649585ec6b6ffb3b664bb4742c3d8dbe3a37c245c0699371ae4"
+  },
+  "textures/Argonia/Kothringi/KoCaptain.dds": {
+   "bytes": 2796344,
+   "sha256": "a3602be5bc3eead5eff7f12153bcde9ac8986ca073259f29d7b159aef68cf14c"
+  },
+  "textures/Argonia/Kothringi/KoCaptain_n.dds": {
+   "bytes": 5592560,
+   "sha256": "50c3044792b65459103f85640af9b3c3e15168bbb3ea2aeaa39639afd5b05709"
+  },
+  "textures/Argonia/Kothringi/KoCarve.dds": {
+   "bytes": 2796344,
+   "sha256": "d35a689434e6f5985703d8e0f431c9b1bdb5735792b8ab38ea602eacc215c3d8"
+  },
+  "textures/Argonia/Kothringi/KoCarve_n.dds": {
+   "bytes": 5592560,
+   "sha256": "267f17c33932cc84de0ce0a939cdf82034cf22ba2c589b4a43cc03ee901a0f52"
+  },
+  "textures/Argonia/Kothringi/KoClay.dds": {
+   "bytes": 2796344,
+   "sha256": "9e6baa0ba8f55811d7b555ace5d6b4f0e3cab970a6505c7c333f363763dba7a0"
+  },
+  "textures/Argonia/Kothringi/KoClay_n.dds": {
+   "bytes": 5592560,
+   "sha256": "dce070efcd95af80ea90a50287d3b854ef40be4c59a7db414ddfd8e4a0cfdb4f"
+  },
+  "textures/Argonia/Kothringi/KoCloth.dds": {
+   "bytes": 1398256,
+   "sha256": "17309c5d0594c2dcf125249f250cae5cb293d7797f8cd65cc55fd717d58010e7"
+  },
+  "textures/Argonia/Kothringi/KoCloth_n.dds": {
+   "bytes": 1398256,
+   "sha256": "8147a5f5ce9daac676c0ebeca83f69a481a60fa545e10478f7ee5715abec0c7a"
+  },
+  "textures/Argonia/Kothringi/KoDay.dds": {
+   "bytes": 174904,
+   "sha256": "6d9a331c0b1109d2c0aeb5c1f2f7c84857a93b8f365889139886a33a052f2982"
+  },
+  "textures/Argonia/Kothringi/KoDay_g.dds": {
+   "bytes": 174904,
+   "sha256": "515cb41fd8f48cd09fe1d52df12a776c265419f60a6df116aee206cf14af936f"
+  },
+  "textures/Argonia/Kothringi/KoDay_n.dds": {
+   "bytes": 349680,
+   "sha256": "a26d59fec731cec87abc8660a393c21678b284eecd74ba505f11be035e44acd7"
+  },
+  "textures/Argonia/Kothringi/KoEmber.dds": {
+   "bytes": 699192,
+   "sha256": "fb11054f853bff01eee73af4d1bff3d04888112cc47e9b953d55c9990a580da5"
+  },
+  "textures/Argonia/Kothringi/KoEmber_g.dds": {
+   "bytes": 699192,
+   "sha256": "ac2a78fbc04adbd0cab5611e4d3bd04f5b6f1144faf853048210f81c8929ce86"
+  },
+  "textures/Argonia/Kothringi/KoEmber_n.dds": {
+   "bytes": 1398256,
+   "sha256": "194aeafbac3f8adf7a64640eb254531dee369cdb2fd2e32bd2621c2843e730c2"
+  },
+  "textures/Argonia/Kothringi/KoFibre.dds": {
+   "bytes": 5592560,
+   "sha256": "76d7a2037916f8116f1400d743aa7af80f141d2fdf294ccdae18233bcca9e8b8"
+  },
+  "textures/Argonia/Kothringi/KoFibre_n.dds": {
+   "bytes": 5592560,
+   "sha256": "fdde7f133824ce06d41917e3dd716fc6e50a16f70d79e3a13e74b1d19025e8c6"
+  },
+  "textures/Argonia/Kothringi/KoField.dds": {
+   "bytes": 2796344,
+   "sha256": "78651c594da1ffc276c2348d207585fe9e398220c50a9f12371460f0cb998719"
+  },
+  "textures/Argonia/Kothringi/KoField_n.dds": {
+   "bytes": 5592560,
+   "sha256": "3f302982ea3f2ea3f672c6c38d565fa94c4f4886206569e424a359e75d40c203"
+  },
+  "textures/Argonia/Kothringi/KoFigures.dds": {
+   "bytes": 2796344,
+   "sha256": "766992c025181049f5f440a49defb2d01d640b093afd3cac32a745eaa000bbe3"
+  },
+  "textures/Argonia/Kothringi/KoFigures_n.dds": {
+   "bytes": 5592560,
+   "sha256": "ec3f4e4c8ce7e812c8192fa8fdc7e5cc4fd175fe33cd5d210dfa1cc96cb5edb7"
+  },
+  "textures/Argonia/Kothringi/KoGoods.dds": {
+   "bytes": 699192,
+   "sha256": "106ddb4b09909df6ee68bdba003c9a1d98078a40b8d1991a8bcd77542ba4eca5"
+  },
+  "textures/Argonia/Kothringi/KoGoods_n.dds": {
+   "bytes": 1398256,
+   "sha256": "6771e9ef22cc6ae99c8afc513a8bf1ea162ae4c6473180c49c83ca4fe4816b0c"
+  },
+  "textures/Argonia/Kothringi/KoGuard.dds": {
+   "bytes": 2796344,
+   "sha256": "342d227da9bdaf46fc0b99b9183f97d6e669fdfc6e153f18d1cf229eb407aeac"
+  },
+  "textures/Argonia/Kothringi/KoGuard_n.dds": {
+   "bytes": 5592560,
+   "sha256": "23de3c77568ebff5ba4d9b6a06df73cd22178563b3bd54bd7df58b52ee0b38d6"
+  },
+  "textures/Argonia/Kothringi/KoHung.dds": {
+   "bytes": 5592560,
+   "sha256": "18d5ee2216aed6c651288623abd3dec4ca050787a7ef55f9bd7fd57286d4cc1c"
+  },
+  "textures/Argonia/Kothringi/KoHung_n.dds": {
+   "bytes": 5592560,
+   "sha256": "5073d35c1eb3b3a971c231a5ecb3e8877c04aacd29c8732d12995e8f5786a608"
+  },
+  "textures/Argonia/Kothringi/KoLamp.dds": {
+   "bytes": 43832,
+   "sha256": "20ec887b2ffb816e2652cd0f75b8200ade2984aa95dd7d00c5950c32d760e091"
+  },
+  "textures/Argonia/Kothringi/KoLamp_g.dds": {
+   "bytes": 43832,
+   "sha256": "faf599d1cb84e17f7ef6134c05d5d35add9e92dcc823c0a6042890b7dd7c69c8"
+  },
+  "textures/Argonia/Kothringi/KoLamp_n.dds": {
+   "bytes": 87536,
+   "sha256": "d61253684c50c5ef3ee4bd04239ce1190c3faee00d8d19f6b70c024779f57d0c"
+  },
+  "textures/Argonia/Kothringi/KoLeaf.dds": {
+   "bytes": 5592560,
+   "sha256": "a7b77281c2fb05f2ff1566e7181f4ddf3c150a13ee9d578fba12a420b593adc0"
+  },
+  "textures/Argonia/Kothringi/KoLeaf_n.dds": {
+   "bytes": 5592560,
+   "sha256": "5b984b4fa475a2bca9855736e22355d1ae46abb0c38c54d649f25356fa828219"
+  },
+  "textures/Argonia/Kothringi/KoMetal.dds": {
+   "bytes": 699192,
+   "sha256": "ab5e925cd7ac8ccdc2006f535e2bd112e04ad9759bbea85ffbcdee8ee0eea356"
+  },
+  "textures/Argonia/Kothringi/KoMetal_n.dds": {
+   "bytes": 1398256,
+   "sha256": "f58fbf4fa704eaa5ec1c0006f68ec28eebc0aff55d43b2db3bbf0f3d5a009940"
+  },
+  "textures/Argonia/Kothringi/KoMoon.dds": {
+   "bytes": 2796344,
+   "sha256": "154bacdd6bf1c5aa415cb31c4a9b56211c5459a9f56a7c2ddc1138f7f8c76c5f"
+  },
+  "textures/Argonia/Kothringi/KoMoon_n.dds": {
+   "bytes": 5592560,
+   "sha256": "8c28b62fbdfec7b60058354b4dbdea93c013e428f175f38fc75ec0c6d22a8b37"
+  },
+  "textures/Argonia/Kothringi/KoMoss.dds": {
+   "bytes": 5592560,
+   "sha256": "c149dee91893884393252886cfc4b5459256eea8a7f0d852d99ecaed68cfd363"
+  },
+  "textures/Argonia/Kothringi/KoMoss_n.dds": {
+   "bytes": 5592560,
+   "sha256": "7c72af094fa2e90d2a2da94a49492f844238c6af00e3002fcfccd4faa00586ef"
+  },
+  "textures/Argonia/Kothringi/KoPave.dds": {
+   "bytes": 2796344,
+   "sha256": "a064266719a9757de67e85ae21813ae47e3d22d9e76764d80c3d8c8a9ba805e6"
+  },
+  "textures/Argonia/Kothringi/KoPave_n.dds": {
+   "bytes": 5592560,
+   "sha256": "304300261cfcd38898d793d334a0d400b1fae7e4589a85955f60b4c496a20413"
+  },
+  "textures/Argonia/Kothringi/KoReed.dds": {
+   "bytes": 5592560,
+   "sha256": "9b891c9c9aa2b1a5480d3bb2750a83bc8750eeff88550e950c9226d796260047"
+  },
+  "textures/Argonia/Kothringi/KoReed_n.dds": {
+   "bytes": 5592560,
+   "sha256": "7dd2271b9b27dff6c79e4a55c04c9494dc87527e421fb97bdfb0af694102f2b3"
+  },
+  "textures/Argonia/Kothringi/KoRock.dds": {
+   "bytes": 2796344,
+   "sha256": "631f0f3ec0a402e3f5d1f86e9411445d71ec39a90c1d18ca6c0ef0c08fa96efb"
+  },
+  "textures/Argonia/Kothringi/KoRock_n.dds": {
+   "bytes": 5592560,
+   "sha256": "db55682661de4e15e9f18a6da700390f4ffb0842542c72df0341591ef4e35d20"
+  },
+  "textures/Argonia/Kothringi/KoRoot.dds": {
+   "bytes": 2796344,
+   "sha256": "67a68678dadbea9fad8be7216dbacac02417388e50dbbceb51c137557a9a924f"
+  },
+  "textures/Argonia/Kothringi/KoRoot_n.dds": {
+   "bytes": 5592560,
+   "sha256": "416ac193aae6f151da2516346f33a47f034429242eef1d1f1d1c8bb854389453"
+  },
+  "textures/Argonia/Kothringi/KoStone.dds": {
+   "bytes": 2796344,
+   "sha256": "116234696ee6e2dd8608a4c8ed46bd12e5eaad2553dc576794428b038fdd7faa"
+  },
+  "textures/Argonia/Kothringi/KoStone_n.dds": {
+   "bytes": 5592560,
+   "sha256": "cf8ee929336c8674f3d7a71ec67c13755896ca7a0a3f24d2347042d6b672ae8a"
+  },
+  "textures/Argonia/Kothringi/KoUnder.dds": {
+   "bytes": 5592560,
+   "sha256": "2b393b93702b1bfa6989a6492e461098cf703e3acdda539422d18a005d2f8c60"
+  },
+  "textures/Argonia/Kothringi/KoUnder_n.dds": {
+   "bytes": 5592560,
+   "sha256": "e1d19d03034e795ffdd1fc4ebbb8a92f56bbbf7a2085759fb134b8058bd56636"
+  },
+  "textures/Argonia/Kothringi/KoWeave.dds": {
+   "bytes": 5592560,
+   "sha256": "cbaf491471f45ed5e5416cdbfec57863b6bb76f7f67a973c3a435aec61fdbb08"
+  },
+  "textures/Argonia/Kothringi/KoWeave_n.dds": {
+   "bytes": 5592560,
+   "sha256": "1597a5c868a17912859e525be2e419cd703c2a1a57cc795e0f8f7112ac7c0c71"
+  },
+  "textures/Argonia/Kothringi/KoWood.dds": {
+   "bytes": 2796344,
+   "sha256": "f456d6b61a00f2fa9d878d161e4f915275c2425fd37bc1e4f651a79e6f7a9f7b"
+  },
+  "textures/Argonia/Kothringi/KoWood_n.dds": {
+   "bytes": 5592560,
+   "sha256": "2feb74e9e43e240054cf28d5fc66a22cf8e13a56d6f710ab68cc9a27838b295b"
+  }
+ }
+}
