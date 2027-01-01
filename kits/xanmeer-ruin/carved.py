@@ -204,7 +204,68 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.62, low=1.75, r
     angle = np.where((np.ptp(angle, axis=1)[:, None] > math.pi) & (angle < 0), angle+math.tau, angle)
     m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g])
     m._put('XanSnake', P[g], np.stack([along*.66, angle/math.tau], -1), C_[g]*1.06, N[g])
-    m.add(rearing(rear), tuple(top+(0, .02, .02))); R = random.Random(seed)
+    m.add(rearing(rear), tuple(top+(0, .02, .02)))
+    return _pier_ends(m, h, w, seed)
+
+
+def serpent_stack(h=4.6, w=.85, coils=4.2, seed=1, rear=1.15, low=1.30):
+    """A jointed pier. Flatten the weight-bearing turns at its foot, then
+    lift a single open loop to the throat. Starts with a tail on the plinth."""
+    m = Mesh()
+    rng = random.Random(seed)
+    lift = h-.83-low
+    if lift < 1.45 or coils < 2:
+        raise ValueError("stacked turns need a shaft over 1.45 m and at least two turns")
+    for j in range(4):
+        block(m, (0, 0, .525+j*(h-1.08)/4), (.83*w, .83*w, (h-1.08)/4+.002),
+              None, .021, '', R=rng, rough=.033, tone=.82)
+    t = np.linspace(0, 1, round(coils*34)+1)
+    end = np.maximum(0., (t-.95)/.05)
+    a = -math.pi/2-math.tau*coils*(1-t-.025*(1-end**2))
+    z = .568+(lift-.568)*(.78*t+.22*t**6)
+    z += .029*np.sin(a+seed)*np.sin(math.pi*t)
+    radius = np.interp(t, [0,.05,.19,.42,.67,.89,1], [.016,.099,.176,.224,.235,.22,.181])
+    radius *= 1+.036*np.sin(31*t+seed)
+    axis = w*.415/(np.cos(a)**6+np.sin(a)**6)**(1/6)
+    axis += radius*.79-.025*np.exp(-30*t)
+    axis += end**2*(w*.62-axis)
+    centre = np.stack([axis*np.cos(a), axis*np.sin(a), z], 1)
+    tangent = np.gradient(centre, axis=0)
+    tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+    side = np.cross(tangent, [0.,0.,1.])
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    down = np.cross(tangent, side)
+    b = np.linspace(0, math.tau, 15)
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(centre, axis=0), axis=1))]
+    stretch = np.clip((lift-.568)*.78/coils/(2*radius), .72, 1.)
+    stretch += (1-stretch)*t**4
+    surface = centre[:,None] + radius[:,None,None]*(
+        side[:,None]*np.cos(b)[:,None]+(down*stretch[:,None])[:,None]*np.sin(b)[:,None])
+    uv = np.stack(np.broadcast_arrays(arc[:,None]*.65, b/math.tau), -1)
+    tint = (.94+.09*np.cos(b)-.13*np.sin(b))[None,:,None]*np.ones_like(surface)
+    m.grid('XanSnake', surface, uv, tint)
+    # Recessed stone eyes and carved belly shields on the hood.
+    head = rearing()
+    for g in (-1,1):
+        for x, size, tone in ((.145, (.032,.066,.044),.38), (.161,(.028,.039,.030),1.1),
+                              (.184,(.008,.009,.021),.24)):
+            u,v = np.meshgrid(np.linspace(0,math.tau,13),np.linspace(-math.pi/2,math.pi/2,7))
+            xyz = np.stack([np.cos(v)*np.cos(u),np.cos(v)*np.sin(u),np.sin(v)],-1)
+            xyz = xyz*size+(g*x,-.621,1.119)
+            head.grid(SLAB,xyz, np.stack([u,v],-1)*.04,tone)
+    for j in range(9):
+        z0 = .205+j*.061
+        y0 = np.interp(z0,[.205,.32,.46,.58,.70],[-.431,-.48,-.50,-.49,-.464])
+        s, t = np.meshgrid(np.linspace(-1,1,10),np.linspace(0,1,5))
+        P = np.stack([s*.113, y0+.061*s*s-.016*np.sin(t*math.pi)+.013*np.cos(t*math.tau),
+                      z0+t*.059+.018*s**2], -1)
+        head.grid(SLAB,P,P[...,[0,2]]*.42,.97)
+    m.add(head, tuple(centre[-1]+(0,.02,.02)), scale=rear)
+    return _pier_ends(m, h, w, seed)
+
+
+def _pier_ends(m, h, w, seed):
+    R = random.Random(seed)
     # Joint the lower plinth across the grain, with a continuous dark bed.
     block(m, (0, 0, .015), (w+.32, w+.32, .268), None, .026, 'd', R=R, tone=.48)
     for g in (-1, 1):

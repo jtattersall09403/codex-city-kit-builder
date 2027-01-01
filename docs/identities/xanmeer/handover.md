@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall 93. Replace helix with stacked coils and spread the root base. Start in carved.py, ruins.py, then landing in temple.py.
+**In hand** — New serpent_stack in carved.py for WaterHall. Build the flared root and crack the landing next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
