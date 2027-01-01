@@ -288,9 +288,100 @@ def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, cours
                     continue
                 loose = j > 0 and R.random() < .16
                 x = a+u*(p+q)/2+o*(R.uniform(-.018, .018)+(R.choice((-1, 1))*R.uniform(.05, .13) if loose else 0))
-                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 4, 13., .030, stock)
+                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 3, 13., .030, stock)
                 if water is not None and z0+j*course < water+.10 < z0+(j+1)*course:          # weed on the stones the tide reaches, none where a stone is gone
                     for side in (-1, 1):
                         e = o*side*wide/2
-                        weed(m, a+u*(p+.03)+e, a+u*(q-.03)+e, water+.12, max(3, round((q-p)*12)), .42, seed*7+side+i*3+int(p*20), o*side)
+                        weed(m, a+u*(p+.03)+e, a+u*(q-.03)+e, water+.04, max(3, round((q-p)*9)), .30, seed*7+side+i*3+int(p*20), o*side)
+    return m
+
+
+def dressed(m, c, X, Y, N, size, wedge=0., col=1., seed=0, n=3, round_=12., rough=.030, back=False, stock=STONE):
+    """One cut stone that has stood for an age, free to lie as an arch needs it: its middle c, its axes X (wide), Y (long) and N (out of the wall), size along them, its edges gone round and small
+    hollows in its faces, its light smooth over them. wedge: how much wider it is at the far end of Y and narrower at the near one: a voussoir is .1 to .4. back: make the face that lies in the wall too. 12 n^2 triangles."""
+    R = chance(("dressed", seed))
+    A = np.array([unit(X), unit(Y), unit(N)])
+    h = np.asarray(size, float)/2
+    K = [(np.array([R.gauss(0, 1) for _ in range(3)])*1.7, R.uniform(0, 6.3), R.uniform(.4, 1.)) for _ in range(6)]
+    S = np.sin(np.linspace(-1, 1, n+1)*math.pi/2)
+    S = np.sign(S)*np.abs(S)**.72          # the net is closer at the edges, where it turns
+    shade = R.uniform(.84, 1.06)
+    for ax in range(3):
+        for s in (-1, 1):
+            if ax == 2 and s < 0 and not back:
+                continue
+            i, j = [k for k in range(3) if k != ax]
+            Q = np.zeros((n+1, n+1, 3))
+            Q[..., ax] = s
+            Q[..., i], Q[..., j] = np.meshgrid(S, S)
+            r_ = Q/(np.abs(Q)**round_).sum(-1, keepdims=True)**(1/round_)
+            k = 1+rough*sum(a*np.sin(r_ @ f+p) for f, p, a in K)/2.2
+            L = r_*k[..., None]*h
+            L[..., 0] *= 1+wedge*r_[..., 1]
+            P = np.asarray(c, float)+L @ A
+            g = np.sign(r_)*np.abs(r_)**(round_-1)/h
+            g = (g/np.maximum(np.linalg.norm(g, axis=-1), 1e-9)[..., None]) @ A
+            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres)
+            uv = np.stack([u0+Q[..., i]*h[i]*k_/stock.metres, v0+Q[..., j]*h[j]*k_/stock.metres], -1)
+            edge = np.abs(Q[..., i])**6+np.abs(Q[..., j])**6
+            C = tone(col, P.reshape(-1, 3)).reshape(P.shape)*(shade*(1.-.24*np.clip(edge, 0, 1)*(ax == 2)-(.22 if ax != 2 else 0)*np.clip(-Q[..., 2], 0, 1)))[..., None]
+            f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ A[ax]*s < 0
+            _faces(m, stock.mat, P, uv, C, g, f)
+
+
+def _faces(m, mat, P, UV, C, G, flip):
+    n = P.shape[0]
+    i = np.arange(n*n).reshape(n, n)
+    q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
+    t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3)
+    t = t[:, ::-1] if flip else t
+    m.tris(mat, P.reshape(-1, 3)[t], UV.reshape(-1, 2)[t], C.reshape(-1, 3)[t], G.reshape(-1, 3)[t])
+
+
+def stones(m, path, out, wide, deep, long=.34, col=1., seed=0, n=3, gap=.006, **k):
+    """A course of cut stones end to end along a path of points: a jamb, an arch, a vault's rib. out: the way each looks, a vector or a function of a point. The path runs through the middle of their
+    backs; each is a wedge where the path turns."""
+    P = np.asarray(path, float)
+    R = chance(("stones", seed))
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    at = lambda t: np.array([np.interp(t, s, P[:, i]) for i in range(3)])
+    c = max(1, round(s[-1]/long))
+    T = np.linspace(0, s[-1], c+1)
+    T[1:-1] += [R.uniform(-.12, .12)*long for _ in range(c-1)]
+    look = out if callable(out) else (lambda p: V(*out))
+    for i, (a, b) in enumerate(zip(T, T[1:])):
+        p, q = at(a), at(b)
+        t, mid = unit(q-p), (p+q)/2
+        o = unit(look(mid)-t*(look(mid) @ t))
+        x = np.cross(t, o)
+        d = deep*R.uniform(.94, 1.06)
+        dressed(m, mid+o*d/2, x, t, o, (wide*R.uniform(.97, 1.03), np.linalg.norm(q-p)-gap, d), col=col, seed=seed*97+i, n=n, **k)
+
+
+def aedicule(w=.62, h=1.05, up=1.05, d=.26, seed=0, frame=.15, col=(.80, .74, .63)):
+    """A niche out of a drowned villa set into a plaster wall: a round-headed hollow lined with stone, jambs of long worn blocks, a ring of wedges over them, and one thick sill with its edges gone.
+    Back at y = 0, its sill's top at z = up. 3,400 triangles."""
+    m = Mesh()
+    r, c = w/2, np.array(col)
+    zs = up+h-r-frame
+    A = np.linspace(0, math.pi, 15)
+    ring = [V(-r, -d, up), V(-r, -d, (up+zs)/2), *[V(-r*math.cos(a), -d, zs+r*math.sin(a)) for a in A], V(r, -d, (up+zs)/2), V(r, -d, up)]
+    G = np.array([ring, [p*V(1, .12, 1) for p in ring]])
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[0], axis=0), axis=1))]
+    U = np.stack([np.stack([.30+s/8, np.full(len(s), .72+k*d/8)], -1) for k in (0, 1)])
+    m.grid(WHITE, G, U, np.stack([np.full((len(s), 3), .62), np.full((len(s), 3), .30)])*c, False, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ V(1, 0, 0) < 0))
+    B = [V(p[0], -d*.12, p[2]) for p in ring][::-1]
+    B = B if np.cross(B[1]-B[0], B[2]-B[0])[1] < 0 else B[::-1]
+    m.poly("SrBrick", B, [(p[0]/4+.2, p[2]/4+.1) for p in B], (.52, .44, .40))
+    for q in (-1, 1):
+        x = q*(r+frame/2)
+        stones(m, [V(x, 0, up), V(x, 0, zs)], (0, -1, 0), frame, d+.035, .30, c, seed+q+3, 4)
+    n = 7
+    for i in range(n):
+        a = math.pi*(i+.5)/n
+        o = V(-math.cos(a), 0, math.sin(a))
+        L = (r+frame/2)*math.pi/n
+        dressed(m, V(0, -(d+.035)/2, zs)+o*(r+frame/2), np.cross(o, V(0, -1, 0)), o, (0, -1, 0), (L-.005, frame, d+.035), frame/2/(r+frame/2), c, seed*31+i+50, 4)
+    dressed(m, V(0, -(d+.12)/2, up-.055), V(1, 0, 0), Z, V(0, -1, 0), (w+2*frame+.13, .11, d+.12), 0, c*.96, seed+77, 9, 16., .022)
+    m.solid((0, -d/2, up+h/2), (w+2*frame, d, h))
     return m

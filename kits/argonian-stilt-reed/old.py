@@ -125,6 +125,8 @@ def _dress(m, a, b, foot, T, holes, share, tide, seed):
     pa, pb = o[:2], (o+u*L)[:2]
     mason.coat(m, pa, pb, g, foot, .04, PLASTER, lambda P: np.array([.92, .88, .82])*(.72+.28*np.clip((P[:, 2]-tide-.2)/1.2, 0, 1))[:, None])
     for s0, s1, h0, h1 in holes:
+        if h1 > at((s0+s1)/2)-.12:          # the wall is broken down below this opening's head: there is nothing to span
+            continue
         mason.arch(m, o+u*(s0+s1)/2+Z*(foot+h1), (s1-s0)/2+.02, .16, .27, .20, .035, max(7, 2*round((s1-s0)/.18)+1), n, mason.CLAYS, lambda P: mason.RED[0]*.86*_weather(P, tide), seed+int(s0*7), False, e=.007)
         craft.member(m, o+u*(s0-.02)+Z*(foot+h1+.02)-n*.14, o+u*(s1+.02)+Z*(foot+h1+.02)-n*.14, .26, .12, WOOD, "beam0", col=.55, seed=seed)
         if h0 > .3:
@@ -504,7 +506,12 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
             for (a, b), (c, e) in zip(ring, ring[1:]):
                 if open_(min(a, c), y) and max(b, e) > spr:
                     continue
+                if not well:
+                    continue
                 craft.member(m, V(a*.985, y, b-.03 if b > spr else b), V(c*.985, y, e-.03 if e > spr else e), .30, .12, STONE, "all", up=(0, 1, 0) if False else unit(V(-(a+c)/2, 0, spr-(b+e)/2+.01)), arris=0, col=np.clip(green(np.array([[0, 0, (b+e)/2]]), tide)[0], 0, 1)*.95, ends=(False, False))
+            if not well:          # the upper ones are seen from a step away: stone by stone, up the wall and over
+                path = [V(-w/2, y, z0), V(-w/2, y, spr), *[V(-w/2*math.cos(a), y, spr+ris*math.sin(a)) for a in np.linspace(0, math.pi, 41)[1:-1]], V(w/2, y, spr), V(w/2, y, z0)]
+                mason.stones(m, path, lambda p: V(-p[0], 0, max(0., spr-p[2])*(p[2] > spr)+min(0., spr-p[2])*2.) if abs(p[0]) > .01 else V(0, 0, -1), .31, .115, .40, lambda P: np.clip(green(P, tide), 0, 1)*np.array([.80, .75, .66]), seed=int(y*9)+50, n=3)
         return ring
     top = shell_(floor, floor+spring, rise, -9)
     for s in (-1, 1):
@@ -529,6 +536,9 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
                     n = V(x+R.uniform(-.008, .008), y+b*(.5+e), t+.031)
                     m.quad("SrMetal", n+V(-.009, -.008, 0), n+V(.009, -.009, 0), n+V(.008, .009, 0), n+V(-.009, .008, 0), [(.3, .3), (.31, .3), (.31, .31), (.3, .31)], (.75, .52, .38))
         y += b
+    for s in (-1, 1):          # a tarred batten where the boards meet the brick
+        for p, q in (((y0, hatch[1]), (hatch[3], y1)) if s < 0 else ((y0, y1),)):
+            craft.member(m, V(s*(w/2-.022), p, floor-.022), V(s*(w/2-.022), q, floor-.022), .06, .07, WOOD, "beam1", arris=.014, col=.55, seed=int(p*7))
     m.quad(WOOD.mat, V(hatch[2], y0, floor-.09), V(w/2, y0, floor-.09), V(w/2, y1, floor-.09), V(hatch[2], y1, floor-.09), None, .12)
     for q in shapely.get_parts(shapely.constrained_delaunay_triangles(g)):
         m.hull([(*k, floor+z) for k in np.array(q.exterior.coords)[:-1] for z in (-.18, 0)])

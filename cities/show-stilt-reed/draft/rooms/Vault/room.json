@@ -139,6 +139,22 @@
     0.03
    ],
    "built": true
+  },
+  {
+   "id": "on-shelfdesk",
+   "role": "top",
+   "position": [
+    1.92,
+    -7.960204194457797e-18,
+    1.35,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.8899999999999999,
+    0.24000000000000002,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [],
@@ -227,7 +243,12 @@
     1.8900000000000001
    ],
    "light": true,
-   "fixture": "built in"
+   "fixture": "built in",
+   "light_at": [
+    -0.28,
+    -1.95,
+    1.55
+   ]
   },
   {
    "id": "lampb-1",
@@ -238,7 +259,12 @@
     1.8199999999999998
    ],
    "light": true,
-   "fixture": "built in"
+   "fixture": "built in",
+   "light_at": [
+    0.55,
+    0.84,
+    1.4799999999999998
+   ]
   }
  ],
  "plants": [],
@@ -335,13 +361,13 @@
  ],
  "bounds": {
   "lo": [
-   -2.307,
-   -4.287,
+   -2.359,
+   -4.525,
    -4.421
   ],
   "hi": [
-   2.139,
-   4.2,
+   2.334,
+   4.203,
    3.062
   ]
  },
@@ -562,8 +588,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.4,
-    -0.6,
+    1.22,
+    -0.98,
     0.0
    ],
    "yaw": 0.9,
@@ -647,7 +673,52 @@
    "what": "Vault: lime wash, most of it fallen 14"
   },
   {
-   "id": "stilt-reed/e9fb1371f1aa62aa",
+   "id": "stilt-reed/ff159d56412a14ae",
+   "mesh": "ARGSrdDVaultWetGrime",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: damp up the wall's foot, lime that lifts, grit on the boards 15"
+  },
+  {
+   "id": "stilt-reed/e30533574696ac88",
+   "mesh": "ARGSrdDVaultShelfDesk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    0.0,
+    1.36
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a shelf: what the factor writes with 16"
+  },
+  {
+   "id": "stilt-reed/7e81a56418874093",
+   "mesh": "ARGSrdDVaultScales",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.93,
+    -0.22,
+    1.385
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the Company's scales, screwed to her shelf 17"
+  },
+  {
+   "id": "stilt-reed/133774a6a858d799",
    "mesh": "ARGSrdDVaultMossA",
    "type": "STAT",
    "slot": null,
@@ -659,7 +730,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: weed under the floor 15"
+   "what": "Vault: weed under the floor 18"
   }
  ]
 }

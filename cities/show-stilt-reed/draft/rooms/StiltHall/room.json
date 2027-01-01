@@ -2402,7 +2402,67 @@
    "what": "StiltHall: a pillow 52"
   },
   {
-   "id": "stilt-reed/18e72c846c74d742",
+   "id": "stilt-reed/55e37e89047355e1",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.375,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 53"
+  },
+  {
+   "id": "stilt-reed/b0eb4a3d0dcbd130",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.125,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 54"
+  },
+  {
+   "id": "stilt-reed/d2ebbac628b44ff0",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.875,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 55"
+  },
+  {
+   "id": "stilt-reed/6d351931e1eaac78",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.625,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 56"
+  },
+  {
+   "id": "stilt-reed/52c769c00e24b6ae",
    "mesh": "ARGSrdDStiltHallHangN2",
    "type": "STAT",
    "slot": null,
@@ -2414,11 +2474,11 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blue cloth behind the ancestor 53"
+   "what": "StiltHall: blue cloth behind the ancestor 57"
   },
   {
-   "id": "stilt-reed/f5646089d17d1b0c",
-   "mesh": "ARGSrdDStiltHallStatue",
+   "id": "stilt-reed/a22c5915ff6942fd",
+   "mesh": "ARGSrdDStiltHallStatueS",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2426,13 +2486,13 @@
     4.35,
     0.0
    ],
-   "yaw": 2.6,
+   "yaw": 0.35,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: somebody's ancestor 54"
+   "what": "StiltHall: somebody's ancestor 58"
   },
   {
-   "id": "stilt-reed/42e3194943304682",
+   "id": "stilt-reed/9267f2076872b7f8",
    "mesh": "ARGSrdDStiltHallMosaic",
    "type": "STAT",
    "slot": null,
@@ -2444,10 +2504,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a piece of a villa's floor 55"
+   "what": "StiltHall: a piece of a villa's floor 59"
   },
   {
-   "id": "stilt-reed/2fa268bbe43b31db",
+   "id": "stilt-reed/8a0e5bdb2e33e3f2",
    "mesh": "ARGSrdDStiltHallHangN",
    "type": "STAT",
    "slot": null,
@@ -2459,10 +2519,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: rose cloth of the coast 56"
+   "what": "StiltHall: rose cloth of the coast 60"
   },
   {
-   "id": "stilt-reed/da86045c7643f45b",
+   "id": "stilt-reed/087effa7ac3781ab",
    "mesh": "ARGSrdDStiltHallHangE",
    "type": "STAT",
    "slot": null,
@@ -2474,10 +2534,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blue cloth of the coast 57"
+   "what": "StiltHall: blue cloth of the coast 61"
   },
   {
-   "id": "stilt-reed/c4f2f43fa153d6c7",
+   "id": "stilt-reed/4d9e5b2e2781ed18",
    "mesh": "ARGSrdDStiltHallHangE2",
    "type": "STAT",
    "slot": null,
@@ -2489,10 +2549,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a cloth given for a debt 58"
+   "what": "StiltHall: a cloth given for a debt 62"
   },
   {
-   "id": "stilt-reed/207fe831fc82f90e",
+   "id": "stilt-reed/eb176a650908fb23",
    "mesh": "ARGSrdDStiltHallShelfE",
    "type": "STAT",
    "slot": null,
@@ -2504,10 +2564,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a shelf: gourds and jugs 59"
+   "what": "StiltHall: a shelf: gourds and jugs 63"
   },
   {
-   "id": "stilt-reed/55b9bdfd15bf77ab",
+   "id": "stilt-reed/a0be167942c9069c",
    "mesh": "ARGSrdDStiltHallMugs",
    "type": "STAT",
    "slot": null,
@@ -2519,10 +2579,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a shelf: cups 60"
+   "what": "StiltHall: a shelf: cups 64"
   },
   {
-   "id": "stilt-reed/bb22ff3db2c910e7",
+   "id": "stilt-reed/290fc607ab123ffa",
    "mesh": "ARGSrdDStiltHallCoil",
    "type": "STAT",
    "slot": null,
@@ -2534,7 +2594,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a diver's line 61"
+   "what": "StiltHall: a diver's line 65"
   }
  ]
 }

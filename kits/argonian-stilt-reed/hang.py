@@ -1082,6 +1082,10 @@ def netdrape(w=2.4, d=1.6, sag=.5, seed=0, balls=3, cell=.24):
     R = chance(("drape", seed))
     for k in range(balls):
         p = V(R.uniform(-.4, .4)*w, R.uniform(-.4, .4)*d, -.02)
+        u_, v_ = p[0]/w+.5, p[1]/d+.5
+        p[2] = -sag*(4*u_*(1-u_)*.5+4*v_*(1-v_)*.5+4*u_*(1-u_)*v_*(1-v_)*.4)          # tied to the net where the net hangs, by a twine through two of its meshes
+        for e in (V(cell*.75, 0, 0), V(0, cell*.75, 0)):
+            craft.rope(m, [p-e+Z*.02, p, p+e+Z*.02], .006, REED, sides=3, tail=False)
         q = p-Z*R.uniform(.15, .45)
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
         glassball(m, q, R.uniform(.08, .13), R.choice([(.40, .95, .70), (.45, .80, .95), (.8, .95, .5)]), w*d < 6)
@@ -1130,6 +1134,10 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
     """Hooked poles and eel rakes leaned in a rack on a wall: tools of the boats, tied in by their necks."""
     m = Mesh()
     R = chance(("gaffs", seed))
+    for z, y in ((l*.74, -.112), (.22, -.176)):          # the rack: a bar on two blocks, top and foot
+        craft.member(m, (-w/2-.04, y, z), (w/2+.04, y, z), .05, .05, WOOD, "beam1", arris=.006, col=.8, seed=seed)
+        for s in (-1, 1):
+            craft.member(m, (s*(w/2-.02), 0, z), (s*(w/2-.02), y, z), .05, .045, WOOD, "beam1", arris=.004, col=.7)
     for i in range(n):
         x, L = ((i+.5)/n-.5)*w, l*R.uniform(.84, 1.)
         a, b = V(x+.03, -.22, .10), V(x, -.13, L)

@@ -6,6 +6,7 @@ from base import *  # noqa: F403
 from room import Room
 
 import dress
+import finery
 import hang
 import gallery
 import harbour
@@ -463,14 +464,14 @@ def Vault():
     r.zone("U", (-2.05, -4.1, -4.2), (2.05, 4.1, -.6))
     r.built("rack", "top", "RackVault", lambda: gear.counter(2.2, .6, ARCHON, 6, "plank", .8), (1.70, 2.6, 0), -math.pi/2, (2.2, .6, .8))
     r.built("rack-u", "top", "RackUnder", lambda: gear.table(2.0, .6, .7, ARCHON, "hatch"), (1.65, .6, -4.2), -math.pi/2, (2.0, .6, .7))
-    r.held("desk", "desk", "table", W("e", .36), "where it is all written down")
+    r.held("desk", "desk", "table", W("e", .50), "where it is all written down")
     r.held("seat", "high stool", "seat", A("desk", "front", .06), "the factor's", user="the factor")
     r.held("crates", "stack of crates", "store", W("w", .14), "blades, in straw")
     r.held("crates-2", "stack of crates", "store", W("w", .30), "sealed for Stormhold")
     r.held("jars", "stack of jars", "store", W("w", .44), "oil")
     r.held("casks", "stack of small casks", "store", W("n", .88), "rum with the pirate's mark burnt off")
     r.held("barrel", "store barrel", "container", W("n", .46), "nails and hooks", contents="stores", owner="the factor")
-    r.held("rope", "rope coils on a rail", "dressing", H("e", .55, 1.45), "for the hoist")
+    r.held("rope", "rope coils on a rail", "dressing", H("e", .28, 1.50), "for the hoist")
     r.held("jar-u", "tall jar", "store", W("w", .10, "U"), "sealed with wax: water does it no harm")
     r.held("jar-u2", "tall jar", "store", A("jar-u", "left", .08), "the same")
     r.held("jar-u3", "wide jar", "store", W("w", .32, "U"), "live clams, with a stone on the lid")
@@ -604,6 +605,10 @@ ALL = dict(WeirHouse=WeirHouse, PostHouse=PostHouse, HutLow=HutLow, HutHigh=HutH
 def made(k):
     r = ALL[k]()
     dress.ROOMS[k](r)
+    if k in ("RoseHouse", "Vault"):          # a dry house and a brick store: old dark oak, not the coast's grey
+        for key, m in r.site.made.items():
+            if not key.startswith(("Leaf", "Hung")):
+                finery.dark(m)
     return r
 
 

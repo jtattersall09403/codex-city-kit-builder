@@ -3,7 +3,7 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 
 HALL = House(COAST, square(7.2, 9.6), [Door(0, 3.6, wide=1.2), Win(1, 2.0), Win(1, 7.6), Win(3, 2.4), Win(3, 7.2), Win(2, 2.0), Win(2, 5.2)], roof="flare", over=1.0, pitch=1.02, high=2.7, seed=21, hatch=(-3.4, .2, -2.2, 4.3), smoke=True)
-ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1, 3.4), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, up=(.9, 1.0, 1.95, 2.55))
+ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1, 3.4), Win(3, 2.0), Win(0, 2.1, 1, 1.4, .95), Win(1, 1.6, 1), Win(3, 3.6, 1), Win(2, 2.1, 1)], roof="flare", over=.85, pitch=1.2, high=2.6, floors=2, wall="plaster", seed=22, up=(.9, .26, 1.95, 2.55))
 V1, V2 = (0., 0.), (12.2, 8.4)
 ZH, ZR, ZL = 3.6, 6.0, 1.2
 RO = (-10.2, 4.2)
@@ -115,10 +115,10 @@ def fence():
     house.planks(m, (-.78, .02), (-.52, .02), -.1, 2.2, WOOD, 4, ragged=.2)
     house.planks(m, (.58, .02), (.80, .02), -.1, 2.5, DARK, 5, ragged=.2)
     for z, t in ((2.12, .07),):
-        craft.member(m, (-.95, -.24, z), (.95, -.24, z+t), .04, .22, DARK if t < 0 else WOOD, "board1", up=(0, 0, 1), col=.95, seed=int(z*9))
+        craft.member(m, (-.95, .035, z), (.95, .035, z+t), .04, .22, DARK if t < 0 else WOOD, "board1", up=(0, 0, 1), col=.95, seed=int(z*9))
     m.add(leaf(OUTLAW, 1.06, 2.05, "odd", 7), (-.02, .56, .02), 1.25)
     for k in range(3):
-        beasts.bone(m, [V(-.7+.6*k, -.28, 2.2), V(-.68+.6*k, -.30, 1.95)], [.03, .02], BEAST, "bone", 5, knob=(1.5, 1.5), step=.2)
+        beasts.bone(m, [V(-.7+.6*k, -.01, 2.2), V(-.68+.6*k, -.03, 1.95)], [.03, .02], BEAST, "bone", 5, knob=(1.5, 1.5), step=.2)
     m.solid((-.66, 0, 1.1), (.3, .12, 2.2))
     m.solid((.68, 0, 1.1), (.26, .12, 2.4))
     return m
