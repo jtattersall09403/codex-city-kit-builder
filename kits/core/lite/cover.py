@@ -188,6 +188,137 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
             craft.rope(m, [p-d*L*.5-N[i]*.004, p+N[i]*g.uniform(.006, .016), p+d*L*.5+N[i]*g.uniform(.002, .030)], g.uniform(.0022, .0042), stock, 'under', sides=3, tail=False, col=np.asarray(col, float)*g.uniform(.8, 1.15))
 
 
+def locks(m, S, normal, stock, cuts, rows=3, wide=.34, long=.44, gap=.030, lift=.045, col=1., seed=0, tint=None, slack=.5, dark=.42):
+    """Thatch seen from the room under it, in locks: `soffit` for a bed, in shade, and over it row on row of ragged tufts, each lifting off the bed at its tips and lying over the roots of
+    the row below. A bed alone is a picture of straw however well it is painted: what says straw is the torn edge of one lock against the shadow of the next.
+
+    S, normal, cuts, tint: as for `soffit`. stock: rows `under` and `tuft` (sheets/strand.py), cut out. rows: of locks from lath to lath. wide, long: a lock. gap, lift: how far its root and
+    its tips stand off the bed. slack: loose cords a metre of course. About 150 triangles a square metre."""
+    g = np.random.default_rng(seed+23)
+    shade = (lambda p: 1.) if tint is None else tint
+    col = np.asarray(col, float)*np.ones(3)
+    soffit(m, S, normal, stock, cuts, hang=.004, belly=.010, col=col*.72, seed=seed, tint=tint, loose=0., step=.24, sheaf=.5)
+    lo, hi = cuts[0], cuts[-1]
+    U = np.linspace(0, 1, 9)
+    a, b = stock.rows['tuft']
+    for d0, d1 in zip(cuts[:-1], cuts[1:]):
+        for r in range(rows):
+            t = d1+(d0-d1)*(r+.15)/rows
+            run = np.r_[0, np.linalg.norm(np.diff([S(u, t) for u in U], axis=0), axis=1).cumsum()]
+            if run[-1] < .10:
+                continue
+            k = max(1, round(run[-1]/(wide*.74)))
+            for i in range(k):
+                x = (i+.5+g.uniform(-.28, .28))/k*run[-1]
+                u = float(np.interp(x, run, U))
+                p, n_ = S(u, t), -np.asarray(normal(float(np.clip(u, .01, .99)), t), float)
+                e = 2e-3
+                down = unit(S(u, max(lo, t-e))-S(u, t+e))
+                side = unit(np.cross(n_, down))
+                turn = g.normal(0, .13)
+                way, over = down*math.cos(turn)+side*math.sin(turn), side*math.cos(turn)-down*math.sin(turn)
+                w, L = wide*g.uniform(.78, 1.25)/2, long*g.uniform(.74, 1.15)
+                w = min(w, .5*run[-1])
+                q = np.clip(x+over @ side*np.array([-w, w]), 0, run[-1])-x          # never through the hip beside it
+                up = lift*g.uniform(.5, 1.5)
+                pace = np.linalg.norm(S(u, max(lo, t-e))-S(u, t+e))/(t+e-max(lo, t-e))
+                lie = {}
+                for v in (0, .5, 1.):          # it lies along the roof as the roof bends: laid straight, it would run into a round one and the bed would show through in patches
+                    s_ = t-L*v*math.cos(turn)/max(pace, 1e-6)
+                    lie[v] = S(u, max(lo, s_))+down*max(0., lo-s_)*pace-side*math.sin(turn)*L*v
+                P = np.array([[lie[v]+over*o+n_*(gap+up*v**1.3+.010*math.sin(3*v+i)+s_*.010) for o, s_ in zip(q, (g.uniform(-1, 1), g.uniform(-1, 1)))] for v in (0, .5, 1.)])
+                c0 = g.integers(4)/4+.002
+                share = (q[1]-q[0])/(b-a)/stock.metres
+                v0 = a+(b-a)*(1-min(1., share))*g.random()
+                vs = np.asarray([1-v0, 1-v0-(b-a)*min(1., share)])
+                uv = np.array([[(c0+.236*v, y) for y in vs] for v in (0, .5, 1.)])
+                tone = col*np.broadcast_to(np.asarray(shade(p), float), 3)*g.uniform(.66, 1.30)
+                C = np.array([[tone*f]*2 for f in (dark, .86, 1.12)])
+                m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ n_ > 0))
+            for _ in range(int(slack*run[-1]/rows+g.random())):          # a cord that has come loose, lying across the locks
+                u = g.uniform(.1, .9); n_ = -np.asarray(normal(u, t), float); w = g.uniform(.10, .26)/run[-1]
+                craft.rope(m, [S(float(np.clip(u+w*q, .01, .99)), float(np.clip(t+(d1-d0)*z, lo, hi)))+n_*(gap+lift+.02+y) for q, z, y in ((-1, g.uniform(-.2, .2), -.03), (-.4, g.uniform(-.2, .2), .01), (.3, g.uniform(-.2, .2), .012), (1, g.uniform(-.2, .2), -.03))], .0045, stock, 'under', sides=3, tail=False, col=col*1.15)
+
+
+
+def combed(m, S, normal, stock, cuts, pitch=.30, long=.50, wide=.36, across=2, gap=.020, lift=.015, col=1., seed=0, tint=None, slack=.3, root=.66, feet=(.90, .98), coat=.72, bays=False, straws=0.):
+    """Thatch seen from the room under it, as it is laid: long straw combed down the fall in courses, the ends of each lying over the heads of the next, over a closed coat in shade. Each
+    course is broad pieces side by side, of one tone with their neighbours, rough only at their feet, so that no edge but a foot is ever seen.
+
+    S, normal, cuts, tint: as for `soffit`. stock: rows `under` and `tuft` (sheets/strand.py, with a `tuft` closed for two thirds of its length). pitch: from one course to the next. long:
+    a straw. wide, across: a piece, and its cuts. gap, lift: how far head and foot stand off the coat. root, feet: how
+    dark the heads are, the middle and the feet. coat: the coat behind. It is lit as the roof is, not as each piece lies, so no foot is brighter than its neighbour. About 8 triangles a piece, 130 a square metre.
+    bays: one course to each bay between two laths (the cuts), its feet tucked behind the lower lath, so that no ragged edge crosses a bay; dark under the lath it starts from and again at its feet, as
+    `root` and the last of `feet` say. pitch and long are then the laths' own.
+    straws: single straws that have worked loose, so many a square metre, each bowed out of the coat with both its ends in it. 12 triangles each."""
+    g = np.random.default_rng(seed+29)
+    shade = (lambda p: 1.) if tint is None else tint
+    col = np.asarray(col, float)*np.ones(3)
+    soffit(m, S, normal, stock, cuts, hang=-.008, belly=0., col=col*coat, seed=seed, tint=tint, loose=0., step=.30, sheaf=.6)
+    lo, hi = cuts[0], cuts[-1]
+    U = np.linspace(0, 1, 9)
+    T = np.linspace(lo, hi, 33)
+    line = np.array([[S(u, t) for t in T] for u in (.25, .5, .75)])
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=1), axis=2).mean(0))]
+    a, b = stock.rows['tuft']
+    n = len(cuts)-1 if bays else max(2, round(arc[-1]/pitch))
+    at_ = np.interp(cuts, T, arc)
+    fs = (0, .16, .55, 1.) if bays else (0, .5, 1.)
+    dark = (root, feet[0], 1., feet[1]) if bays else (root, *feet)
+    tone = 1.
+    for r in range(n):
+        s0 = at_[r+1]+.01 if bays else arc[-1]*(r+1)/n-.01          # its head; its foot is `long` lower
+        t = float(np.interp(s0, arc, T))
+        run = np.r_[0, np.linalg.norm(np.diff([S(u, t) for u in U], axis=0), axis=1).cumsum()]
+        foot = np.r_[0, np.linalg.norm(np.diff([S(u, max(lo, t-.1)) for u in U], axis=0), axis=1).cumsum()][-1]
+        if foot < .08:
+            continue
+        k = max(1, round(max(run[-1], foot*.6)/(wide*.92)))
+        edge = (np.arange(k+1)+np.r_[0, g.uniform(-.22, .22, max(0, k-1)), 0])/k
+        for i in range(k):
+            us = np.linspace(edge[i], edge[i+1], across+1)
+            us[0], us[-1] = max(0, us[0]-.02*(i > 0)), min(1, us[-1]+.02*(i < k-1))
+            L = long*g.uniform(.88, 1.10) if not bays else at_[r+1]-at_[r]+g.uniform(.055, .115)*(r > 0)+.05*(r == 0)
+            up = lift*g.uniform(.75, 1.3)+.006*(i % 2)
+            um = float(np.clip(us.mean(), .01, .99))
+            nn = -np.asarray(normal(um, t), float)
+            P = []
+            for v in fs:
+                s_ = s0-L*v
+                q = float(np.interp(max(s_, 0), arc, T))
+                row = []
+                for j, u in enumerate(us):
+                    fall = unit(S(u, max(lo, q-2e-3))-S(u, min(hi, q+2e-3)))
+                    full = .010*math.sin(math.pi*j/across)
+                    row.append(S(u, q)+fall*max(0., -s_)+nn*(gap+up*v**1.4+full*(.4+.6*v)+g.uniform(-.004, .004)))
+                P.append(row)
+            P = np.array(P)
+            share = min(1., np.linalg.norm(P[-1, -1]-P[-1, 0])/(b-a)/stock.metres)
+            v0 = a+(b-a)*(1-share)*g.random()
+            vs = 1-v0-(b-a)*share*np.linspace(0, 1, across+1)
+            vs = vs[::-1] if g.random() < .5 else vs
+            c0 = g.integers(4)/4+.003
+            uv = np.array([[(c0+.240*v, y) for y in vs] for v in fs])
+            tone = .6*tone+.4*g.uniform(.86, 1.12)
+            C = np.array([[col*np.broadcast_to(np.asarray(shade(P[1, 0]), float), 3)*tone*f]*(across+1) for f in dark])
+            m.grid(stock.mat, P, uv, C, True, flip=bool(np.cross(P[2, 1]-P[2, 0], P[1, 0]-P[2, 0]) @ nn > 0))          # its front to the room: a two-sided sheet seen from behind is lit from behind
+            T_, U_, C_, N_ = m.parts[stock.mat][-1]
+            m.parts[stock.mat][-1] = T_, U_, C_, np.broadcast_to(nn, np.shape(N_)).copy()
+        for _ in range(int(straws*run[-1]*(at_[r+1]-at_[r])+g.random()) if bays else 0):
+            u, w = g.uniform(.03, .97), g.uniform(.15, .40)
+            a_ = g.normal(0, .35) if g.random() < .6 else g.choice((-1, 1))*g.uniform(.5, 1.3)          # most near the fall, some well across it
+            s_ = g.uniform(at_[r]+.04, at_[r+1]-.04)
+            e_, h_ = np.array([w*math.sin(a_), w*math.cos(a_)])/2, g.uniform(.008, .028)
+            bow = g.normal(0, .10)*w
+            Q = [S(float(np.clip(u+(e_[0]*q+bow*(1-q*q)*math.cos(a_))/max(run[-1], .3), .005, .995)), float(np.interp(np.clip(s_+e_[1]*q-bow*(1-q*q)*math.sin(a_), at_[0], at_[-1]), arc, T)))+nn*(gap+lift*.5+h_*(1-q*q)-.004*q*q) for q in (-1, .1, 1)]
+            k_ = np.asarray(shade(Q[1]), float)*np.array([1., g.uniform(.9, 1.), g.uniform(.74, .96)])*g.uniform(.6, 1.35)
+            craft.rope(m, Q, g.uniform(.0016, .0028), stock, 'under', sides=3, tail=False, col=col*k_)
+        for _ in range(int(slack*run[-1]+g.random())):          # a cord that has come loose, lying across the courses
+            u, w, d = g.uniform(.1, .9), g.uniform(.12, .32)/max(run[-1], .3), (hi-lo)/n
+            a_, b_, p_ = g.uniform(-.45, .45), g.uniform(-.45, .45), g.uniform(0, 6.3)
+            craft.rope(m, [S(float(np.clip(u+w*q, .01, .99)), float(np.clip(t+d*(a_*(1-q)/2+b_*(1+q)/2-.22*(1-q*q)+.05*math.sin(5*q+p_)), lo, hi)))+nn*(gap+lift+.016-.05*abs(q)**6) for q in np.linspace(-1, 1, 9 if bays else 5)], .0046 if bays else .0036, stock, 'under', sides=3, tail=False, col=col*.9)
+
+
 def sarking(m, S, normal, stock, cuts, board=.20, col=1., seed=0, tint=None):
     """A roof boarded over its rafters, as it is seen from the room: split boards along the roof, each lapped on the one below it, butted where they are too short. S, normal, cuts: as for `soffit`.
     stock: a timber sheet. About 45 triangles a square metre."""
@@ -835,10 +966,11 @@ def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, ou
         skin(m, surface, stock, row, out, wide=.9, high=.6, col=under, off=-.01)
 
 
-def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=None, wet=None):
+def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=None, wet=None, true=False):
     """Withies woven round stakes from a to b, on the sheet that is laid stem by stem: it bellies between its uprights, and is dark at the foot where the wet comes up.
     wet=(z, h): it stands in water whose top is z, and is black and green to h above it.
-    close: seen from a stride away, so it is cut finer. foot: over what height it darkens."""
+    close: seen from a stride away, so it is cut finer. foot: over what height it darkens. true: both its faces are cut along the same lines. Without it they cross in the middle of a bent
+    piece, and the far one shows through as a small black square."""
     high = z1-z0
     a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
     L = np.hypot(*(b-a))
@@ -866,7 +998,7 @@ def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=N
             q = np.clip(1-(Zs[k]+z0-wet[0])/wet[1], 0, 1)[:, None, None]
             c = c*(1-q)+c*q*np.array([.30, .40, .24])
         for d in (1, -1) if both else (1,):
-            m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0)
+            m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0 and not true, back=d < 0 and true)
 
 
 def mire(m, at, w, d, stock, yaw=0., seed=0, high=.016, col=1., n=9, clods=0., clear=()):
