@@ -96,3 +96,4 @@
 - Record both independent readings of forty views and four controls. Six findings in draft/seen.json including a gap at the book tower rim. TowerHall has gone to a fresh reader. Next fix the neck in leviathan_camp.py and address the six views.
 - Sweep the neck clear of the gable and stitch a replaceable hem. leviathan_camp.py has the new spine path and lower door strip. Next test clearance and repair the six cold findings.
 - TowerHall passed at 96 whole and 96.42 mean. The comparison and grid are in studies/close and studies/own. The register records this pass. Next build camp and the six cold cures in fields, woven, fittings, afloat, reed_island and book_bells.
+- Document the fitted boat sling, bounded local cache and new mat options. TowerHall exported 482 models and 62 other files. Island and inn builds passed model limits. Next check all views against the cost ceiling after build.py and draw the camp.
