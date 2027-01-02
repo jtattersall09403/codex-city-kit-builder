@@ -2,7 +2,7 @@
 
 2 January 2027. Ten of seventeen passed. LanternRoom also passed furnishing after the per-storey reservation cure.
 
-In hand, LanternRoom export was held by the heaviest island view at 405239 of 404000 triangles. The open run test also exceeded its limit. Cached rebuild output was byte identical and all five local scene files totalled 197471451 bytes versus 790584853. Next rebuild and retry the export. Check the new pictures from the other scenes while the island builds.
+In hand, The 398 near and 84 far models agree with the manifests. The stair in book_bells.py is clear but needs a longer landing. The remaining contacts are the bank apron, three roofs and a basket lid. Next retry the LanternRoom export and read the new island views.
 
 ## For the lead
 
