@@ -10111,18 +10111,18 @@
 "radius": 320.2
 },
 "ARGSrdLakeLeg60x0Back": {
-"triangles": 2336,
+"triangles": 2368,
 "sheets": [
 "SrBark",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-14.7,
--2.9,
+-1.9,
+2.7,
 85.7
 ],
-"radius": 321.8
+"radius": 325.7
 },
 "ARGSrdLakeLeg60x1": {
 "triangles": 2124,
@@ -10139,18 +10139,18 @@
 "radius": 323.6
 },
 "ARGSrdLakeLeg60x1Back": {
-"triangles": 2336,
+"triangles": 2272,
 "sheets": [
 "SrBark",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-3.8,
--4.7,
+-3.1,
+2.2,
 85.7
 ],
-"radius": 318.3
+"radius": 319.2
 },
 "ARGSrdLakeLeg60x2": {
 "triangles": 2156,
@@ -10167,18 +10167,18 @@
 "radius": 330.0
 },
 "ARGSrdLakeLeg60x2Back": {
-"triangles": 2336,
+"triangles": 2464,
 "sheets": [
 "SrBark",
 "SrReed",
 "SrWood"
 ],
 "middle": [
--3.4,
-1.8,
+0.7,
+4.9,
 85.7
 ],
-"radius": 324.5
+"radius": 322.1
 },
 "ARGSrdLakeLeg60x3": {
 "triangles": 2124,
@@ -10195,18 +10195,18 @@
 "radius": 333.7
 },
 "ARGSrdLakeLeg60x3Back": {
-"triangles": 2336,
+"triangles": 2368,
 "sheets": [
 "SrBark",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-12.9,
--0.5,
+-18.9,
+-2.3,
 85.7
 ],
-"radius": 324.0
+"radius": 315.2
 },
 "ARGSrdLakeLift": {
 "triangles": 4792,

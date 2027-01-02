@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The bank view scored 92 because the feet were fused. In lake.py each sector now follows its own curved path from the trunk to the mud. The four versions have 2272 to 2464 triangles. Next check the forks in the packed bank view.
+In hand, Draft model bounds and costs are current. Register, cost and 49 tests passed. Next check the forked roots in the new picture.
 
 ## For the lead
 
