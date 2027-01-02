@@ -223,3 +223,4 @@
 - The changed rail touches the outside view as well. Its new reading clears all three approaches. The full build writes 1,730 models, 2,375,905 triangles and 1,289 exterior placements.
 - The lower stair detail now scores 98. The register check reports zero faults. Other checks confirm furnishings, takeable items, surface sources and no shared changes outstanding.
 - R15 readings 94, 95, 95. Keep 95 with the lower tied mean, 95.83. All fifteen own views at least 95. The last reading notes minor wear and block detail at the quay cap, gallery and outer stair flank. Four reservoir door transitions clear on the rebuilt pack.
+- Final checks passed. Handover found all 76 pictures read, all 534 large placements and nine rooms shown. Main passed the place build and tests on 50184795. Published f7e8b6ef to export/show-xanmeer at 133bc402 and compared all 1,940 file sizes and hashes. The final design pull found no further parts to make. Merge stays with the lead.

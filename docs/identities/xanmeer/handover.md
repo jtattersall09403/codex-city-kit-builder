@@ -1,10 +1,10 @@
 # Handover: xanmeer
 
-**In hand** — All rows pass. Exporting the reservoir and two rooms, then verify handover, main check and final export reference.
+**In hand** — Complete. The three kits and show-xanmeer are exported from f7e8b6ef. All scenes and rooms passed. The lead can review PR 31 and merge when ready.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. For the new work use `reservoir`, `WellStair` and `GateRoom` in place of `WaterHall`. Use the default Cycles render for seeing into water.
 
-The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
+Source `f7e8b6ef` produced `export/show-xanmeer` at `133bc402`. Restore it with `python tools/export.py take show-xanmeer f7e8b6ef` in a fresh checkout. All 1,940 file hashes and sizes match the local build.
 
 The last full walk covered 10,420 exterior points and all nine rooms with no faults.
 
@@ -55,9 +55,18 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 - `hydraulics.py` in the drowned kit supplies the sluice, diversion trough, tank, short cut and screened openings.
 - `cities/show-xanmeer/alternates.py` supplies unplaced alternatives. The build writes 69 entries to `draft/alternates.json`. See the kit use pages for the pivots and paired states.
 
-## Remaining checks
+## Checks on 2 January 2027
 
-Keep the middle comparison, read the replacement views, check the export and finish the full walk.
+- The three register rows show 95.7 across 14 of 14 passed. The middle street also passes on its own.
+- The build has 1,730 near models, 140 distant models, 34 sheets and 1,289 exterior placements. Cost is inside the limits. The export has 1,870 models and 70 other files, 270 MB.
+- `tools/handover.py check show-xanmeer` passed. A fresh reader saw every one of 76 working pictures. These cover all 534 large placements and all nine rooms. Layout found no obstructed way or misplaced fitting.
+- All 18 explorer door transitions passed. After changing the stairs I packed the reservoir and walked its four transitions again. The register, materials, furnishing and loose item checks passed. Shared work owed is empty.
+- `tools/main_check.py` passed the place build and tests on the final geometry at `50184795`. Only scores, readings and documentation changed after that check began.
+- Rechecked the design before closing. No further kit changes were requested there.
+
+## Left at 90
+
+No broken pictures remain. The last study comparison noted wear on the quay cap, gallery shafts and the long flank of the stair. It passed at 95 overall and 95.83 for the squares. The game supplies the tree crowns, loose goods, urns, ripples and reflections seen as placeholders in the working pictures.
 
 ## What failed, so do not try it again
 
@@ -70,16 +79,17 @@ Keep the middle comparison, read the replacement views, check the export and fin
 ## How to build, draw and read
 
 ```
-git clone https://github.com/ousnius/nifly at 108d7d61; build libnifly.a in its build folder; export NIFLY=<that folder>
-pip install -r requirements.txt scikit-image fast-simplification bpy==5.3.1
+bash tools/codex_setup.sh
+# Run the last line it prints in each new shell.
 python cities/show-xanmeer/paint.py                        # the sheets, half a minute
 python cities/show-xanmeer/build.py                        # everything, two minutes
 python cities/show-xanmeer/build.py records [room ...]     # furnishing only, seconds
 python cities/show-xanmeer/scenes_json.py                  # after a view is moved
 python tools/explore.py show-xanmeer --all --pictures --walk
 python kits/core/lite/layout.py show-xanmeer               # stairs, headroom, fittings
-python tools/closeup.py cut ... ; a fresh reader ; python tools/closeup.py keep ...       # docs/studies.md
+python tools/closeup.py --help                              # docs/studies.md
 python tools/handover.py check show-xanmeer
+python tools/main_check.py
 ```
 
 **Read the end of the build's output before you draw**: one model over its cost and nothing at all is written. Readers had the pictures 2,560 wide.
@@ -110,3 +120,4 @@ python tools/handover.py check show-xanmeer
 - Keep the moving pieces separate. The demonstration shows one pose. Scripts, triggers, sound, damage and changes of water belong to the place. Kit coordinates and the working travel of each part are recorded in the two use pages.
 - An exposed axle needs a real shaft. craft.pin draws the ends because it is meant for a buried shank. I used engines.spindle for the free parts and left shared craft unchanged so nails in all the other kits do not acquire hidden geometry.
 - The preview can report an invalid divide in `mesh.planar` on a zero-area side of a measured furnishing block in `kits/core/lite/inside.py`. The renderer drops the collapsed triangles. The kit geometry checked finite. I left this shared code unchanged. A shared fix could skip collapsed sides before computing UVs.
+- The walk can warn at `kits/core/lite/walked.py:195` when both upward rays miss and their distances are infinite. The height condition already excludes those rays. I left the shared test unchanged. Masking misses before subtraction would silence the warning.
