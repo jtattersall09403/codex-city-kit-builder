@@ -7,13 +7,13 @@
   "reed-island-1-right.jpg"
  ],
  "renders_sha": [
-  "cebf20c75e98cd42e32b379acde822ccf50d776cd73a072a622311b1caac1f50",
-  "8b4b7f3617c00ed3eb3f1822237bb927203a5526822d001eb1c951a29cadc9ee",
-  "eea99a4b0e702fb5056cfa711261d2f3ab45e8ad759a64526a526b4b0d62316b"
+  "ca03ec96085596205393f495c983db09abc32501c2ae258a6c027edeb121ed58",
+  "c196bb44513351b2a69362a0f1735ef9b5353f87666d129b02d5526e86ca30e1",
+  "6318996793eeab9550abbf5a7fe6545bc2404a0c36928085c693b555d6e1ddbc"
  ],
  "whole": {
   "score": 96,
-  "says": "Frayed roof layers, elaborate entrance, stocked stalls, lashed hulls and bridges give comparable depth and occupancy. The crop beds and some suspension details fall short."
+  "says": "The layered houses, hung shell work, loaded stalls, bridge and fitted canoe sustain detail across the settlement. The foreground gardens show less leaf cover and the landings less loose straw at the edge."
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "Haze and distant palms",
    "ours": null,
    "render": 1,
-   "there": "No built subject",
-   "says": "Distant vegetation and sky.",
+   "there": "No built subject.",
+   "says": "Distant vegetation and atmosphere.",
    "score": null
   },
   {
@@ -35,17 +35,17 @@
     2.6
    ],
    "render": 3,
-   "there": "Shell strings over mesh and strips of cloth beneath a roped crosspiece",
-   "says": "The net and shells are rich but the study makes the suspension clear. Here the right small spar hangs without a visible tie.",
-   "score": 91
+   "there": "Shell strings on little suspended rods, stayed pole, banners, bindings and open net.",
+   "says": "Ours has equally fine mesh, more individual hangers and clearly wound lashings.",
+   "score": 100
   },
   {
    "square": "A3",
    "shows": "High cone with bound tuft",
    "ours": null,
    "render": 1,
-   "there": "No comparison needed",
-   "says": "Cone and finial excluded by the leave.",
+   "there": "No tall cone in this view.",
+   "says": "The cone with finial is expressly left out.",
    "score": null
   },
   {
@@ -53,8 +53,8 @@
    "shows": "Forested hillside",
    "ours": null,
    "render": 1,
-   "there": "No built subject",
-   "says": "Distant trees and sky.",
+   "there": "No built subject.",
+   "says": "Far foliage is outside the comparison.",
    "score": null
   },
   {
@@ -67,8 +67,8 @@
     9.7
    ],
    "render": 2,
-   "there": "Upturned ends, layered bundled hull with ties, poles and a lamp",
-   "says": "Individual frayed ends, thick bindings and a fitted interior give at least equal detail.",
+   "there": "Hooked canoe with splayed tips, bound sides, lamp and paddle.",
+   "says": "Ours resolves the separate courses, transverse ties and taper of the ends in greater detail.",
    "score": 100
   },
   {
@@ -81,9 +81,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Vaulted thatch with a recessed woven door, projecting rim and drying net",
-   "says": "Full depth at the arch and more broken, overlapping straw edges than the study.",
-   "score": 100
+   "there": "Vaulted hut with projecting porch, bound ribs, side grille and pots.",
+   "says": "The layered ragged eaves, deep reveal and inset woven door give as much construction detail as the study.",
+   "score": 99
   },
   {
    "square": "B3",
@@ -95,8 +95,8 @@
     6.1
    ],
    "render": 1,
-   "there": "Crossed ridge poles, suspended mesh and shell fringe above a patterned inset door",
-   "says": "Comparable craft in separate lashings and fine hanging strands, with the study swags slightly fuller.",
+   "there": "Crossed sticks over a tied arch with hanging shells, nets and a diamond woven door.",
+   "says": "Fine mesh is less legible in the recess, but the double frame, bead lines and wall poles carry ample depth.",
    "score": 99
   },
   {
@@ -109,17 +109,17 @@
     7
    ],
    "render": 2,
-   "there": "Shingled straw, strapped outer ribs, capped vent and net over window",
-   "says": "Feathered edges and uneven overlaps give as much relief as the study with extra detail in the grille.",
-   "score": 100
+   "there": "Curving side with stepped thatch, ridge cap, small vent, rib bands and grille.",
+   "says": "Individual broken straw edges and the recessed window add depth between the ribs.",
+   "score": 99
   },
   {
    "square": "C1",
    "shows": "Free standing marsh grass and lily pads",
    "ours": null,
    "render": 1,
-   "there": "No built subject",
-   "says": "Freestanding water plants with no contact with construction.",
+   "there": "No built subject.",
+   "says": "Free growing reeds and lilies.",
    "score": null
   },
   {
@@ -132,9 +132,9 @@
     8.7
    ],
    "render": 2,
-   "there": "Wrapped mooring post and slack line against two courses of tied straw",
-   "says": "Equal depth and visible rope twist. Study has more loose overhang and a clearer shore tie.",
-   "score": 96
+   "there": "Wrapped post, sagging line, boat tip and two thick tiers of lashed raft edging.",
+   "says": "The study has a fuller fringe. Loose stems over the bands and visible twist in each rope bring ours close.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -146,9 +146,9 @@
     9.3
    ],
    "render": 1,
-   "there": "Tied frame with cut ends around soil and thin rows of shoots",
-   "says": "Convincing wrapping but coarser stem ends and much sparser, flatter shoots than the study.",
-   "score": 90
+   "there": "Bed with cut bundle ends, soil and scattered dark fans of shoots.",
+   "says": "Rim and ties are substantial, but thin leaves break up against bare soil. The study has fuller tufts and finer stem ends.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -160,10 +160,10 @@
     10
    ],
    "render": 3,
-   "there": "Oblique bed behind rushes with narrow dark shoots and a lashed rim",
-   "says": "The rim has substance. The study has fuller overlapping leaf clusters and more variation across the planted surface.",
-   "score": 87
+   "there": "Tied side of the crop float with narrow shoots partly hidden by rushes.",
+   "says": "The binding and stems hold up. The visible plants lack the overlapping leaf surfaces and varied mass of the study. This crop shows the same planting as C3 from closer in.",
+   "score": 83
   }
  ],
- "whole_sha": "c2665a78c094c2997d00fa1f5fbbbdd6f79978c340fd041d9e43603cefc86773"
+ "whole_sha": "5c624083bc735da9f111223d6bae0d91328c660ed5af2519b543a9cdc443ead1"
 }

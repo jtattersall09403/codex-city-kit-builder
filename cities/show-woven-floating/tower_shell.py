@@ -337,9 +337,9 @@ def tower_hall():
         path = [T.at(a,T.height(z+.035*math.sin(5*a+j)),-.046)
                 for a in np.linspace(-TAU/4+gap,3*TAU/4-gap,55)]
         craft.rope(m,path,.022,P.fibre,sides=5,tail=False,col=.72)
-        if j in (3,5,7,9):
+        if j in (2,3,4,5,6,7,9):
             A.tufts(m,P,path,[-W.spin(a) for a in np.linspace(-TAU/4,3*TAU/4,55)],
-                    .22,(.06,.18),j+21,8,(.57,.41,.23),.015)
+                    .16,(.13,.34),j+21,10,(.57,.41,.23),.015)
     a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up
     m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.45, bays=7, brace=.42))
     for dz in (-.11,-.04):
@@ -377,6 +377,20 @@ def tower_hall():
     for i, a_ in enumerate((a1+1.05, a1+1.85, a1+2.55)):
         m.add(F.strings(P, 4, .9, .6, 30+i, "shell" if i % 2 else "bone"), W.spin(a_)*(T.radius(z1)-1.50)+Z*(z1-.18), a_-TAU/4)
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
+    # Replaceable wear runners and paired bale ties under a suspended punt.
+    for side in (-1,1):
+        for j in range(3):
+            y = side*(.065+.074*j)
+            run = [np.array([x,y*(1-.27*abs(x)**3),-.125+.083*x*x+.018*(j==2)])
+                   for x in np.linspace(-.93,.93,11)]
+            cover.bundle(boat_,run,.042,P.fibre,tie=.55,sides=6,row="reed",
+                         seed=17+j,col=P.age(.28+j*.12),rope=0)
+    for x in np.linspace(-.82,.82,6):
+        for dx in (-.016,.016):
+            section = [(-.25,.19),(-.30,.055),(-.27,-.068),(-.20,-.16),
+                       (0,-.177),(.20,-.16),(.27,-.068),(.30,.055),(.25,.19)]
+            craft.rope(boat_,[np.array([x+dx,y*(1-.18*abs(x)**3),z+.08*x*x])
+                              for y,z in section],.018,P.fibre,sides=6,col=.57,tail=False)
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
         q0 = p0+W.spin(.55)*e

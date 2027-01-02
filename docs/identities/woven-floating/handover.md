@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Twelve of seventeen passed. The inn export succeeded at 598ac05e. BasketRoom passed both reviews.
+2 January 2027. Thirteen of seventeen passed. Reed Island cleared all eight views. Next export awaits the lighter bank.
 
-In hand, The root bootstrap and README match stilt-reed so a checkout can start from either kit without pulling the export archives. Handover now records the new commands. The five rebuilt scenes are still in progress. Next verify costs, stair and walk. Refresh the comparison views.
+In hand, FalseBank ran over by 110 triangles. Reduced repeated battens in leviathan_camp.py, added transverse ties to the suspended boat and extra reed courses in tower_shell.py. Next build both scenes then push the island export and recheck four short comparisons.
 
 ## For the lead
 
@@ -29,10 +29,10 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | tower-and-shell | 93, 94.42 | C4 83 | short |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |
-| TowerHall | 91, 92.08 | B4 70 | changed since |
+| TowerHall | 93, 94 | A2 82, B4 86 | short |
 | ShellRoom | 94, 95.25 | C2 82 | short |
 | LanternRoom | 96, 96.17 | see studies/close | passed |
-| reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
+| reed-island | 96, 95.38 | C4 83 | passed |
 
 - **The rib hall has no study of its own kind.** Its picture is the hunters' hut, the nearest study of a hunters' room, as the orders said. The two files are the same picture.
 - **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.

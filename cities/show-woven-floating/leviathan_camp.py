@@ -365,8 +365,8 @@ def false_bank(P, line):
         cover.mat_over(m, q, P.fibre, sag=sag, fringe=.30, seed=i, col=P.age((.35, .7, .5)[i % 3])*(.95, .8, .9)[i % 3])
         m.hull(np.array([p-Z*h for p in q for h in (.01,.085)]))
         # A split cane supports each meeting of the mats under their sag.
-        for first,last in ((q[0],q[3]),(q[1],q[2])):
-            works.pole(m,first-Z*.115,last-Z*.115,.047,P.wood,seed=i,sides=7)
+        for first,last in ([(q[0],q[3])] + ([(q[1],q[2])] if i == 7 else [])):
+            works.pole(m,first-Z*.115,last-Z*.115,.047,P.wood,seed=i,sides=5)
         craft.rope(m,craft.sag(q[0]-Z*.14,q[1]-Z*.14,.08,8),.032,P.fibre,sides=5,tail=False)
     for i, u in enumerate((.14, .32, .55, .76)):            # what is kept behind it for a long wait: a seat, arrows by the sheaf, spears, water
         p, f, l, w, h = path.at(u)

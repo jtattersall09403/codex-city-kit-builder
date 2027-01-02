@@ -10,55 +10,55 @@
   "reed-island-1-right.jpg"
  ],
  "renders_sha": [
-  "cebf20c75e98cd42e32b379acde822ccf50d776cd73a072a622311b1caac1f50",
-  "aa6147b4dc19478c79a7aa17e7d7d43956e4d7561ab3c6030913864121d42848",
-  "dbbe0a3b8aff449582bc27ad30fb8293fecbb2cd0cf39d3818e259af994f5836",
-  "6f52b77ff221cb19ebdfdf9703df6d0399f0337fe8e10d5a0633ccf36e806e0c",
-  "a738d4d6c3b086493ef608b7b7dda78b405c567d4b619c6e3ec740076a73cd6a",
-  "2d9c1bcf666550d886daf6980d446e043148f4b138d738630fc2ec4b499f2774",
-  "8b4b7f3617c00ed3eb3f1822237bb927203a5526822d001eb1c951a29cadc9ee",
-  "eea99a4b0e702fb5056cfa711261d2f3ab45e8ad759a64526a526b4b0d62316b"
+  "ca03ec96085596205393f495c983db09abc32501c2ae258a6c027edeb121ed58",
+  "8b53506513efa3d8e38a73958bff0393b1261fb0edce99b2b80f2a8c3c7446d0",
+  "5ea32ba43157088bf480197667b4d4c2382e62a101ae9fe533c3bc1c88880a7c",
+  "c4af92024f7b15c132101f959384598e73ff8209b140fb6dc54a6605dfaa408a",
+  "4415cb5ca6e724c3bf03cb485d079d35f0a7f6f8311062b82c62681bcdf0d65c",
+  "54263a72ed9e43dcd2ac9a990991d5ed9b61ec1af75530d04e0a70528b3539e3",
+  "c196bb44513351b2a69362a0f1735ef9b5353f87666d129b02d5526e86ca30e1",
+  "6318996793eeab9550abbf5a7fe6545bc2404a0c36928085c693b555d6e1ddbc"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "Layered weathered roof and canoe bindings match the study. The planted bed looks sparser."
+   "says": "Decorated gable, deep layered roofs and well equipped landings match the study. Crop is thinner."
   },
   {
    "render": 2,
-   "score": 98,
-   "says": "Lashed lattice, patterned trim and fully used racks give the back as much depth as the study front."
+   "score": 96,
+   "says": "The ribbed screen, laden racks and weighted shell net carry the detail around the back."
   },
   {
    "render": 3,
    "score": 95,
-   "says": "The sagging rails, broken fringe and capped vents carry the detail across the gap. The end apron and planted float are plainer."
+   "says": "Depth in the lit grille and bundled ends, varied work areas. Garden is sparse."
   },
   {
    "render": 4,
-   "score": 100,
-   "says": "Interleaved straw, lashing twists, net and grille show convincing separate layers up close."
+   "score": 98,
+   "says": "Individual broken eaves, close ties, varied matting and a busy drying area."
   },
   {
    "render": 5,
-   "score": 98,
-   "says": "The lined arch, tied joints, rough floor seams and cracked hearth hold up at walking distance."
+   "score": 96,
+   "says": "Dense curved lining and bound reed arch down to a fringed floor. The hearth has room to work."
   },
   {
    "render": 6,
-   "score": 91,
-   "says": "Intricate woven sign and shell net, but the short hanging bars lack visible suspension."
+   "score": 98,
+   "says": "Stays, lashings and little suspended crosspieces carry a finely meshed shell curtain."
   },
   {
    "render": 7,
-   "score": 98,
-   "says": "Fine stray stems, net scallops and wrapped posts match the study. The mooring line disappears between bundles without a visible knot."
+   "score": 97,
+   "says": "Split tips, lamp, paddle, lines and hull are all legible against the layered hull of the landing."
   },
   {
    "render": 8,
-   "score": 90,
-   "says": "Strong pier, bridge and lamp detail. Thatch obstructs the dome door and the foreground planting is thin."
+   "score": 95,
+   "says": "Rich secondary crossing and stall even at distance. Garden plants lose detail close in."
   }
  ],
  "squares": [
@@ -79,7 +79,7 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "Crossed spars and tufted chime mast",
+   "shows": "Tied masthead and stays, shell strings behind gable",
    "wrong": [],
    "small": []
   },
@@ -114,14 +114,14 @@
   {
    "render": 1,
    "square": "B4",
-   "shows": "Bridge, lamp float and canoe beside round house",
+   "shows": "Humped bridge, hanging goods, patterned round-house door, canoe and floating lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Canoe bow and planting bed among rushes",
+   "shows": "Canoe stem and garden ends behind rushes",
    "wrong": [],
    "small": []
   },
@@ -135,14 +135,14 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Garden float with rows of shoots and bundled rim",
+   "shows": "Cut bundles at garden corner above lilies",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Close cut ends of garden bundles and marsh grass",
+   "shows": "Long bound side of garden with emerging greens",
    "wrong": [],
    "small": []
   },
@@ -156,7 +156,7 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Strung discs and narrow banners on stayed crossbar",
+   "shows": "Forked shell strings and two colored strips against trees",
    "wrong": [],
    "small": []
   },
@@ -177,14 +177,14 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Hut side behind rising reed rail",
+   "shows": "Small hut with shaggy cap and bound curved prow",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Fish racks loaded in rows with sacks at feet",
+   "shows": "Fish drying racks, sacks, baskets along the landing",
    "wrong": [],
    "small": []
   },
@@ -251,7 +251,7 @@
   {
    "render": 3,
    "square": "A3",
-   "shows": "Chime strings and leaf sign seen sideways",
+   "shows": "Edge of shell standard and leaf-shaped sign",
    "wrong": [],
    "small": []
   },
@@ -265,14 +265,14 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Layered round eaves with lit grille",
+   "shows": "Lattice light opening in thatch over a rising rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Bridge to shelter with hanging lamp",
+   "shows": "Bridge, lamp, high split prow and awning",
    "wrong": [],
    "small": []
   },
@@ -295,16 +295,18 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Grass below outer rim",
+   "shows": "Reeds at waterline below raft",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Planted float seen end on",
+   "shows": "Rows of young shoots in narrow bed between thick bundles",
    "wrong": [],
-   "small": []
+   "small": [
+    "Rows of shoots are very even with much bare soil between."
+   ]
   },
   {
    "render": 3,
@@ -332,7 +334,7 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "Raised tuft vent over thick broken eaves",
+   "shows": "Ridge vent with tuft above several ragged eaves",
    "wrong": [],
    "small": []
   },
@@ -395,7 +397,7 @@
   {
    "render": 4,
    "square": "C3",
-   "shows": "Sack and covered baskets beside grain mat",
+   "shows": "Pale sack among patterned baskets beside bordered mat",
    "wrong": [],
    "small": []
   },
@@ -444,14 +446,14 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Bench near tripod fire and pot",
+   "shows": "Reed seat against curved lining beside tripod and hearth",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Opposite bench, table and bound arch",
+   "shows": "Lashing over exposed straw arch beside seat and table",
    "wrong": [],
    "small": []
   },
@@ -465,23 +467,23 @@
   {
    "render": 5,
    "square": "C1",
-   "shows": "Stitched crossing floor strips",
+   "shows": "Straw floor panels meeting the arch foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Frayed panels meeting by hearth",
+   "shows": "Differently directed straw mats by the fire ring",
    "wrong": [],
    "small": [
-    "Some abrupt changes in straw direction along seams"
+    "The central patch of loose straw has an unusually straight border at front."
    ]
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Arch foot on fringed mat by bench",
+   "shows": "Fringed mat beside bound upright and bench",
    "wrong": [],
    "small": []
   },
@@ -502,17 +504,15 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "Stay and left shell chimes",
+   "shows": "Left stay, shell strands and net below tied crossbar",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Right arm with shell strings and yellow banner",
-   "wrong": [
-    "Clear sky separates the shell hanger and short banner bar from the main spar with no visible cords to carry them."
-   ],
+   "shows": "Right stay, pennant and little rods carrying shells",
+   "wrong": [],
    "small": []
   },
   {
@@ -609,7 +609,7 @@
   {
    "render": 7,
    "square": "B1",
-   "shows": "Lamp float and split prow",
+   "shows": "Paired curved tips above wrapped posts and distant light float",
    "wrong": [],
    "small": []
   },
@@ -637,14 +637,14 @@
   {
    "render": 7,
    "square": "C1",
-   "shows": "Grass between garden and canoe",
+   "shows": "Near plot, grasses and canoe tip",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Lamp in bow by bound gunwale",
+   "shows": "Canoe with lamp and narrow wrapped side rail",
    "wrong": [],
    "small": []
   },
@@ -667,7 +667,7 @@
   {
    "render": 8,
    "square": "A1",
-   "shows": "Chimes above netted entry",
+   "shows": "Strings of paired shells above decorated house arch",
    "wrong": [],
    "small": []
   },
@@ -695,60 +695,60 @@
   {
    "render": 8,
    "square": "B1",
-   "shows": "Lamp on bracket at corner of canopy",
+   "shows": "Rope rail at doorway beside awning and amber lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Table beneath canopy behind split prow",
+   "shows": "High bundled prow before awning and arched crossing",
    "wrong": [],
-   "small": [
-    "Bends in uprights of prow show straight facets"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Arched footbridge to lit drying rack",
+   "shows": "Bridge rails leading to fish racks and lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Round thatched house and stored sacks",
-   "wrong": [
-    "Continuous wall thatch covers the lower half of the woven door inside its arch."
-   ],
+   "shows": "Patterned door and paired arch bands on layered dome",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Raised rim above water",
+   "shows": "Loose straw between two tiers of raft bundles over water",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Mooring line to green footed post and planted bed",
+   "shows": "Line to wrapped post, distant weeds, near bed rim",
    "wrong": [],
-   "small": []
+   "small": [
+    "Tiny patches of weeds are visible through the opening below the upturned edge, hard to read against water."
+   ]
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Lamp float between planted bed and canoe",
+   "shows": "Floating lamp beyond shoots and rushes",
    "wrong": [],
-   "small": []
+   "small": [
+    "Thin blades break into black specks at this viewing distance."
+   ]
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "End of garden and lily pads",
+   "shows": "Tied garden side by bow and lily pads",
    "wrong": [],
    "small": []
   }
