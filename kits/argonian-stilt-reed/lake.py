@@ -86,7 +86,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
                 u = V(math.cos(theta),math.sin(theta),0)
                 side = np.cross(Z,u)*g.uniform(-.53,.53)
                 width = g.uniform(.90,1.21)
-                height = g.uniform(1.59,2.64)
+                height = g.uniform(1.59,2.25)
                 path = [u*r*(.05+width*3.48*f**1.24) + side*math.sin(f*4.1)*f +
                         Z*(height*(1-f)**1.55+.18*math.sin(f*math.pi)-.33*f**6) for f in np.linspace(0,1,11)]
                 grown.root(m,path,r*g.uniform(.38,.50),.06,BARK,row="bark",moss=1.2,

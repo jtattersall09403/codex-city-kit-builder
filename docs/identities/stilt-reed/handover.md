@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, lake.py brings every root out from inside the trunk to prevent exposed ends. In old.py the occupied ruin now has through sills and a stepped east wall. Next build and check these two views again.
+In hand, The bearing test caught internal vertices above 2.5 m. In lake.py the tallest root now starts at 2.25 m and the test passes. Next regenerate the bank posts and inspect both repairs.
 
 ## For the lead
 
