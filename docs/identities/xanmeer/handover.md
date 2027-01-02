@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — GateRoom square readings 95, 96, 95, 97, 95. WellStair needs clearer carving. New deep green cut ground and warm raised wood in mural.py, lower gallery reliefs in reservoir.py. Both rooms furnish. Review well, build and walk.
+**In hand** — Both rooms and the quay have square readings except for the latest wall in WellStair. R8 underway. Camp repair registered. Recheck the stone dust at the quarry perimeter in pit.py and refresh draft after the changes.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -68,7 +68,7 @@ def outdoors():
     P.put(outside.washing, (-1.75*U, 5.95*U, -B), .06, L=3.4, seed=2); P.put(outside.rack, (4.75*U, 6.42*U, -B), 0., seed=1); P.put(outside.rack, (-4.9*U, 4.70*U, -2*B), 0., L=2.0, seed=4); P.put(outside.washing, (2.6*U, 4.15*U, -2*B), -.05, L=3.0, dyes=('jade', 'straw'), seed=5); P.put(shade, (3.95*U, 3.9*U, -2*B), 0., w=2.6, l=1.7, dye='jade', seed=6); P.put(outside.blocks, (3.9*U, 3.45*U, -2*B), .4, nx=2, ny=1, nz=1, size=(.8, .5, .4), seed=11); P.put(relics.tripod, (-2.9*U, 3.6*U, -2*B), .3, h=2.8, spread=.8, drop=1.1, load='net', seed=5)
     P.open = [dict(id='QuarryYard', name='The quarry ledge', use='yard', **{'for': 'the family cooks, mends and sells picks here'}, holder='the quarry family', outline=[(-6*U, 4.9*U), (6*U, 4.9*U), (6*U, 6.4*U), (-6*U, 6.4*U)], ground=-B, ways_in=[{'at': (-6*U, 5.4*U, -B), 'from': 'the ledge', 'main': True}], ways=[dict(line=[(-6*U, 5.1*U, -B), (6*U, 5.1*U, -B)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(-6*U, 5.2*U, -B+1.6), target=(3*U, 5.6*U, -B+.6))])]
     for h_ in HEAPS: P.heap(*h_, below=-3*B+.75)
-    P.land = land; P.ground = ground(land, (-44, -44), (44, 44), 1.2); jungle(P, land, (-44, -44), (44, 44), lambda x, y: -1 if y > 0 and abs(x) < e0+1 and y < TOPS[0][1]/2*U+3.4 or x > e0 and abs(y) < 14 and x < e0+11 else max(abs(x)-e0, abs(y)-TOPS[0][1]/2*U)-3.6, tries=2600, seed=12, trees=.40, belt=1.2)
+    P.land = land; P.ground = ground(land, (-44, -44), (44, 44), .4); jungle(P, land, (-44, -44), (44, 44), lambda x, y: -1 if y > 0 and abs(x) < e0+1 and y < TOPS[0][1]/2*U+3.4 or x > e0 and abs(y) < 14 and x < e0+11 else max(abs(x)-e0, abs(y)-TOPS[0][1]/2*U)-3.6, tries=2600, seed=12, trees=.40, belt=1.2)
     from lamp import works_ladder
     for (x, y, zz), a, h_ in (((4.9*U, 4.62*U, -2*B), 0., B), ((-5.3*U, 4.62*U, -2*B), 0., B), ((-3.2*U, 2.85*U, -3*B), 0., B), ((1.42*U, 6.36*U, -B), 0., B), ((3.3*U, 2.85*U, -3*B), 0., B)): P.put(works_ladder, (x, y, zz), a, h=h_)
     r = np.random.default_rng(3)
@@ -81,6 +81,11 @@ def outdoors():
                 P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.85, long=True, stems=True, face=.10)
             p0, p1 = G(-n/2+.4, half-.60, zz), G(n/2-.4, half-.60, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); HEAPS.append((-3.6*U, 2.0*U, 3., 2., 9, .8, 5))
+    for j in range(7):
+        x,y_dust = e0+3.45,-6.6+j*1.96
+        zz = float(land(np.array(x),np.array(y_dust)))
+        P.put(ruins.wash,(x,y_dust,zz-.012),math.pi/2,w=2.53,d=.9,seed=9+j)
+        P.put(ruins.grit,(x,y_dust,zz),math.pi/2,w=2.24,d=.74,n=32,seed=6+j)
     # A skirt below the kerb closes the gap wherever the soil dips.
     from wells import revetment
     for side in range(4):
