@@ -1,6 +1,6 @@
 """Draw the named rooms and outdoor scenes at 2560 px after tools/explore.py packs them.
 
-Use --all to refresh every handover view, or give room and scene names.
+Use --all to refresh every handover view, or give room names, scene names or individual view stems.
 Only the comparisons requested get the extra views with a longer lens.
 """
 import json
@@ -17,13 +17,15 @@ def views(names, all_views=False):
     for scene in json.loads((HERE / "scenes.json").read_text())["scenes"]:
         for number, view in enumerate(scene["views"], 1):
             name = view.get("room", scene["id"])
-            if not all_views and name not in names:
-                continue
             stem = f"{scene['id']}-{number}"
+            if not all_views and name not in names and stem not in names:
+                continue
             yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}.jpg"))
             if name in names and stem in targets:
                 for suffix, angle in (("left", 21), ("right", -21)):
-                    yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}-{suffix}.jpg"),
+                    if not all_views and name not in names and stem not in names:
+                continue
+            yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}-{suffix}.jpg"),
                                zoom=1.9, aim=angle)
 
 

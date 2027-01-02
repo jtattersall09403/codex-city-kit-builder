@@ -2,7 +2,7 @@
 
 2 January 2027. Thirteen of seventeen passed. The lighter bank and all room revisions built and 17 tests passed.
 
-In hand, Reed Island passed, all rooms furnished, no stale models and 17 woven tests passed. Remaining comparisons are TowerHall, ShellRoom, tower-and-shell and leviathan-camp. Next push the island export, recheck the walked points and draw those four.
+In hand, All 6405 outdoor walk points and twelve rooms have zero faults and RiderRoom has a clear stair landing. Reed Island exported from a6a5cf99. The lake camera missed one stand of lilies. Its revised position covers all 159 large pieces. Next redraw the lake approach and review the remaining four comparisons.
 
 ## For the lead
 
@@ -38,7 +38,7 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 - **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.
 - Readers of one unchanged picture differ by up to 6 points.
 
-The last clean export is f5477bf8 on the source branch, with 398 near models, 84 distant models and 62 other files. Check all three counts after each replacement.
+The last clean export is a6a5cf99 on the source branch, with 398 near models, 84 distant models and 62 other files. Check all three counts after each replacement.
 
 ## Where things are
 
