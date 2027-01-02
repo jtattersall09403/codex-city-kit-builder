@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, Eleven bank samples were outside the supporting wattle. Added a sloped return in leviathan_camp.py. Round raft samples are floating leaves at water level and the underside of the inn raft 42 cm below water, neither a walking surface. Next build the collision change and repeat the walk.
+In hand, The bank profile in woven.py takes the offset on the whole surface. Use its outward vector at each point in leviathan_camp.py. Next recheck bank support with the exported hull.
 
 ## For the lead
 
