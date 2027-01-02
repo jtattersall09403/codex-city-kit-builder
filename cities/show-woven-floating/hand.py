@@ -13,7 +13,7 @@ P.mkdir(exist_ok=True)
 for s in json.loads((HERE/"scenes.json").read_text())["scenes"]:
     if sys.argv[1:] and s["id"] not in sys.argv[1:]:
         continue
-    for i, v in enumerate(s["views"][:8]):
+    for i, v in enumerate(s["views"]):
         f = P/f"{s['id']}-{i+1}.jpg"
         Image.open(ROOT/f"work/explore/show-woven-floating/pictures/{f.name}").convert("RGB").resize((1200, 675), Image.LANCZOS).save(f, quality=82)
         a = ["--room", v["room"]] if v.get("room") else ["--eye="+",".join(map(str, v["eye"])), "--look="+",".join(map(str, v["look"])), "--origin=0,0", "--what", f"{s['title']}: {v['name']}"]

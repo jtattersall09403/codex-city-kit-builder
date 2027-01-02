@@ -243,14 +243,20 @@ def leaf(P, w=DOOR_W, h=DOOR_H, seed=0, kind=None):
             x = (i+.5)/n*(w-.09)-(w-.09)/2
             top = min(np.interp(abs(e), [abs(q[0]) for q in L[:7]][::-1], [q[1] for q in L[:7]][::-1]) for e in (x-.05, x+.05))
             craft.member(m, V(x, 0, .035), V(x, 0, max(.5, top-.005)), (w-.09)/n-.007, .046, P.wood, f"board{i % 4}", up=(0, 1, 0), arris=.006, seed=seed+i, col=(.72, .56, .66, .50, .70, .60)[i])
+        # A recessed timber lining closes the wedges over the board ends.
+        for side in (-1,1):
+            points = ring if side==1 else ring[::-1]
+            m.poly(P.wood.mat,[p+V(0,side*.009,0) for p in points],
+                   [(p[2]/2,P.wood.v("board0",.5+p[0]/(w+.04))) for p in points],.36)
         S_ = craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "iron", whole=getattr(P.metal, "whole", None))
         row = "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows))
         for z in (.34, 1.44):
             q = np.interp(z, [r[1] for r in L[:7]], [abs(r[0]) for r in L[:7]])
             for y in (-.030, .030):
-                craft.member(m, V(-q+.01, y, z), V(q-.16, y, z), .075, .014, S_, row, up=(0, 0, 1), arris=.003, seed=seed, col=.9)
+                craft.member(m, V(-q+.01, y, z), V(q-.16, y, z), .029, .104, S_, row, up=(0, 0, 1), arris=.003, seed=seed, col=.9)
+                craft.turned(m,V(-q+.034,y,z-.088),Z,[(0,.034),(.015,.041),(.16,.041),(.176,.034)],S_,row,sides=9)
                 for x in np.linspace(-q+.07, q-.24, 5):
-                    craft.turned(m, V(x, y*1.2, z), V(0, math.copysign(1, y), 0), [(0, .013), (.007, .010), (.010, .001)], S_, row, sides=6, col=.9)
+                    craft.turned(m, V(x, y*1.2, z), V(0, math.copysign(1, y), 0), [(0, .023), (.018, .019), (.024, .006)], S_, row, sides=6, col=.9)
         for y in (-1, 1):
             craft.rope(m, [V(w/2-.19+.055*math.sin(t), y*.046, 1.02+.055*math.cos(t)) for t in np.linspace(0, TAU, 13)], .008, craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "fibre"), row, sides=5, tail=False)
         m.solid((0, 0, h/2), (w-.06, .09, h-.02))

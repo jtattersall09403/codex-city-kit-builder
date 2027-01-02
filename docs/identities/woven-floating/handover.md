@@ -2,7 +2,7 @@
 
 2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
 
-In hand, The last build stopped at BoneHeap over by 76 triangles. Reduced the pile, widened the rider stair, suspended the mast bars, set the hide off its rib and added rim growth and course ties in tower_shell.py. Details in studies/own. Next rebuild and check the jar spacing in LanternRoom.
+In hand, The per-storey placement change in place.py cleared the overlap. ShellRoom exceeded 40000 triangles, so its weed now hangs as a fitting and distant bed uses fewer divisions. The inn now has pinned hinges, a narrower screen, seated studs and tighter rope. Next verify costs then export LanternRoom and redraw the changed work.
 
 ## For the lead
 

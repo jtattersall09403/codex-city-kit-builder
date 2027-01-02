@@ -339,7 +339,7 @@ def tower_hall():
         craft.rope(m,path,.022,P.fibre,sides=5,tail=False,col=.72)
         if j in (3,5,7,9):
             A.tufts(m,P,path,[-W.spin(a) for a in np.linspace(-TAU/4,3*TAU/4,55)],
-                    .16,(.06,.18),3,j+21,(.57,.41,.23),.015)
+                    .22,(.06,.18),j+21,8,(.57,.41,.23),.015)
     a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up
     m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.45, bays=7, brace=.42))
     for dz in (-.11,-.04):
@@ -494,7 +494,7 @@ def shell_room():
     m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=42, col=(.34, .49, .35))
     low = m.parts[P.earth][-1]
     m.parts[P.earth][-1] = tuple(q[:, ::-1]*(-1 if j == 3 else 1) for j, q in enumerate(low))
-    n = 26                                                  # its bed, with the light that the ripples throw on it
+    n = 20                                                  # its bed, with the light that the ripples throw on it
     X, Y = np.meshgrid(np.linspace(-R, R, n+1), np.linspace(-R, R, n+1))
     k = np.abs(np.sin(X*3.1+1.3*np.sin(Y*2.3))+np.sin(Y*3.7+1.1*np.sin(X*2.9)))
     m.grid(P.earth, np.stack([X, Y, -2.65+.05*np.sin(X*2)*np.sin(Y*3)], -1), np.stack([X/3, Y/3], -1), (.45+1.3*np.exp(-(k/.22)**2))[..., None]*np.array([.12, .74, .56]), True)
@@ -531,10 +531,12 @@ def shell_room():
         TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.22, .27, .16))*(.75+.3*(j % 3)/2), sides=3)
     # The tide stains the stake heads and collects weed along the lower binding.
     rim = [W.spin(q)*(w+.025)-Z*.08 for q in np.linspace(-1.08,TAU-2.02,55)]
-    TH.moss_on(m,P,rim,33,42,(.11,.36),(.09,.20),.87)
+    growth = mesh.Mesh()
+    TH.moss_on(growth,P,rim,33,42,(.11,.36),(.09,.20),.87)
     for i in range(18):
         q_ = -.96+i*.30
-        for z_ in (.08, .30): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.10)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
+        for z_ in (.08, .30): TH.lock(growth, P, W.spin(q_+z_*.2)*(w+.10)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
+    r.apart("Tideweed", lambda: growth, (0,0,0))
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))

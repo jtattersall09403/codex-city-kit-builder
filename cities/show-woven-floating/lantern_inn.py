@@ -73,7 +73,7 @@ def build():
         TH.moss_on(g_m, P, [(x_, -21.0, .57), (x_, -7.2, .57)], 78, 9+int(x_*3))
     for y_ in (-15.7, -12.7):
         TH.moss_on(g_m, P, [(1.3, y_, .57), (7.3, y_, .57)], 24, 30+int(y_))
-    TH.moss_on(g_m, P, [np.array([7.22*math.cos(q), 7.22*math.sin(q), .30]) for q in np.linspace(0, TAU, 40)], 110, 5, (.12, .30))
+    TH.moss_on(g_m, P, [np.array([7.43*math.cos(q), 7.43*math.sin(q), .36]) for q in np.linspace(0, TAU, 64)], 176, 5, (.22, .58))
     for k_ in ("Landing", "LandingWide"):
         TH.weed_piles(g_m, P, sc.models[k_], 70)
     sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft", big=True)
@@ -172,7 +172,7 @@ def lantern(P):
     craft.rope(m, ring, .075, b, row, sides=8, tail=False)
     for i in range(20):                                     # studs where cap meets cane
         a = i*TAU/20
-        craft.pin(m, T.at(a, .985, .02), T.at(a, .985, .16), .045, B, row, heads=(False, True))
+        craft.pin(m, W.spin(a)*(r+.17)+Z*(h+.08), W.spin(a)*(r+.41)+Z*(h+.08), .045, B, row, heads=(False, True))
     m.hull(np.array([[*(W.spin(a)*(r+.3))[:2], h] for a in np.linspace(0, TAU, 12, endpoint=False)]+[[0, 0, h+2.2]]))
     return m
 
@@ -219,14 +219,16 @@ def coil(P):
 
 def figure_screen(P):
     m = mesh.Mesh()
-    w, h = 1.7, 2.3
+    w, h = 1.16, 2.5
     for x in (-w/2, w/2):
         works.pole(m, (x, 0, 0), (x, 0, h+.1), .045, P.wood, seed=int(x*7))
         works.pole(m, (x, -.5, .03), (x, .5, .03), .045, P.wood, seed=int(x*7)+1)
     for z in (.14, h):
         works.pole(m, (-w/2-.12, 0, z), (w/2+.12, 0, z), .04, P.wood, seed=int(z*4))
+        for x in (-w/2,w/2):
+            craft.lashing(m,np.array([x,0,z]),Z,.16,.18,5,.012,P.fibre)
     for y in (-1, 1):
-        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,), part=(.08, .92))
+        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y+.074*math.sin(3.14*t)*math.sin(5*u), .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,), part=(.08, .92))
     m.solid((0, 0, h/2), (w, .2, h))
     return m
 
@@ -248,6 +250,7 @@ def sweep(P):
 def cabin_mast(P):
     m = mesh.Mesh()
     works.pole(m, (0, 0, -.2), (0, 0, 4.6), .075, P.wood, seed=3)
+    craft.lashing(m,np.array([.05,0,3.70]),Z,.21,.21,6,.016,P.fibre)
     works.pole(m, (.10, -1.2, 3.5), (.10, 1.2, 3.9), .045, P.wood, seed=5)
     cover.bundle(m, [(.14, -1.1, 3.42), (.16, 0, 3.50), (.14, 1.1, 3.80)], .15, P.fibre, tie=.42, sides=8, row="mat", col=P.age(.3), rope=.014)
     for y in (-1.6, 1.6):
@@ -261,7 +264,9 @@ def logs(P):
     for i, (y, z) in enumerate(((-.62, .2), (-.2, .2), (.22, .2), (.64, .2), (-.41, .56), (.01, .56), (.43, .56), (-.2, .92), (.22, .92))):
         works.pole(m, (-2.0-.1*(i % 3), y, z), (2.0+.12*(i % 2), y+.02, z), .20, P.wood, seed=i, sides=8, taper=.94, col=.8)
     for x in (-1.2, 1.2):
-        craft.rope(m, [(x, -.86, .06), (x, -.62, .72), (x, -.3, 1.10), (x, .3, 1.10), (x, .68, .72), (x, .88, .06)], .025, P.fibre)
+        craft.rope(m, [(x,-.92,.11),(x,-.82,.28),(x,-.61,.65),(x,-.39,1.02),(x,-.31,1.105),(x,-.19,1.126),(x,.21,1.126),(x,.32,1.10),(x,.40,1.03),(x,.635,.65),(x,.84,.28),(x,.94,.11)], .025, P.fibre)
+        for y in (-.92,.94):
+            craft.bind(m,np.array([x,y,.13]),Z,.075,4,P.fibre,.018)
         works.pole(m, (x, -.95, -.3), (x, -.92, .85), .07, P.wood, seed=3)
         works.pole(m, (x, .97, -.3), (x, .94, .85), .07, P.wood, seed=4)
     m.solid((0, 0, .5), (4.1, 1.8, 1.1))
