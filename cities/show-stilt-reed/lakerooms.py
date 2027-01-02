@@ -131,7 +131,15 @@ def dress_room(r):
             d("Tally",lambda:hang.tally(.86,.89,1.25,2),(-1.98,-.56,0),west)
         elif i==1:
             d("Chart",lambda:lodge.chart(1.42,up=1.43,seed=i),(-1.98,-.51,0),west)
-            d("ChartBack",lambda:lodge.chart(1.19,up=1.34,seed=9),(-.07,2.56,0))
+            def back_chart():
+                # Pin the hide to battens outboard of the projecting sill.
+                m = lodge.chart(1.19,up=1.34,seed=9)
+                for z in (.975,1.714):
+                    base.craft.member(m,(-.74,.023,z),(.74,.023,z),.073,.063,base.WOOD,"beam0")
+                    for x in (-.69,.69):
+                        base.craft.member(m,(x,.04,z),(x,.209,z),.054,.061,base.WOOD,"beam1")
+                return m
+            d("ChartBack",back_chart,(-.07,2.45,0))
         elif i==2:
             d("Sail",lambda:finery.curtain(1.68,1.53,drawn=.64,seed=14),(-1.97,-.48,2.23),west)
             d("Rig",lambda:lodge.hanks(1.64,n=6,seed=6,sinkers=2),(-.08,2.54,1.92))

@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
+All 25 studies passed on their first completed builds. After the cold findings, the bedding and villa roof need another reading and the rear chart in InkHouse needs a new draw.
 
-In hand, The complete 3647163 triangle build includes the guard bedding, raised skin roof collision, joined canopy and villa tile courses. draft/cost.json passes. Next review the four replacement views and close the remaining cold readings.
+In hand, Salt, sail, herb and pearl displays pass at 95 to 98. A sill clipped the lower edge of the rear chart at 88 in InkHouse. Two battens in lakerooms.py now carry the skin 11 cm farther forward and the room passes. Next finish the roof and bed reviews and check the revised chart.
 
 ## For the lead
 
