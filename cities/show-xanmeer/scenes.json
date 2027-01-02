@@ -1107,6 +1107,21 @@
      "lens": 15
     },
     {
+     "name": "the lower gallery",
+     "room": "WellStair",
+     "eye": [
+      1.26,
+      5.02,
+      1.56
+     ],
+     "look": [
+      -0.51,
+      12.9,
+      1.33
+     ],
+     "lens": 19
+    },
+    {
      "name": "at the stairhead",
      "room": "WellStair",
      "eye": [

@@ -1,6 +1,7 @@
 """Spare models for changes of state. No extra references in the still scene."""
 from place import piece
 import engines
+import marks
 import hydraulics
 import pictures
 
@@ -45,6 +46,21 @@ def stock():
     add('four-eye-ram',engines.load,paired=False,w=6.1,d=6.1,h=2.74)
     for name,length in (('low',5.),('high',1.)):
         add('ram-chain-'+name,engines.chain_run,length=length,link=.25,bar=.036)
+    add('plain-hand-stone',marks.palm,wet=False)
+    for side in ('left','right'):
+        for missing in (None,0,1,2,3,4):
+            add(side+'-'+('whole' if missing is None else 'minus-'+str(missing)),
+                marks.palm,left=side=='left',missing=missing)
+        add(side+'-pierced',marks.palm,left=side=='left',hole=True)
+    for finish in (False,True):
+        name = 'painted' if finish else 'plain'
+        for j in range(4):
+            add('tree-'+name+'-'+str(j),pictures.tablet,subject='tree',w=6.4,h=7.2,
+                wet=finish,count=4,course=j)
+        add('print-'+name,engines.plate,subject='foot' if finish else None)
+        add('sill-'+('scored' if finish else 'whole'),marks.threshold,scored=finish)
+    for pose in ('standing','fallen','gap','carrying'):
+        add('bay-'+pose,marks.figure,pose=pose)
     return result
 
 

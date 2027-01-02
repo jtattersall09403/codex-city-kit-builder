@@ -5,15 +5,15 @@
   "reservoir-up-the-steps.jpg"
  ],
  "renders_sha": [
-  "5fadc45acf6bbc3ed06c98e6dfd9d813de601c49bee38ceb41a1c91e55b4847f",
-  "b69481ff04273eb3c0bbe7a449af5a202e57c17d4ee0211f9e8e008ee46ebee5",
-  "777ef3fb17f0d8a9c37eaeeeef57360af7edf59746c05efcdd58c4f849279dbc"
+  "d7b0de15a284dd2288dbaefa94abd084adf08d2e3fa01ffa674355916e69f6ec",
+  "ca48d4d50bb73a01db32b306d602173d6ff06d93bf20bab14e6d04f95120da08",
+  "18f2706d2ff8295020652d4c858f20d40b8fa303dd5fb5f46c47dfed054e3392"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The ribbed boat and knotted line give the landing a clear use. Layered wall relief, plants spilling over successive ledges and two distinct stair approaches fill the far bank. The quay has less wear and growth between slabs than the study."
+   "says": "The quay has a working mooring, bow knot, rubble and weeds between uneven flags. Layered planted walls and reliefs carry the detail across the far bank. The quay edges and post have less varied weathering than the study."
   },
   {
    "render": 2,
@@ -23,7 +23,7 @@
   {
    "render": 3,
    "score": 97,
-   "says": "The door has depth down to the serpent teeth, hinge collars and ring mounts. Detailed carved pedestals frame a clear approach, with glyphs continuing around the capitals and stone joints visible beneath the balcony."
+   "says": "The deep segmented eye, openwork balcony, stepped glyph capitals and raised serpents give detail from roof to threshold. Both fire bowls flank a clear approach. A narrow joint opens in the side rail."
   }
  ],
  "squares": [
@@ -58,14 +58,14 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two stepped terraces with serpent piers, recessed glyphs and vines over lower stonework",
+   "shows": "Two planted terraces with serpent piers, recessed glyphs and bands of foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Diagonal open rail, coursed masonry, side landing and left half of eye above fire bowl",
+   "shows": "Stone stair and open rail against coursed blocks, descending steps and left gate pier",
    "wrong": [],
    "small": []
   },
@@ -86,24 +86,26 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Low capped marker with inset dots set on stained quay slabs",
+   "shows": "Deep green fret on the corner of a capped quay block with a thin red course",
    "wrong": [],
-   "small": []
+   "small": [
+    "The long cap edge is less chipped and overgrown than the study."
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Quay paving facing partly submerged steps across the channel",
+   "shows": "Uneven quay paving facing the submerged foot of the side stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Braided turns on a stone bollard, slack rope to the bow, plants and loose stones in the joints",
+   "shows": "Rope turns around a flared mooring post and droops to a bow knot beside weeds and broken stone",
    "wrong": [],
    "small": [
-    "Bollard crown has a more regular faceted rim and less edge wear than the nearby caps."
+    "The pale bollard has even vertical streaks and less patchy wear around its foot than the study."
    ]
   },
   {
@@ -202,7 +204,7 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Top of railing and planted corner",
+   "shows": "Leafy corner above the painted cornice and cutout balcony rail",
    "wrong": [],
    "small": []
   },
@@ -230,10 +232,10 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Stair rail atop irregular blocks against stepped capital",
+   "shows": "Stone stair rail and rough wall beside a stepped capital and serpent panel",
    "wrong": [],
    "small": [
-    "Dark open seam on right side of front pier."
+    "A sliver of sky shows at the joint between two supported handrail lengths."
    ]
   },
   {
