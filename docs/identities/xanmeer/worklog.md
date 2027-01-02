@@ -218,3 +218,4 @@
 - The full Cycles view resolves the forepool floor, reflections and the ends of both cheeks without changing exposure, water level or any exported part. The quarry and quay now have distinct beds. Pack of all scenes completed cleanly.
 - R14 totals 1,730 models and 2,373,637 triangles. The cold reader cleared the kerb and pool and found only game water effects short at the newly stained quay. Use two further close angles to see the tread joints and chain track directly.
 - All 534 large placements still visible. Fresh readers found no wrong squares at the stair or the island. Closest details before comparison are at the lower newel and above the gauge.
+- The new lower newel perspective shows broad triangular shadows where the riser runs up to the broken nose. Return to the vertical 66 mm below the lip, use common normals at the rounded edge and narrow the joints in the handrail. Bed grit in the hollowed tread. Stair now 4,718 triangles.

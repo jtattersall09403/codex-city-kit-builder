@@ -331,7 +331,7 @@ def well():
         P.put(engines.chain_run,(side*.48,.135,4.91),length=1.02)
     for i in (0,3,4,7,11,14,16):
         x = 4.89 if i%2 else 7.04
-        P.put(ruins.grit,(x,5.15+.3*i,2*H-H*i/18+.002),w=.36,d=.24,n=9,seed=12+i)
+        P.put(ruins.grit,(x,5.15+.3*i,2*H-H*i/18-.017),w=.36,d=.24,n=9,seed=12+i)
     P.lights = [light((0,8,11.6),'the opening at the head of the well',3300,17),
                 light((0,8,4.5),'light returned from the pool',670,13),
                 light((0,6,1.5),'the flooded foot',210,9)]

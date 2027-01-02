@@ -64,7 +64,7 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
     rng = random.Random(seed)
     # Continuous beds within the open joints, turning down over the stair ends.
     for z in (-.235,h-.16):
-        block(m,(L/2,0,rise/2+z),(math.hypot(L,rise)+.04,.19,.36 if z<0 else .12),
+        block(m,(L/2,0,rise/2+z),(math.hypot(L,rise)+.04,.234,.36 if z<0 else .128),
               A,.014,tone=.53)
     for i in range(n+1):
         x = L*i/n
@@ -78,8 +78,8 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
         for z in (.008,h-.192):
             for half in (-1,0,1):
                 u = v+half/(3*n)
-                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/3+.027,.307,.21),
-                      A,rng.uniform(.025,.053),R=rng,rough=.062,tone=rng.uniform(.60,1.03))
+                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/3+.016,.307,.21),
+                      A,rng.uniform(.014,.028),R=rng,rough=.013,tone=rng.uniform(.60,1.03))
         for j in range(1,5):
             x = L*(i+j/5)/n
             block(m,(x,0,x*rise/L+.139),(.14,.175,h-.294),ch=.023)
@@ -104,7 +104,7 @@ def stair(w=2.4,h=3.66,run=5.4,seed=1):
             t = rng.uniform(.67,1.1)
             o = rng.random()
             chip = rng.choice([0,1,2,4,5,6])
-            loss = rng.uniform(.012,.106)
+            loss = rng.uniform(.009,.077)
             rows,tones = [],[]
             for k,f in enumerate((0,.055,.21,.5,.79,.945,1)):
                 x = a+(b-a)*f
@@ -112,15 +112,15 @@ def stair(w=2.4,h=3.66,run=5.4,seed=1):
                 c = loss*max(0,1-abs(k-chip)*.72)
                 dip = .021*math.exp(-((x/w)/.24)**2)+rng.uniform(.001,.011)
                 top = z-dip-(.018 if joint else 0)
-                edge = y+c*.56+rng.uniform(-.014,.008)
+                edge = y+c*.27+rng.uniform(-.004,.005)
                 front = top-c*.55
                 rows.append([(x,y+going+.017,top),(x,y+.202,top),(x,edge+.056,front),
-                             (x,edge+.011,front-.019),(x,edge,front-.053),
+                             (x,edge+.011,front-.019),(x,edge,front-.043),(x,y,front-.066),
                              (x,y,z-rise-.043)])
-                tones.append(np.array([.64,1.,1.13,.92,.74,.41])*t*(.54 if joint else 1.))
+                tones.append(np.array([.64,1.,1.13,.92,.78,.68,.41])*t*(.54 if joint else 1.))
             P = np.array(rows).transpose(1,0,2)
             uv = np.stack((P[...,0],P[...,1]+P[...,2]),axis=-1)/1.39+o
-            m.grid(SLAB,P,uv,np.array(tones).T,back=True,smooth=False)
+            m.grid(SLAB,P,uv,np.array(tones).T,back=True,smooth=True)
             for side in (0,-1):
                 end = P[:,side]
                 m.poly(SLAB,[tuple(q) for q in (end if side else end[::-1])],None,.41)
