@@ -28,6 +28,19 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
     ridge = np.cos(7*b+seed)*.075 + np.sin(13*b)*.04 + np.sin(21*b+.3*z)*.032
     root = np.exp(-((z-.12)/1.24)**2)
     radius = r*(1.14-.25*t+ridge+root*(.24+.18*np.cos(7*b+seed)))
+    if buttressed and not down:
+        # Each fin is continuous with the bark from the water to its
+        # shoulder. Vary the twist, the high-water stain and the lengths
+        # of the flutes independently of the dressed bearing.
+        count = (4,6,5,7)[seed%4]
+        phase = .84*seed+.19*np.sin(3*a+seed)
+        turn = a+phase+.28*np.sin(z*1.86+seed)
+        flutes = (.5+.5*np.cos(turn*count))**1.65
+        knee = np.maximum(0.,1-np.maximum(0,z)/(1.59+.50*np.sin(3*a+seed)))**1.65
+        ridge_height = (.64+.26*np.cos(2*a-seed))*(1+.25*(seed%3))
+        flare = (.33+flutes*1.52)*ridge_height
+        radius += r*knee*flare*np.clip((z-foot)/1.7,0,1)
+        stain = np.exp(-((z-.15-.22*np.sin(4*a+seed)-.14*np.cos(7*a))/.44)**2)
     bore = np.zeros_like(t)
     if state != "sound":
         for _ in range(25):
@@ -45,7 +58,11 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
     row = a/math.pi+.113*seed
     uv = np.stack((z/BARK.metres+.21*seed,row),-1)
     col = (1+ridge*2)*(1.17-.9*bore)*np.clip(.86+.22*z,.5,1.)
-    m.grid(BARK.mat,P,uv,col[...,None]*(1-root[...,None]*np.array([.31,.04,.37])))
+    colour = col[...,None]*(1-root[...,None]*np.array([.31,.04,.37]))
+    if buttressed and not down:
+        colour *= 1-stain[...,None]*np.array([.48,.09,.62])
+        colour *= 1-(knee*(1-flutes))[...,None]*.39
+    m.grid(BARK.mat,P,uv,colour)
     for j in (0,-1):
         hub = P[j,:-1].mean(0)
         for p,q in zip(P[j],P[j,1:]):
@@ -61,22 +78,22 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
             if buttressed:
-                # On the landward bank the exposed knees arch sideways
-                # before dropping vertically and dividing in the shallows.
-                side = np.cross(Z,u)*(-1 if (i+seed)%2 else 1)
-                spread = .79+.21*splay
-                rise = .77+.33*knee
-                path = [u*r*d*spread+side*b+Z*h*rise for d,b,h in (
-                    (.42,0,1.92),(.94,.025,1.28),(1.21,.09,.94),
-                    (1.52,.21,.76),(1.94,.30,.65),(2.16,.28,.41),
-                    (2.18,.20,.08),(2.33,.22,-.28))]
-                fork = [path[3],path[4]-side*.20-Z*.06,
-                        path[5]-side*.45,path[6]-side*.60+u*.15,
-                        path[7]-side*.63+u*.24]
-                grown.root(m,path,.48*r,.061,BARK,row="bark",moss=.96,
-                           flare=.36,sides=6,col=(.81,.88,.64),seed=seed+i)
-                grown.root(m,fork,.24*r,.033,BARK,row="bark",moss=.8,
-                           sides=4,col=(.74,.79,.57),seed=i+31)
+                if i>=count:
+                    continue
+                # A winding buttress, thick where the trunk divides.
+                # Its taper is visible before it vanishes into the mud.
+                theta = i*math.tau/count-.84*seed+g.uniform(-.19,.19)
+                u = V(math.cos(theta),math.sin(theta),0)
+                side = np.cross(Z,u)*g.uniform(-.53,.53)
+                width = g.uniform(.80,1.18)
+                height = g.uniform(1.38,2.08)
+                path = [u*r*(.65+width*1.94*f**1.65) + side*math.sin(f*4.1)*f +
+                        Z*(height*(1-f)**2-.17*f**5) for f in np.linspace(0,1,11)]
+                grown.root(m,path,r*g.uniform(.49,.72),.06,BARK,row="bark",moss=1.2,
+                           flare=.31,sides=6,col=(.74,.82,.61),seed=seed+i)
+                if i%2:
+                    fork = [path[j]+(j-5)*(.083*np.cross(Z,u)-.013*Z) for j in range(5,11)]
+                    grown.root(m,fork,.149,.035,BARK,row="bark",moss=1.,sides=5,seed=31+i)
                 continue
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)

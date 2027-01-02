@@ -602,7 +602,7 @@ def clothes(w=1.5, what=("shirt", "breeches", "rag", "shirt"), seed=0, sag=.06):
     return m
 
 
-def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patches=7, bury=.02, sag=.30, valance=.20):
+def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patches=7, bury=.02, sag=.30, valance=.20, bound=False):
     """An old sail made fast over a stall: four crooked poles with rails lashed to them, the cloth bellied between its corners by its own weight and last night's rain, pulled to a point and tied at each,
     its front edge hanging in scallops with a torn end, cloths of two tones sewn together, patches of other sails stitched over the worn places. Front to -y, lower by `fall`. 2,600 triangles."""
     m = Mesh()
@@ -643,6 +643,9 @@ def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patche
     G = np.array([[p+V(0, -.030*min(1.,5*q)-(.030*math.sin(9*u+ph[2])+(.045*math.sin(23*u+ph[1]+1.5*q) if valance >= .3 else 0))*q, -q*k) for p, u, k in zip(F, U, drop)] for q in d])
     drape._lay(m, G, YARN, "linen", c*.92, (0, -1, 0), two=True, shade=np.interp(d, [0, .5, 1], [.8, 1., .8])[:, None]*widths, fine=1.6)
     drape._fray(m, G[-1], -Z, YARN, c*.7, g, .05, out=(0, -1, 0))
+    if bound:
+        for edge in (G[-1], P[:,0], P[:,-1]):
+            craft.rope(m,edge,.011,REED,sides=4,tail=False,col=.83)
     for sx in (-1, 1):          # its four corners, each drawn to its pole with three turns and an end
         for t, sy in ((0., 1), (1., -1)):
             p, q = at(sx, t), V(sx*x, sy*y, H[sy]+.03)
@@ -663,6 +666,13 @@ def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patche
         drape._lay(m, Q, YARN, "linen", TONE[len(done) % 5]*g.uniform(.8, 1.1), (0, 0, 1), shade=edge, fine=1.6)
         drape._lay(m, Q-Z*.022, YARN, "linen", TONE[len(done) % 5]*.55, (0, 0, -1), shade=edge, fine=1.6)          # it shows below as well, where people stand
         ring = [*Q[0], *Q[1:, -1], *Q[-1, -2::-1], *Q[-2:0:-1, 0]]
+        if bound:
+            cord = np.array(ring+[ring[0]])-.024*Z
+            craft.rope(m,cord,.005,REED,sides=3,tail=False,col=.41)
+            for p,q in zip(cord[::2],cord[1::2]):
+                mid = (p+q)*.5-.004*Z
+                across = craft.unit(np.cross(q-p,Z))*.014
+                craft.rope(m,[mid+across,mid-across],.004,REED,sides=3,tail=False,col=1.28)
         for i in range(0, len(ring), 2):
             p, q = ring[i], ring[(i+1) % len(ring)]
             o = craft.unit(np.cross(q-p, Z))*.012

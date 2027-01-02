@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 25 studies passed before cold review. The follow-up reader passed the roof at 96 and found the awning rail at 92. The guard bedding at 90, rear roots at 91 and shop chart at 88 have new work for review.
+The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, All large pieces are covered at the six original lake cameras. Six replacement views remain for the cold check. The adjusted geometry is in the full build at 7b7e67b92. Next review the quilts, chart, roots and canopy and run handover.
+In hand, Both rooms and market awning passed their changed-area checks. The bank knees at 82 were still angular. lake.py carries flutes directly in the shaft and lakefront.py rotates the rear trees. The cold reader found the near sail pole in the hearth. steps.py moves it out and adds a hem with underside stitching to both awnings. Next build and reread the two shelters and shoreline.
 
 ## For the lead
 

@@ -43,7 +43,7 @@ def build():
         state = "wormed" if i==2 else "sound"
         rear = y > 14
         put(f"Leg{int(h*10)}x{i}"+("Back" if rear else ""),
-            lambda:lake.trunk(top=h-.55,state=state,seed=i,buttressed=rear),x,y,0)
+            lambda:lake.trunk(top=h-.55,state=state,seed=i,buttressed=rear),x,y,0,(.53*x if rear else 0))
         if i!=3:
             put("Lantern",lambda:gear.lamp(COAST,"bracket"),x,y-.47,h-1.24)
     for i in range(-3,4):

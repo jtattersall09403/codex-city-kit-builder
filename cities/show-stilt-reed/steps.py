@@ -45,7 +45,7 @@ def build():
     s.put("RoseHouse", lambda: outside(ROSE), (*RO, ZR+.02), 0, "the merchant's rose house", kind="building")
     d = ROSE.doors()[0][1]
     s.door("steps/rose", "RoseHouse", "LeafPlank", lambda: leaf(COAST, 1.1, 2.05, "plank", 2), (RO[0]+d[0], RO[1]+d[1], ZR+.03), d[3], "the merchant's door", out=1.2)
-    s.put("AwningRose", lambda: handworn.awning(2.6, 1.9, high=2.4, seed=7, bury=.05, col=(.88,.38,.3)), (-6.9, .8, ZR), -math.pi/2, "the merchant's awning")
+    s.put("AwningRose", lambda: handworn.awning(2.6, 1.9, high=2.4, seed=7, patches=4, bound=True, bury=.05, col=(.88,.38,.3)), (-6.9, .8, ZR), -math.pi/2, "the merchant's awning")
     s.put("StallRose", lambda: gear.counter(2.0, .65, COAST, 3), (-7.0, .8, ZR), -math.pi/2, "the merchant's stall")
     s.put("VillaSunk", lambda: old.villa(6.6, 8.4, -3.4, (-.75, -.75, -.75, -.75), wins=[(1, 2.2, -2.4, 1., 1.3), (3, 4., -2.4, 1., 1.3)], roof=(.0, .86), seed=5), (-9.2, 3.4, 0), 0, "the villa sunk to its ridge", kind="building")
     # the bridge to a deck that a storm tipped
@@ -76,7 +76,7 @@ def build():
             ("SeatLog", None, 1.7, .3, 0, 2, "a log to sit on, east"),
             ("HammockOut", lambda: gear.hammock(2.6, who=OUTLAW, seed=3), 2.6, 1.9, 0, .1, "a net bed in the corner"),
             ("TableHatch", lambda: gear.table(1.5, .8, who=OUTLAW, kind="hatch"), -2.6, 1.9, 0, .1, "a table made of a hatch cover"),
-            ("SailLean", sail, 2.0, -2.0, 0, 0, "a sail for a roof")):
+            ("SailLean", sail, 2.52, -2.04, 0, 0, "a sail for a roof")):
         s.put(key, make, (x+dx, y+dy, 1.2+dz), a, what)
     # what stands out of the water
     for i, (x, y, k) in enumerate(((-3.6, -13.4, 0), (-.4, -14.2, 1), (2.8, -13.6, 2), (17.6, -4.0, 1), (19.8, 1.6, 0), (-15.6, -5.6, 1))):
@@ -128,12 +128,9 @@ def fence():
 
 
 def sail():
-    """An old sail tied from the broken wall to a pole, over a bed."""
-    m = Mesh()
-    m.add(wares.cloth([V(-1.5, 1.3, 2.1), V(1.7, 1.3, 2.2), V(1.8, -1.1, 1.75), V(-1.4, -1.1, 1.5)], DYES, "sail", sag=.35, hem="raw", torn=.5, tie=REED, seed=3))
-    for x, y, z in ((-1.5, 1.3, 2.15), (-1.4, -1.1, 1.55), (1.7, 1.3, 2.25), (1.8, -1.1, 1.8)):
-        works.pole(m, (x, y, 0), (x, y, z), .045, WOOD, seed=int(x*3+y), sides=6)
-    return m
+    """The near pole clears the hearth and the pallet fits under the sail."""
+    return handworn.awning(2.54,2.40,high=2.16,fall=.39,sag=.20,
+                           seed=3,col=(.74,.62,.39),patches=4,bound=True)
 
 
 ROOMS = {}
