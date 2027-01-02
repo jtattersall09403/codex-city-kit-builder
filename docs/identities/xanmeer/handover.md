@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Foliage, jaws, landing and stair cures in mural.py, pictures.py, wells.py, hydraulics.py and reservoir.py. Check model counts, draw, then return to roof and pit in draft/seen.json.
+**In hand** — Drawing the three reservoir spaces from reservoir.py after checking the river lintel and stair meshes. Next seal the court roof and face exposed quarry cuts.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

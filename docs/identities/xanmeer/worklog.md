@@ -204,3 +204,4 @@
 - The landing and new relief read at 95 across the shaft. The south kerb and the reverse view from the boat close the last gaps in the picture register. Named hydraulics.py as a reusable part to permit both sibling kits to draw on it.
 - R11 whole scores 92, 93, 96. Keep 93. Main passed. Walk clear in nine rooms, cost finds lamps 3.4 m apart. Inspect the sky slits and unsupported post before resubmission.
 - Switch to individual knife-cut leaves with midribs because grid samples blur at the forks. Reset tablet returns by distance round the contour, give the long serpent teeth, curls and reeds. Bed rail joints on continuous stone, scar the nosings, face the quay, guide the lifted gate. Set braziers 9.24 m apart. Only the main build stage has reported so far.
+- Stagger snapped stones at alternate sides of the flights to keep the largest at 5,120 triangles. A crossing in a reed outline stopped the cutter. Keep the leaf edges apart. The whole river panel takes 5,270.

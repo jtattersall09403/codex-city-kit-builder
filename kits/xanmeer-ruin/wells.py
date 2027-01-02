@@ -97,6 +97,7 @@ def stair(w=2.4,h=3.66,run=5.4,seed=1):
     rng = random.Random(seed)
     for i in range(n):
         for side in (-1,1):
+            if side != (1 if i%3 else -1): continue
             x = side*(w/2-.15)
             broken(m,(x,(i+.5)*run/n-.012,h*(i+.03)/n),(.35,run/n+.028,h/n),
                    R=rng,worn=.13,snaps=2,tone=rng.uniform(.63,1.03))

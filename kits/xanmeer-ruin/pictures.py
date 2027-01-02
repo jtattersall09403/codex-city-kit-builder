@@ -101,7 +101,7 @@ def drawing(name):
             # The full lintel adds the saw edge of the open jaw and its reflection.
             for x in (6,11,25,46,50,54,58,86,91,95):
                 z = 37+x%7*4
-                pen('reed',0,(x,19),(x-2,z-8),(x-4,z),(x+.8,z-6),(x+1,24),(x+4,z-11))
+                pen('reed',0,(x,19),(x-2,z-8),(x-4,z),(x+.8,z-6),(x+1,24),(x+4,z-11),(x+1.5,20))
                 pen('ochre',0,(x,22),(x-1,z-6),(x+.2,z-8))
             for x in (11,32,52,72,92):
                 pen('ivory',1.18,(x-8,13),(x-5,19),(x,22),(x+3,20),(x+2,17),(x,18))
