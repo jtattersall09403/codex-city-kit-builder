@@ -190,3 +190,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Grow the buttresses directly from the post surface. The cold reading passed but the study reader scored the root joins 84. In lake.py the bank trunks now divide into rounded mossy lobes with continuous bark and no crossing root tubes. Next build and inspect the unified bark.
 - Record the full continuous bark build. The register and draft record 3649772 triangles. Cost, register and 49 tests passed. Next draw the bank at full resolution.
 - Publish the continuous bark closeup. The new bank picture and the previous feedback are in progress/views and draft/seen.json. Next independent readings before handover.
+- Record the clear cold reading for the bank. All 55 pictures have readings in draft/seen.json. The only new note is matching shutter angles on the upper floor. Next verify collision, layout and handover.

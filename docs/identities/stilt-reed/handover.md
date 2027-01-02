@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The new bank picture and the previous feedback are in progress/views and draft/seen.json. Next independent readings before handover.
+In hand, All 55 pictures have readings in draft/seen.json. The only new note is matching shutter angles on the upper floor. Next verify collision, layout and handover.
 
 ## For the lead
 
