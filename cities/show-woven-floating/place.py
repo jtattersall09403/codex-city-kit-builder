@@ -220,6 +220,10 @@ class Room:
                             (.24,-.68,.14,.17),(-.14,-.72,.13,.28)):
                 self.mesh.hull(np.array([at+spin(turn) @ [x+r*math.cos(a), y+r*math.sin(a),z]
                               for a in np.arange(8)*math.pi/4 for z in (0,h)]))
+        elif what == "Jars":
+            for x,y,h,r in ((-.27,-.30,.74,.25),(.30,-.27,.60,.22),(.02,-.68,.44,.19)):
+                self.mesh.hull(np.array([at+spin(turn) @ [x+d*math.cos(a), y+d*math.sin(a),z]
+                              for a in np.arange(8)*math.pi/4 for z,d in ((0,.65*r),(.54*h,r),(.94*h,.54*r))]))
         elif what == "Crate":
             self.mesh.solid(at+spin(turn) @ [0,-.33,.25],(.81,.55,.50),turn)
         elif what in dress.FLOOR:

@@ -204,8 +204,8 @@ def build():
     for i, (x, y, a) in enumerate(((6.2, 3.8, 2.2), (-12.2, 1.8, .4))):
         sc.put(f"HideFrame{i}", hide_frame(P, i), (x, y, g_(sc, x, y)), a, "a hide laced in a frame to dry", big=True)
     for i, (x, y) in enumerate(((-6.2, -4.2), (-1.0, -5.6), (6.6, -2.4))):
-        sc.put("SmokePot", smoke_pot(P) if i == 0 else None, (x, y, g_(sc, x, y)), i*2., "a pot of marshweed that smoulders against the flies")
-        sc.fires.append(dict(id=f"smoke-pot{i}", kind="smoke", at=[x, y, g_(sc, x, y)+.52], fixture="ARGWfSmokePot", what="grey and low, day and night"))
+        sc.put("SmokePot", smoke_pot(P) if i == 0 else None, (x, y, g_(sc, x, y)+.12), i*2., "a pot of marshweed that smoulders against the flies")
+        sc.fires.append(dict(id=f"smoke-pot{i}", kind="smoke", at=[x, y, g_(sc, x, y)+.64], fixture="ARGWfSmokePot", what="grey and low, day and night"))
 
     f = np.array([.6, -2.0, 0])
     f[2] = g_(sc, *f[:2])-.03
@@ -414,12 +414,20 @@ def hide_frame(P, seed):
     edge = lambda u, t: (.10+.10*math.sin(u*9+seed)*math.sin(t*7))*(1 if t in (0, 1) else .4)
     S = lambda u, t: np.array([(u-.5)*(w-.42)*(1-.22*math.sin(math.pi*t)**2*(1 if 0 < u < 1 else .75)), .16-.18*(.5+1.45*t)+.04*math.sin(3*u), .5+edge(u, t)+(h-.75)*t])
     import lived as L
+    points = []
+    def pin(x,y):
+        p = S(np.clip(x/1.62+.5,0,1),np.clip(y/1.52+.5,0,1))
+        points.append(p)
+        return p
     for q in (1, -1):                                       # the skin's own outline, pegged by its legs and its neck, hair to the one side and scraped on the other
-        L.pelt(m, P, lambda px, py, q=q: S(min(1, max(0, px/1.62+.5)), min(1, max(0, py/1.52+.5)))+np.array([0, .010*q, 0]), 1.62, 1.52, ((.62, .44, .30), (.50, .34, .22), (.70, .52, .36))[(seed+(q > 0)) % 3], seed, lambda px, py, q=q: np.array([0, q, .1]))
+        L.pelt(m, P, lambda px, py, q=q: pin(px,py)+np.array([0, .010*q, 0]), 1.62, 1.52, ((.62, .44, .30), (.50, .34, .22), (.70, .52, .36))[(seed+(q > 0)) % 3], seed, lambda px, py, q=q: np.array([0, q, .1]))
     for u, t in [(q, e) for q in np.linspace(.04, .96, 7) for e in (0, 1)]+[(e, q) for q in np.linspace(.1, .9, 6) for e in (0, 1)]:
         p = S(u, t)
         e = np.array([(-1 if u == 0 else 1)*w/2*.97, .26-.18*p[2], p[2]]) if u in (0, 1) else np.array([p[0]*1.1, .26-.18*(.32 if t == 0 else h), .32 if t == 0 else h])
-        craft.rope(m, [p, e], .007, P.fibre, sides=3, tail=False)
+        # Seat the lace on the shaped hide, just inside its ragged edge.
+        target = p*.92+S(.5,.5)*.08
+        p = points[np.argmin(np.linalg.norm(np.asarray(points)-target,axis=1))]
+        craft.rope(m, [p,e], .012, P.fibre, sides=5, tail=False)
     m.solid((0, .05, h/2), (w, .35, h))
     return m
 
@@ -451,7 +459,7 @@ def heap(P):
         p = np.array([r*math.cos(a), r*math.sin(a), .10+.34*(1-r/1.1)*g.uniform(.5, 1.2)])
         d = W.spin(g.uniform(0, TAU))*g.uniform(.32, .60)+Z*g.uniform(-.06, .12)
         k = g.uniform(.040, .068)
-        cover.bundle(m, [p-d, p-d*.8, p+Z*.02, p+d*.8, p+d], [k*1.7, k, k*.9, k, k*1.6], P.skin, tie=2, sides=5, row="bone", col=np.array((.92, .88, .78))*g.uniform(.7, 1.05), rope=0, pinch=.97)
+        O.beasts.bone(m, [p-d,p-d*.8,p+Z*.025,p+d*.8,p+d], np.array([1.35,1,.86,1,1.24])*k, P.bone, sides=8, knob=(1.24,1.45), col=O.BONE*g.uniform(.7,1.05), seed=i)
     m.add(O.skull(P, .9, 5, .2, teeth=False), (.35, -.2, .28), 2.2)
     return m
 

@@ -630,6 +630,10 @@ def walls(m, path, sec, ends, thick=.35, inside=False, slope=False):
             q = [S(u, s) for u in (u0, u1) for s in (s0, s1)]
             c = np.mean(q, 0)
             o = unit(c-path.at((u0+u1)/2)[0]-Z*.2)
+            if slope:
+                normal = unit(np.cross(q[2]-q[0],q[1]-q[0]))
+                m.hull(np.array([p+normal*k for p in q for k in (-.036,.036)]))
+                continue
             m.hull(np.array([*q, *[p+o*thick*(1 if inside else -.0)+(0 if inside else -1)*o*.12 for p in q], *([] if inside else [p+o*.18 for p in q])]))
     for e, (u, look) in enumerate(((0., -1), (1., 1))):
         if ends[e] in ("door", "wall", "lattice"):
@@ -868,8 +872,8 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     N = max(8, bays)
     for i in range(N):                                      # solid as plates round it, open at each door
         a0, a1 = i*TAU/N, (i+1)*TAU/N
-        for z0, z1 in ((0, .34), (.34, .68), (.68, 1.)):
-            q = [T.at(a, T.height(z*h*.995), k) for a in (a0, a1) for z in (z0, z1) for k in (-.10, .16)]
+        for z0, z1 in zip((0, .18, .36, .55, .75, .9), (.18, .36, .55, .75, .9, 1.)):
+            q = [T.at(a, T.height(z*h*.995), k) for a in (a0, a1) for z in (z0, z1) for k in (-.05, .06)]
             m.hull(np.array(q))
     return m
 

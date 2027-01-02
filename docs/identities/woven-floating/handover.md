@@ -2,7 +2,7 @@
 
 2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next verify the new basket supports and deck collisions.
+In hand, The walk found four remaining mismatches. Changes are in place.py, book_bells.py and woven.py. Camp repairs include the rack clearance and skull projection in fittings.py and bones.py. Next build all five and measure again.
 
 ## For the lead
 

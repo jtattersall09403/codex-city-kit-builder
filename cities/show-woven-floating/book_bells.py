@@ -268,8 +268,8 @@ def riders(P):
     m.add(W.mouth(P, 1.7, skin="thatch", age=.3, seed=3), W.spin(0)*(CONE["r"]+.35), W.facing(0.))
     for i in range(14):
         a0, a1 = i*TAU/14, (i+1)*TAU/14
-        for z0, z1 in ((0, .3), (.3, .65), (.65, .98)):
-            m.hull(np.array([T.at(a, T.height(b*CONE["h"]), d) for a in (a0, a1) for b in (z0, z1) for d in (-.1, .3)]))
+        for z0, z1 in ((0,.14),(.14,.28),(.28,.46),(.46,.65),(.65,.83),(.83,.98)):
+            m.hull(np.array([T.at(a, T.height(b*CONE["h"]), d) for a in (a0, a1) for b in (z0, z1) for d in (.01, .115)]))
     return m
 
 

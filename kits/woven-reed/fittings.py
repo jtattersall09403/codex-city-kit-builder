@@ -413,7 +413,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
             if fish:
                 x = -l/2+.12
                 while x < l/2-.08:
-                    if math.sin(x*2.3+k*2.1+s+seed) < -.80:         # a length of the rail that is empty yet
+                    if (kind == "trunk" and min(abs(x-ends)) < .32) or math.sin(x*2.3+k*2.1+s+seed) < -.80:         # a length of the rail that is empty yet
                         x += .22
                         continue
                     which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
