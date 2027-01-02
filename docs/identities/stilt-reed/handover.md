@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
+All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, Both views are in progress/views and the cost report passes with 473967 triangles in the heaviest view. Next independent closeups and cold readings.
+In hand, The latest handover lists all 25 passes. Cold feedback on the new wall and bank views goes in draft/seen.json. Next walk all 19 rooms and the six outdoor scenes.
 
 ## For the lead
 
@@ -86,7 +86,7 @@ The scene names are `weir`, `skull`, `steps`, `harbour`, `gallery` and `lake`, a
 
 ## Checks
 
-The six scenes have 40 door crossings. The last walks found no faults after moving the start on the quay, giving Vault a clear arrival and guarding the hoist hatch. The layout check found no blocked paths or misplaced fittings. The measured cost includes the new tree posts and reduced twine on the quay nets. All 35 stilt tests passed. The comparison sheets, cold readings and loose item answers live under studies, draft/seen.json and takeable.json respectively.
+The six scenes have 40 door crossings. The last walks found no faults after moving the start on the quay, giving Vault a clear arrival and guarding the hoist hatch. The layout check found no blocked paths or misplaced fittings. The measured cost includes the new tree posts and reduced twine on the quay nets. All 49 stilt tests passed. The comparison sheets, cold readings and loose item answers live under studies, draft/seen.json and takeable.json respectively.
 
 ## What others owe or should know
 
