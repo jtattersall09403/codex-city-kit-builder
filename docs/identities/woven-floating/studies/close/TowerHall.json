@@ -3,185 +3,187 @@
  "study_sha": "6633b984ecfaa7eeee070ed59a6354940ec1d6b31e0eb628051b0bbded71d64a",
  "renders": [
   "tower-and-shell-5.jpg",
-  "tower-and-shell-8.jpg"
+  "tower-and-shell-5-left.jpg",
+  "tower-and-shell-5-right.jpg"
  ],
  "renders_sha": [
-  "239d1c7bad48eaf0b8553bc51bb6d424262a1620d9e58ade83f8ccdd1546987a",
-  "b1904b7a23ab0fbec6ed6e8b3571dc9008cb84ec4271be1444c0ab9e223118cf"
+  "ccd8e31e3645a4cc079ec2e6c4112fc310a97a831f925b9e7b95a5da9500b937",
+  "476b195424c52ba09ab29fca628d98cacecd161c0ea7ea9e89db0114d241c3a9",
+  "466b3ab2d84d957418726b5551a1c780e60ca07379241ca7900b0b41c51273db"
  ],
  "whole": {
-  "says": "a full, warm, well-built tower with loft, stair, herbs and hearth; short in the curved upper galleries, hung and stored goods, shelf fill and wall relief, and the stair landing has black bands",
-  "score": 86
+  "score": 91,
+  "says": "The netting, ladder, bedding, charms and storage have convincing layers and handwork. Across much of the tall room, wall reeds run in even uninterrupted stripes. The overhead hull and upper rim also have less visible separate bundling and binding. Excluded low beds and loose goods carry no penalty."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "underside of upper shelf in chevron reed, stout post, net, herbs",
+   "shows": "Broadly lashed post joint under reed deck with crossed grain",
    "ours": [
     0,
-    2.4,
-    2.6,
-    5.4
+    3,
+    3,
+    7
    ],
-   "render": 1,
-   "there": "loft edge with pots, net, lashings and a post with a torn dark joint",
-   "says": "study richer: deep chevron reed underside on a stout lashed post; ours has a broken-looking beam end at the post head",
-   "score": 84
+   "render": 2,
+   "there": "Post under tied straw rim and joists",
+   "says": "Extra fringe depth balances thinner ties, though some stems bend sharply.",
+   "score": 95
   },
   {
    "square": "A2",
-   "shows": "curved upper ring with struts, hung reed boat on ropes, herbs",
+   "shows": "Slung reed boat with transverse bands and double rope suspension",
    "ours": [
-    1.8,
+    1,
     0,
-    4.8,
-    2.8
+    5,
+    3
    ],
    "render": 1,
-   "there": "slung reed boat with herb bunches under it, roof wall",
-   "says": "boat as rich; study also has the curved upper gallery with struts and rail above it, ours has none there",
-   "score": 90
+   "there": "Upturned reed hull with rope at tip",
+   "says": "Study has distinct rounded bundles and multiple cross ties. Ours reads as one sharply folded striped surface.",
+   "score": 80
   },
   {
    "square": "A3",
-   "shows": "upper ring, braces, post, herb bunches, net",
+   "shows": "Braced upper ring with narrow reed lining, wrapped lip and drying herbs",
    "ours": [
-    5.2,
+    4,
     0,
-    7.4,
-    3.2
+    7,
+    2
    ],
    "render": 1,
-   "there": "herb bunches, fish on a line, roof struts",
-   "says": "herbs level; study richer in the curved gallery, braces and draped net; ours struts end in air",
-   "score": 86
+   "there": "Reed ring on radial timbers above herbs",
+   "says": "Study has a clearer raised bound lip and more articulated bracing. Ours has long stretches of flush grain.",
+   "score": 88
   },
   {
    "square": "A4",
-   "shows": "lashed beam joint on post, herbs, rope, wall",
+   "shows": "Drying leafy sprays and wispy stems suspended under a timber frame",
    "ours": [
-    7.0,
+    4,
     0,
-    9.4,
-    3.2
+    8,
+    2
    ],
-   "render": 1,
-   "there": "fish and herbs on lines over reed wall and post",
-   "says": "herbs good; study richer in the heavy lashed beam joint and deeper layered reed, ours wall flat",
-   "score": 89
+   "render": 2,
+   "there": "Purple, green and wheat sprays in several layers",
+   "says": "Comparable fineness and varied leaf shapes, though the bunch outlines repeat.",
+   "score": 96
   },
   {
    "square": "B1",
-   "shows": "shelf underside, posts, sack, hung strings and herbs, baskets",
+   "shows": "Underdeck posts, dangling clusters and suspended bags on fine lines",
    "ours": [
-    0,
-    4.6,
-    2.6,
-    7.8
+    1,
+    5,
+    4,
+    10
    ],
-   "render": 1,
-   "there": "lantern, shell pendants, net, post, loft underside",
-   "says": "lantern and net good; study richer in the hung bag, bead strings, herbs and shelf goods",
-   "score": 91
+   "render": 2,
+   "there": "Lamp cage and shell strands beside scarred post and net",
+   "says": "Similar layering and convincing individual hanger lines, with additional mesh depth.",
+   "score": 98
   },
   {
    "square": "B2",
-   "shows": "gallery with rail and reed-bundle edge, hung goods, pots",
+   "shows": "Tied shelf front with twin guard ropes, stores and cross bracing",
    "ours": [
-    2.6,
-    3.6,
-    5.4,
-    7.4
+    3,
+    2,
+    8,
+    7
    ],
-   "render": 1,
-   "there": "loft with bedding, ladder, rails, coiled ropes",
-   "says": "structure as full; study richer in the curved reed edge, strung goods and pots, ours repeats rope coils",
-   "score": 90
+   "render": 2,
+   "there": "Double rail above tied edge, coils, bedding and net",
+   "says": "Distinct strands and bindings, several kinds of stored material and broken edge give ample depth.",
+   "score": 98
   },
   {
    "square": "B3",
-   "shows": "oval window, post, stair treads, rail",
+   "shows": "Open stairs reaching a landing over a framed grille",
    "ours": [
-    5.2,
-    4.6,
-    7.6,
-    7.4
+    2,
+    3,
+    7,
+    8
    ],
-   "render": 1,
-   "there": "stair landing on posts, window, reed wall",
-   "says": "stair and window present; study cleaner joinery, ours landing has black bands and broken bits at the string",
-   "score": 86
+   "render": 3,
+   "there": "Stair head on log beams with framed lattice below",
+   "says": "Detailed end grain and window ties balance small bright seams beneath the joist.",
+   "score": 95
   },
   {
    "square": "B4",
-   "shows": "battened reed wall, rails, rope handrail over stair",
+   "shows": "Reed wall behind handrail with ragged overlapping ends and dark courses",
    "ours": [
-    7.2,
-    2.8,
+    6,
+    1,
     10,
-    5.8
+    7
    ],
-   "render": 1,
-   "there": "reed wall with posts, rope rail on a post",
-   "says": "rail level; study wall has battens, layered broken reed and stain, ours is an even striped sheet",
-   "score": 87
+   "render": 3,
+   "there": "Full height fine stripes between posts behind handrail",
+   "says": "Study has overlap bands, scattered broken ends, discoloration and exposed cross fibers. Here those surface changes largely disappear.",
+   "score": 70
   },
   {
    "square": "C1",
-   "shows": "bunk shelves with woven mats, patterned baskets, posts",
+   "shows": "Raised sleeping shelf with blanket, cushion and storage between poles",
    "ours": [
-    0,
-    6.6,
-    2.6,
-    10
+    2,
+    3,
+    5,
+    6
    ],
    "render": 1,
-   "there": "net, post, clay wall, sacks, small bench",
-   "says": "study clearly richer: bunk shelves with striped mats, patterned baskets and herbs",
-   "score": 78
+   "there": "Striped cover, cushion and roll on elevated straw deck",
+   "says": "Bed is appropriately raised under the stated exclusions. Weave, changing profile and spiral end compare well.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "bunks, ladders, bench, jars, lashed reed bundles, hearth",
+   "shows": "Ladder with irregular bound rungs next to post and low storage",
    "ours": [
-    1.8,
-    1.2,
-    5.4,
-    7.4
+    2,
+    5,
+    4,
+    10
    ],
-   "render": 2,
-   "there": "ladder, shelves with pots and cups, rope coils, reed bundle bench",
-   "says": "ladder and bundles as good; study richer in bunks with bedding, hung strings and many jars",
-   "score": 85
+   "render": 1,
+   "there": "Lashed ladder against store bench with hanging shells",
+   "says": "Strong individual ties, uneven rungs and worn grain. Excluded low shelf does not enter the comparison.",
+   "score": 98
   },
   {
    "square": "C3",
-   "shows": "tripod and cauldron over fire, ladder, bunks, sacks, baskets",
+   "shows": "Foreground timber with tripod binding and descending pot line beside it",
    "ours": [
-    3.4,
-    2.8,
-    6.8,
-    9.8
+    4,
+    6,
+    6,
+    10
    ],
-   "render": 2,
-   "there": "hearth of clay with logs, tripod and cauldron, floor matting",
-   "says": "hearth and matting as rich as the study or more; study has live flame and shelves of stores behind, ours shelves thin",
-   "score": 93
+   "render": 1,
+   "there": "Tripod top with crossed timber, layered bindings and line",
+   "says": "Fine rope turns and darkened timber compare well on the visible head. Pot falls below this crop.",
+   "score": 96
   },
   {
    "square": "C4",
-   "shows": "stair underside, cracked plaster, bench with bowls, sack, jars",
+   "shows": "Lower stair treads and sloping supports against cracked clay",
    "ours": [
-    6.6,
-    6.4,
+    7,
+    6,
     10,
     10
    ],
    "render": 1,
-   "there": "stair stringer and treads over cracked clay wall",
-   "says": "stair level; study richer in the bench with bowls, sack and jars under it, ours bare",
-   "score": 84
+   "there": "Open treads with chamfered ends over cracked clay",
+   "says": "Comparable stair depth and wood variation with some repeated end splits. Clay cracking extends across a varied edge.",
+   "score": 95
   }
  ],
- "whole_sha": "bc0a9d1bfda73675a7b692f98fc14797bcc6c462ff17ebd08f0698a971975589"
+ "whole_sha": "82b8a92808902288a64052b75ec570f835c02d7552a93ab37a6bddbeb53cff3d"
 }

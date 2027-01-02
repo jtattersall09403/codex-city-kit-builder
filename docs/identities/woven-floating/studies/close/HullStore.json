@@ -2,184 +2,188 @@
  "leave": "the ladder in the middle: the way up is the door at the end; an open hatch over the middle; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
  "study_sha": "5f56b1419154c8bec1027bc9cb518d620ec6022590c4977f5218060c3d5f0f2a",
  "renders": [
-  "lantern-inn-7.jpg"
+  "lantern-inn-7.jpg",
+  "lantern-inn-7-left.jpg",
+  "lantern-inn-7-right.jpg"
  ],
  "renders_sha": [
-  "1d121b6ce35e23da66b2f6808165e256c50bc116e6fb5e162d622b5e906dd7c5"
+  "ed13aa1ee54aff2a81a6673382902d866599d0725cb9b10e7c7fc28d1ec17ec6",
+  "d4993ef1ea3dc5e73a1e3625b2c4ed286f419a0ed1052adf91d7bdad37c39db7",
+  "414d50bece30c416d8bfee169b2baf970a29a8e53713395af83993fdc26a9730"
  ],
  "whole": {
-  "says": "same hold, full and warm; the study is richer in moss, stain and worn timber, stitched leather and bracketed tools",
-  "score": 88
+  "says": "The bent frame, loaded side bays, overhead gear and creased end panel sustain the same depth and density. The foreground deck and lower sides carry less history in the wood. Ladder, hatch and portable object finishes excluded.",
+  "score": 95
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "curved ribs, weathered deck planking, woven matting patches with frayed edges",
+   "shows": "Patched curving deck with scuffed planks under arched ribs",
    "ours": [
+    7,
     0,
-    0,
-    2.5,
-    3.3
+    10,
+    3
    ],
    "render": 1,
-   "there": "plank overhead, ribs, poles in rope loops",
-   "says": "study richer in weathered grain, grime and open weave patches; ours clean planks and square stepped rope loops",
-   "score": 87
+   "there": "Scarred curved beams framing crossed laths and suspension block",
+   "says": "Distinct strips and broken edges add depth. Less surface abrasion on planks.",
+   "score": 97
   },
   {
    "square": "A2",
-   "shows": "deck beams and planks, mat patch, ladder and hatch, chained iron-banded lantern",
+   "shows": "Roof crossbeam and chained cage lantern beside omitted ladder",
    "ours": [
-    2.5,
+    4,
     0,
-    5,
-    3.3
+    6,
+    4
    ],
-   "render": 1,
-   "there": "ceiling planks, ribs, long poles, lamp rope",
-   "says": "study richer in wear, pegs and iron chain; ours clean with smeared grain",
-   "score": 88
+   "render": 2,
+   "there": "Caged lantern with twisted hanger under crossing rack and arch",
+   "says": "As much detail in ties and cage, slightly simpler cage profile. Ladder and hatch excluded.",
+   "score": 99
   },
   {
    "square": "A3",
-   "shows": "deck beams and planking, pole rail, hung hides on a post",
+   "shows": "Ribs under deck with drying rail and exposed pole end",
    "ours": [
     5,
     0,
-    7.5,
-    3.3
+    8,
+    4
    ],
    "render": 1,
-   "there": "ceiling planks, ribs, post head and top of the hides",
-   "says": "same structure; study richer in worn grain and nail detail",
-   "score": 90
+   "there": "Raised beams, scarf lines and exposed end grain on rail over skins",
+   "says": "Convincing joint depth and grain direction, a little less mottled.",
+   "score": 98
   },
   {
    "square": "A4",
-   "shows": "pole rack with shaped timber brackets, oars and gaff, ribs, rope bundles",
+   "shows": "Overhead slings supporting poles and paddle",
    "ours": [
-    0.8,
+    1,
     0,
-    4.3,
-    3.2
+    4.5,
+    3.5
    ],
    "render": 1,
-   "there": "long poles held in rope loops under the ceiling",
-   "says": "study much richer: carved bracket, hooked gaff, paddle and tied cords; ours bare poles in blocky loops",
-   "score": 80
+   "there": "Bent cradles holding spars with broad blades and projecting hook",
+   "says": "Multiple fitted supports and distinct edges match the complexity, sharper bends.",
+   "score": 98
   },
   {
    "square": "B1",
-   "shows": "plank hull with ribs and stringers, moss stain, woven mat patches",
+   "shows": "Ribs, stringer and frayed square weave on stained hull",
    "ours": [
-    0,
-    3.2,
-    2.5,
-    6.7
+    5.5,
+    1,
+    7.5,
+    6
    ],
-   "render": 1,
-   "there": "ribbed hull wall with a hung net and sacking scraps",
-   "says": "ours net is full and good; study richer in moss, stain and frayed open patches; ours patches are flat pale cut-outs",
-   "score": 84
+   "render": 3,
+   "there": "Two arched ribs with a brace crossing two ragged lath patches",
+   "says": "Strong layering, but fewer fine strands and less evidence of damp streaks below brace.",
+   "score": 94
   },
   {
    "square": "B2",
-   "shows": "painted hide panel, barrel on stand, jars, cauldron, lanterns, ribs",
+   "shows": "Framed ink design on creased panel behind the barrel",
    "ours": [
-    2.8,
-    2.8,
-    5.6,
-    6.8
+    6,
+    1.5,
+    9,
+    7.5
    ],
-   "render": 1,
-   "there": "painted hide screen, lamps, keg on a stand, jars, coils and nets",
-   "says": "level in fullness, ours has more hung rope and net; study richer in wear and the painting",
-   "score": 93
+   "render": 2,
+   "there": "Ink silhouette on wrinkled sheet within timber frame",
+   "says": "Fine puckering and paper grain give extra relief to the painted surface.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "hung stitched hides on rail and post, crates, barrels, cage",
+   "shows": "Stitched hides folded across rail, irregular pointed hems",
    "ours": [
-    5.4,
-    2.6,
-    7.4,
-    7.0
+    2,
+    0,
+    5.5,
+    9
    ],
-   "render": 1,
-   "there": "hides hung on a rail, crate, basket, rolled goods",
-   "says": "study richer: supple stitched amber leather and stacked crates and barrels behind; ours stiff fibrous sheets",
-   "score": 80
+   "render": 3,
+   "there": "Overlapping split hides with stitches, folds and long tips",
+   "says": "Dense and deeply layered with distinctive lacing, slightly sharp at the top folds.",
+   "score": 95
   },
   {
    "square": "B4",
-   "shows": "rope coils on pegs, net, mat patches, ribs",
+   "shows": "Coils on pegs below mesh with thick rope attachments",
    "ours": [
-    7.6,
-    3.2,
+    7,
+    3,
     10,
-    6.9
+    7.5
    ],
-   "render": 1,
-   "there": "rope coils and woven mat on the hull wall, hung lamp, barrel",
-   "says": "rope coils and lamp are level or fuller in ours; study adds netting and sacking with wear",
-   "score": 93
+   "render": 3,
+   "there": "Three full coils on pegs by lath repair and light",
+   "says": "Extra turns and free tails give depth, twist changes direction abruptly down one coil.",
+   "score": 97
   },
   {
    "square": "C1",
-   "shows": "iron cauldron, rope-tied crate, jar and sack, mossy hull",
+   "shows": "Green damp low planking and rib behind crowded pot bench",
    "ours": [
     0,
-    6.4,
-    2.9,
+    5,
+    3,
     10
    ],
    "render": 1,
-   "there": "fish net, iron pot on a slat bench, clay jars",
-   "says": "study richer in rust, moss, a roped crate and sacks; ours pot is smooth and faceted",
-   "score": 85
+   "there": "Grained lower boards and rib by bench under fine draped mesh",
+   "says": "Mesh gives depth but lower planks lack the localized damp bloom and tide marks behind the pot.",
+   "score": 91
   },
   {
    "square": "C2",
-   "shows": "split weathered floor planks with gaps showing water, benches",
+   "shows": "Scuffed deck boards with exposed gaps and broken ends",
    "ours": [
-    2.4,
-    6.4,
-    5.2,
+    3,
+    7,
+    6,
     10
    ],
    "render": 1,
-   "there": "slat benches with jars, plank floor",
-   "says": "study richer in worn split planks, moss, sacks and water in the gaps; ours planks are even and dry",
-   "score": 86
+   "there": "Parallel aisle boards on crosspieces, even butt joints",
+   "says": "Strong grain and actual gaps, much less split wood, chipped end variation and staining along the transverse seam.",
+   "score": 88
   },
   {
    "square": "C3",
-   "shows": "rolled hides, plank floor, netted crate, post",
+   "shows": "Floor beside tightly rolled and bound skins with layered ends",
    "ours": [
     5,
-    6.4,
-    7.4,
-    10
+    6,
+    7,
+    9
    ],
    "render": 1,
-   "there": "plank floor, rolled goods, post, barrel of grain",
-   "says": "study richer in wear and gaps; ours rolls read as turned wood and stray yellow lines lie on the floor",
-   "score": 87
+   "there": "Jointed deck beside bound rolls under hanging skins",
+   "says": "Full storage and legible gaps, deck ends are cleaner and straighter with fewer worn corners.",
+   "score": 92
   },
   {
    "square": "C4",
-   "shows": "netted crate, roped clay jars with lids, basket",
+   "shows": "Net folded over crate edge beside clustered stores",
    "ours": [
-    6.8,
-    6.4,
+    8,
+    8,
     10,
     10
    ],
    "render": 1,
-   "there": "grain and root barrels, patterned basket, net over a slat crate",
-   "says": "comparable fullness; study richer in rope-tied jars, netted crate and wear; ours net cuts the barrel",
-   "score": 89
+   "there": "Fine diamond mesh turning over crate corner under grain bin",
+   "says": "Mesh follows the corner and varies in tension, thinner and less knot definition than study.",
+   "score": 96
   }
  ],
- "whole_sha": "eb4657329d941a5952cfde9b660c08a38b6154b03aaca96c126ba14cd0eac4a5"
+ "whole_sha": "40002ae6b15d7d0f24b7cb3724dafd1ddf244034f46e502684d178bc8dc7b2df"
 }

@@ -2,184 +2,188 @@
  "leave": "the shelf of jars at the left, where the door is; planks laid over the reed; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
  "study_sha": "22c8575a4ac0d2d91431f3d351f7ff0fbba1575d05a8965305c420e824cb350b",
  "renders": [
-  "tower-and-shell-7.jpg"
+  "tower-and-shell-7.jpg",
+  "tower-and-shell-7-left.jpg",
+  "tower-and-shell-7-right.jpg"
  ],
  "renders_sha": [
-  "8b25e387f4fb59c5446ae0b3b1fe631e180781c23d84a5cfda6830a43e72eb34"
+  "4d6524e1ba67d0cb052702efd50ead24761f79312830d1ba33f6968497b2da72",
+  "5ceb054795b6d8ce65afe47db1aa8f71446324df98dff0bb907440f1d1913db4",
+  "fcb8c7b05c3fc17c0bb0e451f92d0e8640f1f2e41e199cfb08a4def36bb22204"
  ],
  "whole": {
-  "says": "Study richer in the pool shaft with weed and long ladder, thick pearly shell goods, knotted net bags and worn wet floor; ours is level in wall, windows, posts and rim.",
-  "score": 86
+  "score": 89,
+  "says": "The walls, lashings and work areas are finely layered. The pool occupies much of the foreground and loses depth to its plain lining and stiff suspended weeds. Mats and rim lack wear. Furniture and loose goods judged for placement only."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "lashed post, rail, oval window, hanging lamp",
+   "shows": "Bound post against diamond weave, lamp and window edge",
    "ours": [
-    0.8,
     0,
-    3.0,
-    3.4
+    0,
+    3,
+    3
    ],
    "render": 1,
-   "there": "post, rails, oval window, lamp, rope coils, bead loops",
-   "says": "Level: post, lashing, window and lamp are as made, and ours adds rope coils; the post bark is a little smoother.",
-   "score": 98
+   "there": "Lashed grainy post, coiled ropes, lantern and lattice",
+   "says": "Equally legible weave and binding with added depth from coils.",
+   "score": 100
   },
   {
    "square": "A2",
-   "shows": "lamp, window, post, woven wall, hung shells",
+   "shows": "Lantern against lattice, patterned reeds and post",
    "ours": [
-    2.4,
+    2,
     0,
-    5.4,
-    3.6
+    5,
+    3
    ],
    "render": 1,
-   "there": "lamp, window, post, weave, hung bag, coil, net, shells",
-   "says": "Level: wall, post, window and lamp match in depth, with more hung on it; the flat net adds little.",
-   "score": 95
+   "there": "Bound post and amber lantern before lattice, net at right",
+   "says": "Luminous panels, fine knots, layered mesh and weave equal the study.",
+   "score": 100
   },
   {
    "square": "A3",
-   "shows": "hung shells on strings, rope swag, net bags of shells",
+   "shows": "Hanging shells and net bags against patterned weave",
    "ours": [
-    4.4,
+    4,
     0,
-    7.4,
-    3.2
+    7,
+    3
    ],
    "render": 1,
-   "there": "flat wall net, hanging shell basket, shell strings, post",
-   "says": "Study richer: knotted net bags with weight and a twisted rope swag; ours has a flat gauze sheet and thinner strings.",
-   "score": 90
+   "there": "Shell basket in slings, suspended shells and broad net",
+   "says": "Full layered load, braided suspension and fine hanging mesh match the intricacy.",
+   "score": 98
   },
   {
    "square": "A4",
-   "shows": "oval window with net bag, rail, post",
+   "shows": "Gridded round window with lashings and net",
    "ours": [
-    7.4,
-    0.4,
+    7,
+    0,
     10,
-    3.8
+    4
    ],
    "render": 1,
-   "there": "oval window, rail, post, bead loops, shells",
-   "says": "Window is level; study adds a full knotted net bag with floats in front, and ours has bead loops that hang from nothing.",
+   "there": "Bound lattice with white shell tips inside bottom edge",
+   "says": "Comparable depth and ties, but inlay intrudes through opening.",
    "score": 93
   },
   {
    "square": "B1",
-   "shows": "jar shelf, work table heaped with shells, shell pile under, wall band",
+   "shows": "Left work table, loose shells below and inlaid wall trim",
    "ours": [
-    0,
-    3.4,
-    3.4,
-    7.4
+    1,
+    1,
+    5,
+    7
    ],
-   "render": 1,
-   "there": "work table with discs and lumps, basket, floor shells, post",
-   "says": "Study richer: thick dished shells with pearly insides heaped under the table and a shell-set band; ours has flat paper shells and plain lumps on the table.",
-   "score": 82
+   "render": 2,
+   "there": "Bench with basket beneath, shell trail at feet and inlay above",
+   "says": "Good use of space. Shells are more uniform, angular and shallow than the worn scattered valves.",
+   "score": 94
   },
   {
    "square": "B2",
-   "shows": "table end, bed with roll, mats, pool rim with rope ladder",
+   "shows": "Worn mats between bench and bed, bound pool lip",
    "ours": [
-    2.6,
-    3.6,
-    5.6,
-    6.8
+    3,
+    3,
+    8,
+    8
    ],
-   "render": 1,
-   "there": "table end, mats, bench with roll, pool rim with ladder head",
-   "says": "Study a little richer in wet wear, lashed matting and shell scatter; ours has smooth dark boards and a short stiff ladder head.",
-   "score": 91
+   "render": 2,
+   "there": "Fringed diamond mats, bolster and heavy lashings around ladder",
+   "says": "Clear fibres and deep rope turns, less wear and variation across mats.",
+   "score": 93
   },
   {
    "square": "B3",
-   "shows": "bed, plank floor, basket, table end, rim",
+   "shows": "Low bed, work baskets and deck by curb",
    "ours": [
-    4.2,
-    3.8,
-    7.2,
-    6.8
+    1,
+    2,
+    6,
+    7
    ],
-   "render": 1,
-   "there": "bed roll on bench, stacked baskets, rim with lashings",
-   "says": "Near level: ours has more baskets and cloth; study boards show more wear and net bags hang above.",
-   "score": 95
+   "render": 3,
+   "there": "Bedding, hamper and smaller baskets gathered by bed foot",
+   "says": "Full, accessible work storage, varied woven surfaces and natural bedding placement.",
+   "score": 98
   },
   {
    "square": "B4",
-   "shows": "table with bowls and lamp, hung pearl strings, shell-set clay band, baskets under",
+   "shows": "Beads hung above right table, baskets beneath",
    "ours": [
-    6.8,
-    3.2,
+    5,
+    0,
     10,
-    6.8
+    7
    ],
-   "render": 1,
-   "there": "table with lumps and discs, basket, shell band, bead loops",
-   "says": "Study richer: pearl strings on pegs, dished goods and a lamp against an inlaid band; ours shows plain faceted blobs and stuck-on shells.",
-   "score": 84
+   "render": 3,
+   "there": "Worktable, strung beads, shells and storage baskets",
+   "says": "Full work area, but the study has legible bead supports and more irregular nacre inlays.",
+   "score": 89
   },
   {
    "square": "C1",
-   "shows": "reed mats over plank floor, wet stains, lashed rim",
+   "shows": "Reed mat with worn uneven strands beside lashing",
    "ours": [
-    0,
-    6.4,
-    3.2,
-    10
+    1,
+    5,
+    5,
+    8
    ],
-   "render": 1,
-   "there": "floor boards, mats, tipped basket, shells, thatched rim",
-   "says": "Study richer in split-cane matting, wet stain and wear; ours has good rim and basket but flat shells and stick lines on the boards.",
+   "render": 2,
+   "there": "Patterned mat, fringe and scattered shells by bound rim",
+   "says": "Fine pattern, less broken fringe and little variation from wet or worn fibres.",
    "score": 90
   },
   {
    "square": "C2",
-   "shows": "pool shaft with piles, rope ladder, weed, net baskets, clear water",
+   "shows": "Rope ladder, stained piles and pool wall growth",
    "ours": [
-    2.4,
-    6.0,
-    5.2,
+    4,
+    6,
+    8,
     10
    ],
-   "render": 1,
-   "there": "pool rim, pilings, reed blades, dim water",
-   "says": "Study much richer: rope ladder going down, weed hanging on a shaft wall, banded piles, net traps; ours has flat green water and card blades.",
-   "score": 68
-  },
-  {
-   "square": "C3",
-   "shows": "pool shaft with weed, piles, hung oyster nets, water",
-   "ours": [
-    5.0,
-    6.0,
-    7.8,
-    10
-   ],
-   "render": 1,
-   "there": "pool rim, pilings, reed cards, two egg baskets on ropes",
-   "says": "Study richer: trailing weed, rock wall, knotted net traps on a line; ours has two round baskets, flat blades and no shaft wall.",
+   "render": 2,
+   "there": "Lashed ladder between green poles and angular stems",
+   "says": "Strong rope detail but flat green backing and sparse detached strips lack the study’s layered growth and staining.",
    "score": 74
   },
   {
-   "square": "C4",
-   "shows": "plank floor, mats, rim posts, splashes, basket",
+   "square": "C3",
+   "shows": "Hanging baskets against piles and trailing wall growth",
    "ours": [
-    7.4,
-    6.4,
+    2,
+    6,
+    6,
+    10
+   ],
+   "render": 3,
+   "there": "Full hanging baskets, rails and isolated bright weed clusters",
+   "says": "Basket slings are clear, but lining lacks mottling and rooted trailing growth. Repeated angular stalks look rigid.",
+   "score": 76
+  },
+  {
+   "square": "C4",
+   "shows": "Bound rim with two pegs and damp floor beside mats",
+   "ours": [
+    6,
+    6,
     10,
     10
    ],
-   "render": 1,
-   "there": "rim, two posts, boards, mats, shell heap",
-   "says": "Study richer in wet splashes, plank wear and cane mat; ours rim and posts are level, shells read as leaves.",
-   "score": 90
+   "render": 3,
+   "there": "Paired stakes, tight coils, woven fringe and dark floor",
+   "says": "Strong fibre detail, but no damp transition or wear at pool lip. Planks excluded.",
+   "score": 88
   }
  ],
- "whole_sha": "458d84516154a9da5f6e6c11cda6400b2bcad86eb79c7b57d50aae9554cc312a"
+ "whole_sha": "bd878393ade3106e6bb3009099b1d72272eed4ba6755bbc082248e9910169bb3"
 }

@@ -3,170 +3,172 @@
  "study_sha": "5a3221a343df3775dc361c4156558d5c9864ea5472a714d4fd14bd21e2a80bb4",
  "renders": [
   "lantern-inn-3.jpg",
-  "lantern-inn-4.jpg"
+  "lantern-inn-3-left.jpg",
+  "lantern-inn-3-right.jpg"
  ],
  "renders_sha": [
-  "246126e4644bf7c13bf00d4913bd12af6117e56ac6307bdc2601af3d5fa99ed9",
-  "8cdcbc66578325c35ce8baef23f13e4b596d270a2eaaa1dd0e36c364b74c4a6e"
+  "29cdcef00850e2f3d7cf0f5532ec9329af0f56405ffcf2677736aa29aff99aa2",
+  "b9bfc83ac6a2d7540a0ad7bb4069179cbe442ee8390ab5fafb09eb0d73a3f9a8",
+  "646af9c6a9e3473b2ba94f0587e9a14eda0bc4225aef7f06e6c71b691afe1ff1"
  ],
  "whole": {
-  "says": "same building, made in full and well; the study is richer in stitched hide, hung pelts, and moss, weed and wet wear on pier, posts and raft",
-  "score": 90
+  "score": 92,
+  "says": "Strong stitched hide, bound arch, boats and working deck. Study has deeper wet fringes on raft and pilings, stronger door ironwork and more varied wear across the approach."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "sky and a far tree",
+   "shows": "Clouds and treetop",
    "ours": null,
    "render": 1,
-   "there": "none: sky there",
-   "says": "only sky and a far tree, not counted",
+   "there": "No built subject",
+   "says": "Only sky and distant leaves.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "ring finial, verdigris cap, cap rim with rivets, stitched hide panels",
+   "shows": "Worn stepped left cap edge and sockets above hide",
    "ours": [
-    2.8,
-    0.8,
-    5.1,
+    3,
+    1,
+    5.2,
     3.4
    ],
    "render": 1,
-   "there": "hoop finial, cap rim and top of the hide lantern",
-   "says": "study has more wear and more layered metal on cap and rim; ours is clean smooth dark metal (verdigris itself not counted)",
-   "score": 91
+   "there": "Rolled brass lip with tied rim under it",
+   "says": "Comparable layered section and finer ties, slightly smoother metal.",
+   "score": 96
   },
   {
    "square": "A3",
-   "shows": "ring finial, cap and rim, hide panels",
+   "shows": "Pitted lifting ring and collared neck on flared metal lid",
    "ours": [
-    5.0,
-    0.8,
-    7.3,
+    4.7,
+    0.9,
+    6.9,
     3.4
    ],
    "render": 1,
-   "there": "hoop, cap rim and hide panels",
-   "says": "same form; study richer in the rim mouldings, rivets and metal wear",
+   "there": "Loop on tapered neck over shallow crown",
+   "says": "Study has finer collar shaping and wear. Two studs appear clear of our roof. Dark brass is intended.",
    "score": 91
   },
   {
    "square": "A4",
-   "shows": "sky with thin cloud only",
+   "shows": "Open sky with streaky cloud",
    "ours": null,
    "render": 1,
-   "there": "none: sky there",
-   "says": "only sky, not counted",
+   "there": "No built subject",
+   "says": "Only sky and clouds.",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "far trees and mist",
+   "shows": "Wooded marsh bank and haze",
    "ours": null,
    "render": 1,
-   "there": "none: far trees and water there",
-   "says": "only far plants, water and haze, not counted",
+   "there": "No built subject",
+   "says": "Far plants, water and haze only.",
    "score": null
   },
   {
    "square": "B2",
-   "shows": "left half of lantern house: bamboo ribs, stitched hides, fish paintings, hung pelts, arched door",
+   "shows": "Laced hide wall with fish and grain, tied ribs and bound arch",
    "ours": [
-    3.3,
-    2.9,
-    5.0,
-    7.0
+    6,
+    1,
+    10,
+    9.6
    ],
-   "render": 1,
-   "there": "hide wall with fish and reed shapes, door arch, straw bundle on a bracket",
-   "says": "study richer: sharp jagged stitched seams, crisp fish shapes and hung pelts; ours softer panels and no pelts",
-   "score": 87
-  },
-  {
-   "square": "B3",
-   "shows": "right half: lamp post with iron lantern, ship and serpent paintings, heron banner",
-   "ours": [
-    5.0,
-    2.9,
-    7.5,
-    7.3
-   ],
-   "render": 1,
-   "there": "hide wall with serpent, lamp post, arched door, banner screen",
-   "says": "study richer in stitching, the ship figure, the weathered banner cloth and lamp ironwork; ours banner is a flat patched panel",
-   "score": 89
-  },
-  {
-   "square": "B4",
-   "shows": "far trees; woven fish trap and floating lamp at the bottom",
-   "ours": [
-    7.3,
-    6.2,
-    9.2,
-    7.1
-   ],
-   "render": 1,
-   "there": "fish trap on the raft edge and a floating lamp",
-   "says": "the built things are level; the rest is far plants and water, not counted",
+   "render": 2,
+   "there": "Bowed patched skins and tied ribs beside reed arch",
+   "says": "Bold irregular stitch edges and deep arch nearly equal the study. Fewer intermediate ties on vertical ribs.",
    "score": 96
   },
   {
-   "square": "C1",
-   "shows": "reed boat with bindings and woven mat, reed raft edge, small timber landing",
+   "square": "B3",
+   "shows": "Curved stitched wall with fish shoal behind braced lamp and banner",
    "ours": [
     0,
-    6.8,
-    2.2,
+    1,
+    5.2,
+    9
+   ],
+   "render": 3,
+   "there": "Shoal painted over seams behind a caged lamp",
+   "says": "Strong grain and lacing plus a more elaborate hanger offset slightly softer pigment edges.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Distant forest, tip of floating beacon and wicker trap",
+   "ours": [
+    6.5,
+    7,
+    8,
+    8.6
+   ],
+   "render": 3,
+   "there": "Buoy with faceted lamp on tied float",
+   "says": "The little beacon has full framing, suspension and float bindings.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Bound reed canoe with chevron mat and curled stem",
+   "ours": [
+    0,
+    6.6,
+    2.1,
     10
    ],
    "render": 1,
-   "there": "bundled reed boat with curled prow and lashings, reeds",
-   "says": "boat is level in form and weave; study has a small plank raft beside it and weed on the water",
-   "score": 94
+   "there": "Chevron seat and tied bundles ending in frayed curl",
+   "says": "Comparable strand detail with richer loose ends, slightly angular outer bend.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "plank jetty with moss and wet, mooring post with rope, reed-bundle raft edge with hanging weed, bench, coils",
+   "shows": "Worn damp approach boards with moss beside weed-covered piling",
    "ours": [
-    2.1,
-    6.6,
-    5.4,
+    2.4,
+    6.7,
+    5.1,
     10
    ],
    "render": 1,
-   "there": "plank pier, rope post, raft rim with jars, three sacks",
-   "says": "study much richer in wear: moss, wet patches, trailing weed and coiled rope on the raft; ours dry even planks and sacks",
-   "score": 82
+   "there": "Weathered approach with some moss at edges",
+   "says": "Good grain and seams but little wet wear or growth trailing over the edge. Intact boards as planned.",
+   "score": 88
   },
   {
    "square": "C3",
-   "shows": "rope-bound post with weed, wooden rowboat, raft edge, pots, coils, paddles",
+   "shows": "Planked skiff with ribs, thwarts and oars under mossy raft",
    "ours": [
-    5.2,
-    6.4,
-    7.3,
+    5.1,
+    6.7,
+    7.7,
     10
    ],
    "render": 1,
-   "there": "rope-wound post, rowing boat, raft rim with jars and crate",
-   "says": "boat and goods level; study richer in moss and weed on post and rim and more natural rope",
-   "score": 89
+   "there": "Curved ribbed skiff with oar and thwart",
+   "says": "Well built interior. Study has more pronounced overlapping hull strakes and worn edges.",
+   "score": 92
   },
   {
    "square": "C4",
-   "shows": "rowboat stern, rope-bound posts with barnacles and weed, floating lamp",
+   "shows": "Weathered rope post with barnacles and vegetation beside tethered bow",
    "ours": [
-    7.2,
-    6.4,
-    9.7,
+    7.5,
+    6.7,
+    10,
     10
    ],
    "render": 1,
-   "there": "boat stern, mooring posts, floating lamp, pier edge",
-   "says": "study richer in barnacle and weed growth, reeds and rope; ours posts clean with stiff ring wraps",
-   "score": 87
+   "there": "Rope-wound upright with cut top and bare lower shaft",
+   "says": "Crisp cord twist but oversized even coils and smooth cut. Lacks clinging growth and rough crust below rope.",
+   "score": 79
   }
  ],
- "whole_sha": "c81ea05a928d298c6f1339369fbfe1861232190cd52663dc3eb4d63546e854cb"
+ "whole_sha": "9712733892c45bacde4d48a026cad87e1076a04486face3cde8f00056e3a6871"
 }

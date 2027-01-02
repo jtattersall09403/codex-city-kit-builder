@@ -1,249 +1,407 @@
 {
  "renders": [
   "tower-and-shell-1.jpg",
-  "tower-and-shell-3.jpg"
+  "tower-and-shell-2.jpg",
+  "tower-and-shell-3.jpg",
+  "tower-and-shell-4.jpg"
  ],
  "renders_sha": [
-  "f725195b0bdf7e0e9c894818fcf776b9e6bf78635cd5acd068ae98871b40edb5",
-  "8b88959dad1b580c2d8b3fce1457524d98be2ddedc669d570804bc786c9c089c"
+  "e98662c23aa6ce4abccbadf8dba8bd8d1e98546df9cc0d197a32f1af1200f53d",
+  "2bfdcf35066f3a96997e41c4a02bf4cde47f38f185700e0efdc552280e8575fd",
+  "4792911996a237c5ef74c9fac97e98ee13e3455d18cca80e07007d9e5f733870",
+  "d4ff202de203cd3a0f6a94018b3964566f1bae4774ccea092db9f237cc75582e"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "rich wicker dome, thatch tower, shell house, rack, boat and lamp; short in draped nets and weed, water-line growth, flat angular lily pads"
+   "score": 89,
+   "says": "Strong woven relief and deep thatch. The near shell work has sparse coverage, the fence and raft lack much of the trailing growth and the stilt base looks thinly furnished."
   },
   {
    "render": 2,
-   "score": 87,
-   "says": "fine thatch courses, gallery, door frame, stair and fish traps; short in the buried door, flat straw patch, card reed screen and a stair that leads into the wall"
+   "score": 91,
+   "says": "Credible tower profile, open stairs and detailed dock. The raw backing and repeated straw faces stand out at this distance."
+  },
+  {
+   "render": 3,
+   "score": 86,
+   "says": "Deeply layered thatch and a convincing working yard, but the blocked doorway and broken threshold mat dominate the approach."
+  },
+  {
+   "render": 4,
+   "score": 83,
+   "says": "Well stocked and lashed. At this distance the abrupt straw cards, angular rope spans and basket intersection undo the detail."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "sky, tree top and the shoulder of the woven dome with a barred window",
+   "shows": "Latticed round light in curved basket wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "wicker dome finial and the thatch spire with reed tuft",
+   "shows": "Reed crowns over wicker ribs and layered thatch",
    "wrong": [],
-   "small": [
-    "finial tufts are thin stiff spikes"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "sky with a scrap of tower rail and tree tops",
+   "shows": "Sky and very edge of rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "sky, finial of the shell dome, trees and the top of the bent timber frame",
+   "shows": "Shell apex and bent timber frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wicker dome flank with a straw patch, trees and reeds",
-   "wrong": [
-    "the straw patch is a square-cornered sheet standing off the dome, reading as a stuck-on card"
-   ],
-   "small": []
+   "shows": "Wicker patch and bound base behind reeds",
+   "wrong": [],
+   "small": [
+    "Patch crosses a hoop with little sign of attachment"
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "wicker dome flank with a lit window, floats ring, stilts, hung net, tower behind",
-   "wrong": [],
+   "shows": "Lower woven bulb, opening, tower and net",
+   "wrong": [
+    "The zoom shows thatch across the tower light behind a brace, and small spots of encrustation suspended below the low cross timbers over water."
+   ],
    "small": [
-    "the under-side of the dome house is a dark tangle of stilts and screens"
+    "Pane looks evenly filled behind bars"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "drying rack with hides and fish, reed boat, floating lamp, posts, shell house edge",
+   "shows": "Fish lines, steps, lantern and moored boat",
    "wrong": [],
-   "small": [
-    "the rack goods are small flat pieces in even rows",
-    "the thatched annex beside the shell house is a plain block"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "shell dome with a barred window behind a bent pole frame",
-   "wrong": [],
-   "small": [
-    "the window pane shows dark blotches behind the bars",
-    "the shells are one shell repeated in even rows"
-   ]
+   "shows": "Shell dome behind curved screen frame",
+   "wrong": [
+    "Several scallop tiles interrupt the orange window behind the grille, clear in the right zoom."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "wattle fish fence with net, basket trap and reed grass in the water",
+   "shows": "Creel behind crooked woven fence",
    "wrong": [],
-   "small": [
-    "the grass blades are thin straight sticks"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "wattle fence with net and weed, lily pads and small flowers on water",
-   "wrong": [
-    "lily pads are flat angular cut-outs with straight sides",
-    "the weed on the fence is separate straight flat blades stuck across it"
-   ],
+   "shows": "Netted stakes, fence and lily pads",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "open water with lily pads and a floating lamp",
-   "wrong": [
-    "lily pads are flat angular cut-outs, many with straight sides and wedge slits"
-   ],
-   "small": [
-    "large stretch of bare milky water"
-   ]
+   "shows": "Floating light and scattered leaves",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "heap of very large shells on a straw rope rim behind reeds",
-   "wrong": [
-    "the big shells at the foot are a pile of faceted balls with stripes, heaped like pots with no bedding or overlap"
-   ],
-   "small": []
+   "shows": "Bound floats, matting and shell clusters",
+   "wrong": [],
+   "small": [
+    "Shell stacks very straight"
+   ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "sky with reed fence tips and the lamp post cap",
-   "wrong": [
-    "reed fence tips break into floating speckles detached from their stems"
-   ],
-   "small": [
-    "the post cap is a flat faceted disc"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A2",
-   "shows": "tower gallery from below with rail and struts, thatch above",
-   "wrong": [
-    "the gallery deck is flat stepped slabs with gaps and misaligned corners between them",
-    "strut ends poke up past the deck edge instead of seating under it"
-   ],
+   "shows": "Tree and end of handrail",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
+   "square": "A2",
+   "shows": "Tower tuft, ragged layers and raised walk",
+   "wrong": [],
+   "small": [
+    "Handrail stops just before deck rail"
+   ]
+  },
+  {
+   "render": 2,
    "square": "A3",
-   "shows": "tower gallery right side with a small window behind the struts",
-   "wrong": [
-    "the window is cut across by struts and gallery and sits in thatch with no frame or hood",
-    "gallery deck slabs overlap and step unevenly and struts run through them"
-   ],
+   "shows": "Sky and tree tips",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "sky only",
+   "shows": "Basket roof tuft",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "lamp post with lantern, tall reed screen and rails",
+   "shows": "Straw palisade by sandy lane",
+   "wrong": [],
+   "small": [
+    "Loose cut tips look pixelated"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Sheaves and rails under stair",
    "wrong": [
-    "the reed screen is flat cards with ragged speckled tips and broken pixels at the edges"
+    "Straight rectangular backing sticks up between bundles near center."
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B2",
-   "shows": "tower thatch courses, hoop bands and the arched door",
-   "wrong": [
-    "the hoop bands stand off the thatch as thin rods with ends in the air"
-   ],
-   "small": [
-    "every thatch course has the same pale ragged fringe",
-    "two rope rings hang on the wall on no peg"
-   ]
-  },
-  {
-   "render": 2,
    "square": "B3",
-   "shows": "tower flank thatch with the top of the outside stair",
-   "wrong": [
-    "the outside stair climbs into the thatch wall and stops, with no landing or door and nowhere near the gallery",
-    "the stair hand rope runs straight into the thatch"
-   ],
-   "small": [
-    "hoop bands end in the air"
-   ]
+   "shows": "Dome entrance at short landing",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "trees, reed stooks and the drying rack top",
+   "shows": "Basket house over water and floating lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "cut post stump, lantern post, reed screen, sandy ground, a dark striped scrap",
-   "wrong": [
-    "a dark striped flat shape lies on the ground and reads as a stray card"
-   ],
-   "small": [
-    "the near stump and post have a stretched bark picture with slanted seams"
-   ]
+   "shows": "Fence bottom behind rushes",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "thatch tower foot, door frame and woven door, flat straw patch on sand",
-   "wrong": [
-    "the straw patch on the ground is a flat hard-edged yellow decal with no height",
-    "the thatch skirt runs across the bottom of the door, burying it so it could not open"
-   ],
+   "shows": "Close rushes across fence",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "thatch base, outside stair, sand and fish traps",
+   "shows": "Reeds and flowering pads",
    "wrong": [],
-   "small": [
-    "bare sand in front of the tower"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "fish traps, reed stooks and rack",
+   "shows": "Planted floating bed among reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Reed tips and lantern cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Balcony planks on braces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Window under balcony",
    "wrong": [],
    "small": [
-    "traps are identical"
+    "Brace runs across the window from here"
    ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Amber hanging lamp on braced post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Layered arch, rings and thatch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Fringed thatch beside open stairs",
+   "wrong": [],
+   "small": [
+    "Angular kink in hoop on silhouette"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Tied fish rack, sheaves and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Post feet and fence",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Woven door and straw at threshold",
+   "wrong": [
+    "Thatch covers the lower third of the door. Straw mat is buried in patches with stretched streaks at center."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Stair foot and traps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Stacked fish traps, hanging catch and tied straw",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Canopy lip and lashed pole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Awning corner and fence",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Diamond weave and bound crossrail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Roof edge beside pale straw",
+   "wrong": [
+    "Blunt rectangular edges of the pale straw sheets stand out behind the post."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Bag and net on rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Hanging flask and fence ropes",
+   "wrong": [
+    "Ropes rise and fall in stiff angles without supports between posts."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Pole, lashings and sheaves",
+   "wrong": [
+    "Light straw strips terminate in straight cuts across the dark bundles."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Crossrail, posts and straw",
+   "wrong": [
+    "Abrupt vertical and horizontal straw texture cuts show at eye level."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Hanging gear above grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Basket of stalks beside low woven platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Lidded basket, loose poles and bench",
+   "wrong": [
+    "A flat spray of straw cuts through the striped basket and projects into the air."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Canopy leg beside bench and fence",
+   "wrong": [],
+   "small": []
   }
  ],
- "enough": "these pictures show the whole of it"
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
 }

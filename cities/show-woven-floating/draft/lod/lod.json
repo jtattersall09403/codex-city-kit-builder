@@ -222,7 +222,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfFalseBank.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfFalseBank_lod_0.nif",
-  "triangles": 4785
+  "triangles": 4791
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBankGrass.nif",
@@ -408,6 +408,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00_lod_0.nif",
   "triangles": 195
+ },
+ {
+  "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00_lod_0.nif",
+  "triangles": 71
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfDressPearlBand00.nif",

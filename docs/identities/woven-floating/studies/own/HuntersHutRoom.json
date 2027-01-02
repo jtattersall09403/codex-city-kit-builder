@@ -1,15 +1,29 @@
 {
  "renders": [
-  "leviathan-camp-8.jpg"
+  "leviathan-camp-8.jpg",
+  "leviathan-camp-8-left.jpg",
+  "leviathan-camp-8-right.jpg"
  ],
  "renders_sha": [
-  "0ec2eb12f7c839e1c14944c07c7da95163b37ee07752866d9ee42316c695e234"
+  "0ec2eb12f7c839e1c14944c07c7da95163b37ee07752866d9ee42316c695e234",
+  "f28a5d46fa60fbf1e4dd8bf13ddbc0dfca251af5a5618a949963a14608a08142",
+  "3caba0b420748774b4b73bcbbdc3ee817439b4dc3d5490360d14d8355c63e87e"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
    "says": "The timber joints, bound reed work, suspended stores, layered rugs and bedding carry detail across the room. Some repetition in the drying plants and angular strands in the pelts cost a little natural variation. Both beds and the low work surface sit within reach of the central aisle."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Rope coils, fine mesh, slung mat and stores hold up at close range. The stiff mat fringe and mirrored wall fur are the clearest small losses in natural variation."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Scratched timber, bindings, window lattice and layered bedding remain convincing. Parallel hide ties, a sharp ridge in the bed fur and the abrupt bend of the reeds beside the window are clearer this close."
   }
  ],
  "squares": [
@@ -112,7 +126,201 @@
    "small": [
     "The fur changes direction in abrupt bands along its crest."
    ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Grain and green leaves hanging over two rope coils.",
+   "wrong": [],
+   "small": [
+    "Even ranks of leaves at the right."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Pink flower stems beside the pegged wall pelt.",
+   "wrong": [],
+   "small": [
+    "Fur makes a sharp mirrored stripe down the middle."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Fish over a folded mesh net and a coiled line on a wooden peg.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Tooth string and flowers beneath the lamp.",
+   "wrong": [],
+   "small": [
+    "The teeth are very uniform cones."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Rope coil next to the first sling holding the reed roll.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "The second sling, stray straw ends and a rail below the hide.",
+   "wrong": [],
+   "small": [
+    "Fringe has broad pointed strips and several stiff projecting ends."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Lidded basket below the hanging net, stalks in a second basket.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Bag with loop and toggle above the reed wall rail and stalks.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Bolster across the head of the left cot against the wall.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Fringed pelt over a striped blanket on the cot.",
+   "wrong": [],
+   "small": [
+    "The pile at the corner runs in short angular bands."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Tipped basket beside the bed and a smaller basket of food.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Large pale vessel on earth beside the foot of the stretching frame.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Fish and net to the left of a tooth string under the lamp.",
+   "wrong": [],
+   "small": [
+    "The tips on the necklace have a very regular taper."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Flowers, grain and leaves above the folded bag and coiled rope.",
+   "wrong": [],
+   "small": [
+    "The green leaves repeat at even steps."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Suspended bottle against a wooden lattice in a bound frame.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Rope at the upper post and bent reed courses by the window.",
+   "wrong": [],
+   "small": [
+    "The wall reeds change slope abruptly at the same height."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Mesh net hanging above stalks in the corner basket.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Leather toggle and left edge of a stretched pelt.",
+   "wrong": [],
+   "small": [
+    "Very little clearance between hide and frame for the ties."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Window sill and right side of the stretcher above the bolster.",
+   "wrong": [],
+   "small": [
+    "The side ties are uniformly parallel."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "A heavy rope wrap at the intersection of a rail and post.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Basket of provisions tucked between the pale jar and basket of stalks.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lashed foot of the stretcher on bare earth beside a mat.",
+   "wrong": [],
+   "small": [
+    "Several long stalks across the mat have sharp bends."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Blanket folded above the right bed edge with fur overlapping it.",
+   "wrong": [],
+   "small": [
+    "A thin dark angular line follows the upper fold."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Pelt draped along the reed wall at the base of a post.",
+   "wrong": [],
+   "small": [
+    "An abrupt change in pile direction picks out a dark ridge."
+   ]
   }
  ],
- "enough": "The named scene cameras show the occupied space, supports and fittings at full resolution."
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
 }

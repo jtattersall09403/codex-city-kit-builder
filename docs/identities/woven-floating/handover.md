@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Eight of seventeen passed. HuntersHutRoom scored 96 and 96.67 and its export succeeded.
+2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
 
-In hand, The new floor edges left the cane basket and the lidded basket without level support. Their positions are revised in reed_island.py and tower_shell.py. Draft records are mid build. Next recheck their supports before writing models.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next verify the new basket supports and deck collisions.
 
 ## For the lead
 
@@ -26,7 +26,7 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | leviathan-camp | 85, 85.33 | skull, ties, bone tips | changed since |
 | tower-and-shell | 91, 91.3 | C4 80, C2 85 | short, changed since |
 | lantern-inn | 90, 89.6 | C2 82, B2 87, C4 87 | short, changed since |
-| HullStore | 88, 86.8 | A4 80, B3 80, B1 84 | short, changed since |
+| HullStore | 95, 95.42 | see studies/close | passed |
 | TowerHall | 86, 86.9 | C1 78, A1 84, C4 84 | short, changed since (read last in round nine) |
 | ShellRoom | 86, 87.5 | C2 68, C3 74 | short, changed since |
 | LanternRoom | 86, 83.1 | A4 75, A3 76 | short, changed since |
@@ -59,7 +59,7 @@ So the first work is to draw all pictures, look, take out what went wrong, then 
 | ShellRoom pool | reads as a flat green sheet | weed on the shaft, light on the bed | a clearer colour: the explorer draws a room's water nearly solid |
 | reed-island | repeated tubes, bare deck, prows that cross | a laid deck of mats, fewer horns | brighter reed alone |
 | TowerHall | bare wall and clay under the stair, dark bands on the landing | bunks or baskets along C1, a mat on the landing | more hung goods: one string hung before the camera |
-| HullStore | clean timber, bare poles | look at the new brackets and hides first | furs on the rail read as torn bark; ropes as slings read as hoops |
+| HullStore | 95, 95.42 | see studies/close | passed |
 | lantern-inn | dry pier, clean posts | more growth by `things.tides` | a few moss cards |
 | tower-and-shell | shells, lilies, a stair that ends in the thatch | a landing and a door, or take the stair away | larger shells from `cover.scales` |
 | leviathan-camp | skull and door patches | paint the sockets in `carve.py` | the baked skull sheet: an edge at every island |

@@ -142,7 +142,7 @@
 "big": true
 },
 "ARGWfBasketRoom": {
-"triangles": 48543,
+"triangles": 48964,
 "sheets": [
 "WrBone",
 "WrEarth",
@@ -157,10 +157,10 @@
 ],
 "middle": [
 -8.8,
-0.0,
+0.8,
 89.6
 ],
-"radius": 461.7,
+"radius": 462.2,
 "kind": "hall"
 },
 "ARGWfBeastBack": {
@@ -970,40 +970,40 @@
 "radius": 57.0
 },
 "ARGWfDressBasketroomfurbed100": {
-"triangles": 2124,
+"triangles": 2152,
 "sheets": [
 "WrPelt"
 ],
 "middle": [
-164.0,
-46.2,
-35.1
+157.6,
+59.3,
+32.4
 ],
-"radius": 57.2
+"radius": 56.8
 },
 "ARGWfDressBasketroomfurbed200": {
-"triangles": 2052,
+"triangles": 2076,
 "sheets": [
 "WrPelt"
 ],
 "middle": [
--138.7,
-97.7,
-34.0
+-144.3,
+87.8,
+33.1
 ],
-"radius": 55.8
+"radius": 56.4
 },
 "ARGWfDressBasketroomstraw00": {
-"triangles": 564,
+"triangles": 568,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
--9.2,
-18.5,
-1.0
+-15.8,
+-6.0,
+0.9
 ],
-"radius": 252.7
+"radius": 262.0
 },
 "ARGWfDressBaskets": {
 "triangles": 5787,
@@ -1014,9 +1014,9 @@
 "middle": [
 3.1,
 -35.3,
-30.2
+30.7
 ],
-"radius": 67.6
+"radius": 67.4
 },
 "ARGWfDressBaskets02": {
 "triangles": 5787,
@@ -1027,9 +1027,9 @@
 "middle": [
 10.8,
 -34.3,
-30.2
+30.7
 ],
-"radius": 67.9
+"radius": 67.7
 },
 "ARGWfDressBaskets09": {
 "triangles": 5787,
@@ -1040,9 +1040,9 @@
 "middle": [
 35.3,
 3.1,
-30.2
+30.7
 ],
-"radius": 67.6
+"radius": 67.4
 },
 "ARGWfDressBaskets12": {
 "triangles": 5787,
@@ -1053,9 +1053,9 @@
 "middle": [
 30.6,
 13.7,
-30.2
+30.7
 ],
-"radius": 67.1
+"radius": 66.9
 },
 "ARGWfDressBaskets14": {
 "triangles": 5787,
@@ -1066,9 +1066,9 @@
 "middle": [
 19.2,
 23.0,
-30.2
+30.7
 ],
-"radius": 65.6
+"radius": 65.3
 },
 "ARGWfDressBaskets17": {
 "triangles": 5787,
@@ -1079,9 +1079,9 @@
 "middle": [
 1.6,
 34.2,
-30.2
+30.7
 ],
-"radius": 65.5
+"radius": 65.2
 },
 "ARGWfDressBaskets19": {
 "triangles": 5787,
@@ -1096,6 +1096,19 @@
 ],
 "radius": 68.6
 },
+"ARGWfDressBaskets21": {
+"triangles": 5787,
+"sheets": [
+"WrFibre",
+"WrGoods"
+],
+"middle": [
+-13.7,
+30.6,
+30.7
+],
+"radius": 66.9
+},
 "ARGWfDressBaskets27": {
 "triangles": 5787,
 "sheets": [
@@ -1105,9 +1118,9 @@
 "middle": [
 -35.3,
 -3.1,
-30.2
+30.7
 ],
-"radius": 67.6
+"radius": 67.4
 },
 "ARGWfDressBaskets28": {
 "triangles": 5787,
@@ -1131,9 +1144,9 @@
 "middle": [
 -11.5,
 -27.8,
-30.2
+30.7
 ],
-"radius": 64.2
+"radius": 64.0
 },
 "ARGWfDressClams03": {
 "triangles": 2104,
@@ -3133,7 +3146,7 @@
 "radius": 30.7
 },
 "ARGWfFalseBank": {
-"triangles": 38282,
+"triangles": 38330,
 "sheets": [
 "WrBone",
 "WrEarth",

@@ -641,7 +641,7 @@
   "obnd": [
    -40,
    -77,
-   -3,
+   -2,
    46,
    6,
    63
@@ -821,7 +821,7 @@
   "obnd": [
    -77,
    -46,
-   -3,
+   -2,
    6,
    40,
    63
@@ -1757,7 +1757,7 @@
   "obnd": [
    -6,
    -40,
-   -3,
+   -2,
    77,
    46,
    63
@@ -2501,7 +2501,7 @@
   "obnd": [
    -31,
    -78,
-   -3,
+   -2,
    52,
    9,
    63
@@ -2513,7 +2513,7 @@
   "obnd": [
    -41,
    -5,
-   -3,
+   -2,
    44,
    73,
    63
@@ -4373,7 +4373,7 @@
   "obnd": [
    -24,
    -15,
-   -3,
+   -2,
    62,
    61,
    63
@@ -4431,12 +4431,12 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomfurbed100.nif",
   "sig": "STAT",
   "obnd": [
-   127,
-   3,
+   120,
+   17,
    23,
-   201,
-   89,
-   47
+   195,
+   102,
+   42
   ]
  },
  "ARGWfDressBasketroombedbed206": {
@@ -4455,35 +4455,23 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomfurbed200.nif",
   "sig": "STAT",
   "obnd": [
-   -175,
-   56,
-   21,
-   -103,
-   139,
-   47
+   -180,
+   44,
+   24,
+   -109,
+   132,
+   42
   ]
  },
- "ARGWfDressJars34": {
-  "model": "Argonia\\WovenFloating\\ARGWfDressJars34.nif",
-  "sig": "STAT",
-  "obnd": [
-   -43,
-   -59,
-   0,
-   31,
-   6,
-   58
-  ]
- },
- "ARGWfDressBaskets33": {
-  "model": "Argonia\\WovenFloating\\ARGWfDressBaskets33.nif",
+ "ARGWfDressBaskets21": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressBaskets21.nif",
   "sig": "STAT",
   "obnd": [
    -53,
-   -66,
-   -3,
-   30,
-   10,
+   -14,
+   -2,
+   26,
+   75,
    63
   ]
  },
@@ -4491,11 +4479,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00.nif",
   "sig": "STAT",
   "obnd": [
-   -196,
-   -152,
+   -209,
+   -184,
    0,
    178,
-   190,
+   171,
    2
   ]
  },
@@ -4649,9 +4637,21 @@
   "obnd": [
    -14,
    -26,
-   -3,
+   -2,
    75,
    53,
+   63
+  ]
+ },
+ "ARGWfDressBaskets33": {
+  "model": "Argonia\\WovenFloating\\ARGWfDressBaskets33.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -66,
+   -2,
+   30,
+   10,
    63
   ]
  },
@@ -4747,7 +4747,7 @@
    -260,
    -183,
    261,
-   260,
+   261,
    362
   ]
  },
