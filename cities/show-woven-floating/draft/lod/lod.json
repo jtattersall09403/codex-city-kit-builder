@@ -17,7 +17,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfMast.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfMast_lod_0.nif",
-  "triangles": 1448
+  "triangles": 1579
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfUnder.nif",
@@ -37,7 +37,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfFamilyHome.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfFamilyHome_lod_0.nif",
-  "triangles": 1994
+  "triangles": 2029
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
@@ -197,7 +197,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfRibCage.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfRibCage_lod_0.nif",
-  "triangles": 2018
+  "triangles": 1467
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfCampMud.nif",
@@ -212,7 +212,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfBeastTail.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfBeastTail_lod_0.nif",
-  "triangles": 4896
+  "triangles": 4296
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBankFoot.nif",
@@ -232,7 +232,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfHuntersHut.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfHuntersHut_lod_0.nif",
-  "triangles": 1554
+  "triangles": 1591
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfLeanTo.nif",
@@ -247,7 +247,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfSillRoll.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfSillRoll_lod_0.nif",
-  "triangles": 1015
+  "triangles": 639
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfWeir.nif",
@@ -297,7 +297,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfMoss.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfMoss_lod_0.nif",
-  "triangles": 3509
+  "triangles": 3961
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfPierWeed.nif",
@@ -322,7 +322,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfStrawTower.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfStrawTower_lod_0.nif",
-  "triangles": 4458
+  "triangles": 4527
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBasketHall.nif",
@@ -367,7 +367,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfShellDome.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfShellDome_lod_0.nif",
-  "triangles": 2000
+  "triangles": 2031
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfShellGrown.nif",
@@ -408,11 +408,6 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00_lod_0.nif",
   "triangles": 195
- },
- {
-  "model": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00.nif",
-  "lod": "Argonia\\WovenFloating\\ARGWfDressBasketroomstraw00_lod_0.nif",
-  "triangles": 71
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfDressPearlBand00.nif",

@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
+2 January 2027. Ten of seventeen passed. LanternRoom also passed furnishing after the per-storey reservation cure.
 
-In hand, The local cache test covers old, truncated and stale files. ShellRoom is down to 39261 triangles. The board lining was rejected by solved.py so the new lining uses the common woven mat. That check now passes. Next compare cache sizes and repeated build outputs, export the room and draw the revisions.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next draw the revised mast, camp, tower and inn. Verify cache hits reproduce all 398 near and 84 far models.
 
 ## For the lead
 
@@ -29,7 +29,7 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | HullStore | 95, 95.42 | see studies/close | passed |
 | TowerHall | 91, 92.08 | B4 70 | changed since |
 | ShellRoom | 89, 91.08 | C2 74 | changed since |
-| LanternRoom | 96, 96.17 | B1 89 | verify stores then export |
+| LanternRoom | 96, 96.17 | see studies/close | passed |
 | reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
 
 - **The rib hall has no study of its own kind.** Its picture is the hunters' hut, the nearest study of a hunters' room, as the orders said. The two files are the same picture.
