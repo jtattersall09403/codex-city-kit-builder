@@ -2,7 +2,7 @@
 
 2 January 2027. Sixteen of seventeen passed. The camp remains. Forty handover pictures are in draft/pictures.
 
-In hand, All five scene trials and 17 tests passed. The material check required the specific use of a reed strip for tapering sedge in fields.py. Next write and check the new models and draw the repaired views.
+In hand, Draft manifests match every model. Peak view 401552 triangles and 43 joined draws within limits. Next draw the camp for comparison and six revised views for independent reading.
 
 ## For the lead
 

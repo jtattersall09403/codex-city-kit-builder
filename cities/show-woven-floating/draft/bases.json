@@ -743,6 +743,18 @@
    165
   ]
  },
+ "ARGWfEastRushes": {
+  "model": "Argonia\\WovenFloating\\ARGWfEastRushes.nif",
+  "sig": "STAT",
+  "obnd": [
+   1651,
+   -1475,
+   -96,
+   2509,
+   1120,
+   194
+  ]
+ },
  "ARGWfHungFish3": {
   "model": "Argonia\\WovenFloating\\ARGWfHungFish3.nif",
   "sig": "STAT",
@@ -1963,7 +1975,7 @@
    -8,
    -1,
    45,
-   4,
+   6,
    150
   ]
  },
@@ -2007,12 +2019,12 @@
   "model": "Argonia\\WovenFloating\\ARGWfNeck.nif",
   "sig": "STAT",
   "obnd": [
-   -650,
-   -55,
-   98,
-   -459,
-   268,
-   333
+   -769,
+   -64,
+   96,
+   -584,
+   218,
+   322
   ]
  },
  "ARGWfRibCage": {
@@ -3880,23 +3892,23 @@
   "sig": "STAT",
   "obnd": [
    -1559,
-   -328,
-   -43,
-   -931,
-   -163,
-   324
+   -324,
+   -46,
+   -934,
+   -162,
+   335
   ]
  },
  "ARGWfSedge1": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
   "sig": "STAT",
   "obnd": [
-   -832,
+   -815,
    -265,
-   2,
-   -426,
+   0,
+   -433,
    -34,
-   307
+   320
   ]
  },
  "ARGWfSedge2": {
@@ -3904,23 +3916,23 @@
   "sig": "STAT",
   "obnd": [
    -1121,
-   -243,
-   -1,
-   -890,
-   252,
-   334
+   -237,
+   -4,
+   -889,
+   242,
+   350
   ]
  },
  "ARGWfSedge3": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
   "sig": "STAT",
   "obnd": [
-   -1475,
-   -15,
-   0,
+   -1471,
+   4,
+   -6,
    -1029,
    985,
-   322
+   339
   ]
  },
  "ARGWfSedgeLeant": {

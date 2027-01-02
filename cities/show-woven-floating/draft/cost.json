@@ -297,7 +297,7 @@
 "big": true
 },
 "ARGWfBellRoom": {
-"triangles": 39055,
+"triangles": 38111,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -3073,6 +3073,18 @@
 ],
 "radius": 27.5
 },
+"ARGWfEastRushes": {
+"triangles": 2355,
+"sheets": [
+"WrFibre"
+],
+"middle": [
+2079.9,
+-177.4,
+49.0
+],
+"radius": 1374.1
+},
 "ARGWfEdgeRope": {
 "triangles": 5989,
 "sheets": [
@@ -3622,7 +3634,7 @@
 "radius": 153.0
 },
 "ARGWfIslandCook": {
-"triangles": 14644,
+"triangles": 16078,
 "sheets": [
 "WrFibre",
 "WrRoots"
@@ -3833,7 +3845,7 @@
 "radius": 87.0
 },
 "ARGWfLeafSkin": {
-"triangles": 3514,
+"triangles": 4474,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -3841,10 +3853,10 @@
 ],
 "middle": [
 0.0,
--1.7,
+-0.8,
 74.6
 ],
-"radius": 87.1
+"radius": 87.2
 },
 "ARGWfLeafStore": {
 "triangles": 782,
@@ -4438,16 +4450,16 @@
 "big": true
 },
 "ARGWfNeck": {
-"triangles": 18000,
+"triangles": 12600,
 "sheets": [
 "WrBeast"
 ],
 "middle": [
--554.7,
-106.3,
-215.7
+-676.6,
+77.0,
+209.4
 ],
-"radius": 220.6,
+"radius": 202.4,
 "big": true
 },
 "ARGWfNetDry": {
@@ -4828,7 +4840,7 @@
 "big": true
 },
 "ARGWfRiderRoom": {
-"triangles": 90007,
+"triangles": 90267,
 "sheets": [
 "WrBoards",
 "WrBone",
@@ -4947,59 +4959,59 @@
 "radius": 132.2
 },
 "ARGWfSedge0": {
-"triangles": 6894,
+"triangles": 8956,
 "sheets": [
 "WrFibre",
 "WrWood"
 ],
 "middle": [
--1245.0,
--245.5,
-140.9
+-1246.8,
+-243.1,
+144.7
 ],
-"radius": 372.4,
+"radius": 374.0,
 "big": true
 },
 "ARGWfSedge1": {
-"triangles": 4378,
+"triangles": 5696,
 "sheets": [
 "WrFibre",
 "WrWood"
 ],
 "middle": [
--629.2,
+-624.1,
 -149.6,
-154.3
+159.9
 ],
-"radius": 277.7,
+"radius": 273.8,
 "big": true
 },
 "ARGWfSedge2": {
-"triangles": 5334,
+"triangles": 6900,
 "sheets": [
 "WrFibre",
 "WrWood"
 ],
 "middle": [
--1005.7,
-4.2,
-166.5
+-1004.9,
+2.2,
+173.1
 ],
-"radius": 319.4,
+"radius": 318.9,
 "big": true
 },
 "ARGWfSedge3": {
-"triangles": 12076,
+"triangles": 15626,
 "sheets": [
 "WrFibre",
 "WrWood"
 ],
 "middle": [
--1252.3,
-485.1,
-161.0
+-1250.0,
+494.6,
+166.5
 ],
-"radius": 569.6,
+"radius": 563.8,
 "big": true
 },
 "ARGWfSedgeCreel": {
@@ -5581,7 +5593,7 @@
 "big": true
 },
 "ARGWfTowerRead": {
-"triangles": 22167,
+"triangles": 22647,
 "sheets": [
 "WrFibre",
 "WrPane",

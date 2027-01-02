@@ -42,7 +42,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfIslandCook_lod_0.nif",
-  "triangles": 1830
+  "triangles": 2009
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfCookHouse.nif",
@@ -85,6 +85,11 @@
   "triangles": 279
  },
  {
+  "model": "Argonia\\WovenFloating\\ARGWfEastRushes.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfEastRushes_lod_0.nif",
+  "triangles": 294
+ },
+ {
   "model": "Argonia\\WovenFloating\\ARGWfDressMootroomstraw00.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfDressMootroomstraw00_lod_0.nif",
   "triangles": 315
@@ -97,7 +102,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfTowerRead.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfTowerRead_lod_0.nif",
-  "triangles": 2770
+  "triangles": 2830
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfTowerPatch.nif",
@@ -387,22 +392,22 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfSedge0.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfSedge0_lod_0.nif",
-  "triangles": 861
+  "triangles": 1119
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfSedge1_lod_0.nif",
-  "triangles": 547
+  "triangles": 712
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfSedge2.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfSedge2_lod_0.nif",
-  "triangles": 666
+  "triangles": 862
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfSedge3_lod_0.nif",
-  "triangles": 1509
+  "triangles": 1953
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfDressTowerhallstraw00.nif",
