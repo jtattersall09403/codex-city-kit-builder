@@ -392,7 +392,7 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
     for i in range(4):
         a, b = c[i], c[(i+1) % 4]
         d = unit(b-a)*(.34 if i % 2 == 0 else -.16)          # the long rolls run past, the short ones butt between them
-        bound(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=10, seed=seed+i, col=P.age(max(0, age-.2))*1.08, rope=.018, pinch=.95)
+        bound(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.77, sides=9, seed=seed+i, col=P.age(max(0, age-.2))*1.08, rope=.018, pinch=.95)
         for e, s_ in ((a-d, -1), (b+d, 1)) if i % 2 == 0 else ():
             cut_end(m, P, e+Z*(.0 if i % 2 else .10)+unit(b-a)*s_*.012, unit(b-a)*s_, r, seed+i*3+s_)
     n, k = max(6, round(l/.40)), max(10, round(w/.14))

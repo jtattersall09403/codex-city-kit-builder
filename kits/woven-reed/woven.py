@@ -470,7 +470,7 @@ def gable(m, P, path, u, kind, look, sec, age=.2, seed=0, door=None, inside=Fals
     at = lambda q, z, d=0.: p+x*q+Z*z+f*d
     arc = [at(a*w, b*h, .03) for a, b in line[::2]]
     arc[0], arc[-1] = arc[0]-Z*.1, arc[-1]-Z*.1
-    cover.bundle(m, arc, r, P.fibre, tie=.5, sides=7, seed=seed, col=P.age(age))
+    cover.bundle(m, arc, r, P.fibre, tie=.95 if kind=="open" and path.L>=9 else .5, sides=7, seed=seed, col=P.age(age))
     if kind == "open":
         return
     if kind == "lattice":
@@ -572,6 +572,9 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
     slump = max(0, age-.7)/.3
     S, out = path.skin(sec, slump=slump, seed=seed)
     under = "open" in ends
+    # A long open shelter exposes both sides. Put the lashings on the
+    # weather face and use bent timber hoops under the lining.
+    shelter = under and path.L >= 9 and skin == "thatch" and not fine
     a0 = next(s for s in np.linspace(0, .5, 200) if section(sec, s)[1]*path.h.mean() >= eave) if eave else 0.
     if slope:
         sides = [((lambda u, t: S(u, t)), (lambda u, t: out(u, t)))]
@@ -583,11 +586,16 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
     So, _ = path.skin(sec, lift, slump, seed)
     if ridge and skin in ("thatch",) and not slope:
         q = [So(u, .5)-Z*.05 for u in np.linspace(-.0, 1, 2*path.bays+1)]
-        reed.crest(m, [p+Z*.02 for p in q], P.fibre, skirt=.52, r=.15, col=P.age(age), seed=seed, age=.2+.4*age, slope=(.42, .42), rag=.8+.6*age, bundle=.34 if path.L < 9 else .56, every=None if path.L < 9 else 1.1)
+        reed.crest(m, [p+Z*.02 for p in q], P.fibre, skirt=.52, r=.15, col=P.age(age), seed=seed, age=.2+.4*age, slope=(.42, .42), rag=.8+.6*age, bundle=.34 if path.L < 9 else .56, every=1.65 if shelter else None if path.L < 9 else 1.1)
     if bands:
         kind = ribs or ("bone" if P.rib == "bone" and skin == "hide" else "reed" if skin in ("thatch", "hide", "woven") else P.rib)
         for i in range(1, path.bays) if skin == "thatch" else range(int(ends[0] in ("door", "wall", "lattice")), path.bays+1-int(ends[1] in ("door", "wall", "lattice"))):          # where an end wall stands its own arch holds the skin
-            rib(m, P, hoop(So, i/path.bays, 17, a0, 1-a0 if not slope else 1.), .062 if skin == "thatch" else .10, kind, seed+i, age)
+            arc = hoop(So, i/path.bays, 17, a0, 1-a0 if not slope else 1.)
+            if shelter and kind == "reed":
+                cover.bundle(m, arc, .062, P.fibre, tie=1.65, sides=5, seed=seed+i,
+                             col=P.age(age)*.92, rope=.012, row="reed", turns=1)
+            else:
+                rib(m, P, arc, .062 if skin == "thatch" else .10, kind, seed+i, age)
         if skin == "thatch":                                # and two lines along, each a withy rope that dips between the bands
             for s in ((.17, .33, .67, .83) if not slope else (.35, .7)):
                 craft.rope(m, [So(u, s)+Z*(.02 if i % 2 == 0 else -.03) for i, u in enumerate(np.linspace(0, 1, 2*path.bays+1))], .024, P.fibre, "rope", sides=4, col=.8, tail=False)
@@ -597,6 +605,10 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
             Sl, _ = path.skin(sec, -.11)
             cover.skin(m, Sl, P.fibre, "reed", lambda u, t: -np.asarray(out(u, t), float), wide=.55, high=.45, col=lambda u, t: P.age(min(1, age+.2))*(.40+.16*math.sin(u*19)*math.sin(t*23)), seed=seed+7)
         for i in range(path.bays*2+1):
+            if shelter:
+                if i % 2 == 0:
+                    rib(m,P,hoop(Si,min(max(i/(2*path.bays),.02),.98),13),.065,"pole",seed+60+i,dim=.55)
+                continue
             rib(m, P, hoop(Si, min(max(i/(2*path.bays), .02), .98), 13), .070 if i % 2 == 0 else .045, "reed" if i % 2 == 0 else "pole", seed+60+i, min(1, age+.2), dim=.55)
         for s in (.18, .34, .50, .66, .82):
             q = [Si(u, s)+(Si(u, .5)-Si(u, s))*.03 for u in np.linspace(.02, .98, 2*path.bays+1)]

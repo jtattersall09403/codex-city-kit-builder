@@ -489,7 +489,7 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
     def suspend(x, bottom):
         top = y+.03+.26*x/3
         craft.rope(m, [V(x,.14,bottom-.025),V(x,.12,top+.035)], .018, P.fibre, sides=6, tail=False)
-        craft.bind(m,V(x,.12,top),V(1,0,.087),.058,3,P.fibre,.012)
+        craft.bind(m,V(x,.12,top),V(1,0,.087),.058,1,P.fibre,.019)
     for x in (-1.35,1.35):
         for dx in (-.25,.25):
             suspend(x*.8+dx,y-.10+.09*np.sign(x))
