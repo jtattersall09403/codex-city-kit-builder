@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Check the new shoulder and tide line in pit.py, reservoir.py, wells.py from the kerb and the boat. Rebuild, then check the full export and closeups.
+**In hand** — All thirteen reservoir ownlook views pass. Do the nine-angle closeup. Redraw the lower gallery at the same camera with Cycles to show the submerged treads, plus the new quay and pit views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
