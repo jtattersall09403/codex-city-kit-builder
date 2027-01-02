@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, The checkout reuses the stilt ignore rules in .gitignore because generated maps can be repainted. The seven passes stay closed. Next read places and requirements then build and draw.
+In hand, Truowa uses the landing and boats from kits/floating. The surface check passed. Rebuild caches and locks in draft/maps stay out of Git. Next paint the sheets and build all five scenes before judging changes.
 
 ## For the lead
 

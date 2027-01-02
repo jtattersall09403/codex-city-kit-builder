@@ -14,3 +14,5 @@ cities/*/draft/.build/
 cities/*/draft/maps/**/*.png
 cities/*/draft/maps/**/*.pkl
 cities/*/draft/maps/written.json
+cities/*/draft/maps/.*.lock
+cities/*/draft/maps/*.npz
