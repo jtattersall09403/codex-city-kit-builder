@@ -195,3 +195,4 @@
 - The continuous field kept the relief intact, but pale stone on pale stone still lost the limbs from above. Leave aged green pigment in the low cuts, burnish the high branches. Repeat the water emblems at the submerged foot.
 - A line of blue shadow remained below the dressed edge of the quarry. Sample the earth more closely beside the drop and carry chips and swept stone dust up to the foot of the kerb.
 - The second yard drawing seats the perimeter on dressed blocks. Register the picture with the camp for blind review. Regenerate all records once the scene is signed off.
+- The stairhead and foot reached 95 but the raised veins were still indistinct at the nearer upper rail. Cut a thin dark line down the branching wood and through each blade. All gift table contents are held items, including the pale stand-in for a skull.

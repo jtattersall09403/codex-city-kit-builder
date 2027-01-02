@@ -810,5 +810,94 @@
   "where": "QuarryCave",
   "thing": "coil of rope in the mouth of the big jar, bottom right",
   "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/reservoir-by-the-boat.jpg",
+  "where": "reservoir",
+  "none": true
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "small pot at gifts-1",
+  "item": "Skyrim.esm:0B9BD4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "beaker at gifts-1",
+  "item": "Skyrim.esm:098620"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "dish at gifts-1",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "crock at gifts-2",
+  "item": "_ResourcePack.esl:00011A"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "glazed bowl at gifts-2",
+  "item": "Skyrim.esm:0B9BCC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "beaker at gifts-2",
+  "item": "Skyrim.esm:098620"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/WellStair-from-the-middle-landing.jpg",
+  "where": "WellStair",
+  "thing": "pale skull on the side table at gifts-2",
+  "item": "Skyrim.esm:0319E4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "small pot at gifts-1",
+  "item": "Skyrim.esm:0B9BD4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "beaker at gifts-1",
+  "item": "Skyrim.esm:098620"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "dish at gifts-1",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "crock at gifts-2",
+  "item": "_ResourcePack.esl:00011A"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "glazed bowl at gifts-2",
+  "item": "Skyrim.esm:0B9BCC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "beaker at gifts-2",
+  "item": "Skyrim.esm:098620"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/GateRoom-from-the-scales.jpg",
+  "where": "GateRoom",
+  "thing": "pale skull on the side table at gifts-2",
+  "item": "Skyrim.esm:0319E4"
  }
 ]

@@ -192,8 +192,8 @@ def well():
     P.door('tank',(0,0,0.),PI,'to the sluice')
     for i in range(4):
         P.put(mural.backing,(0,15.19,H+.12+i*6.83/4),t=.25)
-        for j in range(3):
-            P.put(mural.panel,(0,15.19,H+.12),row=i,column=j)
+        for j in range(8):
+            P.put(mural.panel,(0,15.19,H+.12),row=2*i+j//4,column=j%4)
     for s in (-1,1):
         P.put(outside.pier,(s*3.62,15.08,H),h=2*H-.4,w=.51,core=True)
     P.put(halls.architrave,(-3.95,15.,3*H-.48),L=7.9,h=.46)

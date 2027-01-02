@@ -6,21 +6,21 @@
   "WellStair-from-the-upper-rail.jpg"
  ],
  "renders_sha": [
-  "96ff0141729e216ce951f5396deff001e5fd6638efddf7e3cc35d4fcbefe7023",
-  "7ea4d846c81924f786138320404e48b2a15a1396294cf7c7daebe273ddf82d11",
-  "0fcf48289e89a18a0f86c3559c1ca47ca229df326b300097e1ed1bce2d3408dd",
-  "ee26073ed0de04644bb342c651485da0b6f419a3d544b49f291716572b1bbf5d"
+  "3dd4d23001aaaf7fa23cbadee38b9c2ce3c864cfa245ec021e1fd4d90da86bfa",
+  "9bd687f516ba54a2108636e4bf48df2c9b0eb024a61940a43e80118d0b1ac987",
+  "afa7bac84dc32ceeb58144bfd9ca71a98dd1848de73c01749bed482da3f1f337",
+  "22418757a3dded62e6c992f605e8feca42c143623f58acaf32887345f9f563c9"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "The broad tree panel loses its fine branches and relief against the wall. Friezes, carved pier bases, paired braziers and side stores give the landing convincing depth and use."
+   "score": 95,
+   "says": "The crossing flights, framed tree and paired offerings fill the scene while keeping the landing usable. The tree has softer detail than the study."
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "The main carving is indistinct even at this scale. Beneath the richly edged balcony the long wall has little depth beyond a narrow curb and two short strips."
+   "score": 95,
+   "says": "The lower fish panels, carved pier bases and layered gallery edge give the underside as much attention as the stair above. The shafts have more uniform wear."
   },
   {
    "render": 3,
@@ -29,8 +29,8 @@
   },
   {
    "render": 4,
-   "score": 90,
-   "says": "The large pale tree occupies much of this view but its branching and leaf detail barely register. Paving, loose chips and decorated posts are much clearer than the focal carving."
+   "score": 93,
+   "says": "The path, rail and carved piers hold up from above. The dominant tree loses definition at this distance, especially the leaf clusters and the branching below the trunk."
   }
  ],
  "squares": [
@@ -44,23 +44,23 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Stepped capital and vines trailing over roof edge",
+   "shows": "Stepped capital at the roof corner, hanging roots and striped block wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Tree crown behind the pale block pier",
-   "wrong": [
-    "The tree carving is so shallow and soft that leaves merge into blobs and branches disappear into the slab."
-   ],
-   "small": []
+   "shows": "Tree crown behind a broad jointed pier and trailing vines",
+   "wrong": [],
+   "small": [
+    "Leaf edges are softer than the nearby carved pier details."
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Inset wall post below slab ceiling and striped wall",
+   "shows": "Smaller stepped capital against the dark upper wall and slab ceiling",
    "wrong": [],
    "small": []
   },
@@ -74,23 +74,21 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stairs meeting serpent pillar beside painted block and fire bowl",
+   "shows": "Paired rails climb to jars, a serpent pier, decorated pedestal and fire bowl",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Tree trunk and roots above paved landing behind rail",
-   "wrong": [
-    "The trunk fades into the background and the root ends look like separate bars instead of a continuous carving."
-   ],
+   "shows": "Root panel above a clear tiled route between the piers",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Foot emblem block beside fire bowl under stepped wall border",
+   "shows": "Foot emblem on a capped pedestal beside a brazier against patterned masonry",
    "wrong": [],
    "small": []
   },
@@ -132,14 +130,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Roof opening over stepped left capital",
+   "shows": "Roof opening with layered pier head, foliage and deep slab joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Jointed ceiling and trailing vines beside right shaft",
+   "shows": "Soffit courses spanning the tree crown between two capitals",
    "wrong": [],
    "small": []
   },
@@ -160,18 +158,18 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Snake relief and glyph plinth meeting balcony",
+   "shows": "Carved serpent and spiral bands at the stair and gallery junction",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Upper branches behind rail and colored balcony fascia",
-   "wrong": [
-    "The tree carving is so shallow and soft that leaves merge into blobs and branches disappear into the slab."
-   ],
-   "small": []
+   "shows": "Paired leaf clusters above capped posts and two painted courses",
+   "wrong": [],
+   "small": [
+    "Some raised leaf pairs merge into rounded lobes."
+   ]
   },
   {
    "render": 2,
@@ -190,25 +188,25 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Left support below balcony and striped rear wall",
+   "shows": "Segmented support and fish panel below the walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Rear masonry between lower supports above well curb",
+   "shows": "Opposed fish flanking a fan of stems above a projecting sill",
    "wrong": [],
-   "small": [
-    "A thin pale vertical seam crosses the rear wall and curb."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Right support and lower wall trim",
+   "shows": "Broad stone pier in front of a smaller pier and banded lower wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "The mottling repeats at similar heights on successive blocks."
+   ]
   },
   {
    "render": 3,
@@ -313,18 +311,20 @@
   {
    "render": 4,
    "square": "A3",
-   "shows": "Tree crown and central branching trunk in horizontal tiers",
+   "shows": "Central trunk and paired shoots crossing the panel borders",
    "wrong": [
-    "The tree carving is so shallow and soft that leaves merge into blobs and branches disappear into the slab."
+    "The largest relief reads as a blurred image close up. Thick shoots merge into indistinct leaves without the fine cuts visible on the smaller serpent plaques."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Outer tree branches framed by stone posts",
+   "shows": "Outer branches, narrow surround and near column",
    "wrong": [],
-   "small": []
+   "small": [
+    "Several leaf tips blend together near the border."
+   ]
   },
   {
    "render": 4,
@@ -343,16 +343,14 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "Root tips over chips on mossy paving and gallery rail",
-   "wrong": [
-    "The trunk fades into the background and the root ends look like separate bars instead of a continuous carving."
-   ],
+   "shows": "Spreading roots, scattered stone chips and an open path along the rail",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Snake panels beside painted foot block",
+   "shows": "Serpent plaque where the railing ends, with a footprint pedestal behind it",
    "wrong": [],
    "small": []
   },

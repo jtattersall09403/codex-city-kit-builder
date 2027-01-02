@@ -12,6 +12,7 @@ def grove(x,z,seed):
     rng = random.Random(seed)
     X,Z = x*100,z*100
     level = np.zeros_like(X)
+    inlay = np.zeros_like(X)
 
     def bough(points,r,t,height):
         for i,((a,b),(c,d)) in enumerate(zip(points,points[1:])):
@@ -22,6 +23,10 @@ def grove(x,z,seed):
             p = np.hypot(X-a-u*f,Z-b-v*f)/R
             flute = .84+.16*np.cos(8*p+along*5)
             h = height*np.clip(1-p*p,0,1)**.42*flute*(1-.32*along)
+            # Fine incised veins follow the bend rather than crossing a fork.
+            dist = p*R
+            line = np.exp(-((dist-.33*R)/.29)**2)
+            np.maximum(inlay,line*(h>=level)*.79,out=inlay)
             np.maximum(level,h,out=level)
 
     def leaf(a,b,angle,length):
@@ -30,6 +35,9 @@ def grove(x,z,seed):
         v = ((Z-b)*c-(X-a)*s)/length
         leaf = np.maximum(0,np.sin(np.clip(u,0,1)*math.pi)-7*v*v)
         cut = .36*np.exp(-220*v*v)+.11*np.cos((u-abs(v)*.74)*22)
+        midrib = np.exp(-410*v*v)
+        veins = np.exp(-180*np.sin((u-abs(v)*.87)*12)**2)
+        np.maximum(inlay,np.maximum(midrib,veins*.8)*(leaf>.09),out=inlay)
         np.maximum(level,.119*leaf**.52*(1-cut),out=level)
 
     bough([(50,16),(49,22),(51,29),(49,38),(51,48),(50,61),(49,75),(52,91)],6,1.4,.21)
@@ -60,17 +68,18 @@ def grove(x,z,seed):
                         angle = direction*math.pi/2+sign*rng.uniform(.44,1.16)
                         leaf(*p(x2,z2),angle,rng.uniform(5.3,8.35))
         leaf(50,89,math.pi/2+s*.55,9.)
-    return level
+    return level,inlay
 
 
-def panel(row=0,column=0,rows=4,columns=3,w=6.7,h=6.83,seed=4,field=grove):
+def panel(row=0,column=0,rows=8,columns=4,w=6.7,h=6.83,seed=4,field=grove):
     """Tile the face of an upright backing stone. The seam is cut only between rows."""
     m = Mesh()
     X,Z = np.meshgrid(np.linspace(column,column+1,54)/columns,
                       np.linspace(row,row+1,53)/rows)
-    D = field(X,Z,seed)
+    value = field(X,Z,seed)
+    D,lines = value if isinstance(value,tuple) else (value,np.zeros_like(X))
     x,z = (X-.5)*w,Z*h
-    edge = np.minimum(np.minimum(X,1-X)*w,np.minimum(Z-row/rows,(row+1)/rows-Z)*h)
+    edge = np.minimum(np.minimum(X,1-X)*w,np.minimum(Z-(row//2*2)/rows,(row//2*2+2)/rows-Z)*h)
     P = np.stack((x,0*x,z),-1)
     n = noise(P.reshape(-1,3),2.35,seed).reshape(X.shape)
     k = noise(P.reshape(-1,3),.43,seed+2).reshape(X.shape)
@@ -80,7 +89,8 @@ def panel(row=0,column=0,rows=4,columns=3,w=6.7,h=6.83,seed=4,field=grove):
     light = (.91+.14*n+.05*k)[...,None]*np.array([1.05,.86,.55])
     dark = (.94+.17*n+.14*k)[...,None]*np.array([.115,.265,.205])
     finish = dark+(light-dark)*leaf
-    D *= 1.21
+    finish *= (1-.8*lines)[...,None]
+    D = np.maximum(0,D*1.24-.027*lines)
     D += .009*n+.004*k
     D *= np.clip((edge-.023)/.094,0,1)
     D += .034*np.clip(1-abs(edge-.08)/.039,0,1)
