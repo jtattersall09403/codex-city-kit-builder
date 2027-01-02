@@ -217,3 +217,4 @@
 - The next pass uses a dark joint under three independently chipped blocks per tread. Give leaves an inset stalk and bring each fork into the branch. The sheave now has distinct rims, axle and track. Separate four terrace bays with supported lintels. R12 main check passed both stages.
 - The full Cycles view resolves the forepool floor, reflections and the ends of both cheeks without changing exposure, water level or any exported part. The quarry and quay now have distinct beds. Pack of all scenes completed cleanly.
 - R14 totals 1,730 models and 2,373,637 triangles. The cold reader cleared the kerb and pool and found only game water effects short at the newly stained quay. Use two further close angles to see the tread joints and chain track directly.
+- All 534 large placements still visible. Fresh readers found no wrong squares at the stair or the island. Closest details before comparison are at the lower newel and above the gauge.

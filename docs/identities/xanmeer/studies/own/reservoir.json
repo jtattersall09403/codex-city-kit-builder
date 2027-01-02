@@ -5,15 +5,15 @@
   "reservoir-up-the-steps.jpg"
  ],
  "renders_sha": [
-  "0a41fe311c047a9f433773a1fc81e4d93503843a60a8bd900ed459cf25c4786a",
-  "24cda02a5eb035e4d808e18e74c47b7f1e60e19b7838212496d8260b6dfd47ac",
-  "e753785a56323cbbb356faf327769b3a9bfe0c9eb8bdd8e8246f4df3987a7f64"
+  "2f0bdd2d0e4530585a8ea8c41bfb13d39333ae580175b2f4a456211b22a8c6ae",
+  "2545fac6c6c7558d8cb269939671692eb99594d63e8cc855efbd8259db1fb783",
+  "5c5db4cb57565e8759d3688bc4b65244e4ca621b08ead5824959773ef24c3b51"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The quay has broken paving, roots, chips, detailed ropework and a fitted boat. The terraces carry layered masonry, reliefs and planting across their full width. The post and stair edges are more regular than in the study."
+   "says": "The reliefs, layered terraces, worn quay, scattered rubble and fully tied boat give the scene comparable fullness. The broad stair flank and even growth along the lower ledge have less local variation than the study’s masonry and trailing vegetation."
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Projecting door reliefs, ring pulls and pivots, carved capitals and the deep jointed balcony carry detail down to the landing. The flanking serpent panels repeat more exactly than the surrounding worn stone."
+   "score": 97,
+   "says": "Deep layered door ornaments, pivots, ring pulls, inset parapet and stained capitals hold up close. The repeated serpent tablets have shallower edges than the surrounding carvings."
   }
  ],
  "squares": [
@@ -58,30 +58,34 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two planted terrace corners with serpent panels and a band of small glyphs",
+   "shows": "Two planted tiers of serpent piers, inset glyphs and stained stonework behind a leafy quay edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stone stair rail across rough masonry beside a brazier and the left door",
+   "shows": "Railed stair above a mottled triangular wall, fish relief behind, brazier and two flights down to the water",
    "wrong": [],
-   "small": []
+   "small": [
+    "The brown stair flank has little variation across its broad middle beyond surface staining."
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Eye rim over paired doors, layered piers and steps down to the basin",
+   "shows": "Painted double doors under the eye, ring pulls, flanking carved piers, fire and a hand relief across the terrace",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "End of lower terrace with painted corner pier above a row of recessed blocks",
+   "shows": "Outer serpent pier over a row of recessed stone panels partly covered by growth",
    "wrong": [],
-   "small": []
+   "small": [
+    "The growth along the low coping keeps a fairly even hedge line."
+   ]
   },
   {
    "render": 1,
@@ -100,16 +104,16 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Cracked green pedestal beside rope turns around a stone post, with chips at its foot",
+   "shows": "Chipped painted quay block and rope coiled round a stone post, tied to the boat beside weeds and loose stones",
    "wrong": [],
    "small": [
-    "The cap of the mooring post has a conspicuously regular polygonal rim on close inspection."
+    "The post cap has a regular polygonal outline."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Moored plank boat with internal ribs, cross benches and side pegs",
+   "shows": "Curving plank hull with ribs, benches and long shaft laid inside",
    "wrong": [],
    "small": []
   },
@@ -202,7 +206,7 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Planted roof corner behind the stair and balcony edge",
+   "shows": "Leaves spill over a striped ledge above the end of the parapet",
    "wrong": [],
    "small": []
   },
@@ -230,7 +234,7 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "High end of the stair rail beside a stepped capital over a jointed pier",
+   "shows": "Jointed rail climbs behind a stepped glyph capital and streaked pier",
    "wrong": [],
    "small": []
   },
@@ -251,17 +255,17 @@
   {
    "render": 3,
    "square": "B4",
-   "shows": "Outer terrace pier with foliage above a carved border",
+   "shows": "Planted outer pier with a trailing vine above the relief band",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Serpent panels on adjoining piers with broad stepped bases",
+   "shows": "Serpent tablets on both faces of a jointed pier above a mossy stepped base",
    "wrong": [],
    "small": [
-    "The same serpent and dots recur on adjacent faces with little variation in wear."
+    "The front tablet crosses the block joint with very little edge depth."
    ]
   },
   {
@@ -281,7 +285,7 @@
   {
    "render": 3,
    "square": "C4",
-   "shows": "Paved landing between the gate and fire stand, with planted terrace beyond",
+   "shows": "Paved landing between the brazier and pier bases with a recessed hand and spiral beyond",
    "wrong": [],
    "small": []
   }

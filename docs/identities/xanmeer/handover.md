@@ -1,12 +1,12 @@
 # Handover: xanmeer
 
-**In hand** — R14 built. Handover repairs all read. Check lower stair and sheave at closer range as well as the five well views. Complete island and gate reviews, then compare all three.
+**In hand** — Eight R14 views pass ownlook in studies/own. Waiting on gate and two gear and stair details. Then the combined comparison. The walk is clear, layout running.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
 The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
 
-The last full walk covered 11,675 exterior points and all nine rooms with no faults. Check again after the stair changes.
+The last full walk covered 10,420 exterior points and all nine rooms with no faults.
 
 ## What there is
 
