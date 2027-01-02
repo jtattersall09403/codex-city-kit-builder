@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, The bank profile in woven.py takes the offset on the whole surface. Use its outward vector at each point in leviathan_camp.py. Next recheck bank support with the exported hull.
+In hand, Window supports passed. Layout traced the last pinch to the boat prow beside the jetty in tower_shell.py. The clam baskets now clear the door too. Next verify the gangway, bank support and all crossings.
 
 ## For the lead
 

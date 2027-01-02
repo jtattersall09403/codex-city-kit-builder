@@ -142,9 +142,13 @@ def build():
     for r in A.rows(5.0, 2.0, (-9.0, -9.6, 0), .25, "rice", 1, gap=.42, z=.16):
         sc.plants.append(dict(id=r["id"], kind="rice", at=r["at"], tall=max(.5, r["high"]), turn=r["turn"]))
     sc.put("BoatNew", A.boat(P, 5.4, 1.2, 2), (-1.2, -6.6, 0), .5, "a boat of bundled reed")
-    sc.put("BoatNew", None, (8.4, 1.6, 0), 1.2)
+    # Come alongside, clear of the tall mooring pile. Board over the low
+    # gunwale amidships, between the bents, instead of climbing the prow.
+    sc.put("BoatNew", None, (6.94, 1.78, 0), -.015)
+    sc.put("ShellBoard", A.plank(P, 1.40, 1.02, DECK, .39, 8),
+           (7.04, 3.50, 0), -TAU/4, "a boarding plank over the gunwale")
     sc.put("ClamNet", A.hung_net(P, .9, 3, "shell"), d+[2.2, -3.4, .2], 0., "clams kept wet in a net")
-    for i, (x, y, tx, ty) in enumerate(((1.6, -4.6, -1.0, -.8), (9.6, -.8, -.5, 1.0), (15.2, 1.0, -.4, .9))):
+    for i, (x, y, tx, ty) in enumerate(((1.6, -4.6, -1.0, -.8), (9.6, .8, -.61, .95), (15.2, 1.0, -.4, .9))):
         sc.put(f"Moor{i}", A.moor(P, 2.9, 1.3, 40+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
     for i, (x, y) in enumerate(((10.6, -5.4), (17.6, 8.0), (-3.6, -11.6))):
@@ -162,7 +166,7 @@ def build():
             works.pole(n_, (*p[:2], -2.3), p+[0, 0, .25], .055, P.wood, seed=i+int(p[0]*3), tide=.1)
         TH.tides(n_, P, seed=i)
         sc.put(f"NetStakes{i}", n_, (0, 0, 0), 0., "a net hung between two stakes")
-    for i, a in enumerate((.6, 2.0, 3.3, 4.9)):
+    for i, a in enumerate((.6, 2.0, 2.72, 4.9)):
         sc.put("ClamRope", L_.clams(P, 1.3, 2, 3) if i == 0 else None, d+W.spin(a)*3.85+[0, 0, .1], a, "clams kept wet in baskets")
     sc.put("ShellHeap", L_.shell_heap(P, .9, .42, 40, 3), (3.4, 6.0, g_(sc, 3.4, 6.0)-.03), 0., "waste shell from the jewellers' ledges")
     for i, (x, y, a) in enumerate(((-1.7, .3, .5), (-1.2, 1.2, 1.9))):
