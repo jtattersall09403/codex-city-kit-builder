@@ -194,3 +194,4 @@
 - The round lamp floor had overshooting and short rectangles. Use its own boundary as the hull. Seat broken roof caps on sound posts. Lay a jointed wet skirt under the pit along the full perimeter and vary the stone piles and cuts at the yard.
 - The continuous field kept the relief intact, but pale stone on pale stone still lost the limbs from above. Leave aged green pigment in the low cuts, burnish the high branches. Repeat the water emblems at the submerged foot.
 - A line of blue shadow remained below the dressed edge of the quarry. Sample the earth more closely beside the drop and carry chips and swept stone dust up to the foot of the kerb.
+- The second yard drawing seats the perimeter on dressed blocks. Register the picture with the camp for blind review. Regenerate all records once the scene is signed off.

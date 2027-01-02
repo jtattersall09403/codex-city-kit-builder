@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Both rooms and the quay have square readings except for the latest wall in WellStair. R8 underway. Camp repair registered. Recheck the stone dust at the quarry perimeter in pit.py and refresh draft after the changes.
+**In hand** — R8 built 1590 models with the panel, the lighter wheel, dressed roof shoulders, round collision and stone skirting. Pit dust added during build needs one more build. Inspect walk and own look before combined closeup.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
