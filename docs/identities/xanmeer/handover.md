@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — GateRoom and island ownlook pass. R12 rebuild after cap collision and leaf group fixes in wells.py and mural.py. Next read WellStair and return eight cured pictures.
+**In hand** — R12 all models built, cost clear and 534 large references shown. Review WellStair and its three repaired views. Lower pit.py ground under the south stack and add quay tide bedding in wells.py.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

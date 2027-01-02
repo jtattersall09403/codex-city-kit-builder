@@ -209,3 +209,4 @@
 - Seven handover findings concern the measured game items, tree placeholders or appearance of water. Keep those readings with answers under README, What the study is held against. Cure all joins and surfaces.
 - The explorer walked 18 doors without a fault. The island clears each view with the continuous rail. Wrote the optional leaf relief and guide positions into the use pages.
 - Two lower mural rows had no leaves, so the renderer found two empty meshes. Distribute leaves by sequence across eight groups. Put a separate box under each projecting coping top to catch loose goods. The main test suite and one-place build both passed before R12.
+- The second handover reader cleared the roof and gate rail, found ground through the kerb near the south pile and wanted a stronger water stain. Fix both in the model. Keep the engine water exception for the air well.
