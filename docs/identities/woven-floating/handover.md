@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-All five scenes and twelve rooms are ready for intake from export/show-woven-floating once the checks on pull request 22 are confirmed. The latest change in leviathan_camp.py leaves the eastern approach to the gallery open. The final check results and source and export commits belong on that pull request.
+In hand, The full suite saw Thorn skins instead of the woven module and five room tests failed after 711 passed. Use a distinct module name everywhere in the kit and show. This is an import correction only. Next repeat the full build and suite and compare all payload hashes.
 
 ## For the lead
 

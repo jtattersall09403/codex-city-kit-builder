@@ -17,7 +17,7 @@ import math
 
 import numpy as np
 
-import skins as K
+import woven_skins as K
 from lite import beasts, cover, craft, reed, works
 from lite.mesh import Mesh
 

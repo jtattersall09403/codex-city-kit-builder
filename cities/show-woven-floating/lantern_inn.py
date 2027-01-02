@@ -390,7 +390,7 @@ def hull_store():
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
     for i, x in enumerate((-1.15, -.35, .45, 1.25, 1.95)):   # spare hides of the lantern on a rail, each folded over it, its two sides unlike
         def pair(i=i, x=x):                                 # each is two long strips of amber hide sewn down their middle, hung over the rail, cut to a tail
-            import skins as K
+            import woven_skins as K
             from shapely import Polygon
             q_, g_h = mesh.Mesh(), np.random.default_rng(40+i)
             for s in (1, -1):

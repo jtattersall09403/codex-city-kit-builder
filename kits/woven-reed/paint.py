@@ -84,7 +84,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
     cover.skin(m, S, P.skin, "hide", out, wide=.8, high=.45 if wall else 1.1, col=P.paints[-1], seed=seed, off=-.06 if wall else 0.)
     C = P.paints[:-1]
     if wall:                                                # a house's skin: each plane is a hide of its own, puckered along its seams and stitched to the next
-        import skins as K
+        import woven_skins as K
         U, a, T, b = K._measure(S, .3)
         L, H = a[-1], b[-1]
         u_, t_ = lambda x: float(np.interp(x, a, U)), lambda y: float(np.interp(y, b, T))

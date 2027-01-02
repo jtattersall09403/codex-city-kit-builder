@@ -18,7 +18,7 @@ room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windo
 | Long house | `W.run`, `run_inside` | a path; a width and a height, or one a point; section `round`, `loaf`, `ogive`, `slope` (one side: a bank, a lean-to); ends `door`, `wall`, `open` |
 | Round house | `W.round_`, `round_inside` | foot radius, height, profile `dome`, `hump`, `cone`, `basket`, `quill`, `lantern`; a lean; a door at each angle |
 | Skin of either | `skin=` | `thatch`, `woven` (mats in two tones), `wicker` (courses of cane in relief, with a mended patch), `painted` (hides sewn and patched), `hide` (many hides, stitched), `lit` (figures, a lamp behind), `shell`, `turf`, `reed` (bundles), `plank` (a hull), `none` |
-| The same skins on a surface of your own | `skins.bundled`, `wicker`, `pelts`, `planks`, `band` | any `S(u, t)`; they darken at a damp foot and a smoked roof by themselves; `flood=` draws the river's line |
+| The same skins on a surface of your own | `woven_skins.bundled`, `wicker`, `pelts`, `planks`, `band` | any `S(u, t)`; they darken at a damp foot and a smoked roof by themselves; `flood=` draws the river's line |
 | What holds it | `ribs=` | `reed` (bundles), `pole`, `bone` |
 | Door, window, smoke hole, tops | `W.leaf`, `mouth`, `window`, `smoke_cap`, `finial`, `vane`, `token` | one door size fits every house |
 | Legs | `W.stakes` | an outline, the floor's height and the mud's |

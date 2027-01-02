@@ -39,7 +39,7 @@ def _clay(m, P, r, h, inside=False, off=0., n=24, k=13, foot=0.):
     tone = np.array([(V(.78, .74, .66) if not inside else V(1.25, 1.18, 1.06))*(.80+.20*math.sin(math.pi*t*7))*((.55+.6*t) if not inside else 1.-.25*t) for t in T])
     C = np.repeat(tone[:, None], n+1, 1)
     if inside:
-        from skins import wet
+        from woven_skins import wet
         C = C*np.array([[(1. if i % 2 == 0 else .70)*(.86+.20*math.sin(3*a+4*t+1)*math.sin(5*a-7*t))*(1-.55*max(0., math.sin(2*a+1.3)*math.sin(6*t+a)-.45))*wet(t*h, 3*math.cos(a), 3*math.sin(a), .5, .5)*(1-.45*max(0, t-.62)/.38) for a in A] for i, t in enumerate(T)])[..., None]
     if not inside:                                          # green where the light still reaches it
         C = C*np.array([[V(1, 1, 1)*(1-.0)-V(.30, .08, .28)*max(0, math.sin(3*a+5*t))*t for a in A] for t in T])
@@ -91,7 +91,7 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
     R, H = r-.14, h-.14
     _clay(m, P, R, H, inside=True)
     rad = lambda z: float(np.interp(z/H, [_prof(t)[1] for t in np.linspace(0, 1, 60)], [_prof(t)[0]*R for t in np.linspace(0, 1, 60)]))
-    import skins as K
+    import woven_skins as K
     from sheets import painted
     W = lambda u, t: spin(u*TAU)*_prof(t)[0]*(R-.03)+Z*_prof(t)[1]*(H-.03)
     if P.painted:
