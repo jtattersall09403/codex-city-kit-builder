@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, The bearing test caught internal vertices above 2.5 m. In lake.py the tallest root now starts at 2.25 m and the test passes. Next regenerate the bank posts and inspect both repairs.
+In hand, kits/register.json counts 3649328 triangles including the through sills and stepped wall. The four stilt test files passed together across two runs. Next complete the final full model build and verify the two pictures.
 
 ## For the lead
 
