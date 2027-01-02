@@ -1,5 +1,5 @@
 {
- "made_at": "04ddf200d54c809504f2a7e90d6a214ec9be60e3",
+ "made_at": "8e4456acf0a70ff8289feb4041e9a525f7f8f0fc",
  "files": {
   "LOD/meshes/Argonia/WovenFloating/ARGWfArm0_lod_0.nif": {
    "bytes": 49936,
@@ -1254,8 +1254,8 @@
    "sha256": "8f4e6560479d51c7f15834a71f119beb94caccc8be54aa972b5720f3e784dc78"
   },
   "meshes/Argonia/WovenFloating/ARGWfFalseBank.nif": {
-   "bytes": 1273987,
-   "sha256": "120ba5ddfa130a674a3085b3603c71f12a7794752bded637fab6ce0b3bd4d12d"
+   "bytes": 1280369,
+   "sha256": "7808e48e3a5f20cd552f6b378a1d1b7d7287607295e5445533de0e874435bc44"
   },
   "meshes/Argonia/WovenFloating/ARGWfFamilyHome.nif": {
    "bytes": 613814,
@@ -1531,7 +1531,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfMoor1TAS.nif": {
    "bytes": 39860,
-   "sha256": "950046561c242044521f571fb96ddcea162af0b5ce2c9085aae95463be3dab52"
+   "sha256": "1f32b09d66c3f613e2b9a27d61655096735683612feb594cce7f98975fdf71fc"
   },
   "meshes/Argonia/WovenFloating/ARGWfMoor2.nif": {
    "bytes": 37019,
@@ -1772,6 +1772,10 @@
   "meshes/Argonia/WovenFloating/ARGWfSheavesSmall.nif": {
    "bytes": 43991,
    "sha256": "1e48bda8a1818aac4f448e66d2b5fb7e08a439ec8e03e29f476e173008623bb4"
+  },
+  "meshes/Argonia/WovenFloating/ARGWfShellBoard.nif": {
+   "bytes": 9872,
+   "sha256": "b145c61c5627c0ef0fe062f74d1d1a0b5d8b547bc97d74961152a56fd266250f"
   },
   "meshes/Argonia/WovenFloating/ARGWfShellBroken.nif": {
    "bytes": 1553044,
