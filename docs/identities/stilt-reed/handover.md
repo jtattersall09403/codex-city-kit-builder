@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, The first complete build wrote 1345 near and 130 far models. Records are in draft/bases.json, cost.json and lod/lod.json. Next refresh the bank records after lowering the root starts and draw the two changes.
+In hand, The full build refreshed draft/bases.json and cost.json. The housing and upper bearings remain unchanged. Next verify the masonry and roots in the new player pictures.
 
 ## For the lead
 
