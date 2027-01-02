@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The villa scored 96. Both readers found straight struts at the bank, scoring 82 in closeup. In lake.py the thicker roots now bend in two planes and fork earlier. In house.py rear plaster offsets follow sheet width. Next rebuild the lake and check the rear view.
+In hand, Full model bounds and costs in draft are current. All 49 tests passed together and the total remains 3649328 triangles. Next draw the bank and inspect its knees and wear.
 
 ## For the lead
 
