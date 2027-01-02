@@ -4222,11 +4222,11 @@
 "WrWood"
 ],
 "middle": [
--4.0,
-15.7,
+-5.3,
+13.9,
 -56.0
 ],
-"radius": 161.8
+"radius": 161.5
 },
 "ARGWfMoor2": {
 "triangles": 1009,
@@ -5091,6 +5091,18 @@
 12.4
 ],
 "radius": 109.5
+},
+"ARGWfShellBoard": {
+"triangles": 140,
+"sheets": [
+"WrWood"
+],
+"middle": [
+49.0,
+0.0,
+39.9
+],
+"radius": 82.6
 },
 "ARGWfShellBroken": {
 "triangles": 38887,

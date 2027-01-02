@@ -646,10 +646,11 @@
 {"id": "show-woven-floating/9aef1a8924d0aed6", "key": "ARGWfBenchLongTAS", "section": "tower-and-shell", "pos": [13097.0, 14042.0, 39.2], "turn": 1.2, "scale": 1.0, "what": "a bench of bundled reed"}
 {"id": "show-woven-floating/228d9b400c4fbc2f", "key": "ARGWfBedLongTAS", "section": "tower-and-shell", "pos": [13370.0, 13328.0, 0.0], "turn": -0.25, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}
 {"id": "show-woven-floating/2c9ac4855c913a05", "key": "ARGWfBoatNew", "section": "tower-and-shell", "pos": [13916.0, 13538.0, 0.0], "turn": -0.5, "scale": 1.0, "what": "a boat of bundled reed"}
-{"id": "show-woven-floating/89d277cd648aa3cd", "key": "ARGWfBoatNew", "section": "tower-and-shell", "pos": [14588.0, 14112.0, 0.0], "turn": -1.2, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/00cda5cec33f82d4", "key": "ARGWfBoatNew", "section": "tower-and-shell", "pos": [14485.8, 14124.6, 0.0], "turn": 0.015, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/3022b0c60861e7cd", "key": "ARGWfShellBoard", "section": "tower-and-shell", "pos": [14492.8, 14245.0, 0.0], "turn": 1.570796, "scale": 1.0, "what": "a boarding plank over the gunwale"}
 {"id": "show-woven-floating/47ce513c88abeb38", "key": "ARGWfClamNet", "section": "tower-and-shell", "pos": [15022.0, 14070.0, 14.0], "turn": -0.0, "scale": 1.0, "what": "clams kept wet in a net"}
 {"id": "show-woven-floating/aadca53c5bf45478", "key": "ARGWfMoor0TAS", "section": "tower-and-shell", "pos": [14112.0, 13678.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
-{"id": "show-woven-floating/b1f017ec73181c2d", "key": "ARGWfMoor1TAS", "section": "tower-and-shell", "pos": [14672.0, 13944.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
+{"id": "show-woven-floating/086392dce6b89e10", "key": "ARGWfMoor1TAS", "section": "tower-and-shell", "pos": [14672.0, 14056.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
 {"id": "show-woven-floating/e79891d8f77e4418", "key": "ARGWfMoor2TAS", "section": "tower-and-shell", "pos": [15064.0, 14070.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a mooring stake and its line"}
 {"id": "show-woven-floating/87901afaf43f8b6f", "key": "ARGWfLampAfloat", "section": "tower-and-shell", "pos": [14742.0, 13622.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
 {"id": "show-woven-floating/8d997c74177f4f42", "key": "ARGWfLampAfloat", "section": "tower-and-shell", "pos": [15232.0, 14560.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
@@ -660,7 +661,7 @@
 {"id": "show-woven-floating/63e0c16be6a968ce", "key": "ARGWfNetStakes1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a net hung between two stakes"}
 {"id": "show-woven-floating/92bdd27edcbf3e3b", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [15090.4, 14460.2, 7.0], "turn": -0.6, "scale": 1.0, "what": "clams kept wet in baskets"}
 {"id": "show-woven-floating/cc3f1afb6e42fe67", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14755.8, 14553.1, 7.0], "turn": -2.0, "scale": 1.0, "what": "clams kept wet in baskets"}
-{"id": "show-woven-floating/ed2836af2ab88881", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14601.9, 14265.5, 7.0], "turn": 2.983185, "scale": 1.0, "what": "clams kept wet in baskets"}
+{"id": "show-woven-floating/68b41d178ac25526", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14622.1, 14418.3, 7.0], "turn": -2.72, "scale": 1.0, "what": "clams kept wet in baskets"}
 {"id": "show-woven-floating/37c67eaefc1f278f", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14918.3, 14043.2, 7.0], "turn": 1.383185, "scale": 1.0, "what": "clams kept wet in baskets"}
 {"id": "show-woven-floating/1405ad01ed2bcaf2", "key": "ARGWfShellHeap", "section": "tower-and-shell", "pos": [14238.0, 14420.0, 35.6], "turn": -0.0, "scale": 1.0, "what": "waste shell from the jewellers' ledges"}
 {"id": "show-woven-floating/c5b5531003462f4d", "key": "ARGWfCreelStack", "section": "tower-and-shell", "pos": [13881.0, 14021.0, 41.1], "turn": -0.5, "scale": 1.0, "what": "eel traps, stacked"}

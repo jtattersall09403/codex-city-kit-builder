@@ -4031,6 +4031,18 @@
    29
   ]
  },
+ "ARGWfShellBoard": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -36,
+   28,
+   123,
+   36,
+   51
+  ]
+ },
  "ARGWfClamNet": {
   "model": "Argonia\\WovenFloating\\ARGWfClamNet.nif",
   "sig": "STAT",
@@ -4059,11 +4071,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfMoor1TAS.nif",
   "sig": "STAT",
   "obnd": [
-   -42,
+   -44,
    -40,
    -204,
    34,
-   71,
+   68,
    92
   ]
  },

@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, Window supports passed. Layout traced the last pinch to the boat prow beside the jetty in tower_shell.py. The clam baskets now clear the door too. Next verify the gangway, bank support and all crossings.
+In hand, 400 near and 85 distant files are accounted for with no stale models. All 24 door crossings passed before the boarding change. Next repeat the layout and tower crossings on the packed change.
 
 ## For the lead
 
