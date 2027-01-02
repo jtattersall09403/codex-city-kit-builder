@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All 534 large placements covered. Read the handover pictures, keep the improved gallery, compare all three spaces again and check the packed door walk. R11 built 1690 models.
+**In hand** — Reservoir 93 in studies/close/reservoir.json. Fix dock, stairs, tree and serpent in reservoir.py and ruin parts, lamp spacing and findings in draft/seen.json, then redraw.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

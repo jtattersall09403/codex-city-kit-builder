@@ -202,3 +202,4 @@
 - A low landing with its own steps and angled sight line lets a swimmer see the foot of the shaft. Corner spirals on weathered blocks replace the thin sign by the boat. Keep the waterline band only on solid wall.
 - The second design check calls for distinct hand outlines, paired floor finishes and worn thresholds. Make any hand with any digit missing, either handedness, plus blank and ported variants. Supply matching standing, carrying, prone and empty bays. All 69 alternatives pass the model writer.
 - The landing and new relief read at 95 across the shaft. The south kerb and the reverse view from the boat close the last gaps in the picture register. Named hydraulics.py as a reusable part to permit both sibling kits to draw on it.
+- R11 whole scores 92, 93, 96. Keep 93. Main passed. Walk clear in nine rooms, cost finds lamps 3.4 m apart. Inspect the sky slits and unsupported post before resubmission.
