@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, All forty views in draft/seen.json now read good. Export at source 04ddf200 contains 484 models. Walk sampling moved with the new rushes and reports three areas along the bank and rafts. Next inspect the precise walked points and confirm the jetty and frames.
+In hand, Eleven bank samples were outside the supporting wattle. Added a sloped return in leviathan_camp.py. Round raft samples are floating leaves at water level and the underside of the inn raft 42 cm below water, neither a walking surface. Next build the collision change and repeat the walk.
 
 ## For the lead
 

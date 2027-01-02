@@ -334,6 +334,10 @@ def false_bank(P, line):
         edge = [S(u,.07)+away(u)*(.55*(1-t)**.7+.13)-Z*1.15*(1-t)
                 for u in (i/24,(i+1)/24) for t in (0,.7,1)]
         m.hull(np.array([p+Z*d for p in edge for d in (-.18,.04)]))
+        # The grass lip projects past the thin wattle and the bent apron.
+        # Give the first handspan of turf its own sloping support.
+        lip = [S(u,s,.16) for u in (i/24,(i+1)/24) for s in (0,.075)]
+        m.hull(np.array([p-Z*d for p in lip for d in (0,.26)]))
     # the wattle that holds it up, seen from the gallery
     for i in range(16):
         u0, u1 = i/16, (i+1)/16
