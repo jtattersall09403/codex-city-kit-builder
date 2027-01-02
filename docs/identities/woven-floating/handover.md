@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-In hand, All 6407 exterior samples and twelve rooms clear on the rebuilt bank and landing. The previous underwater samples are explained in the cold review. Next verify the repacked jetty and run the final checks.
+In hand, Both register checks, studied, solved, loose and furnished pass. No shared changes owed. docs/kits.md includes the latest published scores. Next complete the layout and crossing checks, then verify the final export and isolated main check.
 
 ## For the lead
 
