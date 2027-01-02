@@ -146,10 +146,11 @@ def drawing(name):
     return paths
 
 
-def cut(m, subject, w, h, y, wet=True, course=0, count=1, invert=False, mirror=False, depth=.05):
+def cut(m, subject, w, h, y, wet=True, course=0, count=1, invert=False, mirror=False, depth=.05, window=None):
     """Centre x at zero, z at the bottom of the selected horizontal course."""
     paths = drawing(subject) if isinstance(subject,str) else subject
     panel = sh.box(.01,100*course/count+.36,99.99,100*(course+1)/count-.36)
+    if window is not None: panel = panel & sh.box(*window)
     layers = {}
     for pigment,width,xy in paths:
         region = (sh.LineString(xy).buffer(width/2,quad_segs=3) if width else sh.Polygon(xy))
@@ -211,3 +212,22 @@ def tablet(subject='fish', w=1.24, h=1.52, t=.18, wet=True, course=0, count=1,
         cut(m,paths,w-7*d,h,0.,wet,course,count,invert,mirror,carving*.58)
     m.solid((0,t/2,H/2),(w,t,H))
     return weather(m,damp=.21,green=.17)
+
+
+def picture_gate(part='leaf',subject='fish',w=5.,h=3.8,opening=1.64,
+                 head=2.45,t=.33,wet=True,invert=False):
+    """Cut through a single picture. Only the leaf turns around its left jamb."""
+    if not (0 < opening < w-.36 and 0 < head < h-.18):
+        raise ValueError('leave stone above and beside the opening')
+    lo,hi,b,z = dict(left=(-w/2,-opening/2,0,h),right=(opening/2,w/2,0,h),
+                     lintel=(-opening/2,opening/2,head,h),
+                     leaf=(-opening/2,opening/2,0,head))[part]
+    window = (50+100*lo/w,100*b/h,50+100*hi/w,100*z/h)
+    m,relief = Mesh(),Mesh()
+    pivot = -opening/2 if part=='leaf' else 0.
+    x = (lo+hi)/2-pivot
+    block(m,(x,t/2,b),(hi-lo-.01,t,z-b-.01),ch=.018,tone=.69)
+    cut(relief,subject,w,h,0.,wet=wet,invert=invert,depth=.072,window=window)
+    m.add(relief,(-pivot,0,0))
+    m.solid((x,t/2,(b+z)/2),(hi-lo-.01,t,z-b-.01))
+    return weather(m,damp=.34,green=.17)

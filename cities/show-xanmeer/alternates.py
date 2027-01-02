@@ -38,6 +38,13 @@ def stock():
         row = [(c,w/3,tuple(((x+100*j)/3,y) for x,y in pts))
                for j in range(3) if j!=i for c,w,pts in pictures.drawing('bearer')]
         add('gap-'+str(i),pictures.tablet,w=4.5,h=1.5,subject=row)
+    for part in ('left','right','lintel','leaf'):
+        for painted in (False,True):
+            add('portal-'+part+('-painted' if painted else '-dry'),pictures.picture_gate,
+                part=part,invert=True,wet=painted)
+    add('four-eye-ram',engines.load,paired=False,w=6.1,d=6.1,h=2.74)
+    for name,length in (('low',5.),('high',1.)):
+        add('ram-chain-'+name,engines.chain_run,length=length,link=.25,bar=.036)
     return result
 
 

@@ -196,3 +196,4 @@
 - A line of blue shadow remained below the dressed edge of the quarry. Sample the earth more closely beside the drop and carry chips and swept stone dust up to the foot of the kerb.
 - The second yard drawing seats the perimeter on dressed blocks. Register the picture with the camp for blind review. Regenerate all records once the scene is signed off.
 - The stairhead and foot reached 95 but the raised veins were still indistinct at the nearer upper rail. Cut a thin dark line down the branching wood and through each blade. All gift table contents are held items, including the pale stand-in for a skull.
+- Provide a real segmented picture opening and independent matching finishes so the builder need not hide a solid backing behind the reflection. Size the heavy ram explicitly and give pin heights and runs that fit at both ends.

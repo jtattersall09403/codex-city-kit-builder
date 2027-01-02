@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Finer tooling on mural.py built. New WellStair reading then combined closeup. Takeable list current. Walk R8 passed. Build next with stone dust and fine mural, then complete the picture register.
+**In hand** — Large ram and both heights of four runs plus a segmented picture gate pass the writer in alternates.py. R9 in progress. Review the upper rail and combined scene against the study.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
