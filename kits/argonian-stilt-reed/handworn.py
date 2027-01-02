@@ -617,7 +617,7 @@ def awning(w=2.8, l=2.0, high=2.6, fall=.40, seed=0, col=(.66, .60, .49), patche
             m.solid((sx*x, sy*y, high/2), (.16, .16, high))
             craft.bind(m, (sx*x, sy*y, H[sy]-.03), Z, .046, 4, REED, .0115, col=.8)
     for sy in (-1, 1):
-        hewn(m, (-x-.20, sy*(y-.055), H[sy]-.035), (x+.22, sy*(y-.055), H[sy]-.02), .032, WOOD, sides=6, seed=seed+sy+40, col=np.array([1., .90, .76])*.8, taper=.8, bow=.006, steps=3, foot=True)
+        hewn(m, (-x-.20, sy*(y+.027), H[sy]-.035), (x+.22, sy*(y+.027), H[sy]-.02), .032, WOOD, sides=6, seed=seed+sy+40, col=np.array([1., .90, .76])*.8, taper=.8, bow=.006, steps=3, foot=True)
     nx, ny = 29, 17
     U, T = np.linspace(-1, 1, nx), np.linspace(0, 1, ny)
     ph = g.uniform(0, 6.3, 5)

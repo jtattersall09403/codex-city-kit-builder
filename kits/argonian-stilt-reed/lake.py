@@ -8,7 +8,7 @@ from stock import BARK, COAST, DARK, WOOD, Mesh, V, Z, craft, works
 from lite import cover, grown
 
 
-def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
+def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
     """A standing tree with its roots in the mud, or a snapped length along +X."""
     if state not in ("sound", "wormed", "fallen") or not foot < 0 < top or r <= 0:
         raise ValueError((state, foot, top, r))
@@ -60,6 +60,24 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             knee = g.uniform(.60,1.22)*(.71+.20*(seed%4))
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
+            if buttressed:
+                # On the landward bank the exposed knees arch sideways
+                # before dropping vertically and dividing in the shallows.
+                side = np.cross(Z,u)*(-1 if (i+seed)%2 else 1)
+                spread = .79+.21*splay
+                rise = .77+.33*knee
+                path = [u*r*d*spread+side*b+Z*h*rise for d,b,h in (
+                    (.42,0,1.92),(.94,.025,1.28),(1.21,.09,.94),
+                    (1.52,.21,.76),(1.94,.30,.65),(2.16,.28,.41),
+                    (2.18,.20,.08),(2.33,.22,-.28))]
+                fork = [path[3],path[4]-side*.20-Z*.06,
+                        path[5]-side*.45,path[6]-side*.60+u*.15,
+                        path[7]-side*.63+u*.24]
+                grown.root(m,path,.48*r,.061,BARK,row="bark",moss=.96,
+                           flare=.36,sides=6,col=(.81,.88,.64),seed=seed+i)
+                grown.root(m,fork,.24*r,.033,BARK,row="bark",moss=.8,
+                           sides=4,col=(.74,.79,.57),seed=i+31)
+                continue
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
             if (i+seed)%2==0:

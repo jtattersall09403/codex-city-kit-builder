@@ -341,12 +341,10 @@ def HutHigh(r):
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "teeth", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
-    over = lambda: bone.cloak(.59, .96, .32, seed=5, col=(1., 1., 1.), dye=(.150, .118, .088), fringe=.055, sag=.148)
-    d("OverA", over, (1.75, .68, .547), E, "a cloth hung over the end of his bed")
-    d("OverA", None, (-1.75, .68, .547), P2, "a cloth hung over the end of his bed")
-    d("ThrownA", lambda: hang.thrown(.48, .65, .088, "sack", (.20, .19, .185), 4), (1.74, .66, .418), .08, "a cloth thrown over it")
-    d("BlankB", lambda: hang.thrown(.50, .62, .085, "sack", (.20, .185, .18), 9), (-1.74, .63, .419), -.1, "a cloth thrown over his bed")
-    d("BlankF", lambda: hang.fold(.50, .42, .115, "sack", (.19, .18, .18), 3, 6, .9), (-1.72, -.12, .425), -1.25, "a blanket folded")
+    # Keep these quilts inside the two laced rails. The sling falls
+    # 75 mm in the middle. One guard has drawn his cover back farther.
+    d("BlankA", lambda: gear.sling_cover(.94, 7), (1.75, .35, 0), E, "guard quilt with a turned cuff")
+    d("BlankB", lambda: gear.sling_cover(1.31, 13), (-1.75, .35, 0), P2, "the longer quilt")
     d("Skin", lambda: hang.pouch(.125, .40, 7, (.90, .74, .60)), (1.27, .02, .44), .4, "a water skin, slung from the bed")
 
     def stake():

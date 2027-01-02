@@ -94,6 +94,28 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, fra
     return m
 
 
+def sling_cover(length, seed, l=2.05, w=.85):
+    """A quilt tucked inside a slingbed, its turned cuff toward the pillow."""
+    if not 0 < length < l-.55:
+        raise ValueError(length)
+    m = Mesh()
+    U,T = np.meshgrid(np.linspace(0,1,33),np.linspace(0,1,19),indexing="ij")
+    x = -l/2+.15+length*U+.031*np.sin(8*T+seed)*U
+    y = (w-.245)*(T-.5)+.019*np.sin(8*U+seed+T*4)
+    u,t = (x+l/2-.085)/(l-.17), .5+y/(w-.12)
+    bed = .462-.075*np.sin(math.pi*u)**.7*np.sin(math.pi*t)**.8
+    wave = np.sin(15*U+4*T+seed)+.61*np.sin(25*T+6*U)
+    folds = np.sin(math.pi*T)*np.sin(math.pi*U)*(.013+.046*np.exp(-6*wave**2))
+    z = bed+.029+folds+.006*np.cos(U*18+T*20+seed)
+    grid = np.stack((x,y,z),axis=-1)
+    colour = np.array([.48,.31,.19] if seed%3 else [.37,.30,.21])
+    weave.cloth(m,grid,colour,"cane",1.4,.032,hem="lrtb",under=.65)
+    cuff = grid[-6:].copy()
+    cuff[...,2] += .026+.014*np.sin(np.linspace(0,math.pi,6))[:,None]
+    weave.cloth(m,cuff,colour*(1.25,1.32,1.38),"cane",1.5,.025,hem="lrtb")
+    return m
+
+
 def bunk(l=2.1, w=.95, tiers=1, who=COAST, seed=0, gap=1.25):
     """A ledge of split boards on posts for a held pallet: one, or two over each other with a rung to climb."""
     m = Mesh()

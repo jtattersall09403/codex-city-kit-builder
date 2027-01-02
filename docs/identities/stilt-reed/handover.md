@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 25 studies passed on their first completed builds. After the cold findings, the bedding and villa roof need another reading and the rear chart in InkHouse needs a new draw.
+All 25 studies passed before cold review. The follow-up reader passed the roof at 96 and found the awning rail at 92. The guard bedding at 90, rear roots at 91 and shop chart at 88 have new work for review.
 
-In hand, Salt, sail, herb and pearl displays pass at 95 to 98. A sill clipped the lower edge of the rear chart at 88 in InkHouse. Two battens in lakerooms.py now carry the skin 11 cm farther forward and the room passes. Next finish the roof and bed reviews and check the revised chart.
+In hand, The original throws still bridged the rail. Fitted covers in gear.py follow the sling and save 15372 room triangles. The rear posts in lake.py have arched knees and individual forks. The awning poles in handworn.py now stand outside the cloth. Next build and inspect the changed bedding, rear posts, awning and copyist chart.
 
 ## For the lead
 

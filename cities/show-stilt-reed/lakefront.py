@@ -41,7 +41,9 @@ def build():
             put(f"Bay{seed}{edges}",lambda:lake.bay(seed=seed,edges=edges),4.8*i+2.4,4.8*j+2.4,STREET)
     def tree(x,y,h,i):
         state = "wormed" if i==2 else "sound"
-        put(f"Leg{int(h*10)}x{i}",lambda:lake.trunk(top=h-.55,state=state,seed=i),x,y,0)
+        rear = y > 14
+        put(f"Leg{int(h*10)}x{i}"+("Back" if rear else ""),
+            lambda:lake.trunk(top=h-.55,state=state,seed=i,buttressed=rear),x,y,0)
         if i!=3:
             put("Lantern",lambda:gear.lamp(COAST,"bracket"),x,y-.47,h-1.24)
     for i in range(-3,4):
