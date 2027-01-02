@@ -136,7 +136,7 @@
 {"id":"xanmeer/104d9af4b21a40cb","mesh":"ARGXanArchitraveCAE6","type":"STAT","slot":null,"position":[-2.3,12.28,3.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/43db5d69a3d1b3c3","mesh":"ARGXanBearingBF3E","type":"STAT","slot":null,"position":[0.0,11.93,3.28],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/937955f2b04a4a4f","mesh":"ARGXanWheel1E0C","type":"STAT","slot":null,"position":[0.0,11.93,3.28],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
-{"id":"xanmeer/b37c10d995595764","mesh":"ARGXanTablet833F","type":"STAT","slot":null,"position":[0.0,13.76,4.48],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
+{"id":"xanmeer/366f3ba9f63afdc9","mesh":"ARGXanTabletF5B1","type":"STAT","slot":null,"position":[0.0,13.76,4.48],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/fbaa43006abcaea0","mesh":"ARGXanPier194E","type":"STAT","slot":null,"position":[-1.95,12.79,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/eac8312487a67dcb","mesh":"ARGXanNewel67B8","type":"STAT","slot":null,"position":[-1.95,12.79,3.42],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/4c673ec6f8d5c5e3","mesh":"ARGXanGauge7328","type":"STAT","slot":null,"position":[-5.99,13.76,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/GateRoom"},
@@ -198,4 +198,4 @@
 {"id":"xanmeer/8eefb08aacc920cb","mesh":"ARGXanTablet1108","type":"STAT","slot":null,"position":[6.81,4.89,1.25],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/6bb597b84c502189","mesh":"ARGXanTabletDCD8","type":"STAT","slot":null,"position":[6.81,3.91,1.25],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/GateRoom"},
 {"id":"xanmeer/b89cbf697ff1e0f3","mesh":"ARGXanLowTable08F4","type":"STAT","slot":null,"position":[-4.2,0.82,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/GateRoom"},
-{"id":"xanmeer/db2736e330ba901f","mesh":"ARGXanLowTable08F4","type":"STAT","slot":null,"position":[4.2,0.82,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/GateRoom"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":168705,"draws":354,"placed":176,"models":123,"lights":7},"ref_frame":"metres-ccw"}
+{"id":"xanmeer/db2736e330ba901f","mesh":"ARGXanLowTable08F4","type":"STAT","slot":null,"position":[4.2,0.82,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/GateRoom"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":171776,"draws":354,"placed":176,"models":123,"lights":7},"ref_frame":"metres-ccw"}

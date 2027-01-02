@@ -240,7 +240,7 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
     ring = [c[i] for i in range(4)]
     v = look.BAND[crown][2]*.92; z = h-.10; t = TRIM[who]
     order = next(([(i+q) % 4 for q in range(len(walls))] for i in range(4) if all((i+q) % 4 in walls for q in range(len(walls)))), walls); path = ring if len(walls) == 4 else [c[i] for i in order]+[c[(order[-1]+1) % 4]]; shut = len(walls) == 4      # the built sides in the order one walks them, from the one after the gap
-    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), *([] if state == 'broken' else [(-.10, z+v+.18, -.10, z+v+.18+parapet*.86, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)])], shut)
+    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .26, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), *([] if state == 'broken' else [(-.10, z+v+.18, -.10, z+v+.18+parapet*.86, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)])], shut)
     z += v; k = len(path) if shut else len(path)-1
     for i in range(k):
         a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); L = np.hypot(*(e-a)); course(m, a-u*.26*(shut or i > 0), a+u*(L-(.40 if shut or i < k-1 else 0)), z, .26, .26, .66, R, 1.5, .045, 'd', loose, 0, rough=rough)
@@ -366,7 +366,7 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
         for A_, n_ in ((rot(0), ('serpent', 'tree', 'keeper')[i % 3]), (rot(math.pi/2), 'tree'), (rot(-math.pi/2), 'keeper')): x0, y0, x1, y1 = look.PANEL[n_]; hp = w*.40; zp = 1.36+b_+.05; hh_ = min(low-.42-zp, hp*2*(y1-y0)/(x1-x0)*.5*(1 if n_ != 'serpent' else 1)); hw_ = min(hp, hh_/((y1-y0)/(x1-x0))*1.); yy = w*(1-.08*.70)/2+.002; m.quad('XanRelief', *[A_ @ np.array((s_*hp, -yy, z_))+(x, .28, 0) for s_, z_ in ((-1, zp), (1, zp), (1, zp+hh_), (-1, zp+hh_))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.)      # and a figure over it
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
     course(m, (0, 0), (L, 0), low, h-.22-low+.02, .02, .62, R, 1.9, .04, '', .006); v = look.BAND[crown][2]*.92; z = h-.10
-    sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
+    sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .85), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .26, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
     course(m, (0, 0), (L, 0), z, .26, .26, .66, R, 1.5, .045, 'd', .010); course(m, (.02, 0), (L-.02, 0), z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', .015)
     m.quad('XanFlag', (0, .1, z+.22), (L, .1, z+.22), (L, d, z+.22), (0, d, z+.22), None, .95); m.solid((L/2, .3, (low+z+.22)/2), (L, .6, z+.22-low)); m.solid((L/2, d/2, z), (L, d, .44)); m.solid((L/2, .2, z+.22+(parapet+.1)/2), (L, .45, parapet+.1))
     for s, k in ((0, sides[0]), (1, sides[1])):
@@ -450,7 +450,20 @@ def _sawn(m, P, x0, x1, z0, z1, o, t, R, i):
 def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
     """A slab of the living rock as the wedge left it: it swells and breaks in facets, true only at its rim."""
     nx, nz = max(3, round((x1-x0)/.22)), max(3, round((z1-z0)/.22)); X, Z = np.meshgrid(np.linspace(x0, x1, nx+1), np.linspace(z0, z1, nz+1)); D = .62*g.uniform(-.09, .13, X.shape); D[1:-1, 1:-1] = .5*D[1:-1, 1:-1]+.125*(D[:-2, 1:-1]+D[2:, 1:-1]+D[1:-1, :-2]+D[1:-1, 2:]); D *= 1.5; D[[0, -1]] = 0; D[:, [0, -1]] = 0; X[1:-1, 1:-1] += g.uniform(-.05, .05, X[1:-1, 1:-1].shape); Z[1:-1, 1:-1] += g.uniform(-.05, .05, Z[1:-1, 1:-1].shape)
-    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+.7*D+g.uniform(-.025, .025, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/1.9+u, Z/1.9+u], -1), C[..., None]*np.ones(3), smooth=True)
+    # The wedge splits the bed down a crooked line. Keep both lips sharp.
+    j = nx//2
+    C = t*(1+.7*D+g.uniform(-.025, .025, D.shape))
+    X,Z,D,C = [np.insert(a,[j,j],a[:,[j,j]],axis=1) for a in (X,Z,D,C)]
+    X[:,j] -= .038
+    X[:,j+2] += .029
+    D[1:-1,j+1] = np.maximum(D[1:-1,j+1]-.091,-.096)
+    C[:,j+1] *= .21
+    C[:,j] *= 1.14
+    C[0] *= .57
+    C[:,-1] *= .71
+    Q = np.array([[P(x,z,o+b) for x,z,b in zip(*row)] for row in zip(X,Z,D)])
+    m.grid('XanRock', Q, np.stack([(run+X)/1.9+u, Z/1.9+u], -1),
+           C[..., None]*np.ones(3), smooth=False)
 
 
 def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):

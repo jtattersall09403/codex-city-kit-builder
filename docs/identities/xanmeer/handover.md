@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Drawing the three reservoir spaces from reservoir.py after checking the river lintel and stair meshes. Next seal the court roof and face exposed quarry cuts.
+**In hand** — R12 room records clear. Redrawing roof, pit, landing and three reservoir spaces. Rebuild after outside.py seal and quarry work, then check cost, layout and closeups.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
