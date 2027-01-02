@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R14 records clear. Read the three repaired views from draft/seen.json, then review R14 stairs, island and mechanism. Full build still running.
+**In hand** — R14 built. Handover repairs all read. Check lower stair and sheave at closer range as well as the five well views. Complete island and gate reviews, then compare all three.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
