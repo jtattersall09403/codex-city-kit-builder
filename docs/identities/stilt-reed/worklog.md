@@ -188,3 +188,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Update measured cost and distant meshes for the bank. The full build made 3649712 triangles. Registry and cost checks passed and all 49 tests passed. Records are in draft and kits/register.json. Next review only the changed bank roots.
 - Publish the bank with smoothly tapering roots. The bank picture in progress/views now shows the continuous curves. Next check the root profiles and final cold reading.
 - Grow the buttresses directly from the post surface. The cold reading passed but the study reader scored the root joins 84. In lake.py the bank trunks now divide into rounded mossy lobes with continuous bark and no crossing root tubes. Next build and inspect the unified bark.
+- Record the full continuous bark build. The register and draft record 3649772 triangles. Cost, register and 49 tests passed. Next draw the bank at full resolution.

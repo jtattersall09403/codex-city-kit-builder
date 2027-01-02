@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The cold reading passed but the study reader scored the root joins 84. In lake.py the bank trunks now divide into rounded mossy lobes with continuous bark and no crossing root tubes. Next build and inspect the unified bark.
+In hand, The register and draft record 3649772 triangles. Cost, register and 49 tests passed. Next draw the bank at full resolution.
 
 ## For the lead
 
