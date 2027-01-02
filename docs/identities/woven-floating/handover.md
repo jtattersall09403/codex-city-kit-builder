@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-In hand, The tower crossing passed and the updated lagoon view covers the moved boat. Layout caught the end of the new turf backing at the eastern approach. Stop it one bay short in leviathan_camp.py. Next verify that the gallery stays accessible and read the new lagoon view.
+All five scenes and twelve rooms are ready for intake from export/show-woven-floating once the checks on pull request 22 are confirmed. The latest change in leviathan_camp.py leaves the eastern approach to the gallery open. The final check results and source and export commits belong on that pull request.
 
 ## For the lead
 
@@ -42,7 +42,7 @@ The build has 400 near models, 85 distant models and 62 other files. Use the sou
 
 ## Cold review
 
-All forty handover pictures were read independently. The six initial findings led to a continuous hide lining under the tower rim, independent rushes, a bound kitchen floor, varied cases of books, gallery splints and individual sedge tips. The second reader marked all thirteen changed pictures good. The original comments remain in draft/seen.json. Hand.py is for new pictures only. Replacing a reviewed picture requires keeping the old finding with tools/handover.py cured.
+All forty handover pictures were read independently. The six initial findings led to a continuous hide lining under the tower rim, independent rushes, a bound kitchen floor, varied cases of books, gallery splints and individual sedge tips. The second reader marked all thirteen changed pictures good. A further independent reading cleared the new lagoon view after the boat came alongside. The original comments remain in draft/seen.json. Hand.py is for new pictures only. Replacing a reviewed picture requires keeping the old finding with tools/handover.py cured.
 
 The full walk sampled 6,407 exterior points and all twelve rooms without a fault. The sample grid depends on the median of the references. Before the boarding change it also sampled the scum and weed 3–5 mm above water beside RaftRound and the immersed bottom face 42 cm below the water inside RaftGreat. The vegetation yields to swimmers and the lower face encloses the buoyant body, so neither is a walking surface. The turf lip of FalseBank needed real support and now has a sloped solid.
 
@@ -69,7 +69,7 @@ python build.py                      # writes only the models that changed
 cd ../..
 python tools/explore.py show-woven-floating --all
 python cities/show-woven-floating/wide.py --all
-python cities/show-woven-floating/hand.py
+python cities/show-woven-floating/hand.py   # first registration only, see Cold review above
 python tools/explore.py show-woven-floating --drawn --walk
 python kits/core/lite/layout.py cities/show-woven-floating
 python tools/export.py push show-woven-floating
