@@ -2,7 +2,7 @@
 
 2 January 2027. Sixteen of seventeen passed. The camp remains. Forty handover pictures are in draft/pictures.
 
-In hand, Full layout found four buildings with detached lights and a pinch on ShellPlank. woven.py and tower_shell.py now give the frames real depth and widen the jetty to 1.65 metres. Next build all five scenes, repeat layout and have the camp read.
+In hand, The camp comparison is cut. The corrected views and old verdicts are in draft/pictures and draft/seen.json. Next review thirteen views independently and test the new window backing and walkway.
 
 ## For the lead
 
