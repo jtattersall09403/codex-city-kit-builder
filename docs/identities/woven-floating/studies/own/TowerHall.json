@@ -6,54 +6,54 @@
   "tower-and-shell-5-right.jpg"
  ],
  "renders_sha": [
-  "c4ef9e74c04d055b996fc31e91d4291c0d33df3ee7ea63c8b58a5d0b0f492d5e",
-  "65e19f0d3099af1ed68f9d08beb63a436508668c90d7f6638d0e4ebf7fc2f58b",
-  "358578cb7e04c01d0524ec2cd32a0de759794d180fc5ba16872876a2c8787e56",
-  "ee447effab4a59248fb486ab896251a35ea44cdbae0be6c007288e7695e4250e"
+  "933525498f5a72f52ac5f6e688ff09e89f6c73e020f6305c9f3d2e4ac78228c1",
+  "d78f6b393ac2163e1a62e25f56960f78f0412ec0c37ca0a5a912495299ead2f7",
+  "a472c6262e8c605801475caf22a9c1e782ff0030de5bf40b3212cd25eb54de96",
+  "533811d9d9343b4e2ad04c315b55e3b493e1103c02b1f669f8fa8e2d62734634"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "Layered stores, net, fraying and structural detail hold up overall despite the boat lashings."
+   "score": 96,
+   "says": "Rich layers of hung reeds, strands, net, rope and stores carry through to the stair. The large wall has more regular courses and less weathering."
   },
   {
    "render": 2,
    "score": 98,
-   "says": "Crusted logs, cracked hearth, distinct mat weaves and tied rungs sustain detail to the floor."
+   "says": "Deeply cracked fire clay, charred ends, patterned matting and the bound ladders have distinct surface scales and convincing contact."
   },
   {
    "render": 3,
    "score": 97,
-   "says": "Fine mesh, fabric loft, bound shelving and peg details reward inspection."
+   "says": "Mesh droops in several planes, binding follows the straw and woven bedding rises in folds. The dangling straw tips are angular."
   },
   {
    "render": 4,
    "score": 95,
-   "says": "Split tread ends, handline and ragged courses carry the simpler wall, though the reeds have more regular spacing."
+   "says": "Split stair ends, sagging rail, beam rings and window ties hold up close. Reed courses behind are more evenly striped and less mottled."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Guard lines across pole and net",
+   "shows": "Twin guard ropes crossing an upright beside hanging mesh",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Reed boat belly and herbs",
-   "wrong": [
-    "Three lashings break into separate strips across the light hull"
-   ],
-   "small": []
+   "shows": "Bound reed hull above flowering bunches",
+   "wrong": [],
+   "small": [
+    "Reeds turn a sharp corner at the bow"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Ring supports and seed heads",
+   "shows": "Radial timbers and straw bunches over a corded wall",
    "wrong": [],
    "small": []
   },
@@ -74,17 +74,17 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Ladder between jars and bedding",
+   "shows": "Ladder head beside netting, jars and bedding",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Landing over grille",
+   "shows": "Stair head against a barred opening",
    "wrong": [],
    "small": [
-    "White flecks at right beam"
+    "Pinpricks of light through the underside of the landing"
    ]
   },
   {
@@ -104,14 +104,14 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Rungs and table of jars",
+   "shows": "Bound rungs in front of pottery and hanging coils",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Cooking frame and shelving",
+   "shows": "Tripod lashings, cups and cracked clay base",
    "wrong": [],
    "small": []
   },
@@ -132,17 +132,17 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Ladder and bedding above coils",
+   "shows": "Ladder against straw lip below striped bedding",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Stair head and window",
+   "shows": "Open steps beside landing poles and window",
    "wrong": [],
    "small": [
-    "White glints along timber joints"
+    "A few white slivers beneath landing planks"
    ]
   },
   {
@@ -164,14 +164,14 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Ladder feet by reed bench",
+   "shows": "Ladder feet on woven mat beside straw bench",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Pot and stacked mats",
+   "shows": "Suspended pot and rolled textiles along wall",
    "wrong": [],
    "small": []
   },
@@ -192,14 +192,14 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Tripod foot, hearth and mat",
+   "shows": "Tripod foot beside cracked fire ring and diamond mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Charred logs in clay ring",
+   "shows": "Logs in raised clay hearth beside dark woven border",
    "wrong": [],
    "small": []
   },
@@ -220,21 +220,21 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Knotted screen on rail",
+   "shows": "Mesh hung in scallops under rope and drying herbs",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Herb sprays above coils",
+   "shows": "Leafy and flowering sprays over coils on timber",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Landing pole and hanging line",
+   "shows": "Light post and two lines of straw edging",
    "wrong": [],
    "small": []
   },
@@ -257,17 +257,17 @@
   {
    "render": 3,
    "square": "B3",
-   "shows": "Blanket beside tied reeds",
+   "shows": "Blanket and rolled mat beneath four coils",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Landing end grain and rope",
+   "shows": "Landing beam end tied to upright by bedding",
    "wrong": [],
    "small": [
-    "Light specks through boards"
+    "Thin dotted streaks on underside in front of window"
    ]
   },
   {
@@ -294,28 +294,28 @@
   {
    "render": 3,
    "square": "C4",
-   "shows": "Crossed sticks before shelves",
+   "shows": "Grained support beside grille, hanging shells and cup",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Coils below drying plants",
+   "shows": "Leaf tips over rope rack beside stud",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Landing pole and long cords",
+   "shows": "Two vertical ropes and stray straw against reed wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Handline and wall batten",
+   "shows": "Diagonal line over curved timber wall rail",
    "wrong": [],
    "small": []
   },
@@ -329,17 +329,19 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "Striped bedding behind reed lip",
+   "shows": "Striped blanket behind bound straw edge",
    "wrong": [],
-   "small": []
+   "small": [
+    "The blanket foot ends in a nearly vertical cut"
+   ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Landing ends on poles",
+   "shows": "Landing boards and round beams above window",
    "wrong": [],
    "small": [
-    "White hairlines at dark beam"
+    "Fine bright seams near stair joint"
    ]
   },
   {
@@ -359,14 +361,14 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Coils before shelf and cup",
+   "shows": "Tooth pendants and heavy coils beside shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Window above shell rack",
+   "shows": "Grilled window above pot, shell strings and rope",
    "wrong": [],
    "small": []
   },

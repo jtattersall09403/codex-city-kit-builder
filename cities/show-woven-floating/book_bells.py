@@ -332,7 +332,13 @@ def lots(r, shelf, titles, why, goods="household", skip=()):
             l = w*(g.uniform(.86, .96) if (k+i) % 2 else g.uniform(.50, .62))
             s = 1 if g.random() < .5 else -1
             c = spin(a) @ np.array([s*(w-l)/2, .04, 0])
-            r.mesh.add((F.laid_books if g.random() < .34 else F.old_books)(P, l, min(.29, h-.05), .20, int(g.integers(999))), (x+c[0], y+c[1], z), a, tint=.62)
+            stacked, seed = g.random() < .34, int(g.integers(999))
+            # Separate cases often have identical bay counts. Give the
+            # bindings their own dyes without changing the loose stock.
+            offset = sum(ord(ch)*(j+1) for j,ch in enumerate(shelf))
+            height = min(.29,h-.05)*(.68+.08*((offset+k+3*i)%5))
+            books = (F.laid_books if stacked else F.old_books)(P,l,height,.20,seed+offset)
+            r.mesh.add(books, (x+c[0], y+c[1], z), a, tint=.48+.09*((seed+offset)%4))
             c = spin(a) @ np.array([-s*l/2, 0, 0])
             q["position"][:2], q["extent"][0] = r3([x+c[0], y+c[1]]), round(w-l-.02, 3)
             if q["extent"][0] < .24:
@@ -391,7 +397,7 @@ def rider_room():
     rl = T.radius(zl)
     st, a1 = F.round_stair(P, 3.6, 1.04, zl, .10, 2.15, 2, radius=lambda z: T.radius(z+1.65)-.13)
     m.add(st)
-    r.add((F.ring_shelf(P, rl, zl, 2.12, a1-.01, a1+3.5, 5, posts=False, rail=.9), []), id="loft")
+    r.add((F.ring_shelf(P, rl, zl, 2.12, a1-.01, a1+3.5, 5, posts=False, rail=.9, splints=True), []), id="loft")
     r.add(F.hearth(P, .62, 5, stones=14), (0, .75, 0))
     r.fires.append(dict(id="hearth", kind="cook", at=[0, .75, .22], width=.76, light=True, fixture="built in"))
     for i, q in enumerate((2.75, 3.65)):

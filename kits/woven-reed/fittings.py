@@ -275,7 +275,7 @@ def round_shelf(P, R, a0, a1, zs=(.45, .95, 1.45, 1.95), deep=.30, seed=0, radiu
     return m, spots
 
 
-def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tread=True, bays=None, brace=.85):
+def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tread=True, bays=None, brace=.85, splints=False):
     """A ledge round the inside of a round wall, at any height: where a family sleeps, or the gallery under a roof. Walked on. z is its top."""
     m = Mesh()
     n = bays or max(5, round((a1-a0)*R/1.5))
@@ -286,6 +286,13 @@ def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tr
         k = max(1, round(wide/F.tall("reed")))
         G = np.array([[spin(a)*(r0+(r1-r0)*j/k)+Z*(z-(0 if s > 0 else .07)) for a in A] for j in range(k+1)])
         m.grid(F.mat, G, np.array([[((a-a0)*R/2, F.v("reed", .06+.88*abs((j+1) % 2-1 if j % 2 else 1))) for a in A] for j in range(k+1)]) if False else np.array([[((a-a0)*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.2)*c, True, flip=s > 0)
+    if splints:
+        for j,a in enumerate(A[1:-1]):
+            # The foot of each mat overlaps the next under a split cane.
+            for offset in (-.014,.014):
+                start = spin(a)*r0+spin(a+TAU/4)*offset+Z*(z+.009)
+                craft.rope(m,[start,start+spin(a)*(r1-r0)],.016,F,sides=5,
+                           col=.48 if j%2 else .66,tail=False)
     cover.bundle(m, [spin(a)*r0+Z*(z-.035) for a in A], .075, F, tie=.55, sides=7, seed=seed, col=P.age(.1), rope=.014)
     for i in range(n+1 if a1-a0 < TAU-.01 else n):
         a = a0+(a1-a0)*i/n

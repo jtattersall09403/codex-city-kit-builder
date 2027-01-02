@@ -41,6 +41,28 @@ def turf(m, S, out, P, seed=0, metres=4.):
             craft._quad(m, P.turf, [a, b, b+d*h, a+d*h], [(f, va), (f+.2, va), (f+.2, vb), (f, vb)], V(.80, .76, .58)*k*g.uniform(.8, 1.1), [way((u0+u1)/2, t)]*4)
 
 
+def blades(m, P, a, b, up, length, face, col, g, count=5):
+    """Splayed, tapered leaves, their roots buried in a bundle or the lake bed."""
+    across = unit(b-a)
+    for i in range(count):
+        root = a+(b-a)*(i+g.random())/count
+        height = length*g.uniform(.52,1.12)
+        spread = face*g.uniform(.06,.32)+across*g.uniform(-.22,.22)
+        width = across*g.uniform(.009,.026)
+        knee = root+height*(up*g.uniform(.42,.72)+spread*.18)
+        tip = root+height*(up+spread)
+        colour = col*g.uniform(.62,1.24)
+        t = g.uniform(.10,.85)
+        v = P.fibre.v("reed",t)
+        uv = [(0,v), (0,P.fibre.v("reed",t+.04)), (.26,v),
+              (.26,P.fibre.v("reed",t+.04)), (.5,v)]
+        verts = np.array([root-width, root+width, knee-width*.7, knee+width*.7,tip])
+        ix = np.array([0,1,3,0,3,2,2,3,4])
+        if np.dot(np.cross(across,up),face)<0:
+            ix = ix[::-1]
+        m.tris(P.fibre.mat,verts[ix],np.asarray(uv)[ix],colour,[face]*9)
+
+
 def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, True)):
     """A wall of standing sedge, left uncut, along a line on the ground: stems by the armful, dark in the heart, feathered over. `ends`: cut square, so its straw shows."""
     m, g = Mesh(), np.random.default_rng(seed)
@@ -62,11 +84,12 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
             c = leaf*g.uniform(.62, 1.10)
             cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=8, col=c, rope=0, pinch=.80, seed=seed*31+i)          # tied hard, by its own cord
             tip = p+o*thick*.36+Z*(H-.12)+q_
-            for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
-                b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
-                cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)
-            for r, d_ in ((-1, 0), (1, .10), (1, -.16)):
-                cover.fringe(m, tip-way(t)*w*1.25*r+o*d_, tip+way(t)*w*1.25*r+o*d_, unit(Z+o*(g.uniform(-.1, .3)+d_*2)+way(t)*g.uniform(-.3, .3)), g.uniform(.8, 1.4), unit(o*r+Z*.2), F, c*(1.1 if r > 0 else .8), g)
+            for z_ in (.12, .52):
+                root = p+o*(thick*.42+w*.45)+Z*H*z_+q_*z_
+                blades(m,P,root-way(t)*w*.7,root+way(t)*w*.7,-Z,.74,o,c,g,4)
+            for d_ in (.12,-.10):
+                root = tip+o*d_-Z*.15
+                blades(m,P,root-way(t)*w*.81,root+way(t)*w*.81,Z,1.06,o,c,g,8)
         # The retaining bars carry the bindings at each pole.
         for z in (.30, .66):                                # two rails a side hold it up, lashed to a post at every length
             Q = [at(t)+np.cross(way(t), Z)*side*(thick*.46+.24)+Z*high*z*(1+.03*math.sin(t*2+seed)) for t in np.linspace(.0, s[-1], max(3, round(s[-1]/1.6)+1))]
@@ -86,7 +109,7 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
                 a, b = p+o*thick*.42*(-1+2*j/3), p+o*thick*.42*(-1+2*(j+1)/3)
                 h = high*g.uniform(.84, .95)
                 craft._quad(m, F.mat, [a+f*.03*j, b+f*.03*j, b+Z*h, a+Z*h], [(j*.3, va), (j*.3, vb), (j*.3+h/2, vb), (j*.3+h/2, va)], np.array(P.age(.1))*g.uniform(.5, .8), [f]*4)
-                cover.fringe(m, a+Z*h, b+Z*h, Z+f*.1, .7, f, F, leaf, g)
+                blades(m,P,a+Z*h,b+Z*h,Z,.7,f,leaf,g)
     for a, b in zip(q, q[1:]):
         d = b-a
         m.solid((a+b)/2+Z*high*.42, (np.linalg.norm(d)+.1, thick*.86, high*.84), math.atan2(d[1], d[0]))

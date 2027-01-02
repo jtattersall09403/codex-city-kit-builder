@@ -881,6 +881,13 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .39 if skin == "thatch" else .32 if skin=="shell" else .09)
     if kind == "quill" and cut >= 1:                       # the lip: a rolled hoop the hides are drawn over and tied down to
+        # A continuous return of dark hide behind the flare. Faceted sails
+        # can otherwise cut inside the circular hoop and show sky below it.
+        U = np.linspace(0, TAU, 81)
+        lining = np.array([[T.at(a,t)-spin(a)*inset for a in U]
+                           for t,inset in ((.77,.08),(.84,.04),(.87,.12),(.92,.12))])
+        uv = np.array([[(a*r/2, P.skin.v("hide",v)) for a in U] for v in (.08,.48,.65,.92)])
+        m.grid(P.skin.mat, lining, uv, (.26,.16,.10), True)
         cover.bundle(m, [T.at(q, .84, lift+.02) for q in np.linspace(0, TAU, 41)], .15, P.fibre, tie=.34, sides=8, seed=seed+9, col=P.age(age+.1), rope=.014)
     if top and cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
         cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)

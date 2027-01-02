@@ -88,7 +88,7 @@ def _cells(shape, size, seed):
                     yield k
 
 
-def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None):
+def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None, bound_edges=False):
     """Cut reed laid by the armful, each lay its own way and age, over any outline with holes: a floor to walk on. walk: a line people tread, paler and finer."""
     g = np.random.default_rng(seed+9)
     base = shape.buffer(-.02)
@@ -109,6 +109,12 @@ def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None):
         for k in shapely.get_parts(c):
             if k.geom_type != "Polygon":
                 continue
+            if bound_edges:
+                edge = np.asarray(k.exterior.coords)
+                for a,b in zip(edge,edge[1:]):
+                    if np.linalg.norm(b-a) > .24 and shape.contains(Point((a+b)/2)):
+                        craft.rope(m,[V(*a,h+.016),V(*b,h+.016)],.018,P.fibre,
+                                   sides=3,col=tone*.64,tail=False)
             lo = min(np.array(k.exterior.coords) @ v)
             hi = max(np.array(k.exterior.coords) @ v)
             n = max(1, math.ceil((hi-lo)/w))
@@ -166,7 +172,7 @@ def _loop(ring, z, step=.9):
     return np.column_stack((X, np.full(len(X), z)))
 
 
-def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(), roots=True, size=1.9, solid=True, below=True, near=True):
+def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(), roots=True, size=1.9, solid=True, below=True, near=True, bound_edges=False):
     """An island of cut reed. wells: (x, y) of each hole. horns: numbers of the outline's points where its edge is swept up. slips: outlines cut out of the edge for a
     boat. Its top is DECK over the water; the sides go down `deep` and rot black."""
     m, g = Mesh(), np.random.default_rng(seed+1)
@@ -177,7 +183,7 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
     top = shape.buffer(-.10)
     for x, y in wells:
         top = top-Point(x, y).buffer(WELL+.02, quad_segs=4)
-    laid(m, P, top, DECK, age, seed, size)
+    laid(m, P, top, DECK, age, seed, size, bound_edges=bound_edges)
     e = _loop(ring, 0, .8)
     c = np.array([*shape.centroid.coords[0], 0])
     n_ = np.array([unit(np.cross(e[(i+1) % (len(e)-1)]-e[i-1 if i else -2], Z)) for i in range(len(e)-1)])

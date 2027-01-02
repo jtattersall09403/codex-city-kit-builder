@@ -117,7 +117,7 @@ def build():
     # ---- the cook-house
     co = np.array([13.0, 10.4, 0])
     ca = -.55
-    sc.put("IslandCook", A.ground(P, cook, horns=[5, 12], age=.45, seed=9, size=1.7, near=False), co, 0., "an island of cut reed", big=True)
+    sc.put("IslandCook", A.ground(P, cook, horns=[5, 12], age=.45, seed=9, size=1.7, near=False, bound_edges=True), co, 0., "an island of cut reed", big=True)
     c = co+[-.2, .2, DECK]
     sc.put("CookHouse", W.run(P, [(0, -2.4), (0, 2.4)], 4.4, 3.3, ends=("open", "open"), hole=.5, age=.42, seed=11), c, ca, "the cook-house, open at both ends", big=True)
     sc.put("Hearth", F.hearth(P, .62, 3), c, .4, "a clay hearth in the reed, a pole crane over it")
@@ -188,6 +188,17 @@ def build():
     sc.put("LinePost", post(P), (3.0, 7.4, DECK), 0., "a pole for a line")
     sc.put("LinePost", None, (15.1, -5.2, DECK), 1.)
     sc.frame(((-9, -24), (3, 0)), ((-8, 26), (4, 0)), ((36, 8), (8, 1)), n=20)
+    # Living clumps beside the eastern beds. Plant proxies repeat one
+    # silhouette, so grow each stem independently here.
+    rushes = mesh.Mesh()
+    roots = [q for q in sc.plants if q["kind"]=="reed" and q["at"][0]>24]
+    for q in roots:
+        sc.plants.remove(q)
+        p = np.array(q["at"])
+        across = A.spin(q["turn"])*.24
+        D.blades(rushes,P,p-across,p+across,Z,q["tall"],A.spin(q["turn"]+TAU/4),
+                 np.array([.86,.76,.34]),g,5)
+    sc.put("EastRushes",rushes,what="reed growing beside the east gardens")
     sc.far(islets(13, 46, 64, 4), 4, trees=3.6)
     sc.rooms = [moot_room(), home_room()]
     sc.outlines = dict(main=main, home=home+ho[:2], cook=cook+co[:2])
