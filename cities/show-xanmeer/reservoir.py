@@ -154,8 +154,8 @@ def outdoors():
     for x,y,z,L in ((-7.47,-30.43,1.785,1.19),(-4.12,-29.79,1.268,.62)):
         P.put(ruins.moss_skin,(x,y,z),L=L,way=((.51,0),(.01,0),(-.02,-.28)),much=.58,ragged=True)
     for j in range(2):
-        P.put(wells.revetment,(-2.27,-35.+3*j,-.62),PI/2,L=3.,h=1.18,seed=31+j)
-        P.put(ruins.moss_skin,(-2.24,-34.89+3*j,.578),PI/2,L=2.69,
+        P.put(wells.revetment,(-2.27,-35.+3*j,-.62),PI/2,L=3.,h=1.18,seed=31+j,tide=.97)
+        P.put(ruins.moss_skin,(-2.134,-34.89+3*j,.578),PI/2,L=2.69,
               way=((.31,0),(.01,0),(-.05,-.57)),much=.41,ragged=True)
     P.views = {'by the boat':((-4.93,-33.96,2.19),(-.2,-12.,3.48),21),
                'up the steps':((-.96,-19.5,1.63),(0,-13.36,4.72),16),

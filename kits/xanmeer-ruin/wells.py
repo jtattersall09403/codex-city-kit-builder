@@ -128,13 +128,22 @@ def ribbon(L=4.,seed=1):
     return weather(m,damp=.16)
 
 
-def revetment(L=4.,h=2.,seed=1):
+def revetment(L=4.,h=2.,seed=1,tide=None):
+    """At a water edge set tide to the height of the old stain above the foot."""
+    if tide is not None and not .27 < tide < h-.04:
+        raise ValueError("leave room above and below the tide course")
     m = Mesh()
     rng = random.Random(seed)
     n = max(1,round(h/.54))
-    for j in range(n):
-        course(m,(0,0),(L,0),j*h/n,h/n,.13,.22,rng,1.25,.026,'k',.009,
-               rough=.049, tone=.75+.18*rng.random())
+    levels = np.linspace(0,h,n+1) if tide is None else (0,tide-.24,tide-.068,tide,h)
+    for a,b in zip(levels,levels[1:]):
+        # A thin pale bedding seam over the scum. The water shader then
+        # has a row of vertices at high water even on a long ashlar.
+        tint = .75+.18*rng.random()
+        if tide is not None:
+            tint = (1.,.93,.72) if b==tide else (.39,.51,.30) if b<tide else .94
+        course(m,(0,0),(L,0),a,b-a,.13,.22,rng,1.25,.026,'k',.009,
+               rough=.049, tone=tint)
     return weather(m,damp=.36,green=.27)
 
 

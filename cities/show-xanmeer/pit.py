@@ -19,7 +19,11 @@ IDOLS = [(-6.2, .18, .10), (-3.1, -.12, .15), (0, .05, .20), (3.1, .20, .12), (6
 
 
 def land(x, y):
-    P = np.stack([x, y, 0*x], -1); w, d = TOPS[0][0]*U/2, TOPS[0][1]*U/2; n = .5*noise(P, .3).reshape(np.shape(x))+.08*noise(P, 1.5, 3.).reshape(np.shape(x)); out = np.maximum(abs(x)-w, abs(y)-d); return np.where(out < 1.6, -10.2, np.interp(out, [1.6, 3, 14, 34], [-.12, -.06, 1.2, 3.4])+n*np.clip(out/5, 0, 1))
+    P = np.stack([x, y, 0*x], -1); w, d = TOPS[0][0]*U/2, TOPS[0][1]*U/2; n = .5*noise(P, .3).reshape(np.shape(x))+.08*noise(P, 1.5, 3.).reshape(np.shape(x)); out = np.maximum(abs(x)-w, abs(y)-d)
+    # The game samples at 1.5 m. Carry the flat shoulder one sample past
+    # the outer kerb, even at a corner, then fade into the undisturbed hill.
+    hill = np.interp(out, [1.6, 3, 14, 34], [-.12, -.06, 1.2, 3.4])+n*np.clip(out/5, 0, 1)
+    return np.where(out<1.6,-10.2,-.109+(hill+.109)*np.clip((out-4.8)/1.55,0,1))
 
 
 def cut(P, w, d, z, h, holes=(), skip=()):
@@ -59,7 +63,13 @@ def outdoors():
     fallen_head(P, (-.55*U, -.35*U, -3*B), -.9, 1.75, 2)      # its head broke off and rolled to the foot of the heap
     # the yard: cut blocks, a sledge way, the crane at the lip
     X = e0+3.2; P.put(outside.crane, (e0+2.6, 2.2*U, 0), math.pi)
-    for x, y_, a, k in ((X+3.6, -4., .1, dict(chipped=True)), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
+    south = -TOPS[0][1]*U/2
+    for x, y_, a, k in ((X+3.6, -4., .1, dict(chipped=True)),
+                        (X+4., -7.4, -.2, dict(nx=2, nz=1, seed=2)),
+                        (-6.2*U, south-3.2, .05, dict(seed=3)),
+                        (-5.2*U, south-6.4, .3, dict(nx=2, ny=1, seed=4))):
+        z = -.026 if south-4 < y_ < south else float(land(np.array(x), np.array(y_)))-.04
+        P.put(outside.blocks, (x, y_, z), a, **k)
     P.put(outside.blocks, (5.6*U, -5.65*U, -B), 1.5, nx=2, ny=1, nz=2, seed=5)
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
     for x, y_, L_, q in ((-5.6, 6.5, 2.0, 1), (-4.2, 6.5, 1.3, 4), (1.4, 6.5, 1.7, 2), (4.4, 6.5, 2.1, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.7, face=.10, stems=True)

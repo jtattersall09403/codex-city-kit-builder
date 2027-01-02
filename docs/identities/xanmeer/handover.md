@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R12 all models built, cost clear and 534 large references shown. Review WellStair and its three repaired views. Lower pit.py ground under the south stack and add quay tide bedding in wells.py.
+**In hand** — Check the new shoulder and tide line in pit.py, reservoir.py, wells.py from the kerb and the boat. Rebuild, then check the full export and closeups.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

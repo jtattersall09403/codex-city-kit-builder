@@ -210,3 +210,4 @@
 - The explorer walked 18 doors without a fault. The island clears each view with the continuous rail. Wrote the optional leaf relief and guide positions into the use pages.
 - Two lower mural rows had no leaves, so the renderer found two empty meshes. Distribute leaves by sequence across eight groups. Put a separate box under each projecting coping top to catch loose goods. The main test suite and one-place build both passed before R12.
 - The second handover reader cleared the roof and gate rail, found ground through the kerb near the south pile and wanted a stronger water stain. Fix both in the model. Keep the engine water exception for the air well.
+- Carry level ground one full game sample beyond the paved curb, so coarse terrain cannot poke through the flags. Give high water a dedicated pale joint over a dark course. The rough wall had no vertex at that height.
