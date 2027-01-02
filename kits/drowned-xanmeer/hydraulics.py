@@ -113,6 +113,16 @@ def cistern(r=7.8,h=4.,n=24,i=0,gap=0.,seed=1):
     return weather(m,damp=.55,green=.32)
 
 
+def guide(h=4.1):
+    """Fixed channels on either jamb of a lifting screen."""
+    m = Mesh()
+    for y in (-.089,.089):
+        block(m,(0,y,0),(.163,.055,h),mat='XanMetal',ch=.012)
+    for z in (.08,h*.5,h-.18):
+        block(m,(0,.13,z),(.22,.061,.103),mat='XanMetal',ch=.017)
+    return m
+
+
 def grille(w=1.36,h=1.35,n=7):
     """Drain screen or shortcut gate, lifted about its bottom centre."""
     m = Mesh()
@@ -120,6 +130,8 @@ def grille(w=1.36,h=1.35,n=7):
         block(m,(0,0,z),(w,.14,.133),mat='XanMetal',ch=.021)
     for x in np.linspace(.09-w/2,w/2-.09,n):
         engines.spindle(m,(x,0,.08),(x,0,h-.08),.041,look.BRONZE,'bar',sides=8)
+        for z in (.061,h-.068):
+            block(m,(x,.067,z-.053),(.119,.076,.121),mat='XanMetal',ch=.019)
     m.solid((0,0,h/2),(w,.12,h))
     return m
 

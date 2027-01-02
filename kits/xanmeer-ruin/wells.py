@@ -5,7 +5,7 @@ import random
 import numpy as np
 from lite.mesh import Mesh
 from fittings import _band
-from stones import SLAB, block, course, rot, weather
+from stones import SLAB, broken, block, course, rot, weather
 
 
 def iris(w=7.6,r=1.62,d=1.1,n=48):
@@ -62,20 +62,24 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
     A = rot(pitch=pitch)
     n = max(1,round(L/2.25))
     rng = random.Random(seed)
+    # Continuous beds within the open joints, turning down over the stair ends.
+    for z in (-.235,h-.16):
+        block(m,(L/2,0,rise/2+z),(math.hypot(L,rise)+.04,.19,.36 if z<0 else .12),
+              A,.014,tone=.53)
     for i in range(n+1):
         x = L*i/n
         z = rise*i/n
         block(m,(x,0,z-.2),(.31,.34,h+.22),ch=.041)
-        block(m,(x,0,z+h),(.405,.40,.134),ch=.032)
-        block(m,(x,0,z+h+.12),(.25,.245,.113),ch=.024)
+        broken(m,(x,0,z+h-.014),(.431,.42,.166),R=rng,worn=.083,snaps=2)
+        block(m,(x,0,z+h+.12),(.25,.245,.113),ch=.024,R=rng,rough=.16)
         _band(m,'glyph',x-.142,x+.142,z+h-.265,.18,-.173)
     for i in range(n):
         v = (i+.5)/n
         for z in (.008,h-.192):
-            for half in (-1,1):
-                u = v+.25*half/n
-                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/2-.008,.257,.19),
-                      A,.034,R=rng,rough=.066,tone=rng.uniform(.74,1.01))
+            for half in (-1,0,1):
+                u = v+half/(3*n)
+                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/3+.012,.294,.215),
+                      A,rng.uniform(.025,.053),R=rng,rough=.12,tone=rng.uniform(.57,1.08))
         for j in range(1,5):
             x = L*(i+j/5)/n
             block(m,(x,0,x*rise/L+.139),(.14,.175,h-.294),ch=.023)
@@ -87,9 +91,15 @@ def stair(w=2.4,h=3.66,run=5.4,seed=1):
     """Free-standing flight. Its foot is (0,0,0), its head (0,run,h)."""
     import outside
     n = round(h/.203)
-    flight = outside.flight(w=w,h=h,going=run/n,cheeks=0,dish=.023,cracked=True,seed=seed)
+    flight = outside.flight(w=w,h=h,going=run/n,cheeks=0,dish=.034,cracked=True,seed=seed)
     m = Mesh()
     m.add(flight,(0,run,0))
+    rng = random.Random(seed)
+    for i in range(n):
+        for side in (-1,1):
+            x = side*(w/2-.15)
+            broken(m,(x,(i+.5)*run/n-.012,h*(i+.03)/n),(.35,run/n+.028,h/n),
+                   R=rng,worn=.13,snaps=2,tone=rng.uniform(.63,1.03))
     m.steps = [(x,y+run,z,a,b,c,r) for x,y,z,a,b,c,r in flight.steps]
     return m
 
@@ -142,8 +152,11 @@ def mooring_plinth(w=.94,h=1.,seed=1):
     m = Mesh()
     rng = random.Random(seed)
     for z,d,H,t in ((0,1.18,.17,.78),(.14,1.07,.11,.68),(.22,.92,.55,.64),
-                    (.74,1.,.09,(.85,.32,.18)),(.81,1.18,.21,.94)):
+                    (.74,1.,.09,(.85,.32,.18)),(.81,1.12,.15,.69)):
         block(m,(0,0,h*z),(w*d,w*d,H*h),ch=.041,R=rng,rough=.068,tone=t)
+    for s in (-1,1):
+        broken(m,(s*.289*w,0,h*.902),(.617*w,1.23*w,.136*h),R=rng,
+               tone=.88+s*.132,worn=.092,snaps=3)
     for j in range(4):
         A = rot(j*math.pi/2)
         path = [(-.36,.26),(-.36,.68),(.31,.68),(.31,.31),(-.15,.31),(-.15,.505),(.09,.505)]
@@ -151,7 +164,7 @@ def mooring_plinth(w=.94,h=1.,seed=1):
             a = abs(u-x)*w+.087
             b = abs(v-z)*h+.087
             block(m,A@((x+u)*w*.5,-.474*w,min(z,v)*h-.043),
-                  (a,.12,b),A,.013,R=rng,rough=.058,tone=(.31,.76,.62))
+                  (a,.12,b),A,.013,R=rng,rough=.142,tone=(.31,.76,.62) if rng.random()>.3 else (.57,.55,.39))
     m.solid((0,0,.5*h),(w,w,h))
     return weather(m,damp=.44,green=.39)
 

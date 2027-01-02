@@ -120,7 +120,7 @@ def outdoors():
         P.put(wells.ribbon,(s*1.05-.26,-12.24,7.16),L=.52)
         x = s*2.38
         P.put(apron,(x,-12.66,8.48),w=2.87,h=4.12,d=1.24)
-        P.put(fittings.firebowl,(s*1.7,-15.58,1.22))
+        P.put(fittings.firebowl,(s*4.62,-15.58,1.22))
     # A separate landing and submerged causeway lead up to the island.
     P.put(apron,(-5.8,-35,.56),w=7.,d=6.,h=5.)
     P.put(wells.deck,(-9.3,-35,.56),w=7.,d=6.)
@@ -132,7 +132,7 @@ def outdoors():
     P.put(outside.flight,(-5.2,-29.01,-.61),PI,w=2.05,h=1.2,down=.63,cheeks=0)
     P.put(wells.mooring_plinth,(-6.94,-29.74,.565),w=1.16,h=1.21)
     P.put(wells.mooring_plinth,(-3.84,-29.45,.565),w=.56,h=.69,seed=4)
-    P.put(ruins.coping_roots,(-7.22,-29.34,1.57),width=1.09,height=.19,spread=.75,drop=.99,seed=4)
+    P.put(ruins.coping_roots,(-6.58,-29.51,1.59),width=1.09,height=.19,spread=.75,drop=.99,seed=4)
     P.put(outside.wall_creeper,(-7.74,-30.27,.64),L=1.01,h=1.15,face=.1,full=1.,seed=9)
     P.put(outside.weeds,(-6.99,-30.69,.604),w=1.55,d=.76,n=21,broad=True,seed=21)
     P.put(ruins.grit,(-6.93,-30.83,.617),w=1.35,d=.48,n=34,seed=8)
@@ -147,6 +147,16 @@ def outdoors():
     P.put(outside.kerb,(-8.97,-34.69,.59),PI/2,L=5.07,h=.45)
     P.put(ruins.roots,(-9.,-32.,-1.43),PI/2,h=2.46,wide=2.5,trunk=True)
     P.plants.append(dict(id='jetty-tree',at=[-8.37,-32.,.68],kind='tree',tall=10.2))
+    P.put(outside.wall_creeper,(-6.98,-30.41,.55),L=.93,h=1.29,face=.11,full=1.,seed=31)
+    P.put(outside.weeds,(-6.43,-29.97,1.757),w=.61,d=.53,n=11,broad=True,seed=37)
+    P.put(outside.weeds,(-6.22,-30.69,.61),w=.73,d=.48,n=10,seed=24)
+    P.put(ruins.grit,(-6.09,-30.83,.617),w=.86,d=.62,n=15,seed=14)
+    for x,y,z,L in ((-7.47,-30.43,1.785,1.19),(-4.12,-29.79,1.268,.62)):
+        P.put(ruins.moss_skin,(x,y,z),L=L,way=((.51,0),(.01,0),(-.02,-.28)),much=.58,ragged=True)
+    for j in range(2):
+        P.put(wells.revetment,(-2.27,-35.+3*j,-.62),PI/2,L=3.,h=1.18,seed=31+j)
+        P.put(ruins.moss_skin,(-2.24,-34.89+3*j,.578),PI/2,L=2.69,
+              way=((.31,0),(.01,0),(-.05,-.57)),much=.41,ragged=True)
     P.views = {'by the boat':((-4.93,-33.96,2.19),(-.2,-12.,3.48),21),
                'up the steps':((-.96,-19.5,1.63),(0,-13.36,4.72),16),
                'through the eye':((-.73,-15.15,6.51),(.15,-11.86,6.22),15)}
@@ -301,6 +311,14 @@ def well():
     P.info = info('The well stair','A tree cut over four courses links the landings above the cistern.',
                   [[0,2,2*H],[6,2,2*H],[6,5,2*H],[6,10.4,H],[6,12,H],
                    [-6,12,H],[-6,10.4,H],[-6,5,0],[-6,2,0],[0,2,0]])
+    for i in range(8):
+        P.put(mural.foliage,(0,15.19,H+.12),row=i)
+    for side in (-1,1):
+        P.put(water.guide,(side*.784,.124,0),h=4.09)
+        P.put(engines.chain_run,(side*.48,.135,4.91),length=1.02)
+    for i in (0,3,4,7,11,14,16):
+        x = 4.89 if i%2 else 7.04
+        P.put(ruins.grit,(x,5.15+.3*i,2*H-H*i/18+.002),w=.36,d=.24,n=9,seed=12+i)
     P.lights = [light((0,8,11.6),'the opening at the head of the well',3300,17),
                 light((0,8,4.5),'light returned from the pool',670,13),
                 light((0,6,1.5),'the flooded foot',210,9)]
@@ -401,7 +419,7 @@ def gate():
     P.put(halls.architrave,(-2.3,12.28,3.),L=4.6,w=.4,h=.59)
     P.put(engines.bearing,(0,11.93,3.28),reach=.35)
     P.put(engines.wheel,(0,11.93,3.28),r=1.62)
-    P.put(pictures.tablet,(0,13.76,4.48),w=6.94,h=3.22,subject='serpent')
+    P.put(pictures.tablet,(0,13.76,4.48),w=6.94,h=3.22,subject='river')
     for i,s in enumerate((-1,1)):
         P.put(outside.pier,(s*1.95,12.79,0),h=3.42,w=.75,core=True)
         P.put(outside.newel,(s*1.95,12.79,3.42),w=.47,h=.7)

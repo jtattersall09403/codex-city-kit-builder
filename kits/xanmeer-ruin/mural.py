@@ -7,7 +7,7 @@ from stones import SLAB, block, noise
 from lite.mesh import Mesh
 
 
-def grove(x,z,seed):
+def grove(x,z,seed,sprays=None):
     """Round gouges on a hundred-square grid. Branches share wood at a fork."""
     rng = random.Random(seed)
     X,Z = x*100,z*100
@@ -30,6 +30,9 @@ def grove(x,z,seed):
             np.maximum(level,h,out=level)
 
     def leaf(a,b,angle,length):
+        if sprays is not None:
+            sprays.append((a,b,angle,length))
+            return
         c,s = math.cos(angle),math.sin(angle)
         u = ((X-a)*c+(Z-b)*s)/length
         v = ((Z-b)*c-(X-a)*s)/length
@@ -38,7 +41,7 @@ def grove(x,z,seed):
         midrib = np.exp(-410*v*v)
         veins = np.exp(-180*np.sin((u-abs(v)*.87)*12)**2)
         np.maximum(inlay,np.maximum(midrib,veins*.8)*(leaf>.09),out=inlay)
-        np.maximum(level,.119*leaf**.52*(1-cut),out=level)
+        np.maximum(level,.071*leaf**.52*(1-cut),out=level)
 
     bough([(50,16),(49,22),(51,29),(49,38),(51,48),(50,61),(49,75),(52,91)],6,1.4,.21)
     for s in (-1,1):
@@ -92,12 +95,12 @@ def panel(row=0,column=0,rows=8,columns=4,w=6.7,h=6.83,seed=4,field=grove):
     finish *= (1-.8*lines)[...,None]
     D = np.maximum(0,D*1.24-.027*lines)
     D += .009*n+.004*k
-    D *= np.clip((edge-.023)/.094,0,1)
-    D += .034*np.clip(1-abs(edge-.08)/.039,0,1)
+    D *= np.clip((edge-.011)/.039,0,1)
+    D += .012*np.clip(1-abs(edge-.039)/.019,0,1)
     D += .047*np.clip(edge/.045,0,1)
     P[...,1] = .009-D
-    finish[edge<.11] = (.86,.41,.21)
-    finish[edge<.05] = (.28,.16,.09)
+    finish[edge<.041] = (.86,.41,.21)
+    finish[edge<.021] = (.28,.16,.09)
     m.grid(SLAB,P,P[...,[0,2]]/2.,finish)
     return m
 
@@ -106,4 +109,30 @@ def backing(w=6.7,h=1.7075,t=.19):
     m = Mesh()
     block(m,(0,t/2,0),(w,t,h-.008),ch=.021,tone=.34)
     m.solid((0,t/2,h/2),(w,t,h))
+    return m
+
+
+def foliage(row=0,rows=8,w=6.7,h=6.83,seed=4):
+    '''Leaves are separate knife cuts. A sunken midrib and veins divide each blade.'''
+    m = Mesh()
+    leaves = []
+    grove(np.zeros(1),np.zeros(1),seed,leaves)
+    for i,(a,b,angle,length) in enumerate(leaves):
+        if int(b*rows/100)!=row: continue
+        c,s = math.cos(angle),math.sin(angle)
+        deep = .187+.011*(i%4)
+        def point(u,v,d):
+            return ((a+length*(u*c-v*s)-50)*w/100,-d,(b+length*(v*c+u*s))*h/100)
+        for side in (-1,1):
+            prev = None
+            for t in (0,.16,.32,.34,.36,.51,.53,.55,.69,.71,.73,.88,1.):
+                width = (.21+.014*(i%6))*math.sin(math.pi*(t*.94+.03))**.78
+                cut = .036 if t in (.34,.53,.71) else 0.
+                path = [(0.,.155),(.13,deep+.026),(.76,deep-.007),(1.,deep-.048),(1.,.042)]
+                edge = [point(t+f*width*.49,f*width*side,d-cut) for f,d in path]
+                if prev:
+                    for j,tone in enumerate(((.47,.29,.14),(1.,.85,.55),(.78,.62,.38),(.32,.255,.16))):
+                        face = (prev[j],edge[j],edge[j+1],prev[j+1])
+                        m.quad(SLAB,*(face if side>0 else face[::-1]),None,np.array(tone)*(.68 if cut else 1.))
+                prev = edge
     return m

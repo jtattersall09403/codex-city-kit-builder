@@ -13,7 +13,8 @@ from lite.mesh import Mesh
 from stones import block, SLAB, weather, noise
 
 PIGMENT = dict(jade=(.12,.77,.68), ochre=(.97,.61,.24), rust=(.93,.25,.12),
-               bone=(1.,.92,.69), dark=(.18,.19,.15), blue=(.17,.5,.70))
+               bone=(1.,.92,.69), dark=(.18,.19,.15), blue=(.17,.5,.70), ivory=(1.,.93,.68),
+               reed=(.27,.67,.48), ink=(.13,.19,.14))
 SUBJECTS = ('fish','foot','hand','bird','bearer','sprout')
 
 
@@ -73,7 +74,7 @@ def drawing(name):
     def oval(col,x,y,w,h):
         pen(col,0,*[(x+w*math.cos(t),y+h*math.sin(t)) for t in np.arange(16)*math.pi/8])
     if name == 'tree': return sacred_tree()
-    elif name == 'serpent':
+    elif name in ('serpent','river'):
         spine = [(7,27),(19,36),(19,56),(25,62),(48,62),(54,68),(54,80),(61,86),(81,86)]
         for c,w in (('bone',15),('rust',11),('jade',5)): pen(c,w,*spine)
         for y in (9,18):
@@ -96,6 +97,25 @@ def drawing(name):
             oval('rust',64+x*5,57,1.38,3.5)
         for x in (82,87,92): pen('ochre',0,(x,81),(x+2,81),(x,77))
         for x in (32,40,75,83): pen('ochre',0,(x,22),(x-4,43),(x,36),(x+5,49))
+        if name == 'river':
+            # The full lintel adds the saw edge of the open jaw and its reflection.
+            for x in (6,11,25,46,50,54,58,86,91,95):
+                z = 37+x%7*4
+                pen('reed',0,(x,19),(x-2,z-8),(x-4,z),(x+.8,z-6),(x+1,24),(x+4,z-11))
+                pen('ochre',0,(x,22),(x-1,z-6),(x+.2,z-8))
+            for x in (11,32,52,72,92):
+                pen('ivory',1.18,(x-8,13),(x-5,19),(x,22),(x+3,20),(x+2,17),(x,18))
+            pen('ink',1.07,(73,82),(80,80),(95,82))
+            pen('ink',1.11,(68,86),(73,91),(79,91),(83,88),(88,87))
+            pen('ivory',.94,(69,84),(71,89),(75,93),(79,93),(84,89))
+            for x in range(81,96,2):
+                pen('ivory',0,(x,80),(x+1.68,80.5),(x+.94,73+x%3))
+                pen('ivory',0,(x,76-(x-81)*.56),(x+1.75,75-(x-81)*.56),(x+1,79-(x-81)*.45))
+            for x in range(26,58,5):
+                pen('ivory',.94,(x,53),(x+2,56),(x+4,53))
+            for x in range(52,70,4):
+                pen('ochre',1.,(x,82),(x+2,86),(x,89))
+            oval('ivory',75.6,87,.59,1.)
     elif name == 'fish':
         pen('rust',0,(6,24),(32,39),(50,28),(75,33),(94,49),(74,68),(47,73),(27,58),(6,77),(13,52))
         pen('ochre',4,(59,69),(52,49),(63,32))
@@ -182,7 +202,8 @@ def cut(m, subject, w, h, y, wet=True, course=0, count=1, invert=False, mirror=F
             for ring in sh.get_rings(sh.orient_polygons(poly)):
                 q = sh.get_coordinates(ring)
                 v = np.stack((xyz(q,-.006),xyz(q,relief-depth*.18)))
-                uv = v[...,[0,2]]*.5+v[...,1:2]*.32
+                length = np.r_[0,np.cumsum(np.linalg.norm(np.diff(v[0],axis=0),axis=1))]
+                uv = np.stack((np.broadcast_to(length,v.shape[:2]),v[...,1]),axis=-1)*.63
                 m.grid(SLAB,v,uv,col*.54,smooth=False)
 
 
