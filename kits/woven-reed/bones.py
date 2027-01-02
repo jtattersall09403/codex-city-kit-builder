@@ -66,12 +66,12 @@ def rib(m, P, foot, top, bow=.5, r=.15, seed=0, broken=1., n=13):
     R = r*(.66+.50*np.sin(math.pi*np.clip(t*.9+.08, 0, 1)))*(1+.07*np.sin(t*17+seed)+.05*np.sin(t*41+2*seed))*g.uniform(.90, 1.08)
     tone = BONE*g.uniform(.80, 1.)
     if broken < 1:
-        R[-1] *= .62
+        R[-1] *= .30
         d_ = unit(L[-1]-L[-2])
-        for k_ in range(11):                                # snapped, not sawn: long splinters, no two of a length
+        for k_ in range(5):                                # snapped, not sawn: long splinters, no two of a length
             a_ = k_*TAU/11+g.uniform(-.3, .3)
-            e_ = V(math.cos(a_), math.sin(a_), 0)*R[-1]*.62
-            beasts.bone(m, [L[-1]-d_*.14+e_, L[-1]+d_*g.uniform(.05, .16)+e_*.85, L[-1]+d_*g.uniform(.10, .30)+e_*.7], [R[-1]*.40, R[-1]*.30, .012], P.bone, sides=5, flat=.7, col=tone*g.uniform(.55, .95), seed=seed+k_)
+            e_ = V(math.cos(a_), math.sin(a_), 0)*r*.40
+            beasts.bone(m, [L[-1]-d_*.26+e_, L[-1]-d_*g.uniform(.04,.15)+e_, L[-1]+d_*g.uniform(-.04,.14)+e_*1.1], [r*.52, r*.34, .009], P.bone, sides=5, flat=.7, col=tone*g.uniform(.55, .95), seed=seed+k_)
     for q in ((.39+.06*math.sin(seed), .76) if broken==1 else ()):                                # lashed to what stands behind it, wherever there is that much of it
         i = int(q/broken*(n-1)) if q < broken*.95 else 0
         if i:

@@ -54,9 +54,9 @@ def build():
     for i, q in enumerate((-1.58, -1.30, -.55)):
         craft.rope(gear, [W.spin(q)*3.66+Z*-.12, W.spin(q)*3.68+Z*-.36], .012, P.fibre, sides=4)
         gear.add(F.creel(P, .46, .17, 3+i), W.spin(q)*3.68+Z*-.86, i*1.3)
-    for i in range(18):
-        q = -2.6+i*.17
-        TH.barnacles(gear, P, W.spin(q)*3.60+Z*(-.96+.05*math.sin(i*3)), W.spin(q), 9, .09, i)
+    for i in range(16):
+        q = i*TAU/16
+        TH.barnacles(gear, P, W.spin(q)*3.49+Z*(-.96+.05*math.sin(i*3)), W.spin(q), 9, .09, i)
     sc.put("BasketGear", gear, b+[0, 0, zb], 0., "nets and creels hung under the hall's edge", big=True)
     sc.put("Staging", A.raft(P, 2.4, 1.3, seed=8, age=.5), b+[1.2, -4.9, 0], .2, "a staging to work the trap from")
     sc.put("StagingCreel", F.creel(P, 1.0, .32, 4), b+[.7, -4.8, A.RAFT], 0., "a creel on the staging")
@@ -88,7 +88,7 @@ def build():
     sc.put("ShellDome", W.round_(P, **SHELL, skin="shell", doors=(0.,), windows=((2.3, 1.7), (-2.3, 1.7)), age=.15, seed=2, bays=9), d+[0, 0, DECK], ld, "a dome scaled with waste shell", big=True)
     grown = mesh.Mesh()                                     # no two shells alike: great ones, broken ones, and what the damp has grown between them
     T_, g_s = W.Turn(SHELL["r"], SHELL["h"], "dome"), np.random.default_rng(12)
-    for i in range(74):
+    for i in range(133):
         a_, z_ = g_s.uniform(0, TAU), g_s.uniform(.25, 3.7)
         if abs(math.remainder(a_, TAU)) < .34 or min(abs(math.remainder(a_-q, TAU)) for q in (2.3, -2.3)) < .42 and .7 < z_ < 2.8:
             continue
@@ -98,7 +98,7 @@ def build():
     for i in range(26):
         q_ = g_s.uniform(.4, TAU-.4)
         TH.barnacles(grown, P, T_.at(q_, .012, .20), T_.out(q_, .02), 10, .09, i)
-    TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 30)], 60, 4, (.12, .34))
+    TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 45)], 102, 4, (.15, .44))
     TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
     sc.put("ShellSkirt", skirt(P, SHELL["r"], DECK+.05, -2.5), d, .3, "the dome's wall, going down under the water", big=True)
@@ -115,7 +115,7 @@ def build():
     sc.put("RoofMat", F.shade(P, 3.2, 2.6, 2.5, 5), (-16.8, -.4, .56), .15, "mats on poles: a room in the sedge with no walls of its own")
     sc.put("BedRush", F.berth(P, 1.9, .9, .24, 4)[0], (-17.3, .1, .56), .2, "a low bed of cut rushes")
     sc.put("SedgeTable", F.low_table(P, 1.4, .66, .36, 6)[0], (-15.6, -1.0, .56), .5, "a low table for cutting and tying")
-    sc.dress("Baskets", (-15.6, .5, .56), 2.6), sc.dress("Jars", (-14.6, 1.0, .56), 2.6)
+    sc.dress("Baskets", (-16.05, .46, .56), 2.6), sc.dress("Jars", (-15.49, .74, .56), 2.6)
     loom = mesh.Mesh()                                      # a mat half made, pegged out on the ground where its makers sit
     W.torn_mat(loom, P, (0, 0), 0., 1.7, 1.0, .02, 4, 1.05)
     for i in range(26):
@@ -131,7 +131,7 @@ def build():
         works.pole(rail, (x, .06, -.2), (x, .04, 1.75), .040, P.wood, seed=4, sides=6)
     sc.put("SedgeRail", rail, (-17.55, 1.05, .56), .15, "their tools on a rail")
     sc.put("SedgeCreel", F.creel(P, 1.0, .32, 3), (-18.0, -1.5, .56), 0., "a creel of marsh birds")
-    sc.put("SheavesSmall", D.sheaves(P, 3, 2.0, 5), (-14.6, 1.4, .56), 1.4, "sedge tied for the mat-makers")
+    sc.put("SheavesSmall", D.sheaves(P, 3, 2.0, 5), (-15.8, 1.98, .56), 1.4, "sedge tied for the mat-makers")
     sc.put("Stook", D.stook(P, 1.9, 3), (-3.6, 8.4, .52), .2, "reed stood up to dry")
     sc.put("Stook", None, (-2.6, 9.9, .45), 1.1)
     sc.put("Sheaves", D.sheaves(P, 6, 2.4, 2), (-13.4, 11.2, .55), .6, "reed cut for the tower's next coat")
@@ -494,7 +494,7 @@ def shell_room():
     m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=42, col=(.34, .49, .35))
     low = m.parts[P.earth][-1]
     m.parts[P.earth][-1] = tuple(q[:, ::-1]*(-1 if j == 3 else 1) for j, q in enumerate(low))
-    n = 20                                                  # its bed, with the light that the ripples throw on it
+    n = 16                                                  # its bed, with the light that the ripples throw on it
     X, Y = np.meshgrid(np.linspace(-R, R, n+1), np.linspace(-R, R, n+1))
     k = np.abs(np.sin(X*3.1+1.3*np.sin(Y*2.3))+np.sin(Y*3.7+1.1*np.sin(X*2.9)))
     m.grid(P.earth, np.stack([X, Y, -2.65+.05*np.sin(X*2)*np.sin(Y*3)], -1), np.stack([X/3, Y/3], -1), (.45+1.3*np.exp(-(k/.22)**2))[..., None]*np.array([.12, .74, .56]), True)
@@ -532,7 +532,7 @@ def shell_room():
     # The tide stains the stake heads and collects weed along the lower binding.
     rim = [W.spin(q)*(w+.025)-Z*.08 for q in np.linspace(-1.08,TAU-2.02,55)]
     growth = mesh.Mesh()
-    TH.moss_on(growth,P,rim,33,42,(.11,.36),(.09,.20),.87)
+    TH.moss_on(growth,P,rim,46,42,(.11,.36),(.09,.20),.87)
     for i in range(18):
         q_ = -.96+i*.30
         for z_ in (.08, .30): TH.lock(growth, P, W.spin(q_+z_*.2)*(w+.10)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
@@ -551,7 +551,12 @@ def shell_room():
         craft.rope(m, [p_-Z*.06, p_+Z*.02, (p_+q_)/2+Z*.05, q_], .016, P.fibre, sides=5)          # made fast to the wall behind it
     r.stores(P, 3.62, 2.62, 2, 3)
     r.dress("Netting", *L_.wall(T, 1.72, 2.25, .06)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
-    m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
+    ladder = L_.rope_ladder(P,2.0)
+    for x in (-.18,.18):
+        works.pole(ladder,(x,.29,-.15),(x,.29,.19),.036,P.wood,seed=3,sides=7)
+        craft.rope(ladder,[(x,0,.092),(x,.035,.12),(x,.17,.088),(x,.29,.067)],.018,P.fibre,sides=6,tail=False)
+        craft.bind(ladder,np.array([x,.29,.065]),Z,.039,4,P.fibre,.013,sides=6)
+    m.add(ladder, W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
         r.dress("WetShell", W.spin(a_)*(R-.46), i*2.)
     r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)

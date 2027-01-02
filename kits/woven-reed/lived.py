@@ -195,7 +195,7 @@ def _coil(m, P, at, r=.17, seed=0, n=4):
     for i in range(n):
         k, d = r*g.uniform(.86, 1.10), g.uniform(-.02, .02)
         craft.rope(m, [at+V(k*math.sin(a)*.72+d, -.035-.016*i+.01*math.sin(3*a), -k*1.25+k*1.25*math.cos(a)) for a in np.linspace(0, TAU, 21)], .011, P.fibre, sides=5, col=g.uniform(.7, 1.), tail=False)
-    craft.bind(m, at-Z*r*.55+V(0, -.05, 0), V(1, .1, 0), .032, 4, P.fibre, .008, 9)
+    craft.bind(m, at+V(0, -.035-.008*(n-1), 0), V(1, 0, 0), .013+.008*(n-1), 4, P.fibre, .008, 9)
 
 
 def _bag(m, P, at, seed=0, tone=(.40, .27, .17)):

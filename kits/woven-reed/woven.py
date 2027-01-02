@@ -599,6 +599,10 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
         if skin == "thatch":                                # and two lines along, each a withy rope that dips between the bands
             for s in ((.17, .33, .67, .83) if not slope else (.35, .7)):
                 craft.rope(m, [So(u, s)+Z*(.02 if i % 2 == 0 else -.03) for i, u in enumerate(np.linspace(0, 1, 2*path.bays+1))], .024, P.fibre, "rope", sides=4, col=.8, tail=False)
+    if slope and skin == "thatch":
+        # The sheltered face bears the rush mat the thatcher worked over.
+        cover.skin(m, S, P.fibre, "mat", lambda u,t: -out(u,t), wide=.53, high=.48,
+                   col=P.age(age)*.60, off=.04, seed=seed)
     if under and not slope:                                 # open at an end: the frame inside it, and what ties it
         Si, _ = path.skin(sec, -.16 if skin == "thatch" else -.07)
         if skin == "thatch":
@@ -891,11 +895,13 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
             works.pole(m, c_+spin(a)*(k_+.10)+Z*.02, c_+spin(a)*.10+Z*(.62*k_+.08), .030, P.wood, seed=seed+i, sides=5, caps=(False, False), col=.7)
     if top and cut >= 1:
         finial(m, P, T.at(0, .985)*V(0, 0, 1)+T.mid(1), min(1.5, .35*h), .17, seed)
-    N = max(8, bays)
+    # Fit the curved shell under its outer bundles, especially over low eaves.
+    N = max(16 if skin=="thatch" else 8, bays)
+    offsets = (.06,.13) if skin=="thatch" else (-.05,.06)
     for i in range(N):                                      # solid as plates round it, open at each door
         a0, a1 = i*TAU/N, (i+1)*TAU/N
         for z0, z1 in zip((0, .18, .36, .55, .75, .9), (.18, .36, .55, .75, .9, 1.)):
-            q = [T.at(a, T.height(z*h*.995), k) for a in (a0, a1) for z in (z0, z1) for k in (-.05, .06)]
+            q = [T.at(a, T.height(z*h*.995), k) for a in (a0, a1) for z in (z0, z1) for k in offsets]
             m.hull(np.array(q))
     return m
 

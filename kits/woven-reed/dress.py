@@ -111,8 +111,8 @@ def coils(P):
         for k in range(n):
             q, d = r*g.uniform(.88, 1.10), g.uniform(-.018, .018)
             craft.rope(m, [V(x+q*math.sin(a)*.62+d, -.075-.013*k+.012*math.sin(2*a+k), .02-q*1.5+q*1.5*math.cos(a)) for a in np.linspace(0, TAU, 17)], (.014, .010, .012, .017)[i], P.fibre, sides=5, col=g.uniform(.62, 1.)*(.8 if i % 2 else 1), tail=False)
-        craft.bind(m, V(x, -.11, .02-r*1.1), V(1, .05, .1), .026, 4, P.fibre, .008, sides=10)
-        craft.rope(m, [V(x+.03, -.14, .02-r*1.5), V(x+.05, -.15, -r*2.6), V(x+.02, -.13, -r*3.3)], .010, P.fibre, sides=4)
+        craft.bind(m, V(x, -.075-.0065*(n-1), .02), V(1, 0, 0), .017+.0065*(n-1), 4, P.fibre, .008, sides=10)
+        craft.rope(m, [V(x+q*.62+d, -.075-.013*(n-1), .02-q*1.5), V(x+.05, -.15, -r*2.6), V(x+.02, -.13, -r*3.3)], .010, P.fibre, sides=4)
     return m
 
 

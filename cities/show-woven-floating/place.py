@@ -221,8 +221,9 @@ class Room:
             # Separate the low bowl, fallen tub, tall creel and open pannier.
             for x,y,r,h in ((-.28,-.33,.24,.60),(.28,-.30,.24,.30),
                             (.24,-.68,.14,.17),(-.14,-.72,.13,.28)):
-                self.mesh.hull(np.array([at+spin(turn) @ [x+r*math.cos(a), y+r*math.sin(a),z]
-                              for a in np.arange(8)*math.pi/4 for z in (0,h)]))
+                self.mesh.hull(np.array([at+spin(turn) @ [x+d*math.cos(a), y+d*math.sin(a),z]
+                              for a in np.arange(8)*math.pi/4
+                              for z,d in ((0,r*.76),(.55*h,r),(h,.56*r if h>.5 else r))]))
         elif what == "Jars":
             for x,y,h,r in ((-.27,-.30,.74,.25),(.30,-.27,.60,.22),(.02,-.68,.44,.19)):
                 self.mesh.hull(np.array([at+spin(turn) @ [x+d*math.cos(a), y+d*math.sin(a),z]

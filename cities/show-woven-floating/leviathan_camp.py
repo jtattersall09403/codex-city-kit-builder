@@ -48,6 +48,13 @@ def build():
     top = [path.skin("loaf", .34)[0](u, .5)+[0, 0, .10] for u in np.linspace(0, 1, 13)]
     back = mesh.Mesh()
     O.spine(back, P, top, .30, 1, .62)
+    # A bound ridge under the vertebrae. Short collars gather the hide at each rib.
+    cover.bundle(back,[p-Z*.26 for p in top],.24,P.fibre,tie=.54,sides=9,
+                 col=P.age(.76),rope=.024)
+    seam = path.skin("loaf",.095)[0]
+    for i in range(1,6):
+        craft.rope(back,[seam(i/6,t) for t in np.linspace(.02,.98,21)],
+                   .026,P.fibre,sides=5,col=.62,tail=False)
     sc.put("BeastBack", back, b, 0., "the bones of its back, along the ridge", big=True)
     sc.put("BeastHouse", house, b, 0., "the beast's own ribs, with hides stretched over them", big=True)
     # the skull lies before the door, a little aside, as if it looked at whoever comes
@@ -143,7 +150,7 @@ def build():
         p = p-[0, 0, r*1.15]                                # trodden half into the mud: nobody lifts it, so nobody looks to
         if i % 5 < 3:                                       # a limb bone, knuckled at both ends
             craft_ = [p-d+[0, 0, r*.9], p-d*.82+[0, 0, r*1.1], p-d*.55+[0, 0, r], p+d*.55+[0, 0, r*.9], p+d*.82+[0, 0, r*1.1], p+d+[0, 0, r*.9]]
-            cover.bundle(waste, craft_, [r*1.3, r*1.75, r*.8, r*.75, r*1.65, r*1.2], P.skin, tie=l/2.5, sides=6, row="bone", col=c, rope=0, pinch=1., seed=i)
+            O.beasts.bone(waste, craft_, np.array([1.15,1.3,.75,.72,1.22,1.1])*r, P.bone, knob=(1.5,1.32), sides=8, flat=.86, col=c, seed=i, step=.08)
         elif i % 5 == 3:                                    # a rib
             n = np.array([-d[1], d[0], 0])/l*2
             cover.bundle(waste, [p+d*k*2*.5+n*l*.22*(1-k*k)+[0, 0, .012] for k in np.linspace(-1, 1, 6)], np.linspace(r*1.1, r*.5, 6), P.skin, tie=9, sides=5, row="bone", col=c, rope=0, pinch=1., seed=i)
@@ -201,7 +208,7 @@ def build():
     for i, (x, y, a) in enumerate(((3.6, -4.6, .25), (-3.6, 8.6, -.35))):
         sc.put("TrunkRack", F.rack(P, 4.8, 4.4, 3, "trunk", 2, depth=2.6) if i == 0 else None, (x, y, g_(sc, x, y)), a, "whole trunks leant together and hung with meat", big=True)
     sc.put("FishRack", F.rack(P, 2.4, 1.8, 3, seed=6), (-9.0, 6.4, g_(sc, -9.0, 6.4)), .8, "a rack of split fish")
-    for i, (x, y, a) in enumerate(((6.2, 3.8, 2.2), (-12.2, 1.8, .4))):
+    for i, (x, y, a) in enumerate(((6.2, 3.8, 2.2), (-13.45, 3.15, .25))):
         sc.put(f"HideFrame{i}", hide_frame(P, i), (x, y, g_(sc, x, y)), a, "a hide laced in a frame to dry", big=True)
     for i, (x, y) in enumerate(((-6.2, -4.2), (-1.0, -5.6), (6.6, -2.4))):
         sc.put("SmokePot", smoke_pot(P) if i == 0 else None, (x, y, g_(sc, x, y)+.12), i*2., "a pot of marshweed that smoulders against the flies")
@@ -219,7 +226,7 @@ def build():
     sill = mesh.Mesh()                                      # a roll of reed along the foot of its end wall, two snapped ribs that lean by it, and teeth on a cord over the door
     for s_ in (-1, 1):
         q0, q1 = (b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([x_, s_*y_, 0]) for x_, y_ in ((.34, .95), (-.35, WIDE[0]+.55 if np.ndim(WIDE) else 2.9)))
-        q0, q1 = (q*[1, 1, 0]+[0, 0, g_(sc, *q[:2])+.10] for q in (q0, q1))
+        q0, q1 = (q*[1, 1, 0]+[0, 0, g_(sc, *q[:2])+.24] for q in (q0, q1))
         cover.bundle(sill, [q0, (q0+q1)/2+[0, 0, .02], q1], .13, P.fibre, tie=.5, sides=10, seed=5+s_, row="reed", col=P.age(.5)*.8, rope=.016, turns=3)
         for j, (e_, l_) in enumerate(((.62, 1.5), (.95, 1.1))):
             f_ = q0+(q1-q0)*e_+spin(look) @ np.array([.30+.1*j, 0, 0])
@@ -310,6 +317,11 @@ def false_bank(P, line):
     from fields import turf
     away = lambda u: np.asarray(out(u, .1))*[1, 1, 0]
     turf(m, lambda u, t: S(u, .07)+away(u)*(.55*(1-t)**.7+.13)-Z*1.15*(1-t), lambda u, t: unit(away(u)+Z*.5), P, seed=9)
+    # Support the apron down to the submerged toe, beyond the heaped earth.
+    for i in range(24):
+        edge = [S(u,.07)+away(u)*(.55*(1-t)**.7+.13)-Z*1.15*(1-t)
+                for u in (i/24,(i+1)/24) for t in (0,.7,1)]
+        m.hull(np.array([p+Z*d for p in edge for d in (-.18,.04)]))
     # the wattle that holds it up, seen from the gallery
     for i in range(16):
         u0, u1 = i/16, (i+1)/16
@@ -352,13 +364,17 @@ def false_bank(P, line):
         sag = .06+.05*(i % 3)
         cover.mat_over(m, q, P.fibre, sag=sag, fringe=.30, seed=i, col=P.age((.35, .7, .5)[i % 3])*(.95, .8, .9)[i % 3])
         m.hull(np.array([p-Z*h for p in q for h in (.01,.085)]))
+        # A split cane supports each meeting of the mats under their sag.
+        for first,last in ((q[0],q[3]),(q[1],q[2])):
+            works.pole(m,first-Z*.115,last-Z*.115,.047,P.wood,seed=i,sides=7)
+        craft.rope(m,craft.sag(q[0]-Z*.14,q[1]-Z*.14,.08,8),.032,P.fibre,sides=5,tail=False)
     for i, u in enumerate((.14, .32, .55, .76)):            # what is kept behind it for a long wait: a seat, arrows by the sheaf, spears, water
         p, f, l, w, h = path.at(u)
         q, a = p-l*(w-.75), math.atan2(f[1], f[0])
         z_ = shore_at(q[0], q[1]-.4)-.34
         m.add(F.bench(P, 1.7, .42, .38, 3+i, .5, near=False)[0], (*q[:2], z_), a)
         q = p-l*(w-(.75, 2.6, .9, 2.4)[i])+f*(1.5, -1.2, 1.9, .6)[i]
-        m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
+        m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], max(.16, shore_at(q[0], q[1]-.4)-.30)), a+(0, 1.9, .5, 2.6)[i])
         if i % 2:
             m.add(F.creel(P, 1.0, .32, i, lie=i > 1), (*(p-l*(w-1.6)+f*.4)[:2], shore_at(*(p-l*(w-1.6)+f*.4)[:2])-.34), a+.7)
             rail = p-l*(w+2.0)+f*1.4+Z*1.62
