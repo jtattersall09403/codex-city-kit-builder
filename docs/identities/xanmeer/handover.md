@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R15 built and inside budget. Exterior passes. Read the six stair angles, then the combined closeup with details of the gear and nosing. Rerun main and the kit checks.
+**In hand** — All fifteen views clear, including the lower newel at 98. Compare the eleven key angles against reservoir.png. Then keep the median, push the export on passing and run handover check.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
