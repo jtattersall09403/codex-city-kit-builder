@@ -2,7 +2,7 @@
 
 2 January 2027. Fifteen of seventeen passed. The camp and TowerHall remain. Forty handover pictures are in draft/pictures.
 
-In hand, TowerHall rebuilt with fitted wraps. The walk and pickup check passed across all scenes. Camp is at 94 with the neck still under hide. Cold reading found blunt sedge cards on the fishing stall. Next draw the new tower room, move the neck forward and break the sedge ends into individual stems.
+In hand, Six findings in draft/seen.json including a gap at the book tower rim. TowerHall has gone to a fresh reader. Next fix the neck in leviathan_camp.py and address the six views.
 
 ## For the lead
 
