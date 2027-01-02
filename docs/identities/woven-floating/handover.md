@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-In hand, The full suite saw Thorn skins instead of the woven module and five room tests failed after 711 passed. Use a distinct module name everywhere in the kit and show. This is an import correction only. Next repeat the full build and suite and compare all payload hashes.
+Ready for intake from export/show-woven-floating once the final checks on pull request 22 are confirmed. The final build after renaming woven_skins.py is byte identical to the verified payload. Use the source SHA on that pull request to take the export. The owner handles the merge.
 
 ## For the lead
 
