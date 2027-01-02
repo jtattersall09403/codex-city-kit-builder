@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, The 3648785 triangle rebuild is written, full cost is inside limits. The preceding revision passed main_check and the current root and quilt tests pass. Next read the three replacement views and verify all gates.
+In hand, No outdoor collision faults remain. New root and shelter pictures are in progress/views and their previous findings are in draft/seen.json. Next fresh readers and handover checks.
 
 ## For the lead
 
