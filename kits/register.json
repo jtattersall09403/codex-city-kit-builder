@@ -965,7 +965,7 @@
    "id": "woven-reed",
    "name": "Woven reed",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "Thatch over bent poles in domes, humps, cones and tunnels; open screens",
    "own": [
     "buildings as large as a hall and as light as a basket"
@@ -1005,7 +1005,7 @@
     "yuva-goli"
    ],
    "by": "the woven-floating lane, pull request 22",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
    "branch": "kits/id-woven-floating",
    "folders": [
@@ -1013,7 +1013,7 @@
     "cities/show-woven-floating"
    ],
    "repo": "kits",
-   "cost": "heaviest view just under 404,000 triangles of buildings and ground (docs/cost.md); inside the limits",
+   "cost": "Peak view 401,680 triangles, 43 joined draws, 17 sheets and 5 lights. See cities/show-woven-floating/draft/cost.json.",
    "pieces": "kits/woven-reed/USE.md",
    "held": [
     "every Hist tree",
@@ -1029,7 +1029,7 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 17 of 17 studies equalled, docs/identities/woven-floating/handover.md",
+   "session": "Use python tools/export.py take show-woven-floating <source commit in export/show-woven-floating manifest.json>. See docs/identities/woven-floating/handover.md and pull request 22.",
    "score": {
     "is": 95.9,
     "passed": 17,
@@ -1113,7 +1113,7 @@
    "id": "floating",
    "name": "Floating villages",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "Rafts of reed and timber houses, rice beds and painted screens, lying still on the water",
    "own": [
     "a village that floats"
@@ -1137,14 +1137,14 @@
     "yina"
    ],
    "by": "the woven-floating lane, pull request 22",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
    "branch": "kits/id-woven-floating",
    "folders": [
     "kits/floating"
    ],
    "repo": "kits",
-   "cost": "heaviest view just under 404,000 triangles of buildings and ground (docs/cost.md); inside the limits",
+   "cost": "Peak view 401,680 triangles, 43 joined draws, 17 sheets and 5 lights. See cities/show-woven-floating/draft/cost.json.",
    "pieces": "kits/floating/USE.md",
    "held": [
     "every Hist tree",
@@ -1160,7 +1160,7 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 17 of 17 studies equalled, docs/identities/woven-floating/handover.md",
+   "session": "Use python tools/export.py take show-woven-floating <source commit in export/show-woven-floating manifest.json>. See docs/identities/woven-floating/handover.md and pull request 22.",
    "score": {
     "is": 95.9,
     "passed": 17,

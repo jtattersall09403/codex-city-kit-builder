@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
+2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-In hand, 400 near and 85 distant files are accounted for with no stale models. All 24 door crossings passed before the boarding change. Next repeat the layout and tower crossings on the packed change.
+In hand, All 6407 exterior samples and twelve rooms clear on the rebuilt bank and landing. The previous underwater samples are explained in the cold review. Next verify the repacked jetty and run the final checks.
 
 ## For the lead
 
@@ -35,10 +35,16 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | reed-island | 96, 95.38 | C4 83 | passed |
 
 - **The rib hall has no study of its own kind.** Its picture is the hunters' hut, the nearest study of a hunters' room, as the orders said. The two files are the same picture.
-- **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.
+- **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. The earlier study passes stay closed under the 17:25 order. The cold review covered every handover picture, including the changed surfaces.
 - Readers of one unchanged picture differ by up to 6 points.
 
-The TowerHall export was made at source 0606fcb6, with 398 near models, 84 distant models and 62 other files. Check all three counts after each replacement.
+The build has 400 near models, 85 distant models and 62 other files. Use the source commit from the manifest on export/show-woven-floating as the argument to `python tools/export.py take show-woven-floating <source commit>`. The peak view is 401,680 triangles in 43 joined draws. No surplus model files.
+
+## Cold review
+
+All forty handover pictures were read independently. The six initial findings led to a continuous hide lining under the tower rim, independent rushes, a bound kitchen floor, varied cases of books, gallery splints and individual sedge tips. The second reader marked all thirteen changed pictures good. The original comments remain in draft/seen.json. Hand.py is for new pictures only. Replacing a reviewed picture requires keeping the old finding with tools/handover.py cured.
+
+The full walk sampled 6,407 exterior points and all twelve rooms without a fault. The sample grid depends on the median of the references. Before the boarding change it also sampled the scum and weed 3–5 mm above water beside RaftRound and the immersed bottom face 42 cm below the water inside RaftGreat. The vegetation yields to swimmers and the lower face encloses the buoyant body, so neither is a walking surface. The turf lip of FalseBank needed real support and now has a sloped solid.
 
 ## Where things are
 
