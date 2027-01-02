@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, Truowa uses the landing and boats from kits/floating. The surface check passed. Rebuild caches and locks in draft/maps stay out of Git. Next paint the sheets and build all five scenes before judging changes.
+In hand, wide.py and shots.js draw the named views and two zooms from the local explorer. The first paint stopped on the required CC0 grass download. Next resume painting with network access and build.
 
 ## For the lead
 
