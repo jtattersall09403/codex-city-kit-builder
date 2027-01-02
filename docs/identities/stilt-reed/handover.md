@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The revised bank picture is in progress/views/lake-table-6.jpg with its coverage in draft/seen.json. Next fresh readers for the one remaining view.
+In hand, The plaster scored 96 and the knees 84. Both reviews found square elbows. In lake.py the roots now bow and twist independently and thin toward their ends. Next check model budgets and the bank picture.
 
 ## For the lead
 

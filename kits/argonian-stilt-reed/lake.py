@@ -32,7 +32,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
         # Each fin is continuous with the bark from the water to its
         # shoulder. Vary the twist, the high-water stain and the lengths
         # of the flutes independently of the dressed bearing.
-        count = (4,6,5,7)[seed%4]
+        count = (4,6,5,6)[seed%4]
         phase = .84*seed+.19*np.sin(3*a+seed)
         turn = a+phase+.28*np.sin(z*1.86+seed)
         flutes = (.5+.5*np.cos(turn*count))**1.65
@@ -85,25 +85,27 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
                 theta = i*math.tau/count-.84*seed+g.uniform(-.19,.19)
                 u = V(math.cos(theta),math.sin(theta),0)
                 side = np.cross(Z,u)*(-1 if i%2 else 1)
-                reach = g.uniform(1.24,1.91)
-                height = g.uniform(1.48,2.19)
-                # A high shoulder divides around a knee. The heel curls
-                # back under the knee before both toes enter the water.
-                high = (.38,.68,.19,.51)[(seed+i)%4]
-                skew = g.uniform(.10,.42)
-                path = [u*x*reach + side*y*skew + Z*z for x,y,z in [
-                    (0,0,height),(.23,.06,.89*height),(.32,.35,.68*height),
-                    (.38,.93,.53*height),(.53,1.08,.39*height),
-                    (.69,.61,.24+high*.57),(.84,.11,.16+high*.69),
-                    (.92,-.52,.13+high*.42),(.93,-.89,.11),(.94,-.84,-.09),
-                    (1.,-.55,-.42)]]
-                grown.root(m,path,r*g.uniform(.59,.70),.13,BARK,row="bark",moss=1.2,
-                           sides=6,col=(.80,.89,.69),seed=seed+i)
+                # Follow a smooth cambium line from a buried shoulder.
+                # Sideways drift and the outward bow peak independently.
+                reach = g.uniform(1.08,2.05)
+                height = g.uniform(1.51,2.17)
+                bow = g.uniform(-.26,.34)
+                wave = g.uniform(.16,.45)
+                turn = g.uniform(.51,1.13)
+                arch = g.uniform(-.20,.31)
+                def curve(f):
+                    x = reach*(.12+.92*f**1.47)+bow*math.sin(math.pi*f)**2
+                    y = wave*math.sin(math.tau*f*turn)*math.sin(math.pi*f*.81)
+                    z = height*(1-f)**1.34+arch*math.sin(math.pi*f)**2-.32*f**6
+                    return u*x + side*y + Z*z
+                path = [curve(f) for f in np.linspace(0,1,13)]
+                grown.root(m,path,r*g.uniform(.53,.65),.037,BARK,row="bark",moss=1.2,
+                           sides=6,col=(.90,.96,.82),seed=seed+i)
                 if i%2:
-                    fork = [path[3],path[4],path[5]+side*.24-Z*.08,
-                            path[6]+side*.49-Z*.17,path[7]+side*.68-Z*.36,
-                            path[8]+side*.77-Z*.51]
-                    grown.root(m,fork,.191,.072,BARK,row="bark",moss=1.,sides=5,seed=31+i)
+                    spread = g.uniform(.42,.82)
+                    fork = [curve(.39+.57*f)+side*spread*f**1.3-Z*.17*f
+                            for f in np.linspace(0,1,6)]
+                    grown.root(m,fork,.145,.029,BARK,row="bark",moss=1.,sides=5,seed=31+i)
                 continue
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
