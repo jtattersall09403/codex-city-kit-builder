@@ -97,3 +97,4 @@
 - Sweep the neck clear of the gable and stitch a replaceable hem. leviathan_camp.py has the new spine path and lower door strip. Next test clearance and repair the six cold findings.
 - TowerHall passed at 96 whole and 96.42 mean. The comparison and grid are in studies/close and studies/own. The register records this pass. Next build camp and the six cold cures in fields, woven, fittings, afloat, reed_island and book_bells.
 - Document the fitted boat sling, bounded local cache and new mat options. TowerHall exported 482 models and 62 other files. Island and inn builds passed model limits. Next check all views against the cost ceiling after build.py and draw the camp.
+- Record the reed strip used by individual live leaves in materials.json. All five scene trials and 17 tests passed. The material check required the specific use of a reed strip for tapering sedge in fields.py. Next write and check the new models and draw the repaired views.

@@ -2,7 +2,7 @@
 
 2 January 2027. Sixteen of seventeen passed. The camp remains. Forty handover pictures are in draft/pictures.
 
-In hand, TowerHall exported 482 models and 62 other files. Island and inn builds passed model limits. Next check all views against the cost ceiling after build.py and draw the camp.
+In hand, All five scene trials and 17 tests passed. The material check required the specific use of a reed strip for tapering sedge in fields.py. Next write and check the new models and draw the repaired views.
 
 ## For the lead
 
