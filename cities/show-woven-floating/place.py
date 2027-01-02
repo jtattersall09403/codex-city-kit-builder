@@ -214,7 +214,15 @@ class Room:
         import things
         at = np.asarray(at, float)
         things.hang(self.mesh, "Dress"+what, at, turn)
-        if what in dress.FLOOR:
+        if what == "Baskets":
+            # Separate the low bowl, fallen tub, tall creel and open pannier.
+            for x,y,r,h in ((-.28,-.33,.24,.60),(.28,-.30,.24,.30),
+                            (.24,-.68,.14,.17),(-.14,-.72,.13,.28)):
+                self.mesh.hull(np.array([at+spin(turn) @ [x+r*math.cos(a), y+r*math.sin(a),z]
+                              for a in np.arange(8)*math.pi/4 for z in (0,h)]))
+        elif what == "Crate":
+            self.mesh.solid(at+spin(turn) @ [0,-.33,.25],(.81,.55,.50),turn)
+        elif what in dress.FLOOR:
             w, d, h = dress.FLOOR[what]
             self.mesh.solid(at+spin(turn) @ np.array([0, -d/2, h/2]), (w, d*.92, h), turn)
 

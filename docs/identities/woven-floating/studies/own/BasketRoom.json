@@ -3,132 +3,118 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "d16f2cb2348c716ed9867b100acdfc295cd5e3bed8df768443c0dce7c79306ea"
+  "15728956c4a1f131d2ad97e52a8bc741a5c14ab0563d83dc3d7146b4da3a1559"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "rich round woven hall with ribs, windows, beds, table and well; short in slung nets with floats, a real fire under the rack, well depth and water, and clay pots and stores"
+   "score": 93,
+   "says": "Convincing wicker strands, dressed windows, cordwork and hanging bundles throughout. The meeting of props at the ladder, floor and hide breaks the impression of a usable room. The floor has less structure and wear than the study."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "diamond woven wall, rib, window top, hung greenery and a hanging blade on a rail",
-   "wrong": [
-    "the hanging thing on the rail is a flat two-tone leaf shape like cut card"
-   ],
+   "shows": "Line above the window with herbs and a narrow dark hanging object, diamond wicker and bound rib",
+   "wrong": [],
    "small": [
-    "the thin rail ends in a small clamp holding nothing"
+    "Dark hanging object is nearly edge on and hard to identify."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "ribbed woven wall, lantern, hide, peg rail with gourd and teeth, herb bunches",
-   "wrong": [],
+   "shows": "Amber lantern above a hanging hide and a peg rail",
+   "wrong": [
+    "The horizontal peg rail ends abruptly inside the hide, with a hard straight cut across its fur."
+   ],
    "small": [
-    "the herb bunches are flat crossed cards in bright, even colours"
+    "Dark triangular patch on the lantern pane has a ruler-straight edge."
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "barred window, herb string, slung net over a shelf with bowls",
+   "shows": "High lattice light, scooped net with floats, line of drying bunches and suspended shelf",
+   "wrong": [],
+   "small": [
+    "Net strands disappear against the wall in places."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right net end below a second lamp, rib with rope bands and woven wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Lower lattice and curved wall above the left bedroll",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Hide hem, bed by a smoking fish rack and brazier with a basket tipped alongside",
    "wrong": [
-    "the wall net is a flat sheet of mesh laid straight across the shelf and its bowls, cutting through them, with no floats or sag ropes"
+    "The tipped basket by the brazier loses the bottom arc of its mouth in the floor.",
+    "The left bed fur appears to hover over the cover with a dark gap beneath its raised outer edge.",
+    "A stick pokes through the front of the fire bowl below its rim."
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "A4",
-   "shows": "lantern, lashed rib, net edge, diamond weave",
-   "wrong": [],
-   "small": [
-    "the net edge is cut dead straight"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "oval window, rail, weave, bed roll",
-   "wrong": [],
-   "small": [
-    "large stretch of wall with nothing on it"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "hide, rib, smoke rack with hung strips, bed with pale hide, tipped basket",
-   "wrong": [
-    "smoke rises over the drying rack but there is no fire, embers or hearth under it"
-   ],
-   "small": [
-    "the pale hide on the bed looks like a sheet of lint"
-   ]
-  },
-  {
-   "render": 1,
    "square": "B3",
-   "shows": "bed with striped cloth, jars and baskets, reed bundle, cup shelf behind the well frame",
-   "wrong": [],
-   "small": [
-    "the jars and baskets are piled into one another in a heap behind the ladder frame"
-   ]
+   "shows": "Back bed, cups on hanging shelves, ladder rails in front of a stack of jars and baskets",
+   "wrong": [
+    "The small orange lidded jar behind the ladder passes through the tipped basket. Its body fills the opening while its neck sticks up through the side."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "diamond weave wall, lashed rib, rail, window edge, bed end",
+   "shows": "Right wall hoop and sloping tied rib over a roll and bedding",
    "wrong": [],
-   "small": [
-    "a broad stretch of wall here has nothing hung on it"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "reed bundle in a basket, basket of roots, tipped basket, striped sack, mat, table edge",
+   "shows": "Stick bin, food basket, empty pannier and low table by the left bed",
    "wrong": [],
-   "small": [
-    "the tipped basket is dark and featureless at its mouth"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "low round table with a fan disc, round mat, straw floor",
-   "wrong": [
-    "the floor straw is separate flat patches of stiff lines with hard straight edges between them"
-   ],
+   "shows": "Tray on low table, bound circular mat and straw floor",
+   "wrong": [],
    "small": [
-    "the grey disc on the table reads as nothing usable"
+    "Abrupt diagonal between parallel reeds and the tangled patch at the rear."
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "rope-lashed well ring, ladder frame, rungs over a bamboo lining, dim water",
-   "wrong": [
-    "the well ring and its lashings are plainly polygonal, with flat facets and hard corners"
-   ],
+   "shows": "Thick lashed ring and ladder descending inside the reed shaft",
+   "wrong": [],
    "small": [
-    "the water is barely visible at the bottom and reads as a flat green floor"
+    "Rope wrap at the far right of the ladder ends in a blunt stub above the reeds."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with striped blanket and pale hide, well ring edge, reed floor",
+   "shows": "Fur over green bedcover, bed leg and near edge of the hatch on straw flooring",
    "wrong": [],
-   "small": [
-    "the hide fringe is a thin cut-out edge"
-   ]
+   "small": []
   }
  ],
- "enough": "these pictures show the whole of it"
+ "enough": "The named scene cameras show the occupied space, supports and fittings at full resolution."
 }

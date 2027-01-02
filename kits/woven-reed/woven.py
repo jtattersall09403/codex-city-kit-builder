@@ -626,7 +626,7 @@ def walls(m, path, sec, ends, thick=.35, inside=False, slope=False):
     S, _ = path.skin(sec)
     for i in range(n):
         u0, u1 = i/n, (i+1)/n
-        for s0, s1 in (((0, .14), (.14, .32), (.32, .5)) if slope else ((0, .10), (.10, .26), (.26, .5), (.5, .74), (.74, .90), (.90, 1.))):
+        for s0, s1 in (((0, .14), (.14, .32), (.32, .5), (.5,.68), (.68,.85), (.85,1.)) if slope else ((0, .10), (.10, .26), (.26, .5), (.5, .74), (.74, .90), (.90, 1.))):
             q = [S(u, s) for u in (u0, u1) for s in (s0, s1)]
             c = np.mean(q, 0)
             o = unit(c-path.at((u0+u1)/2)[0]-Z*.2)
@@ -739,7 +739,7 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
         shape = Polygon(ring).buffer(0)-holes
         afloat.laid(m, P, shape, 0., age, seed, 1.7)
         from lite import collide
-        for q in collide.convex_parts(shape):
+        for q in collide.convex_parts(shape, slack=.99999):
             r = np.array(q.exterior.coords)[:-1, :2]
             m.hull(np.array([[*p, z] for p in r for z in (0, -.4)]))
         g = np.random.default_rng(seed)

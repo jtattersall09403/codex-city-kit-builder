@@ -423,7 +423,13 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                     x += g.uniform(.22, .42) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
-    m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
+    if kind == "trunk":
+        for k in range(rows):
+            z = h*(.34+.62*(k+.3)/rows)
+            for side in (-1,1):
+                m.solid((0,y_at(z,side)+side*r*1.3,z),(l,.11,.10))
+    else:
+        m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
     return m
 
 

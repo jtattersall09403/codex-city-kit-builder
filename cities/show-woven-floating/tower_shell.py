@@ -433,21 +433,24 @@ def basket_room():
     r.bed("bed3", P, "red", 1.8, .80, .36, 4, long=.55)
     for i, t in enumerate(((.50, .36, .24), (.36, .26, .20))):
         r.bed(f"bed{i+1}", P, ("teal", "ochre")[i % 2], 1.8, .80, .36, 7+i, long=.60)
-        r.fur(f"bed{i+1}", P, t, i+2, .80, 1.0, h=.42, along=.45, over=.42)
+        r.fur(f"bed{i+1}", P, t, i+2, .80, 1.0, h=.354, along=.25, over=.42)
     m.add(L_.smoker(P, 3), W.spin(2.18)*2.45, 2.18-TAU/4)
     r.fires.append(dict(id="smoker-fire", kind="cook", at=r3((W.spin(2.18)*2.45+[0, 0, .16]).tolist()), width=.22, light=True, fixture="built in"))
     r.smoke("smoker", (W.spin(2.18)*2.45+[0, 0, .3]).tolist())
-    L_.on_wall(m, P, T, 2.28, 1.80, 1.0, 1.30, (.62, .44, .28), 3, -.12)
+    L_.on_wall(m, P, T, 2.44, 1.80, .94, 1.30, (.62, .44, .28), 3, -.12)
     for i, (a, what) in enumerate(((3.66, ("gourd", "coil", "bag")), (3.22, ("coil", "net", "shell")))):
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
-    m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 2.05, 2.28, .20))
+    m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 1.91, 2.28, .20))
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
-    for i, (k_, a_) in enumerate((("Jars", 1.20), ("Baskets", 1.98))):
-        r.dress(k_, *L_.wall(T, a_, .02, .12))
+    r.dress("Jars", *L_.wall(T, 1.07, .0, .12))
     for i, a in enumerate(()):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
     r.stores(P, 3.20, 2.62, 2, 4)
-    r.stores(P, 1.06, 2.60, 6, 2)
+    # Keep the repair basket at the door, apart from the smoking rack.
+    r.stores(P, -1.02, 2.52, 6, 2)
+    runner = mesh.Mesh()
+    W.round_mat(runner, P, .63, .017, .54, 17)
+    m.add(runner, (.10, 1.60, .0), .72)
     r.litter(P, 95, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
     r.glow("well-glow", [*w, -.55], (.30, .95, .62), 1.6, .3, "the day that comes up through the ford")
     L_.swag(m, P, T.at(.60, T.height(3.25), -.30), T.at(1.28, T.height(3.05), -.30), .40, .5, 6, on=.34)          # the casting net, hung where the heat of the smoker reaches it

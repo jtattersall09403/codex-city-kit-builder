@@ -349,7 +349,9 @@ def false_bank(P, line):
         k0, k1 = max(0, i/8-.012), min(1, (i+1)/8+.012)
         a, b = path.at(k0), path.at(k1)
         q = [S(k0, 1.)+a[2]*.30+Z*(.05+.03*(i % 2)), S(k1, 1.)+b[2]*.30+Z*(.05+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
-        cover.mat_over(m, q, P.fibre, sag=.06+.05*(i % 3), fringe=.30, seed=i, col=P.age((.35, .7, .5)[i % 3])*(.95, .8, .9)[i % 3])
+        sag = .06+.05*(i % 3)
+        cover.mat_over(m, q, P.fibre, sag=sag, fringe=.30, seed=i, col=P.age((.35, .7, .5)[i % 3])*(.95, .8, .9)[i % 3])
+        m.hull(np.array([p-Z*h for p in q for h in (.01,.085)]))
     for i, u in enumerate((.14, .32, .55, .76)):            # what is kept behind it for a long wait: a seat, arrows by the sheaf, spears, water
         p, f, l, w, h = path.at(u)
         q, a = p-l*(w-.75), math.atan2(f[1], f[0])
@@ -359,7 +361,20 @@ def false_bank(P, line):
         m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
         if i % 2:
             m.add(F.creel(P, 1.0, .32, i, lie=i > 1), (*(p-l*(w-1.6)+f*.4)[:2], shore_at(*(p-l*(w-1.6)+f*.4)[:2])-.34), a+.7)
-            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+2.0)+f*1.4)[:2], 1.62), a+TAU/2)
+            rail = p-l*(w+2.0)+f*1.4+Z*1.62
+            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), rail, a+TAU/2)
+            # Suspend both ends from the actual eave beam, even at a bend.
+            for side in (-1,1):
+                toe = rail+f*(.60*side)-l*.02
+                seats = []
+                for k in range(9):
+                    pt,_,normal,radius,_ = path.at(min(max(k/8,.01),.99))
+                    seats.append(pt-normal*(radius+2.)+Z*2.24)
+                def anchor(x,y):
+                    return x+(y-x)*np.clip((toe-x)@(y-x)/((y-x)@(y-x)),0.,1.)
+                head = min((anchor(x,y) for x,y in zip(seats,seats[1:])),
+                           key=lambda v: np.linalg.norm(v-toe))
+                craft.rope(m,[toe,head],.022,P.fibre,"bark",sides=6,tail=False)
         q = p-l*(w+1.85)+f*.30
         for j in range(4):
             works.pole(m, (*(q+f*.10*j)[:2], shore_at(q[0], q[1]-.4)-.36), q*[1, 1, 0]-l*.12+f*(.10*j-.08)+Z*(2.12+.2*(j % 2)), .017, P.wood, seed=j, sides=5)

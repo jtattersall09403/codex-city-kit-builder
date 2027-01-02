@@ -3,185 +3,187 @@
  "study_sha": "574ec92833db550892a0ac84cb21d0255c44e64ca86d89afe2e8c8d44c99286e",
  "renders": [
   "leviathan-camp-3.jpg",
-  "leviathan-camp-4.jpg"
+  "leviathan-camp-3-left.jpg",
+  "leviathan-camp-3-right.jpg"
  ],
  "renders_sha": [
-  "97928ed8534aa25e1669dca7deade9c9c58115a71d89e29c10c9ab2c4c7df3d6",
-  "31afe33f14d413ea69a3bfa8f9dbfd04ae1b900aef49c4edca642b0fe83a94ec"
+  "67445739b64e4e86197aeac1023eed055a79f0dd21e553be2d8469ad0a826086",
+  "6b3863a25121e88658ce7845525b9cb9b617a0c58ded692c71ef8df0c677b0ce",
+  "e1ce3e082d049dfb674ac36ff62d1f7b3288d301090989f3ea8693e3b54f44cb"
  ],
  "whole": {
-  "says": "Level in structure and goods; the study keeps richer hide, aged bone and worked mud.",
-  "score": 95
+  "says": "Detailed reed binding, strong vertebral crest and full racks. The central hide reads as a single printed sheet, with little relief at patch edges or wear at its buried base. Projecting spurs, disconnected pelt ties and stretched bone texture weaken close inspection.",
+  "score": 85
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "drying rack: lashed posts and poles, split fish on cords, rope coil, hams below",
+   "shows": "Lashed left rack with individual fish hung by tails on upper bar",
    "ours": [
-    0.8,
-    1.7,
-    3.2,
-    4.0
+    0.7,
+    1.6,
+    3.3,
+    3.7
    ],
    "render": 1,
-   "there": "lashed rack with netted hams, hanging strips, rope bands",
-   "says": "Level: heavier lashings and more hams; the study's split fish are finer, ours strips are flat cards.",
-   "score": 96
+   "there": "Forked posts, empty high pole and loaded lower bar",
+   "says": "Strong twisted bindings and grain, less fine hanging detail along the top silhouette.",
+   "score": 93
   },
   {
    "square": "A2",
-   "shows": "neck vertebrae, lashed rib, patched hide roof, fat straw hoop, rack end",
+   "shows": "Tied weathered rib over ragged layered hide and crest",
    "ours": [
-    3.2,
-    2.2,
-    5.0,
-    5.0
+    3.3,
+    1.6,
+    4.9,
+    4
    ],
    "render": 1,
-   "there": "spine ridge, rib arch, reed hoop, hide roof and bone strings",
-   "says": "Level to richer in bone and reed; ours hide roof has less seam relief.",
-   "score": 96
+   "there": "Pale hoop and spurs emerging through hide beside tied reeds",
+   "says": "Study has raised overlaps and bindings. Here isolated bone ends cut through plain skin without contact detail.",
+   "score": 76
   },
   {
    "square": "A3",
-   "shows": "spine with long spikes lying on the straw hoop, rail with hung bone strings",
+   "shows": "Cut vertebral end and spurs over bundled thatch and charm bar",
    "ours": [
     4.4,
-    0.6,
+    0.5,
     6.6,
-    4.0
+    3.4
    ],
    "render": 1,
-   "there": "spine with spikes on the reed hoop and rail of bone strings",
-   "says": "Level: spikes and hoop as rich; study bone strings have fish skeletons, ours are single pegs.",
-   "score": 95
-  },
-  {
-   "square": "A4",
-   "shows": "far drying rack with fish, edge of the straw hoop",
-   "ours": [
-    7.1,
-    2.3,
-    8.4,
-    4.1
-   ],
-   "render": 1,
-   "there": "far drying rack with lashings and netted hams",
-   "says": "Ours is richer in hams and lashings.",
-   "score": 100
-  },
-  {
-   "square": "B1",
-   "shows": "rack of creased hams, reeds behind, end of the skull",
-   "ours": [
-    1.5,
-    2.8,
-    3.2,
-    5.2
-   ],
-   "render": 1,
-   "there": "rack of netted hams and strips, reeds, skull horn, spine",
-   "says": "Study a little richer: creased, varied hams and a deep-socketed skull; ours hams are a few repeated smooth shapes with a printed net.",
-   "score": 92
-  },
-  {
-   "square": "B2",
-   "shows": "skull with sockets and teeth, vertebrae, ribs, patched stitched hide, lashed straw post",
-   "ours": [
-    2.6,
-    3.3,
-    4.6,
-    6.9
-   ],
-   "render": 1,
-   "there": "skull, spine row, lashed reed post and stitched hide",
-   "says": "Study clearly richer: open sockets, aged bone and overlapping torn hide; ours skull is a streaked pale lump and the hide flat with painted stitches.",
-   "score": 82
-  },
-  {
-   "square": "B3",
-   "shows": "hide door in a lashed double arch, sewn patches, fishbones and tooth necklace, handle",
-   "ours": [
-    4.3,
-    3.5,
-    6.4,
-    7.0
-   ],
-   "render": 1,
-   "there": "hide door in a double lashed arch with tooth necklace and bone strings",
-   "says": "Study richer: torn overlapping patches with raised cord stitches and fish skeletons; ours patches are flat with dash stitches and plain pegs on strings.",
-   "score": 86
-  },
-  {
-   "square": "B4",
-   "shows": "straw post, rack of hams with smoke, hide laced in a frame, pot and basket",
-   "ours": [
-    6.6,
-    3.3,
-    9.0,
-    7.0
-   ],
-   "render": 1,
-   "there": "rack, rope-banded tusk, fish trap, baskets, pots, smoke",
-   "says": "Level: as full, trap and pots finely made; the study hide frame is not in this square.",
+   "there": "Jointed spurs above a thick cinched reed arch and charm pole",
+   "says": "Rich fissures and individual reeds match the study. Some repeated taper in the spines.",
    "score": 97
   },
   {
+   "square": "A4",
+   "shows": "Forked lashings and short hanging fish on right rack",
+   "ours": [
+    4.9,
+    0.3,
+    6.9,
+    3
+   ],
+   "render": 3,
+   "there": "Three tied forks and loaded lower rails",
+   "says": "Full hanging groups below and strong rope relief compensate for the open top rail.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "Tiered poles with varied pointed haunches, tied and darkening at edges",
+   "ours": [
+    2.8,
+    1,
+    5.6,
+    5
+   ],
+   "render": 2,
+   "there": "Multiple loaded crosspieces behind horns",
+   "says": "Abundant staggered bunches and individually attached rows compare well. Some bunches crowd the legs.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Neck bones adjoining layered tent side, raised stitches and bound reed rim",
+   "ours": [
+    4.8,
+    1.3,
+    8.7,
+    5.2
+   ],
+   "render": 2,
+   "there": "Neck spurs against smooth hide beside fibrous arch",
+   "says": "Excellent reed strands, but the hide lacks hanging edges, the stitch marks lack relief and spurs disappear into the wall.",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "Reinforced hide door with handle, irregular raised seams, tooth garland and fish skeletons",
+   "ours": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "render": 3,
+   "there": "Bundled arched door with charms, thin handle and rails",
+   "says": "Study has deep seam shadows, lifted edges, complex skeletal pendants and tied brace ends. Ours has flat hatch marks and simpler suspended sticks.",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "Stretched scalloped pelt tethered around four edges of a timber frame",
+   "ours": [
+    0,
+    0.2,
+    3.4,
+    10
+   ],
+   "render": 2,
+   "there": "Deep folded fur hanging off centre on lashed frame",
+   "says": "Convincing fur but several top and left cords visibly stop in air before reaching it. Study shows continuous tension at the edges.",
+   "score": 72
+  },
+  {
    "square": "C1",
-   "shows": "skull's teeth and jaw on wet mud, grass, loose bones",
+   "shows": "Cracked snout and tapered interlocking teeth over dirt",
    "ours": [
     0.8,
-    6.2,
-    3.9,
-    8.9
+    5,
+    3.4,
+    9
    ],
    "render": 1,
-   "there": "lower jaw with teeth on dirt under the rack",
-   "says": "Study richer in ground cover and wet mud; ours jaw is bigger but its teeth are plain cones with streaked texture.",
-   "score": 90
+   "there": "Long toothed snout and lower jaw",
+   "says": "Substantial tooth roots and cracked bone, but streaked surface under the snout and teeth, blunt chin contact and crowding against pelt reduce definition.",
+   "score": 84
   },
   {
    "square": "C2",
-   "shows": "jaw, leaning ribs, bound reed sill, foot of straw post banked in mud",
+   "shows": "Rib foot, tied reed upright and ground bundle against mud-darkened leather",
    "ours": [
-    3.2,
-    5.6,
-    4.6,
-    7.6
+    3.3,
+    5.1,
+    6.2,
+    8.8
    ],
-   "render": 1,
-   "there": "jaw, reed post, bound reed sill, bones on dirt",
-   "says": "Study richer: curved ribs leaning into churned mud; ours jaw and sill are smoother and the mud dry and even.",
-   "score": 90
+   "render": 3,
+   "there": "Pale rib and bound upright with a partly buried bundle",
+   "says": "Strong fine fibres but less wear and stain at ground contact. Bundle disappears into bank and isolated coils beside trap look unsupported.",
+   "score": 83
   },
   {
    "square": "C3",
-   "shows": "door foot and posts in worked mud with footprints, hide stained with splash",
+   "shows": "Weathered door sill with tied crosspieces and mud-darkened hide",
    "ours": [
-    4.2,
-    5.7,
-    6.6,
-    7.6
+    0.4,
+    5.6,
+    3.5,
+    9.4
    ],
-   "render": 1,
-   "there": "door foot posts and hide in banked dirt",
-   "says": "Study richer: sculpted mud with footprints and splashed hide; ours dirt is a flat bank and the hide clean.",
-   "score": 87
+   "render": 3,
+   "there": "Two reed posts around a patched lower door disappearing into soil",
+   "says": "Study has a separate tied bottom rail and worn lower edge. Here battens read as continuous with wall and flat striped stitches crowd one another.",
+   "score": 76
   },
   {
    "square": "C4",
-   "shows": "post foot, basket, sticks, pots, bones and mud litter",
+   "shows": "Baskets and pots grouped beside bones and short sticks by entrance",
    "ours": [
-    6.6,
-    5.2,
-    9.8,
-    7.8
+    5.4,
+    5,
+    9,
+    9.5
    ],
-   "render": 1,
-   "there": "post foot, rope-banded tusk, fish trap, pots, bones",
-   "says": "Ours is richer in objects; the ground is flatter and the bones plainer.",
-   "score": 100
+   "render": 3,
+   "there": "Tall trap, baskets and grouped pots above stick and bone",
+   "says": "Full varied placement, but tight overlaps by trap obscure contents and scattered long bone has plain flat ends.",
+   "score": 92
   }
  ],
- "whole_sha": "69e2da5e549624a893070ed7b0cd73a410d1b07b653eeacda79b8f652ecb55c9"
+ "whole_sha": "8c679a1d520f942948f29f701071a8f7c4bc093acd349d4adbf58b20107697c5"
 }

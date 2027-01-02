@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
+2 January 2027. Eight of seventeen passed. HuntersHutRoom scored 96 and 96.67 and its export succeeded.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next review BasketRoom.
+In hand, The hut export succeeded with 481 models. In tower_shell.py the smoker, hide, rail and stores now have separate places. The camp gallery has suspension cords and a roof solid. Woven and floating floors follow the openings more closely. Next build and inspect BasketRoom and the collision report.
 
 ## For the lead
 
@@ -22,8 +22,8 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | RibHall | 100, 96.2 | B3 89, C3 91 | passed, against the hunters' hut |
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
-| BasketRoom | 93, 93.4 | A1 87, B2 89 | short, changed since |
-| leviathan-camp | 95, 92.6 | B2 82, B3 86, C3 87 | short, changed since |
+| BasketRoom | 93, 95.08 | B2 87, A2 89 | changed since |
+| leviathan-camp | 85, 85.33 | skull, ties, bone tips | changed since |
 | tower-and-shell | 91, 91.3 | C4 80, C2 85 | short, changed since |
 | lantern-inn | 90, 89.6 | C2 82, B2 87, C4 87 | short, changed since |
 | HullStore | 88, 86.8 | A4 80, B3 80, B1 84 | short, changed since |

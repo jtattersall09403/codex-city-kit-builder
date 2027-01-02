@@ -225,7 +225,7 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
     for x, y in wells:
         m.add(well(P, deep=deep, seed=seed, age=age), (x, y, DECK))
     if solid:
-        for q in collide.convex_parts(shape.buffer(.1) if not wells else shape.buffer(.1)-shapely.union_all([Point(x, y).buffer(WELL, quad_segs=2) for x, y in wells])):
+        for q in collide.convex_parts(top, slack=.99999):
             r = np.array(q.exterior.coords)[:-1] if hasattr(q, "exterior") else np.asarray(q)
             m.hull(np.array([*[V(*p[:2], DECK) for p in r], *[V(*p[:2], -.6) for p in r]]))
         for i in range(len(e)-1):                           # the rolls of its edge bear a foot too, in two steps
@@ -297,6 +297,9 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         fray(m, P, [spin(a)*(l/2+.10) for a in A], [spin(a) for a in A], .16, seed+5, .85, .78, weed=False)          # and this year's ends, still gold
         tufts(m, P, [spin(a)*(l/2+.33)+Z*(RAFT-.16) for a in A], [spin(a) for a in A], .46, seed=seed)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
+        # Below the floor the raft is a full bed of reed, not an open tube.
+        if not hole:
+            m.hull(np.array([p+Z*dz for p in low for dz in (0,.33)]))
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
         if P.tide:                                          # the wet dark of its waterline, a few shells in it
             from lite import tideline

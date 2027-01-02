@@ -712,7 +712,7 @@ def smoker(P, seed=0):
     m, g = Mesh(), np.random.default_rng(seed)
     m.lathe(P.earth, (0, 0, 0), [(.11, 0), (.17, .10), (.16, .20), (.18, .24), (.14, .23), (.12, .12), (.0, .12)], n=11, col=np.array([.9, .8, .7, .75, .4, .15, .10])[:, None]*V(1., .74, .58))
     from lite import hearth
-    hearth.fire(m, (0, 0, .13), .12, P.ember, P.wood, logs=3, seed=seed)          # it glows still
+    hearth.fire(m, (0, 0, .13), .094, P.ember, P.wood, logs=0, seed=seed)          # it glows still
     for i in range(2):
         _pole(m, P, spin(i*1.6)*.10+Z*.12, spin(i*1.6+2)*.06+Z*.18, .018, i, sides=5, col=.12)
     for x in (-.42, .42):

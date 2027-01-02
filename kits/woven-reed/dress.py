@@ -97,7 +97,7 @@ def baskets(P):
     m.add(wares.heap(P.goods, "roots", .145, .07, seed=3), c+Z*(top-.05))
     q = Mesh()
     basketry.basket(q, (0, 0, 0), F, r=.17, h=.26, form="tub", col=P.age(.6), seed=4, worn=.4, rows=7)
-    tilt(m, q, V(-.14, -.72, .165), V(1, .25, 0), V(0, 0, 1))
+    tilt(m, q, V(-.14, -.72, .179), V(1, .25, 0), V(0, 0, 1))
     return m
 
 
