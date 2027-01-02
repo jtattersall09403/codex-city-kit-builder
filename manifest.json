@@ -1,5 +1,5 @@
 {
- "made_at": "baebd543eee74daca86b0970baa416ddb65d9a85",
+ "made_at": "db0c8f74197bebd8c1e633aad0fa86127091a825",
  "files": {
   "LOD/meshes/Argonia/WovenFloating/ARGWfArm0_lod_0.nif": {
    "bytes": 49936,
@@ -38,8 +38,8 @@
    "sha256": "825b49b3642d90d204b2e8df9e0c7c10cb52570c3703d0137cc489cbf8771ce0"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfBeastTail_lod_0.nif": {
-   "bytes": 137503,
-   "sha256": "81491c8843ab53cf4f484982158a76d9d46cfe3e918154235c8bdb2fdb484a18"
+   "bytes": 108535,
+   "sha256": "696a92e5525266b9ef11b0659210a0b314beb5ec0d6eb27f748e2af50d112dd5"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfBellRead_lod_0.nif": {
    "bytes": 13333,
@@ -73,21 +73,17 @@
    "bytes": 52803,
    "sha256": "3e59b995bb26508e3a56e336aa041d443ce62fc8febb9c31b87a402a59d7d289"
   },
-  "LOD/meshes/Argonia/WovenFloating/ARGWfDressBasketroomstraw00_lod_0.nif": {
-   "bytes": 4126,
-   "sha256": "a149a9dc90062216021b57402c85ae3224a15b22d5f7858ff7d69b68b4f8f83e"
-  },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressHullstoresacking00_lod_0.nif": {
    "bytes": 22825,
    "sha256": "5fdfd9d482b7a8e60ffa6bfc10f592f1a2822cc7844c5d4317c68ac3a1b69881"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressHullstorestraw00_lod_0.nif": {
    "bytes": 3583,
-   "sha256": "849e2401c250fcee3d013fdd2dc9f64d5b7c25f75523abe173f4b47b711a9366"
+   "sha256": "4b3f68eb84ae12e3414df8fcacee161cbc1a61be9b32ad94b8f5c9906ecf6539"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressLanternroomstraw00_lod_0.nif": {
    "bytes": 6081,
-   "sha256": "0cd92bd9a0d7942345577fdc6dbd89939f44686028796828445e79c85d754628"
+   "sha256": "9782a313517a8fb2c49fae2f8972287f2499731900f096f061ce3546650a4d0f"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressMootroomstraw00_lod_0.nif": {
    "bytes": 15864,
@@ -95,15 +91,15 @@
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressPearlBand00_lod_0.nif": {
    "bytes": 27346,
-   "sha256": "9db478423ae22aa82c52a2de0c62883f0ab86133eb717a34450a6c86090360b8"
+   "sha256": "a052e3016fbf674cc52de6063502596a5dc703123572c3cdf3aaeff034e26092"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressPearlBandB00_lod_0.nif": {
    "bytes": 26502,
-   "sha256": "c67179496a2868c4140a856580a7b503f4a248f03ff6d7799f6658cd7a683ed4"
+   "sha256": "a95891164dd827b832147362487b94c18e935b231e671cc57fed71f48fe1c76a"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressRibhallstraw00_lod_0.nif": {
-   "bytes": 12571,
-   "sha256": "6355a439d1ba4d83ceaf4f5640257fef341cc6baba7ee5fec0c975aa7e2ba02a"
+   "bytes": 12599,
+   "sha256": "7b73388c85d8e1331fc83603856cc5e4d0e87ac35023a9418fbaa50d47c6e13f"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressRiderroomstraw00_lod_0.nif": {
    "bytes": 6079,
@@ -111,7 +107,7 @@
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfDressTowerhallstraw00_lod_0.nif": {
    "bytes": 10077,
-   "sha256": "3eb84280be8d5deb9441e48335617c17b297df0c662f131a94cfed3041d45ac0"
+   "sha256": "ffec057f2c2b57a845b97e0fd1c0caf402acd05083560b486a0799a1383262fd"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfEdgeRope_lod_0.nif": {
    "bytes": 21178,
@@ -122,8 +118,8 @@
    "sha256": "3b6c4d1823f107103ddcf40bb60970974c0cfcd65bfa2919b730ccd81eafbb5e"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfFamilyHome_lod_0.nif": {
-   "bytes": 108988,
-   "sha256": "beb0043b6b0b9b18940e22951a99185e0a9a0fd757784d652d42aed1a72cc54b"
+   "bytes": 111270,
+   "sha256": "680607175d6efb1f2b621d42f0215e2b6832353825db365ebf374b5f609ceb13"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfFerryRaft_lod_0.nif": {
    "bytes": 21146,
@@ -146,8 +142,8 @@
    "sha256": "34d11be722afdd12d47ddb720caaa1436fce0aae9a5a4fa2ae6609e3bbe50fb3"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfHuntersHut_lod_0.nif": {
-   "bytes": 84900,
-   "sha256": "261f1f6ebb01f0b9d807a6c63525355ae33312b6060583760206684685ae51bd"
+   "bytes": 87334,
+   "sha256": "300fc4de13874af52030113b437dfb5b9426c1615c7de1db1e8de143a2bc7b28"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfIslandCook_lod_0.nif": {
    "bytes": 81848,
@@ -186,8 +182,8 @@
    "sha256": "b1452b69cf0458f731aa2dbdfd60643c7e54ab56cbd71cb08cad125f3c3908a1"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfMast_lod_0.nif": {
-   "bytes": 41120,
-   "sha256": "01beed949b1a55ec7b8b91c7d08f7b0e59ab671341bf2e1d266b9bdd34a878a5"
+   "bytes": 42620,
+   "sha256": "7425c21615c2a138e17676fba605717232e8fa5be9e5c5b4748506741d96733e"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfMoor0BB_lod_0.nif": {
    "bytes": 4758,
@@ -214,8 +210,8 @@
    "sha256": "102a9c381d23229bcc880013a983938620597f81b72d31b6f83f0a28f163a67e"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfMoss_lod_0.nif": {
-   "bytes": 127832,
-   "sha256": "c13ee69574a7eecf1b69c580213c258a25f89dba4d361e19c3d8ac024eb50843"
+   "bytes": 185816,
+   "sha256": "8c604a7c1d58915cabe54f0209c7bf5a3bf0cee54cb3ed9a998f46c0c0d6ce7b"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfOuterFence_lod_0.nif": {
    "bytes": 53356,
@@ -250,8 +246,8 @@
    "sha256": "e575c58711edb41aab0d17327fa3950da798efb7876f3571a01bb08858696131"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfRibCage_lod_0.nif": {
-   "bytes": 50106,
-   "sha256": "088f87959c3d04dc9e3744aa87eddeccd72631f756efea52ca69264d775fddec"
+   "bytes": 38820,
+   "sha256": "de7c201c1a2f0c192204b449ce5b6ccad9a4a801abaa78264baabd624f36f916"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfRiderHall_lod_0.nif": {
    "bytes": 302901,
@@ -282,8 +278,8 @@
    "sha256": "30db9dcc13f16e541b71f3e85a4b8ef975e28ecd94b45843685c6bf0921c4dc3"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfShellDome_lod_0.nif": {
-   "bytes": 113123,
-   "sha256": "b6f3d65797c74a4f9d2c749bc5976e2d8f1bfb9081ba4e14247e6d72dc52fa34"
+   "bytes": 114653,
+   "sha256": "ffaa1fa5ff5143780b60599cec8fc0cfa2a554ff94f9f32b892194237ddf14d8"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfShellGrown_lod_0.nif": {
    "bytes": 77083,
@@ -294,8 +290,8 @@
    "sha256": "422ccf14b6c2142a51390381d48e8bb89773b00b8298519271bfd22cb467651d"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfSillRoll_lod_0.nif": {
-   "bytes": 32048,
-   "sha256": "f294b1e3057c53bc5f4e5f2e2445096db8cd21d23d2ce39933e7512c195bac14"
+   "bytes": 18732,
+   "sha256": "03f820be336c69eff76659e551d7af2eba622977aeffe69f58ed1e21e09af2a1"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfSleeveTorn_lod_0.nif": {
    "bytes": 13654,
@@ -306,8 +302,8 @@
    "sha256": "9029964e72f2763da052b705043957ad864592596c8a54c4abcc24eac1096b29"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfStrawTower_lod_0.nif": {
-   "bytes": 246788,
-   "sha256": "88aa215785bdc9ecb5f0c585c471e6643dfc7c13a2281fcca7db53e3cd1d8a5a"
+   "bytes": 250534,
+   "sha256": "00b5f0ee96382d97fd3858d0d7ee9d8f6231f95b1674dbde77afa7365ee72c76"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfTowerLow_lod_0.nif": {
    "bytes": 42802,
@@ -326,8 +322,8 @@
    "sha256": "bd2764b5aba3f04d92d5db840a4347159b94c767d72167d077f8ca712ea9b530"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfTrunkRack_lod_0.nif": {
-   "bytes": 15490,
-   "sha256": "5018349b49f341bd820a8a6447b8000ee32fa162a4866e2dd256a2f88bfb9254"
+   "bytes": 15154,
+   "sha256": "ecac2ff027be773cd8e6e2a201a722b859d7900e718dcc0096f99ef0b4086826"
   },
   "LOD/meshes/Argonia/WovenFloating/ARGWfUnder_lod_0.nif": {
    "bytes": 29262,
@@ -378,12 +374,12 @@
    "sha256": "e025dd5bc72cf3cef45fc3bf428d2b950f8a4ece5ea0fa1c48706fc2afb7a049"
   },
   "meshes/Argonia/WovenFloating/ARGWfBasketHall.nif": {
-   "bytes": 1077966,
-   "sha256": "2beb14c4eb2458320cdaef2e1f547180c338579fca51dac1825af43976482c47"
+   "bytes": 1088482,
+   "sha256": "73cf05c673232e5541785e440b42e75e72d274f4a4c4956ed0fe8973e19f99e6"
   },
   "meshes/Argonia/WovenFloating/ARGWfBasketRoom.nif": {
-   "bytes": 1691222,
-   "sha256": "84efdb556bfeebd18a560c06db7c55e5b77c922897077a502c47df6d1b2b0652"
+   "bytes": 1680640,
+   "sha256": "b2f27d9d2fc28dc42e2d651d47962d9feb28957287179b6888da1f5f2d71b4e4"
   },
   "meshes/Argonia/WovenFloating/ARGWfBeastBack.nif": {
    "bytes": 693037,
@@ -394,24 +390,24 @@
    "sha256": "c9f47551d4a44629d3b8a89d31ed719cd092dcc8990d4440b3371d1f0ffa071a"
   },
   "meshes/Argonia/WovenFloating/ARGWfBeastTail.nif": {
-   "bytes": 1226033,
-   "sha256": "f6d9605b8bc9ff7784bedbde95a0e3753f89c94372447b7cb53938121837b3d5"
+   "bytes": 1105713,
+   "sha256": "480ff5c0eb7800b71b79ad393b6703ea0733e95ae50904b8f88398401ccb3f8f"
   },
   "meshes/Argonia/WovenFloating/ARGWfBedLong.nif": {
-   "bytes": 312047,
-   "sha256": "9dbad2ddb13dda7e1490db6989273ff857c26b14ba9ade2f09fe5a7c87833664"
+   "bytes": 271659,
+   "sha256": "aa7c3e12e0816e13a8b14a790710a98ae4fc2d637fe096a4c5a97677e0b6ee59"
   },
   "meshes/Argonia/WovenFloating/ARGWfBedLongTAS.nif": {
-   "bytes": 261482,
-   "sha256": "8d1ec2d5c0d1111b4dade7487fb169802a8ff4173ced6333220bbc75289313d2"
+   "bytes": 221094,
+   "sha256": "fe02e68afbad4f095bd4588670aa7ac1693c9a0f65d79128361db9e3905688bc"
   },
   "meshes/Argonia/WovenFloating/ARGWfBedRush.nif": {
    "bytes": 60762,
    "sha256": "fc3c244f1a5288806d1fed42cddfbf62d9e612c74437d9d6a2947c6041255fb4"
   },
   "meshes/Argonia/WovenFloating/ARGWfBedShort.nif": {
-   "bytes": 275892,
-   "sha256": "cca30e34db76108ab90596abd2158a29c8959ef69be49abbaa77631b24f8e054"
+   "bytes": 250372,
+   "sha256": "49445fbab3a993f08fbbef2daef2a102db75ef1983a8d19c4101d6e629d9756b"
   },
   "meshes/Argonia/WovenFloating/ARGWfBellPosts.nif": {
    "bytes": 5289,
@@ -494,8 +490,8 @@
    "sha256": "f6db31ef977cc7bb80582e7945f6a1cd1cf6be55b8fb9cab3d5e9c32ba86bb65"
   },
   "meshes/Argonia/WovenFloating/ARGWfBoneHeap.nif": {
-   "bytes": 159819,
-   "sha256": "9f440e9e383ce6af6829fbddfb869c2d4b7f852e78622719eaf715e018348336"
+   "bytes": 195787,
+   "sha256": "86ce8a94ad9c2eab5c3e361798d8976c0c3bd1bd4279c668979375f80381ab58"
   },
   "meshes/Argonia/WovenFloating/ARGWfBoneStrings.nif": {
    "bytes": 93879,
@@ -530,8 +526,8 @@
    "sha256": "df3c11f910ba810d8c8a09a48a515fdd03e86752cc06455faebf86ce781fea10"
   },
   "meshes/Argonia/WovenFloating/ARGWfCabinMast.nif": {
-   "bytes": 25940,
-   "sha256": "767870f96aa1690cf7eb182629d4672cff14e31a3be0e1d749dd121c0ba9a3d9"
+   "bytes": 34580,
+   "sha256": "507b28d8c79adc42b80677bc4067d1b0027afba7537e00eac1d0584c4643c946"
   },
   "meshes/Argonia/WovenFloating/ARGWfCabinRaft.nif": {
    "bytes": 171378,
@@ -631,7 +627,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfDressBasketroomstraw00.nif": {
    "bytes": 31370,
-   "sha256": "df6297c3b24d39a0a3ca8a2f22ae6b7f76caa2d443f4342243b02420db8a3a67"
+   "sha256": "c63e89dec8190235c0cce82d70f19fbd5ed2c58ca3d2df23be1dc667441c78d3"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressBaskets.nif": {
    "bytes": 174605,
@@ -814,8 +810,8 @@
    "sha256": "d5d5a89a853f4d8c088a1276f512773cc9a22cf92b4ff218816a9d16dc199b28"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressHullstorestraw00.nif": {
-   "bytes": 17977,
-   "sha256": "0513fbe5c669f170edaeb4d7e2639fb4b42b72e9c48ce6e9e0ad6a4fb81c53e1"
+   "bytes": 17545,
+   "sha256": "68993a0ca6d833905a786193f248c8c993993f258469b4d0ccf18294eac1806f"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressHuntershutroombattens00.nif": {
    "bytes": 25632,
@@ -881,10 +877,6 @@
    "bytes": 100969,
    "sha256": "1a88341ff377a7128d2199b345f724623cf4358ac3a54700bea2138d4b32d8a5"
   },
-  "meshes/Argonia/WovenFloating/ARGWfDressJars34.nif": {
-   "bytes": 100969,
-   "sha256": "f2bd3cfcf6ae8b4bd0f8413f13028847884276d2ca6e20a1beacfbceda851c07"
-  },
   "meshes/Argonia/WovenFloating/ARGWfDressLanternroombedbunk135.nif": {
    "bytes": 87150,
    "sha256": "ae38fb88b34078101be5574d07a19e35c5a2cd91b5bcf50d6c6396d2ffcdaaef"
@@ -927,7 +919,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfDressLanternroomstraw00.nif": {
    "bytes": 49299,
-   "sha256": "8a10b6c7676361a09f978d887c26b9d2bb58015ea53b3f32b70f626deb023c32"
+   "sha256": "d812a2bc8c9eb37e23904e76074f504cffd7ba76b8d05ca75d4cb135d5572598"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressMats02.nif": {
    "bytes": 76475,
@@ -1003,11 +995,11 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfDressPearlBand00.nif": {
    "bytes": 172388,
-   "sha256": "23e40b7323bdf3774fd56a6175ec55fc6f7b33cbc31c9341c5389981d3bd0b78"
+   "sha256": "e0af5f5619d54b88d728d5f38c83a40e57033e3d30c5d7515ab35bd8800adae0"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressPearlBandB00.nif": {
    "bytes": 131898,
-   "sha256": "fe8db80ff1f4fb2ef1faf7249a2de3b3ee617a4354e580db6c2e25c1ccb311e3"
+   "sha256": "785cd17869af4441aa3e8f1c53aa712c476623ec494e8e2d8d4a4ac4a4e6cb4e"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressRibhallbedbed102.nif": {
    "bytes": 87145,
@@ -1047,7 +1039,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfDressRibhallstraw00.nif": {
    "bytes": 107615,
-   "sha256": "c43023011e3f9b599eaa7396a209399c4d1a2129de0c4566ee0bd95d768867e7"
+   "sha256": "324b2b94f9e53e3095acf326f1e57aabde1911d9972cde25913893fed62cddb8"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressRiderroombedbed107.nif": {
    "bytes": 87147,
@@ -1161,6 +1153,10 @@
    "bytes": 2641,
    "sha256": "b321bb91a9bbdd6d0b9231edd234435fab8b6bf6b4e768eff7598185a28e2aa0"
   },
+  "meshes/Argonia/WovenFloating/ARGWfDressShellroomtideweed00.nif": {
+   "bytes": 191834,
+   "sha256": "65e5fe5e743d44eed827cecdb100102c7462617ebe8c830b7ae2628280e86390"
+  },
   "meshes/Argonia/WovenFloating/ARGWfDressShells09.nif": {
    "bytes": 135766,
    "sha256": "74b30a8b6017fd7c71d417dc8db1aba74d4cab663541ef2e008d7f2945d718e3"
@@ -1195,7 +1191,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfDressTowerhallstraw00.nif": {
    "bytes": 84937,
-   "sha256": "2461389085eee9e2653611f2f5ca6c62ec3b211608b2c5a92534dc7a44e8fae4"
+   "sha256": "8a426774cdf1ae245416c3097a61bac97c00b5750ba4666500b18479b5bd8410"
   },
   "meshes/Argonia/WovenFloating/ARGWfDressTowerroombedbed01.nif": {
    "bytes": 87146,
@@ -1250,12 +1246,12 @@
    "sha256": "8f4e6560479d51c7f15834a71f119beb94caccc8be54aa972b5720f3e784dc78"
   },
   "meshes/Argonia/WovenFloating/ARGWfFalseBank.nif": {
-   "bytes": 1238327,
-   "sha256": "0d85a98b13cc1e12553af52684028f603dedd5ee4b7742ba5fe89c0538838082"
+   "bytes": 1232023,
+   "sha256": "f6bb244930df3de8cb8565c06ef13ac6a8a85c8d2464d34d428fe3769cac5310"
   },
   "meshes/Argonia/WovenFloating/ARGWfFamilyHome.nif": {
-   "bytes": 573080,
-   "sha256": "272e20728ce4786939ad52f7b19c50b31d71651b226dea506be8397110237d49"
+   "bytes": 593946,
+   "sha256": "6832bba4848864f4afcf207cb36cee700a170a0a9c6e507afb51261c3b7c7ecb"
   },
   "meshes/Argonia/WovenFloating/ARGWfFerryRaft.nif": {
    "bytes": 156154,
@@ -1278,12 +1274,12 @@
    "sha256": "e3a9ce1dd0275bc9aff36259f7e99d8f8abedd400294c0c7fe9e19c60d336341"
   },
   "meshes/Argonia/WovenFloating/ARGWfHideFrame0.nif": {
-   "bytes": 336106,
-   "sha256": "3b0c0de8f257d9733383e185f9439d8a05af186f1314ce06233b12a528bf1318"
+   "bytes": 340058,
+   "sha256": "4df1b12967479562457f08055dad953a901200ba0daf147a5b4553cc86655946"
   },
   "meshes/Argonia/WovenFloating/ARGWfHideFrame1.nif": {
-   "bytes": 332642,
-   "sha256": "bb9519de0c987654ea41523e3322eebe974794f5b4fa42675e1ec43cd96e2be0"
+   "bytes": 336594,
+   "sha256": "b5e8b79a30e41fafbf76adf624ad03b7d730e29a5e8aeb27f027c11cbbe9f7a8"
   },
   "meshes/Argonia/WovenFloating/ARGWfHideRack.nif": {
    "bytes": 60264,
@@ -1302,12 +1298,12 @@
    "sha256": "84760ed09b0451192a9319790bd52c6cd72d377ddcc6296c566a59175372794c"
   },
   "meshes/Argonia/WovenFloating/ARGWfHomeRoom.nif": {
-   "bytes": 1420272,
-   "sha256": "e9e2ada8d1d41e4a61c42dd005b00253b314aaf8531cae97366e8f07041a3f4a"
+   "bytes": 1423082,
+   "sha256": "f58b6aaee49851853730691830992e70e6fd8ee317e9890b907b9d32a3dd47ba"
   },
   "meshes/Argonia/WovenFloating/ARGWfHullStore.nif": {
-   "bytes": 1116712,
-   "sha256": "50b730ca88d3c4b29fec09c954364e84169946ceaaa46aadd2da6902ac498f21"
+   "bytes": 1145512,
+   "sha256": "e068da5fbc29b8bcab24e2be8e71d745dd6ce4183eb492d552767a3745ccf588"
   },
   "meshes/Argonia/WovenFloating/ARGWfHungFish0.nif": {
    "bytes": 7213,
@@ -1362,12 +1358,12 @@
    "sha256": "eb6612429cbd925994283e46478459ca3f05dc3573794324b2355f5427bc4dfc"
   },
   "meshes/Argonia/WovenFloating/ARGWfHuntersHut.nif": {
-   "bytes": 452508,
-   "sha256": "69eaff74b2f888baed92d94ec43934e022ae2e20e9ede1e5b1ec8288db3abb33"
+   "bytes": 472988,
+   "sha256": "8fa6226ccbd35e143c3abde5b3b2a464383bee5a6ab5478a5e7047dc79b1f694"
   },
   "meshes/Argonia/WovenFloating/ARGWfHuntersHutRoom.nif": {
    "bytes": 1298724,
-   "sha256": "ce01218923884a55165453d787bfc02ec3c3661006a7ac0b42574fe7f4e916b2"
+   "sha256": "75b273f2108e12b85b3e067b5fa1ef508a6de9159397fb472afc84cdba038780"
   },
   "meshes/Argonia/WovenFloating/ARGWfInnSign.nif": {
    "bytes": 47945,
@@ -1406,16 +1402,16 @@
    "sha256": "257694dea3d5b673077f7cd384341d0fc175cf8bf1326b0d86329378b66f225d"
   },
   "meshes/Argonia/WovenFloating/ARGWfLantern.nif": {
-   "bytes": 946187,
-   "sha256": "48ef0f7f43734287e240474914849af945c93525f5a42a086f240f5c11609184"
+   "bytes": 967091,
+   "sha256": "abe18f2f074ebed9f44be4a74c35b88cea9dc3d36005c2de771b2223a85e5acd"
   },
   "meshes/Argonia/WovenFloating/ARGWfLanternRoom.nif": {
-   "bytes": 3164154,
-   "sha256": "9bb1e9a91a566b588bb375c24439270a9fff6df71601bd393644c4b6cc1eb179"
+   "bytes": 3172584,
+   "sha256": "ecaca87c2bcd6871e19f0bc0d1ec117f31a0e1e25fdfb562f44d2bc3866d8fad"
   },
   "meshes/Argonia/WovenFloating/ARGWfLeafAmber.nif": {
-   "bytes": 58496,
-   "sha256": "06307b35fd9beffb4b1ce03aaad9f085adc7d5a1fb85225d9af4a8d3d05a7125"
+   "bytes": 74419,
+   "sha256": "951d5128751a450546e98656dda15495a2493238a9b4dee0ad2a15008b664008"
   },
   "meshes/Argonia/WovenFloating/ARGWfLeafHatch.nif": {
    "bytes": 28153,
@@ -1442,8 +1438,8 @@
    "sha256": "e3fd25db275ec91b6185d09cab1da96fe62b701bb06edfa91d3c63ff4cbf9ae8"
   },
   "meshes/Argonia/WovenFloating/ARGWfLeanTo.nif": {
-   "bytes": 138073,
-   "sha256": "f73eb8205730d0b9a90ab1b93a5c699620bfb9dfba1dbcaf651e49dce9aafecc"
+   "bytes": 137689,
+   "sha256": "365f522cad981bf4d6d594e364e9e9ed79263cbb3b0a8599048f7de75658f64c"
   },
   "meshes/Argonia/WovenFloating/ARGWfLilies0.nif": {
    "bytes": 117960,
@@ -1466,12 +1462,12 @@
    "sha256": "37d07de40f7a347f34560b96dbe3e7b16a392d9c8acf36c4ddfa800afb518525"
   },
   "meshes/Argonia/WovenFloating/ARGWfLogs.nif": {
-   "bytes": 35935,
-   "sha256": "b114ec919db9097eb94af58e8b73a411f5c92da1758e00700ec2926e8f230378"
+   "bytes": 52159,
+   "sha256": "cf28f005f9bb5db57e78db7db07c6d9f9e713e9eed2237a2e2a0a6fbc1ec8971"
   },
   "meshes/Argonia/WovenFloating/ARGWfMast.nif": {
-   "bytes": 357401,
-   "sha256": "23b0115bbe66e868ed692d5dfe988981a4ca6b34804de51e3d082f0ee661ec1d"
+   "bytes": 372665,
+   "sha256": "d2d428ea9aac6f67c0b0a84145b812ad5eddd6d080ef171c5569559be9e9bcd0"
   },
   "meshes/Argonia/WovenFloating/ARGWfMatOnGround.nif": {
    "bytes": 99017,
@@ -1586,8 +1582,8 @@
    "sha256": "3b9f9d9227dca5ef70f3f3a10a7df8717c803c5c4e0b6ae54c5a95f37dc69fa6"
   },
   "meshes/Argonia/WovenFloating/ARGWfMoss.nif": {
-   "bytes": 2163318,
-   "sha256": "61d8866880ca633768ce6a3c69184b229bec04948bef2414c3ff52862010623d"
+   "bytes": 2461038,
+   "sha256": "c44931d15a40999a6945cc94e37c5bc07f3c1c816bb4f4e719a247f670839832"
   },
   "meshes/Argonia/WovenFloating/ARGWfNeck.nif": {
    "bytes": 605245,
@@ -1686,20 +1682,20 @@
    "sha256": "c73d38710d3e2d476b2f08c4a23e82b3e7bf83dcad0b96101742686dffa5af66"
   },
   "meshes/Argonia/WovenFloating/ARGWfRibCage.nif": {
-   "bytes": 520494,
-   "sha256": "40537e44584ab888f265d39d5debb571e40422685a619bf7d6fedf6d0e3ffe6a"
+   "bytes": 391350,
+   "sha256": "613c2f68f4b490af3990a7f0f3a3ea2b208d09c853ddec3902e0d6493aaf1cd5"
   },
   "meshes/Argonia/WovenFloating/ARGWfRibHall.nif": {
-   "bytes": 5317031,
-   "sha256": "2871a84a902de34f5f551078f74afaf96df1e04df6212ea8140fd7b89d394ab6"
+   "bytes": 5319825,
+   "sha256": "3b0f68d14784a38684d1085acc17170165bcbc21c6ef137ce4862dbc9fde116a"
   },
   "meshes/Argonia/WovenFloating/ARGWfRiderHall.nif": {
-   "bytes": 2239000,
-   "sha256": "ca0a9ddbd934809e6140e2fb1dca9137fafc4f853a784e4ecfedbc2c7b819f49"
+   "bytes": 2254004,
+   "sha256": "b244e8d27fdec5f775034b9a6378b2b20cbaf950bb76ba5bbae5e91875c82b18"
   },
   "meshes/Argonia/WovenFloating/ARGWfRiderRoom.nif": {
-   "bytes": 3941508,
-   "sha256": "56b5dbb3191773d882bd71602d874a10d3e95b35dd625083f9494c74a2223f88"
+   "bytes": 4129168,
+   "sha256": "64285cf8ba130d26ee7a0d9be18a9cdb619786ed5dfa18c29bd431b7550a0a21"
   },
   "meshes/Argonia/WovenFloating/ARGWfRingWall.nif": {
    "bytes": 653883,
@@ -1722,8 +1718,8 @@
    "sha256": "ee8339cb9c96b0745483f9b3278d579e80a088ec99de2bf249d35b43473a05b7"
   },
   "meshes/Argonia/WovenFloating/ARGWfScreenHeron.nif": {
-   "bytes": 17970,
-   "sha256": "4d3390558539fc460cf0ab2d4c43bbdcf852da450242fbc52ef18b7eb753d4e9"
+   "bytes": 47189,
+   "sha256": "d29c21ce693128dd1515fb1e11336cad0e2509c80337af09b17640a32de15d65"
   },
   "meshes/Argonia/WovenFloating/ARGWfScreenLong.nif": {
    "bytes": 56013,
@@ -1774,8 +1770,8 @@
    "sha256": "ff644deb7e79e8a0c32730fbd8777dd581b32906f646fc7cf9757ca6010a6496"
   },
   "meshes/Argonia/WovenFloating/ARGWfShellDome.nif": {
-   "bytes": 597763,
-   "sha256": "0acd61e6096c47da9a19af2d008eef4a4111a903a94a3e060fd6c246ef33052e"
+   "bytes": 618165,
+   "sha256": "094fc472a8c908e796ac921508246ed2986e8a157144bdad4a34376f281179f9"
   },
   "meshes/Argonia/WovenFloating/ARGWfShellGrown.nif": {
    "bytes": 858330,
@@ -1790,20 +1786,20 @@
    "sha256": "56adec49b107ed9f29ede221609e00f493e0065178743c59a1dd5d68748c240e"
   },
   "meshes/Argonia/WovenFloating/ARGWfShellRoom.nif": {
-   "bytes": 1400509,
-   "sha256": "64c40146244c2871f2efbe970a3f5f691b2472544d8f26a39c04c3bd8a3d6472"
+   "bytes": 1371243,
+   "sha256": "c37cbbb655a0bef62ea900d7b2fc7aefd9585a20bbef711cb4eb9c6754b3c7d5"
   },
   "meshes/Argonia/WovenFloating/ARGWfShellSkirt.nif": {
    "bytes": 699479,
    "sha256": "de3b323c172646cae43a8da92463a2ecb5aee74d13e5d1f78dba62a9431fb926"
   },
   "meshes/Argonia/WovenFloating/ARGWfSillRoll.nif": {
-   "bytes": 290976,
-   "sha256": "0ddbb9d761b3936cdb462b374bd9d3a8747b7dbb43fec4eca05b2d3f9f9b0278"
+   "bytes": 202060,
+   "sha256": "d33b9bf3c4996bb65db1ad99156f9502f844b0fc32f61969b31bc31321a98b08"
   },
   "meshes/Argonia/WovenFloating/ARGWfSkull.nif": {
    "bytes": 859077,
-   "sha256": "42e932abcbb91e055b9bfe081ab0fd4a67be947256be13c3ab18d4fc5f8cfe30"
+   "sha256": "db56c88ae2955e66102c7cde605b8d25396b01ca9672fd1488e3e2aefb2954d2"
   },
   "meshes/Argonia/WovenFloating/ARGWfSleeve.nif": {
    "bytes": 108527,
@@ -1850,8 +1846,8 @@
    "sha256": "ff43768c1dcad958af007e39f999157cb98d360e14a0bcb643e56874e91a8331"
   },
   "meshes/Argonia/WovenFloating/ARGWfStrawTower.nif": {
-   "bytes": 1301670,
-   "sha256": "a4f606e1594a45589caaaa33bfabb2be9092bf5b6362f55a67bd496b2848f38d"
+   "bytes": 1337488,
+   "sha256": "cd785966342a0a11b1e914aa0e0202655a6db93283cdf50c0b186abdcc77f89b"
   },
   "meshes/Argonia/WovenFloating/ARGWfStrings.nif": {
    "bytes": 92111,
@@ -1874,8 +1870,8 @@
    "sha256": "8ba10735871a43bdf5466d7a75a53d44cb0899bb2b5bc5667c7a56e776e06d2d"
   },
   "meshes/Argonia/WovenFloating/ARGWfTowerHall.nif": {
-   "bytes": 5361640,
-   "sha256": "00a913455ef9dbcc3ab07eb19e26aba04a5786bbef17140561c3732e0e4688f8"
+   "bytes": 6041586,
+   "sha256": "7c2087e275a0f958cb9501ced011fab496d4543d55f3ec7b652966f9d0c68722"
   },
   "meshes/Argonia/WovenFloating/ARGWfTowerLow.nif": {
    "bytes": 415483,
@@ -1886,8 +1882,8 @@
    "sha256": "1c7fabd3d19d46cfaabcb1aa7d26cd6b72f870a4b5d32b67766acc8ad0e795fe"
   },
   "meshes/Argonia/WovenFloating/ARGWfTowerRead.nif": {
-   "bytes": 805371,
-   "sha256": "d7c9c07a55ef0b1ab082b279b66f477db721e518a4b09ada0de65bf8bb6bed51"
+   "bytes": 814379,
+   "sha256": "d2fb98b3a5c53353d6a6dd1e7a7d748f829685afe3a064324c83370394829507"
   },
   "meshes/Argonia/WovenFloating/ARGWfTowerRoom.nif": {
    "bytes": 1439966,
@@ -1907,7 +1903,7 @@
   },
   "meshes/Argonia/WovenFloating/ARGWfTrunkRack.nif": {
    "bytes": 135584,
-   "sha256": "d2cf48a666b124f60fbebd4cc7d6e3b099525fa09dbd393e50f4aef693edea5b"
+   "sha256": "809fcb4143a57549556c0645eace9399b64f040f7d92c20b8482ceec38868d38"
   },
   "meshes/Argonia/WovenFloating/ARGWfUnder.nif": {
    "bytes": 158714,
