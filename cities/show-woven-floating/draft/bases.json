@@ -932,7 +932,7 @@
    -42,
    0,
    44,
-   5
+   7
   ]
  },
  "ARGWfDressNetting09": {
@@ -1972,10 +1972,10 @@
   "sig": "STAT",
   "obnd": [
    -598,
-   -206,
-   222,
+   -241,
+   44,
    345,
-   67,
+   211,
    394
   ]
  },
@@ -2043,7 +2043,7 @@
   "model": "Argonia\\WovenFloating\\ARGWfCampWaste.nif",
   "sig": "STAT",
   "obnd": [
-   -1020,
+   -1021,
    -420,
    41,
    444,
@@ -2285,7 +2285,7 @@
   "obnd": [
    -738,
    -272,
-   25,
+   35,
    -419,
    227,
    187
@@ -2564,7 +2564,7 @@
    -42,
    41,
    26,
-   5
+   7
   ]
  },
  "ARGWfHungHerb4": {
@@ -2756,7 +2756,7 @@
    -42,
    20,
    44,
-   5
+   7
   ]
  },
  "ARGWfDressHuntershutroomstraw00": {
@@ -3392,7 +3392,7 @@
    -42,
    15,
    44,
-   5
+   7
   ]
  },
  "ARGWfDressCoils23": {
@@ -3404,7 +3404,7 @@
    -42,
    28,
    40,
-   5
+   7
   ]
  },
  "ARGWfDressLanternroomfurbunk100": {
@@ -3572,7 +3572,7 @@
    -42,
    44,
    0,
-   5
+   7
   ]
  },
  "ARGWfDressCoils18": {
@@ -3584,7 +3584,7 @@
    -42,
    44,
    14,
-   5
+   7
   ]
  },
  "ARGWfDressNetting00": {
@@ -3687,11 +3687,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBasketGear.nif",
   "sig": "STAT",
   "obnd": [
-   -218,
+   -246,
    -273,
    -84,
-   254,
-   75,
+   246,
+   246,
    -8
   ]
  },
@@ -3831,11 +3831,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfShellGrown.nif",
   "sig": "STAT",
   "obnd": [
-   -264,
+   -262,
    -258,
-   -22,
-   242,
-   254,
+   -33,
+   247,
+   248,
    263
   ]
  },
@@ -3881,7 +3881,7 @@
   "obnd": [
    -1559,
    -328,
-   -46,
+   -43,
    -931,
    -163,
    324
@@ -3893,10 +3893,10 @@
   "obnd": [
    -832,
    -265,
-   -2,
+   2,
    -426,
    -34,
-   305
+   307
   ]
  },
  "ARGWfSedge2": {
@@ -3905,10 +3905,10 @@
   "obnd": [
    -1121,
    -243,
-   -5,
+   -1,
    -890,
    252,
-   327
+   334
   ]
  },
  "ARGWfSedge3": {
@@ -3917,10 +3917,10 @@
   "obnd": [
    -1475,
    -15,
-   -4,
+   0,
    -1029,
    985,
-   319
+   322
   ]
  },
  "ARGWfSedgeLeant": {
@@ -4208,7 +4208,7 @@
    -42,
    32,
    41,
-   5
+   7
   ]
  },
  "ARGWfDressCoils22": {
@@ -4220,7 +4220,7 @@
    -42,
    33,
    36,
-   5
+   7
   ]
  },
  "ARGWfDressCoils01": {
@@ -4232,7 +4232,7 @@
    -42,
    44,
    7,
-   5
+   7
   ]
  },
  "ARGWfDressNetting04": {
@@ -4539,11 +4539,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDressShellroomtideweed00.nif",
   "sig": "STAT",
   "obnd": [
-   -108,
+   -110,
    -103,
    -64,
    108,
-   109,
+   110,
    -4
   ]
  },
@@ -4616,7 +4616,7 @@
    -52,
    30,
    43,
-   4
+   5
   ]
  },
  "ARGWfDressShellroompegs228": {
@@ -4688,7 +4688,7 @@
    -42,
    18,
    43,
-   5
+   7
   ]
  },
  "ARGWfDressWetShell00": {

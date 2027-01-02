@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Thirteen of seventeen passed. Reed Island cleared all eight views. Next export awaits the lighter bank.
+2 January 2027. Thirteen of seventeen passed. The lighter bank and all room revisions built and 17 tests passed.
 
-In hand, FalseBank ran over by 110 triangles. Reduced repeated battens in leviathan_camp.py, added transverse ties to the suspended boat and extra reed courses in tower_shell.py. Next build both scenes then push the island export and recheck four short comparisons.
+In hand, Reed Island passed, all rooms furnished, no stale models and 17 woven tests passed. Remaining comparisons are TowerHall, ShellRoom, tower-and-shell and leviathan-camp. Next push the island export, recheck the walked points and draw those four.
 
 ## For the lead
 

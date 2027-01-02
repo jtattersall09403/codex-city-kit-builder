@@ -356,7 +356,7 @@
 {"id": "show-woven-floating/cbc9aa821d780213", "key": "ARGWfTrunkRack", "section": "leviathan-camp", "pos": [-252.0, 14602.0, 43.9], "turn": 0.35, "scale": 1.0, "what": "whole trunks leant together and hung with meat"}
 {"id": "show-woven-floating/4b1d5eea31293d36", "key": "ARGWfFishRack", "section": "leviathan-camp", "pos": [-630.0, 14448.0, 44.2], "turn": -0.8, "scale": 1.0, "what": "a rack of split fish"}
 {"id": "show-woven-floating/e26e4ed3c5d09491", "key": "ARGWfHideFrame0", "section": "leviathan-camp", "pos": [434.0, 14266.0, 45.9], "turn": -2.2, "scale": 1.0, "what": "a hide laced in a frame to dry"}
-{"id": "show-woven-floating/769f0bb395bede59", "key": "ARGWfHideFrame1", "section": "leviathan-camp", "pos": [-854.0, 14126.0, 46.6], "turn": -0.4, "scale": 1.0, "what": "a hide laced in a frame to dry"}
+{"id": "show-woven-floating/1bbb1b5fe1e78857", "key": "ARGWfHideFrame1", "section": "leviathan-camp", "pos": [-941.5, 14220.5, 40.5], "turn": -0.25, "scale": 1.0, "what": "a hide laced in a frame to dry"}
 {"id": "show-woven-floating/3abc10622d13ba70", "key": "ARGWfSmokePot", "section": "leviathan-camp", "pos": [-434.0, 13706.0, 49.6], "turn": -0.0, "scale": 1.0, "what": "a pot of marshweed that smoulders against the flies"}
 {"id": "show-woven-floating/409dd9cf9f7c9ea5", "key": "ARGWfSmokePot", "section": "leviathan-camp", "pos": [-70.0, 13608.0, 50.5], "turn": -2.0, "scale": 1.0, "what": "a pot of marshweed that smoulders against the flies"}
 {"id": "show-woven-floating/fb529e49b69b92b9", "key": "ARGWfSmokePot", "section": "leviathan-camp", "pos": [462.0, 13832.0, 53.1], "turn": 2.283185, "scale": 1.0, "what": "a pot of marshweed that smoulders against the flies"}
@@ -631,12 +631,12 @@
 {"id": "show-woven-floating/409f01e17e3eb232", "key": "ARGWfRoofMat", "section": "tower-and-shell", "pos": [12824.0, 13972.0, 39.2], "turn": -0.15, "scale": 1.0, "what": "mats on poles: a room in the sedge with no walls of its own"}
 {"id": "show-woven-floating/d34e7c50bf377eac", "key": "ARGWfBedRush", "section": "tower-and-shell", "pos": [12789.0, 14007.0, 39.2], "turn": -0.2, "scale": 1.0, "what": "a low bed of cut rushes"}
 {"id": "show-woven-floating/04045b08c6e3d2ba", "key": "ARGWfSedgeTable", "section": "tower-and-shell", "pos": [12908.0, 13930.0, 39.2], "turn": -0.5, "scale": 1.0, "what": "a low table for cutting and tying"}
-{"id": "show-woven-floating/42656da9dd673079", "key": "ARGWfDressBaskets", "section": "tower-and-shell", "pos": [12908.0, 14035.0, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
-{"id": "show-woven-floating/1aee37870a6d9e6a", "key": "ARGWfDressJars", "section": "tower-and-shell", "pos": [12978.0, 14070.0, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/a9bcf23d7dbe9486", "key": "ARGWfDressBaskets", "section": "tower-and-shell", "pos": [12876.5, 14032.2, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/6e60bf657f138be5", "key": "ARGWfDressJars", "section": "tower-and-shell", "pos": [12915.7, 14051.8, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/5d1ca4c33052c08d", "key": "ARGWfMatOnGround", "section": "tower-and-shell", "pos": [12859.0, 13947.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "a mat half woven, its warp still loose"}
 {"id": "show-woven-floating/9372b408fcdb581a", "key": "ARGWfSedgeRail", "section": "tower-and-shell", "pos": [12771.5, 14073.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "their tools on a rail"}
 {"id": "show-woven-floating/e3795c4b7d268522", "key": "ARGWfSedgeCreel", "section": "tower-and-shell", "pos": [12740.0, 13895.0, 39.2], "turn": -0.0, "scale": 1.0, "what": "a creel of marsh birds"}
-{"id": "show-woven-floating/061da2ebe75bbdd6", "key": "ARGWfSheavesSmall", "section": "tower-and-shell", "pos": [12978.0, 14098.0, 39.2], "turn": -1.4, "scale": 1.0, "what": "sedge tied for the mat-makers"}
+{"id": "show-woven-floating/bb57bb9d3fb4d7c5", "key": "ARGWfSheavesSmall", "section": "tower-and-shell", "pos": [12894.0, 14138.6, 39.2], "turn": -1.4, "scale": 1.0, "what": "sedge tied for the mat-makers"}
 {"id": "show-woven-floating/5fe5491ee547c02f", "key": "ARGWfStook", "section": "tower-and-shell", "pos": [13748.0, 14588.0, 36.4], "turn": -0.2, "scale": 1.0, "what": "reed stood up to dry"}
 {"id": "show-woven-floating/081a4f7682d8e053", "key": "ARGWfStook", "section": "tower-and-shell", "pos": [13818.0, 14693.0, 31.5], "turn": -1.1, "scale": 1.0, "what": "reed stood up to dry"}
 {"id": "show-woven-floating/01e67c57b677598e", "key": "ARGWfSheaves", "section": "tower-and-shell", "pos": [13062.0, 14784.0, 38.5], "turn": -0.6, "scale": 1.0, "what": "reed cut for the tower's next coat"}
