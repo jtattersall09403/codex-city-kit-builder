@@ -1,20 +1,20 @@
 # Handover: xanmeer
 
-**In hand** — Large ram and both heights of four runs plus a segmented picture gate pass the writer in alternates.py. R9 in progress. Review the upper rail and combined scene against the study.
+**In hand** — All twelve new views pass ownlook. Hold the whole reservoir, WellStair and GateRoom against reservoir.png with closeup. Full build R10 in progress. Cover the new spaces and walk all doors.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
 The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
 
-The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
+The last full walk covered 11,834 exterior points and all nine rooms with no faults. Check again after the last mural changes.
 
 ## What there is
 
 - **Three kits on one set of parts**: `kits/xanmeer-stone` (towns that are lived in), `kits/xanmeer-ruin` (wild and broken), `kits/drowned-xanmeer` (halls under water). Each has a `USE.md` and a `furnish.json`.
-- **Four scenes** in `cities/show-xanmeer` with seven rooms and thirteen furnished open spaces.
+- **Five scenes** in `cities/show-xanmeer` with nine rooms and thirteen furnished open spaces.
 - **The sculpts** are written in code: `kits/xanmeer-ruin/sculpts.py`, baked into `made/` by `kits/core/lite/carving.py`.
 - **A study for every scene and room**: `studies/README.md`. The new deep ruin gets one original study.
-- **Water**: `water.json`, 16 spots.
+- **Water**: `water.json`, 24 spots.
 
 ## Every scene and room
 
@@ -48,13 +48,12 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## What is left, worst first
 
-**Deep ruin.** Check the design and write the missing parts into requirements before building.
+**Deep ruin.** The list in requirements.md has working examples in reservoir.py. See mural.py, pictures.py, wells.py and engines.py in the ruin kit and hydraulics.py in the drowned kit. Run alternates.py in cities/show-xanmeer to test unplaced variants. The build writes their names in draft/alternates.json.
 
 ## Other things owed
 
-- The progress pictures in `cities/show-xanmeer/progress` are of an earlier build, `idol-pit-12` passed. Renew street views, support the quarry lip and camp caps: `tools/handover.py check` lists them.
-- The fourteen door passages were last walked before the hall was rebuilt (`tools/explore.py show-xanmeer --all --pictures --walk`).
-- The branch is not merged into main: that waits for the finish.
+- Refresh coverage and have the replacement camp, quarry and reservoir pictures read. Check whole export and explore the doors.
+- The lead holds the merge.
 
 ## What failed, so do not try it again
 
@@ -103,6 +102,9 @@ python tools/handover.py check show-xanmeer
 - **A piece that stands has no underside.** One that is thrown down needs it closed.
 
 ## For the lead
+- Merge only after review. The earlier pause and later restart conflicted. I followed the last dated instruction in orders.md and worked on the lane branch.
+- Keep the moving pieces separate. The demonstration shows one pose. Scripts, triggers, sound, damage and changes of water belong to the place. Kit coordinates and the working travel of each part are recorded in the two use pages.
+- An exposed axle needs a real shaft. craft.pin draws the ends because it is meant for a buried shank. I used engines.spindle for the free parts and left shared craft unchanged so nails in all the other kits do not acquire hidden geometry.
 - A warning in the IdolHall preview comes from kits/core/lite/inside.py:42 drawing a zero-area side on a measured furnishing stand-in. The hall meshes have finite coordinates. Skip degenerate sides in the shared preview when convenient.
 
 Merge is reserved for the lead. All original rows now pass.

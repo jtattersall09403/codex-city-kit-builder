@@ -6,21 +6,21 @@
   "WellStair-from-the-upper-rail.jpg"
  ],
  "renders_sha": [
-  "3dd4d23001aaaf7fa23cbadee38b9c2ce3c864cfa245ec021e1fd4d90da86bfa",
-  "9bd687f516ba54a2108636e4bf48df2c9b0eb024a61940a43e80118d0b1ac987",
-  "afa7bac84dc32ceeb58144bfd9ca71a98dd1848de73c01749bed482da3f1f337",
-  "22418757a3dded62e6c992f605e8feca42c143623f58acaf32887345f9f563c9"
+  "b94e5c393fa438cf5f19c793b0035d03fd583f3b2c6e457d8255d2fcfa5c6f8c",
+  "b4a873e443179dd061ea69a302228ff0a7dd46ee4850109828609ac11a8f499f",
+  "d31eef95918b9b88d8a27f4643efd16f9dbbaf13d8222da2dc58f4e7904ddb64",
+  "4ecd4d8b44d7bd908bbbb3a73db57126f98046413e0a301eea62427ba36990d6"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The crossing flights, framed tree and paired offerings fill the scene while keeping the landing usable. The tree has softer detail than the study."
+   "says": "The stair turns, carved bases and flanking groups of fire bowls and stores give depth and leave a clear crossing. The tall pier edges show less local wear than the study."
   },
   {
    "render": 2,
    "score": 95,
-   "says": "The lower fish panels, carved pier bases and layered gallery edge give the underside as much attention as the stair above. The shafts have more uniform wear."
+   "says": "The overlapping stair and gallery rails, carved plinths, tree and lower fish panels give both levels detail. The soffit has slightly more uniform weathering than the study."
   },
   {
    "render": 3,
@@ -29,8 +29,8 @@
   },
   {
    "render": 4,
-   "score": 93,
-   "says": "The path, rail and carved piers hold up from above. The dominant tree loses definition at this distance, especially the leaf clusters and the branching below the trunk."
+   "score": 95,
+   "says": "The open landing is well framed by the paired stair runs, detailed posts, root carving and small chips along the wall. Leaf edges and the nearest cap lose some fine surface detail."
   }
  ],
  "squares": [
@@ -44,23 +44,23 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Stepped capital at the roof corner, hanging roots and striped block wall",
+   "shows": "Stepped capital under the open roof corner, trailing vines and striped block wall",
+   "wrong": [],
+   "small": [
+    "The long middle stretch of the pier has little variation in edge wear."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Tree crown on inset green panels behind the tall right pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "A3",
-   "shows": "Tree crown behind a broad jointed pier and trailing vines",
-   "wrong": [],
-   "small": [
-    "Leaf edges are softer than the nearby carved pier details."
-   ]
-  },
-  {
-   "render": 1,
    "square": "A4",
-   "shows": "Smaller stepped capital against the dark upper wall and slab ceiling",
+   "shows": "Corniced pilaster against dark blockwork under jointed ceiling stones",
    "wrong": [],
    "small": []
   },
@@ -74,21 +74,21 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Paired rails climb to jars, a serpent pier, decorated pedestal and fire bowl",
+   "shows": "Two stair rails end at a serpent pier with vessels, a painted box and a burning bowl beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Root panel above a clear tiled route between the piers",
+   "shows": "Root carving above the open paved crossing between the front piers",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Foot emblem on a capped pedestal beside a brazier against patterned masonry",
+   "shows": "Decorated box on a short base beside the fire and patterned wall courses",
    "wrong": [],
    "small": []
   },
@@ -130,16 +130,18 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Roof opening with layered pier head, foliage and deep slab joints",
+   "shows": "Left roof corner with a stepped pier head and vines hanging over the rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Soffit courses spanning the tree crown between two capitals",
+   "shows": "Staggered ceiling slabs, right pier and upper branches above the gallery",
    "wrong": [],
-   "small": []
+   "small": [
+    "The long ceiling courses show similar streaks on successive blocks."
+   ]
   },
   {
    "render": 2,
@@ -158,18 +160,16 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Carved serpent and spiral bands at the stair and gallery junction",
+   "shows": "Snake panel, post caps and carved plinth at the left stair junction",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Paired leaf clusters above capped posts and two painted courses",
+   "shows": "Capped posts and paired bands across the gallery beneath the branching tree",
    "wrong": [],
-   "small": [
-    "Some raised leaf pairs merge into rounded lobes."
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -311,20 +311,18 @@
   {
    "render": 4,
    "square": "A3",
-   "shows": "Central trunk and paired shoots crossing the panel borders",
-   "wrong": [
-    "The largest relief reads as a blurred image close up. Thick shoots merge into indistinct leaves without the fine cuts visible on the smaller serpent plaques."
-   ],
-   "small": []
+   "shows": "Carved leaf pairs and trunk spanning framed horizontal courses",
+   "wrong": [],
+   "small": [
+    "Edges of the smaller leaves are soft compared with the crisp carving on the adjacent pier."
+   ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Outer branches, narrow surround and near column",
+   "shows": "Outer branches alongside a narrow pilaster and broader stone pier",
    "wrong": [],
-   "small": [
-    "Several leaf tips blend together near the border."
-   ]
+   "small": []
   },
   {
    "render": 4,
@@ -343,14 +341,14 @@
   {
    "render": 4,
    "square": "B3",
-   "shows": "Spreading roots, scattered stone chips and an open path along the rail",
+   "shows": "Stepped roots above loose chips, irregular paving and a low open railing",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Serpent plaque where the railing ends, with a footprint pedestal behind it",
+   "shows": "Serpent plaque and rail end with a painted box set back in the side bay",
    "wrong": [],
    "small": []
   },
