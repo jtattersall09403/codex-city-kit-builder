@@ -2,7 +2,7 @@
 
 2 January 2027. Fifteen of seventeen passed. The camp and TowerHall remain. Forty handover pictures are in draft/pictures.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next lay the new boat ties around the full curve of the hull and recheck the camp.
+In hand, TowerHall cleared its numerical scores but the reader found broken wraps. tower_shell.py now cuts the complete hull across each binding and lays rope around the outer reeds. ShellRoom exported from 72fdeb0f. Next build the tower again, then inspect its boat from the stair.
 
 ## For the lead
 

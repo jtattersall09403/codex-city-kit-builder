@@ -385,12 +385,19 @@ def tower_hall():
                    for x in np.linspace(-.93,.93,11)]
             cover.bundle(boat_,run,.042,P.fibre,tie=.55,sides=6,row="reed",
                          seed=17+j,col=P.age(.28+j*.12),rope=0)
-    for x in np.linspace(-.82,.82,6):
-        for dx in (-.016,.016):
-            section = [(-.25,.19),(-.30,.055),(-.27,-.068),(-.20,-.16),
-                       (0,-.177),(.20,-.16),(.27,-.068),(.30,.055),(.25,.19)]
-            craft.rope(boat_,[np.array([x+dx,y*(1-.18*abs(x)**3),z+.08*x*x])
-                              for y,z in section],.018,P.fibre,sides=6,col=.57,tail=False)
+    # A tight turn bears on the outermost reed at every change of direction.
+    # Slice the complete punt, runners included, before adding any cord.
+    from shapely import MultiPoint
+    tri = np.concatenate([part[0] for part in boat_.merged().values()])
+    start, end = tri.reshape(-1,3), np.roll(tri,1,axis=1).reshape(-1,3)
+    for station in np.linspace(-.82,.82,6):
+        for x in (station-.019,station+.019):
+            hit = (start[:,0] < x) != (end[:,0] < x)
+            a, d = start[hit], end[hit]-start[hit]
+            yz = a[:,1:] + d[:,1:]*((x-a[:,0])/d[:,0])[:,None]
+            rim = MultiPoint(yz).convex_hull.buffer(.015,quad_segs=4)
+            craft.rope(boat_,[(x,y,z) for y,z in rim.exterior.coords],
+                       .018,P.fibre,sides=6,col=.57,tail=False)
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
         q0 = p0+W.spin(.55)*e
