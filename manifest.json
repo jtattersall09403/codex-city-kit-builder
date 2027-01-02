@@ -1,6 +1,14 @@
 {
- "made_at": "e40c1e7c9384205d1d257b583cf0e48ce0bcb35e",
+ "made_at": "f7e8b6efc6522dee3f5cb65495ea5bc3419908a0",
  "files": {
+  "LOD/meshes/Argonia/Xanmeer/ARGXanApron6C22_lod_0.nif": {
+   "bytes": 3592,
+   "sha256": "209d2513a1d9e0ea5e5bbf6889d179f4539e11092515a36b58c75585112dd2de"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanApron8506_lod_0.nif": {
+   "bytes": 3592,
+   "sha256": "56e5c67d9685d875ef9f0eea1fe5dcd4b39e8f274c814c1e73ee6a468ec444b4"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanBreach3B5E_lod_0.nif": {
    "bytes": 93644,
    "sha256": "ed625df3c7906dbf07517639148c1b3329d22388da7a26c5e7907983f323cb00"
@@ -45,6 +53,14 @@
    "bytes": 91323,
    "sha256": "a4ed31b4dcdfc6a4f39822c8b222fbdb689f707cb068d5555dfc01803156ea3f"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanDeck2E51_lod_0.nif": {
+   "bytes": 20627,
+   "sha256": "0c531efb15385992e7704b7b93ee38b65deeb75ce8e0bf5717c0b3dc5968871a"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanDeck7E0A_lod_0.nif": {
+   "bytes": 10591,
+   "sha256": "97b3fc5e1c273b5d02ac4ec0e5c2c29de8bc687d8df5ace5ba83afa3780c7a50"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanDisc65A8_lod_0.nif": {
    "bytes": 939,
    "sha256": "afaa52ad7277c5f8a13d7c9ccee03724d2118381160fec3097a0a6050efb0332"
@@ -69,6 +85,10 @@
    "bytes": 81448,
    "sha256": "84d43d8d683dc6e46a5c4e3137742a7830cf471d6bdf05b7929e6de087aaf734"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanFlight6DDD_lod_0.nif": {
+   "bytes": 64544,
+   "sha256": "c7f9cba766e7a5b85e4b8315259dff1c48194d5685e3da2f4f23cf7c681953d6"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanFlight7267_lod_0.nif": {
    "bytes": 9132,
    "sha256": "08e72b00527cb09012e4b4e9ac33e3d09a5b8af229fe7463b2ecac958590b539"
@@ -76,6 +96,10 @@
   "LOD/meshes/Argonia/Xanmeer/ARGXanFrieze3A8C_lod_0.nif": {
    "bytes": 21297,
    "sha256": "85cf73c32f86a5fe4f5154eb48b252816f5bad4813b628f97615b9868f07def1"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanFrieze72D0_lod_0.nif": {
+   "bytes": 17033,
+   "sha256": "b39c7546878e14c439e1e5209f2f3a6ba7ef8a81bdcf0693493c4182bfcfbf2f"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanFriezeA9C8_lod_0.nif": {
    "bytes": 18709,
@@ -86,24 +110,28 @@
    "sha256": "388f4d2fdf8c0604986cb8b8d40c4f08002b37a570b20032786dbfa9e82cead2"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanHouse4537_lod_0.nif": {
-   "bytes": 18574,
-   "sha256": "4cd712cf10755120e22b432bd55c3d99b54893eda8060da0bd4010926898d54b"
+   "bytes": 19134,
+   "sha256": "ce96422442609d6d06c6bbbb278005ffc24479b542afc8a01ab8047d7b240f13"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanHouse4D02_lod_0.nif": {
-   "bytes": 36652,
-   "sha256": "0dfc80d6dc628ec7b8d37fdafc91db83ecb60cbf3a794cce88f3b15b403c9699"
+   "bytes": 38354,
+   "sha256": "ec93ce569468b934425d2214a6fb67bc895605d5bddbf4e5834338ae5a95f501"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanHouse9927_lod_0.nif": {
-   "bytes": 23876,
-   "sha256": "9447a5ef555d0308c24969592e30a33470d32e8a0c8f837acab09f6440ac0c8f"
+   "bytes": 24940,
+   "sha256": "8039b6a2c2d92d3f95402e121afc4d961c959d5f3d4f35565b8f5f11a534310a"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanHouseCD97_lod_0.nif": {
-   "bytes": 27558,
-   "sha256": "d508e6641b22cae4c6d082d74be312e8166bd3958765c520a42e682eeb9f9da2"
+   "bytes": 28734,
+   "sha256": "8a2bf09df6a64b6d7e17a66511f64a3c6b7ccaf7fdb35a0da7537820d3da3af2"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanHouseDDCC_lod_0.nif": {
-   "bytes": 28008,
-   "sha256": "87747b087adc83b4ee64a41948fc53e82140bd5515e642327fa2ff7baad9492e"
+   "bytes": 29296,
+   "sha256": "c20b66b0bae432115244591b63d33fed7d307d6898e589c540e438d3f58d44d9"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanIrisEC0F_lod_0.nif": {
+   "bytes": 40355,
+   "sha256": "c137bd7539a23f2868cbbcf8b023d121734863596e145fe4d766a1808074d377"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanKerb4384_lod_0.nif": {
    "bytes": 9639,
@@ -130,16 +158,16 @@
    "sha256": "b65ea4d79dc7885ff9329dc060440c2b0c8af62b564c775bc949b756afd5a00e"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanLoggia458A_lod_0.nif": {
-   "bytes": 24040,
-   "sha256": "3ceb004f74396c4781c8dfae5986f8d7bc865e5b8d1fe75ac626f74fc0309975"
+   "bytes": 24544,
+   "sha256": "284000471eaf9313a8d162647598caa41bdc82c744bf0ee1bece6e6d67be46ba"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanLoggiaABB5_lod_0.nif": {
-   "bytes": 36020,
-   "sha256": "8584ac692d86b931c6fa3bd7680e03fe94244dfe5e38c9962491fdb87ebebd7a"
+   "bytes": 38036,
+   "sha256": "e35f3ddbda8ec321639da36a2e401b4fe5b96fd502adec0dd0362e3a397525cd"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanLoggiaDC07_lod_0.nif": {
-   "bytes": 27090,
-   "sha256": "4f7c3066971aeaebd3ed82846a07d78f488dc891a9a11a6f906361f5a89b1721"
+   "bytes": 27706,
+   "sha256": "2fb82664ec95137d2c427dd4a6a3cbd941b3552685136de099825db0fb31da0b"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving010F6C7_lod_0.nif": {
    "bytes": 1124,
@@ -149,6 +177,10 @@
    "bytes": 972,
    "sha256": "ce45d7ca6103e7f8fe09fb2b9fc631332bb86a8f77d18326f98d7f735e9b9715"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving040A791_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "bbeb6ed62fb4677bc56b7aeae3f76080ceec764fc51ea6a2b6842ba2772eb19f"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving07C47F4_lod_0.nif": {
    "bytes": 1022,
    "sha256": "e40f480e0255fa79ae6b24ffd4ede4d9d284b566f8e114a85670c90de3d0191a"
@@ -157,13 +189,33 @@
    "bytes": 1162,
    "sha256": "60d28ddbbb254d4ee4d78c16640b5bdb2f0ff3653a14f11e53488197aa1014af"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving0C3788D_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "f6ba6e5ebf1d8beef12bbb44379987d4fe5855e2c63029baf487eea6ea8cbd50"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving0F37260_lod_0.nif": {
    "bytes": 972,
    "sha256": "37b7907ac447dea0baac532005bb1003df31df76dab2759109ffc48d0cc93319"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving0F42816_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "b5164dd8fcb3415f28eb54b698d04385e3976e3af847cabe1d1edc1a64150f42"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving1053187_lod_0.nif": {
    "bytes": 1078,
    "sha256": "fae2307f2647dfbb47580060c5403cfa0266c66813f7855bf3b2bffaaf708331"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving115A1CB_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "8bef02eed474fed4fa6adcb4074a0d64cc0dc040b51ff7bcba5510889036eff7"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving13DADDF_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "e2245b19921f7933734cec4805dd46570fde8c639fb9fc2c4dab5a28dd3f5b62"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving14CB766_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "0d0474472f5c8e5684aec8a52098c4644c440933a5f348c04334653e6e65bace"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving1651_lod_0.nif": {
    "bytes": 969,
@@ -188,6 +240,14 @@
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving29CC956_lod_0.nif": {
    "bytes": 972,
    "sha256": "006ff26e26bbd9dce1e932ff5b73181be88dee7695a549e9d99dba43d89b554a"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving2BF788D_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "75c1f38cd49a7ed951409bf692e87c2e4196201547beae38e5c5c2df98c9a8d9"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving2E3279D_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "dc2a95c522854b0f96b0533540b29baf72bf17f57dcc180429e19a30fbc3b7be"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving3182717_lod_0.nif": {
    "bytes": 882,
@@ -273,6 +333,10 @@
    "bytes": 882,
    "sha256": "6852ea5007fc21599bb35738d8cf7821fdc9e83f60b50105b643d616749adb46"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving851F6EA_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "31f167897218ce0b8c589fa0e0dd2e9d385c76fe66a265e481aadb8f0338c048"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPaving8A4E5A2_lod_0.nif": {
    "bytes": 888,
    "sha256": "db9064b60783926a3ebc1f1d5b0fb7f322b6679216ccf5434a440f0b29dfce30"
@@ -293,9 +357,25 @@
    "bytes": 1162,
    "sha256": "45bd6e4584229caaf58881b1a26c34eb4f6c60b30b189e52d3da8233b8817229"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPaving9CBF667_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "f53a3ffacf574466a8dd8ff3971fa19dd1433094b69d90b80a9fc1e79bcd58c7"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPavingA0B9591_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "8d62d9a514892465a91620e6b8513bdc1c9707ae2798ca5ec00df90453e14bea"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPavingA261858_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "decb78ae2dd18e0cd48268f10240a96eb919092f33d5f55b4b7087b73ffee34d"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingAA53_lod_0.nif": {
    "bytes": 969,
    "sha256": "94b1a409e83b6f9b41c2a39e73011a4a694bb0d597b0114e4b93f749b7fbdb15"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPavingAC13F07_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "6457495eba464ca8cca4046ca00a829ca9685598116242d1dfa882bbc1d9bb6b"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingAEF7664_lod_0.nif": {
    "bytes": 972,
@@ -304,6 +384,10 @@
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingB362116_lod_0.nif": {
    "bytes": 972,
    "sha256": "a869a8e96486172b2bd49d4a4e6d11887871fa5f0df92ca78e81ac1c42206274"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPavingB6FA854_lod_0.nif": {
+   "bytes": 972,
+   "sha256": "2f267ec1b3916da50bfaafecec1f6ea2cdda9c4a238908bbf4556719cddcf287"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingB945C6F_lod_0.nif": {
    "bytes": 1050,
@@ -332,6 +416,10 @@
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingC917FB9_lod_0.nif": {
    "bytes": 972,
    "sha256": "7f4f5dc265c1a21ecc024ec5ab36ab634f5bcc29e4fab156348d4cc659241fd6"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanPavingCF8B431_lod_0.nif": {
+   "bytes": 1632,
+   "sha256": "2ce6602e44e7a5c56eb2147d6d2de5f69cd8a632bf60599a1803bc27e3f4c7b7"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanPavingD70F15E_lod_0.nif": {
    "bytes": 1078,
@@ -366,16 +454,16 @@
    "sha256": "8f1d5061739b4699657582703879129008ce47d1197f89bc35f7abb15bf82879"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanQuarry322F_lod_0.nif": {
-   "bytes": 18110,
-   "sha256": "e7946ef9c9785d3c60218c0f0c12a48565b767c7d8607504eb231e6ab59f1e53"
+   "bytes": 20158,
+   "sha256": "c75bcf0381e8f5c070e04db6c661aa96e353b5bae2a26a11284edd793dc032a8"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanQuarryB428_lod_0.nif": {
-   "bytes": 18342,
-   "sha256": "7d64991a30a69efe9cb8a95b4904480d51a9d998775fdcf5d8d5d375b3f060fe"
+   "bytes": 20228,
+   "sha256": "8889cf454eb5c9d8b18edb1bd97477a7d2cd39b52f564fd8c4f8ee8c2c8e9528"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanQuarryD659_lod_0.nif": {
-   "bytes": 16484,
-   "sha256": "09dfa64985887f0bce10011792c5e1d29096a589c0fc74ffa4504ad067aac8d2"
+   "bytes": 18516,
+   "sha256": "c0ca29d87c162898bd3f49524deddd56b08435f5ac9eb3d4c6f0940898aebc6b"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanQuay589E_lod_0.nif": {
    "bytes": 2951,
@@ -388,6 +476,10 @@
   "LOD/meshes/Argonia/Xanmeer/ARGXanQuayE23A_lod_0.nif": {
    "bytes": 2951,
    "sha256": "075246c2d47b118bcc25035172790e85ef0677c5165b533d09fc695ed05d98c4"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanRibbon554B_lod_0.nif": {
+   "bytes": 5321,
+   "sha256": "17d9fa07d4555aad62716553b560739cbde58d7a4538862f9dbafb72827210e3"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanTier135A_lod_0.nif": {
    "bytes": 4117,
@@ -413,6 +505,10 @@
    "bytes": 5136,
    "sha256": "f083928d5cd76c219f714db7edb153590a7baf44d6a9c62e0707195f55460380"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTier565A_lod_0.nif": {
+   "bytes": 7296,
+   "sha256": "5627b60c411b748aeaed1e8ab85851b2ef0c6824d8e64a72744afaf6421b05ad"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanTier790E_lod_0.nif": {
    "bytes": 5316,
    "sha256": "678043ebb8449f3cec92b2ae0461d8eac26e37150a0f2df54a8a053f0bbaae37"
@@ -421,9 +517,29 @@
    "bytes": 5136,
    "sha256": "f8a119cbb3e5832c19d17b2eb87c17a3bf8d67d82624aca0504bd29333ae18fa"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTierB316_lod_0.nif": {
+   "bytes": 5136,
+   "sha256": "353a31fd9f3d16584e0fe9221face3cc04e06d77fae12cda59acd2399d1b8d20"
+  },
   "LOD/meshes/Argonia/Xanmeer/ARGXanTierB391_lod_0.nif": {
    "bytes": 5136,
    "sha256": "e076bc79bfc6d310e85a2953c840324958c7fd71861737f7de3e35bd7fd15411"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTierCB00_lod_0.nif": {
+   "bytes": 8790,
+   "sha256": "20464320e25eb3089160439310e8123b70b126f0f457b450a8930e89f92af85d"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTierD56F_lod_0.nif": {
+   "bytes": 7296,
+   "sha256": "fc99a12dc99940411d23af5f33e97b8863cef2c1764f43940f7880edd6ec17d7"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTierDB0A_lod_0.nif": {
+   "bytes": 9274,
+   "sha256": "13de4009c8cf2f9d388be437c12fdc58ed1050b7f5443325ac90b71b997f4eee"
+  },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanTierDCD7_lod_0.nif": {
+   "bytes": 5136,
+   "sha256": "3b69ba9bd9de1a8353ba94a89b18bff6c1397612c714e6a1fb829aec90341e76"
   },
   "LOD/meshes/Argonia/Xanmeer/ARGXanTierE4BE_lod_0.nif": {
    "bytes": 10337,
@@ -441,6 +557,10 @@
    "bytes": 17496,
    "sha256": "131abe0f289b95b4043a55c3fa313ee67e67dd9efb33d319ae45787521b7a502"
   },
+  "LOD/meshes/Argonia/Xanmeer/ARGXanWall5D3B_lod_0.nif": {
+   "bytes": 4088,
+   "sha256": "2f6a6db1a214f26f9a3e6533e700fb56122a4cc710f15e207a0e709394b9fa34"
+  },
   "meshes/Argonia/Xanmeer/ARGXanAltarAFD4.nif": {
    "bytes": 6760,
    "sha256": "8566fbaf6c9cb92dab72f4eed8a198c91e66af24ff6d3e262e5d095db2086327"
@@ -449,13 +569,105 @@
    "bytes": 6763,
    "sha256": "b2cfd3423022f30e43548937597d68d36c3c27ce08c28c3ace270fe6c90e64dc"
   },
+  "meshes/Argonia/Xanmeer/ARGXanApron0850.nif": {
+   "bytes": 3017,
+   "sha256": "3e5d64523078f2207a2ecf58bbabec28eacd61ac942793715e6968ecd562e11e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron467C.nif": {
+   "bytes": 3017,
+   "sha256": "05a7c87b0924b5c561198d0e7d9e2808a4b44986814a18286188a56b5fb190d5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron6191.nif": {
+   "bytes": 3017,
+   "sha256": "190d85535a081de0fb27669c37e3a788af4d40fcead51ff57b3c6f1c0e2ff035"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron6C22.nif": {
+   "bytes": 3017,
+   "sha256": "982cc98a548076cc4ebd67d36be1f485ec8bb546553e5cc0ce1984238f1676cf"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron6C66.nif": {
+   "bytes": 3017,
+   "sha256": "fe38f354ea9a23bc5bfaeb3d59bffd1a882602cb6db0b86aad50978d183f40b1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron8506.nif": {
+   "bytes": 3017,
+   "sha256": "4e4106c9dba0f91141e78ddce3fc76362dda054feba37756795d2a1687d3afca"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApron931D.nif": {
+   "bytes": 3017,
+   "sha256": "6a02adc9ff709eaaa3515685ac0f193d531a0f0c29f1393454818d29b976b59c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApronB7A8.nif": {
+   "bytes": 3017,
+   "sha256": "866bced0a37c29e2d44948982ef0fe44a15fc19c8982c172a3e0e81fb841c282"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApronC251.nif": {
+   "bytes": 3017,
+   "sha256": "af20619df7d17debe9a0077b47a871d4a6aee9b3563ce4e0d2dc4465448e2371"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApronD04E.nif": {
+   "bytes": 3017,
+   "sha256": "4cb086fc68e2974a070ed1b427e317bf312039c4df6043bd75584e71ebbd5bdd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApronE780.nif": {
+   "bytes": 3017,
+   "sha256": "996c1d98ed1051147a1bb2990d1664e429892bea14713869ae478b3964dcc8b9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanApronF30F.nif": {
+   "bytes": 3017,
+   "sha256": "dace5b9ca22ae4740f21ae80783a5a393e84c858e8074df0947c118d87c25f18"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitrave00C4.nif": {
+   "bytes": 15261,
+   "sha256": "1511d05153f3503cb033d6e70f21faff21e95ffb0bd40983ea53a2e6ee5701a6"
+  },
   "meshes/Argonia/Xanmeer/ARGXanArchitrave08D0.nif": {
    "bytes": 24189,
    "sha256": "1a24fcb4e6f903ebabe30de4d4e80bdea82ce9a3467035ca11cef1b8729d0bb1"
   },
+  "meshes/Argonia/Xanmeer/ARGXanArchitrave1B16.nif": {
+   "bytes": 10797,
+   "sha256": "70f9d151397ed0a2d7ea30315cb75e873b9a984461a72855f78eb7a1ff2cb4f8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitrave74FA.nif": {
+   "bytes": 6333,
+   "sha256": "5c3d4d4dc151e6c24ac1f59c20d9fb7556ff8bed7bc9e9eb55269c4224d0fa61"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitrave8446.nif": {
+   "bytes": 28653,
+   "sha256": "d78a002ec178e20b4820b3f8b726503dd7962adcc87867f0782056ea463743b8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitrave854A.nif": {
+   "bytes": 10797,
+   "sha256": "b65b80cd4e7e3150057dfe30a192d0f11cdf6c6eb91ed5d3b77d80a3060a389f"
+  },
   "meshes/Argonia/Xanmeer/ARGXanArchitraveAD32.nif": {
    "bytes": 24189,
    "sha256": "fa7b6ba4c799872111201eec8647c1c335676044761f5ac8c09cfd0c3574a676"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitraveBBF7.nif": {
+   "bytes": 15261,
+   "sha256": "e5bfac04352c9b1ff858463f1481edab254efcd6a9c7e0e4fcfe58e16e916bdc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitraveCAE6.nif": {
+   "bytes": 10797,
+   "sha256": "6914c0732ad50cfd77ed24e330152ad92f5def2a2bb5c6e84e3ba5275b61a49a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitraveE193.nif": {
+   "bytes": 6333,
+   "sha256": "d7c85cc5401acde5a49c2fc86cfae7c9849e9d3ead8b08b0e258028d6a3efd77"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitraveE35E.nif": {
+   "bytes": 28653,
+   "sha256": "96c709b73a165a1b2c7d0cd84fde51b6608a5b6b6f6f866a5f87a96d9bc48899"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanArchitraveE461.nif": {
+   "bytes": 15261,
+   "sha256": "7e33cfcf845712e42fb69ccfb32dc7d22bb610444ffed3d41474a1d562630f26"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanBacking9587.nif": {
+   "bytes": 3019,
+   "sha256": "9f7ad013b81f247b25b22ed673172854986fed5674ac044b3632bfedab601a1c"
   },
   "meshes/Argonia/Xanmeer/ARGXanBasin2DFF.nif": {
    "bytes": 10963,
@@ -480,6 +692,14 @@
   "meshes/Argonia/Xanmeer/ARGXanBeardAAFB.nif": {
    "bytes": 48622,
    "sha256": "224948c71920fd71190dc2655fd2eef897c1f8d666ed8ff501b785d61f3817ae"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanBearing926D.nif": {
+   "bytes": 21366,
+   "sha256": "a64d14da8267df3139c2d39074c550f1e6e8f1f968a9d68cc28d66c97a0dfcea"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanBearingBF3E.nif": {
+   "bytes": 21366,
+   "sha256": "c41f57542a39fdde59d66ddc74dd0b325307b9584b15926fff16fac57a35f46d"
   },
   "meshes/Argonia/Xanmeer/ARGXanBed08A9.nif": {
    "bytes": 236090,
@@ -597,6 +817,14 @@
    "bytes": 6673,
    "sha256": "3a9a5901bd74be7c0eb6bb1c0494393044cd0a7aeb99dcd2cc0b8fc19ddcad17"
   },
+  "meshes/Argonia/Xanmeer/ARGXanBench88D6.nif": {
+   "bytes": 6676,
+   "sha256": "7afd693ae6726f23330a1d614be96a76e35b8659ae2d25b44a741a0b075b7fb1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanBenchB38A.nif": {
+   "bytes": 4772,
+   "sha256": "596ab270f78f7cef5756aac980c865a2046ebbbcc41418a623fcfb49db789daf"
+  },
   "meshes/Argonia/Xanmeer/ARGXanBenchD0EA.nif": {
    "bytes": 6676,
    "sha256": "df0e20b811a3e63948ca9a82b554f90b9bb7850136c921e0ea66887452964693"
@@ -604,10 +832,6 @@
   "meshes/Argonia/Xanmeer/ARGXanBierA34B.nif": {
    "bytes": 5391,
    "sha256": "b47c5121702fda8eeb382a4017089112699e2382d072e9580b614c85a9365084"
-  },
-  "meshes/Argonia/Xanmeer/ARGXanBlocks0FC2.nif": {
-   "bytes": 22729,
-   "sha256": "0beee11c27f6656797c40d511bfcf61a7a4a4c4f644d17101a071676dbec7996"
   },
   "meshes/Argonia/Xanmeer/ARGXanBlocks0FF4.nif": {
    "bytes": 10979,
@@ -645,6 +869,10 @@
    "bytes": 10979,
    "sha256": "38d5fdc44784308ca34486ee455e19c7bc62010e1b042ac95d50b1c25fd153e4"
   },
+  "meshes/Argonia/Xanmeer/ARGXanBlocks8D00.nif": {
+   "bytes": 22729,
+   "sha256": "48e9e1abf1fb6794988dbd8e055f7b89a89cc09db12e97c18f00be1bf0c94e29"
+  },
   "meshes/Argonia/Xanmeer/ARGXanBlocksA5A6.nif": {
    "bytes": 28208,
    "sha256": "f1dbee79640fca02dd92a0e66c3318a7b325ad77c8cb4b5a03ccecfe34f8e725"
@@ -659,7 +887,7 @@
   },
   "meshes/Argonia/Xanmeer/ARGXanBlocksDC21.nif": {
    "bytes": 27045,
-   "sha256": "f6aa07732eec5ffb0041cec43feb53c6e3695bc1b9f2d15d1a884edc5739d2f0"
+   "sha256": "871b574c136bc08956751669c2bf7b51d802b2d3796160164f275924e0ad66d7"
   },
   "meshes/Argonia/Xanmeer/ARGXanBlocksE06B.nif": {
    "bytes": 8821,
@@ -687,7 +915,11 @@
   },
   "meshes/Argonia/Xanmeer/ARGXanBoat8AFA.nif": {
    "bytes": 104254,
-   "sha256": "ba7e9410657c082fb97cec38334c4be3ecd281f7d0ce739f22278d754e14d8e1"
+   "sha256": "54632c1340600d8073e65ea2d512f964ce4f70bda8baa7121234b54ee66953a0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanBollard3288.nif": {
+   "bytes": 16403,
+   "sha256": "007d816832a570b67a6e4ea191fd12f6a1891c4c9771834c1e51eca3838bfa58"
   },
   "meshes/Argonia/Xanmeer/ARGXanBreach3B5E.nif": {
    "bytes": 476239,
@@ -729,9 +961,21 @@
    "bytes": 4299,
    "sha256": "f036360f44a312da63ece4df06716a9446f078d7b38ac145285c6d95b6360b97"
   },
+  "meshes/Argonia/Xanmeer/ARGXanCeiling5DB9.nif": {
+   "bytes": 10627,
+   "sha256": "c273b3d09649235cd9b367c31406c9a63d54cc31cdad3b55428cc3fc84ecc864"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCeiling6B61.nif": {
+   "bytes": 3039,
+   "sha256": "9925907774307ad18d5a8a4672be390618d0bcdeffc5c25ea0c010677b78aafb"
+  },
   "meshes/Argonia/Xanmeer/ARGXanCeilingC0A2.nif": {
    "bytes": 7460,
    "sha256": "0af1b95a0fcfc043b482d1e8befdf80e22c5460384d868b36c620f6d81576887"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCeilingD0BD.nif": {
+   "bytes": 3459,
+   "sha256": "7c06dbdc4e4e24147a8f193c0c9ab081660fb8714f8588dd161a46734ea959f1"
   },
   "meshes/Argonia/Xanmeer/ARGXanCeilingEB55.nif": {
    "bytes": 6620,
@@ -745,6 +989,34 @@
    "bytes": 7880,
    "sha256": "d4afc0db310e360da627cf230309596fb1265d213365a0445938a34fd4943d52"
   },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun1250.nif": {
+   "bytes": 17920,
+   "sha256": "64410cc4cabbe15fe077b407487e4603f00f7f4bc14fdeff6a9117f53a8ddd27"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun2121.nif": {
+   "bytes": 19360,
+   "sha256": "3b93a65cd970a056aea3669386a4dd4d55c1a1eba954e9bcb026abf97995c867"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun3EF4.nif": {
+   "bytes": 7840,
+   "sha256": "bd70b0be2908255d3d39d33920abe286a0e814256142597f6f6c1f2104ce6273"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun4E2A.nif": {
+   "bytes": 4960,
+   "sha256": "ecfe75ff47cde2c62e2db03a23344c3ebf17ff9673f2744df6d58b4c7b515c81"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun5C48.nif": {
+   "bytes": 49600,
+   "sha256": "ddbae5ef5a4c1adca05999ad9949f36747205e930c8ea7d46bd32dbcec57df53"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRun8F87.nif": {
+   "bytes": 39520,
+   "sha256": "4bdd0ff015a3ad23401ba1ac7ae96bdcb92599cb988dbd519ab505cb14d40d2b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanChainRunCC6F.nif": {
+   "bytes": 13600,
+   "sha256": "6f203edeff27f7c194507373a882110c1863e8b5393003b2a381b565e4cb00fd"
+  },
   "meshes/Argonia/Xanmeer/ARGXanChannelBE08.nif": {
    "bytes": 40507,
    "sha256": "75fbab13f4583a5aa3788ae5fb6295524dbf92abe5b108c2ed1a71d247341e4a"
@@ -757,9 +1029,109 @@
    "bytes": 39079,
    "sha256": "8bc99fc03fe0c6769a709816bad3dbba0956d0f344ab2f8b038c26d4a0931aa3"
   },
+  "meshes/Argonia/Xanmeer/ARGXanCistern38B2.nif": {
+   "bytes": 41870,
+   "sha256": "f9f43d06226e91821caf69e61b5e961e3e09c6b6fbee8082c66f8fb202ea780a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern3DD6.nif": {
+   "bytes": 34670,
+   "sha256": "02b5e2b9d3c6dfb0b989a4abbc7f1bae161a520503fa551d783b4cbc85c113ff"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern44C6.nif": {
+   "bytes": 41870,
+   "sha256": "6644cd3a3b2d50fb349081a0aab253fab10a58990b5fcfc6b67903b4a26082e8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern45BE.nif": {
+   "bytes": 40070,
+   "sha256": "fb7cae163110e5d8e0afe6c2c774e718723df828a58f47659bb4903613775210"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern5FBB.nif": {
+   "bytes": 41838,
+   "sha256": "4edd8cf0fafe44438e463512ed100c75f82f3aebcface09f66f23e790f4a6385"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern629A.nif": {
+   "bytes": 40038,
+   "sha256": "ad20bb2590298071cbd6d35b68454c1c669cff9ad2792f753b7b2ecbc23af1af"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCistern7350.nif": {
+   "bytes": 34638,
+   "sha256": "0746de5825c0557e91b1691196a06083362d0613d6bfebfd3c8dcd0f32badcc3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternA8CE.nif": {
+   "bytes": 41870,
+   "sha256": "3c67f927269219a65ae2c5f1f480a5a5a981a231e71a0b16c6ec81c12248a375"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternAFBC.nif": {
+   "bytes": 32870,
+   "sha256": "3b36e6af90aca40e17a08f4aac5f5135a3d85185c366e6f15b48f2fabff6433a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternB284.nif": {
+   "bytes": 32838,
+   "sha256": "01db7bd5b7e3bf40e7627517db5376c8b628f056f0b6b392951a4e57a7ce0b37"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternBB3F.nif": {
+   "bytes": 34670,
+   "sha256": "1f22630b210c6e87c62fc027c031209a4dff8cb22f0b41f638575d1bf63f1da1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternC2D8.nif": {
+   "bytes": 32870,
+   "sha256": "549e3b04237152cd44fa5b6dd7d2f5a9c5975ac74e10b015e8503c1a7cf33db6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternD8A2.nif": {
+   "bytes": 32870,
+   "sha256": "5535a03503498fae15427a60e7d992ebaa7841fe99f621e93862c2311c9a51de"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternDF0E.nif": {
+   "bytes": 40070,
+   "sha256": "b1a4e3edb10c15d9a071a58b9055b5a4e0850c00568c73ae652504594e4e164b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternF6CA.nif": {
+   "bytes": 34670,
+   "sha256": "5bd5b7431bc1445c66f6a9fc5ffe23d6480d678ade34e707334e782b7f015031"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCisternFB4B.nif": {
+   "bytes": 32870,
+   "sha256": "f05c5cbff610a668f1c44558e1568a665c59e6b8cbdfbd35755945647cd4b7cb"
+  },
   "meshes/Argonia/Xanmeer/ARGXanColdBrazier69AD.nif": {
    "bytes": 21902,
    "sha256": "e7da17003b0654bc3bb38324a92098d9f30c34b5d9da48510eac777412f48995"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollar7E38.nif": {
+   "bytes": 47213,
+   "sha256": "e78c60c524489b269fec661739a9016f86f0f92029ca42bb0d8325f7a4864f92"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourse4DD8.nif": {
+   "bytes": 8768,
+   "sha256": "6326ecf14c439d694943f31c59565e089513162803dd349145ebe2fc667fe4a7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourse5997.nif": {
+   "bytes": 8768,
+   "sha256": "2da8ae20cc702eba567c6996a0e10242c7dceae71d3476697f00ce159a51dca0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourseACD7.nif": {
+   "bytes": 8768,
+   "sha256": "6b8544129046118ccf835be74d37b78c0bbbc6c5ae3e50cd74dc79f176f78cef"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourseE087.nif": {
+   "bytes": 8736,
+   "sha256": "825304189bc8dee7c20315704018e5d7babd9c2ff6f30c6e6c998c46ed15d3ec"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourseEA97.nif": {
+   "bytes": 8768,
+   "sha256": "bdcc284c70faf1bb1b495b54b7ec163bdb3a820efc3270f2d7dcf162fa422ddb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollarCourseEEDC.nif": {
+   "bytes": 8768,
+   "sha256": "74b471b9582e5f7ce5f66c1ad0bdcf6427b97e7e3d9c7ef3c6b69c0df5b8d17b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCollector2A92.nif": {
+   "bytes": 129919,
+   "sha256": "d06bd6da603d7bc625c36211ddd96fce6b0145285c6f57fe5e1e76337e6ba962"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRoots0F79.nif": {
+   "bytes": 46360,
+   "sha256": "54dd7ec1209b4ec2d8c073cb83ed74dd589fec9d21479ae4bbe1fbbf208fc010"
   },
   "meshes/Argonia/Xanmeer/ARGXanCopingRoots2ACE.nif": {
    "bytes": 47644,
@@ -772,6 +1144,30 @@
   "meshes/Argonia/Xanmeer/ARGXanCopingRoots6CC1.nif": {
    "bytes": 115736,
    "sha256": "ca4645e550e99a33639a2228259dfee9af4caec19e8f297c7b27204dbaa8b2ea"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRoots7240.nif": {
+   "bytes": 51616,
+   "sha256": "c64e71efee15e65f1fdeb1e8477e8f1216b89a122cb25dcedd5348b7b62a42e4"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRoots79F6.nif": {
+   "bytes": 86884,
+   "sha256": "23ef79ad8d97c6e81e96e711f79750c7c8ffc2c83e9ac7479aed6d756902fc1b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRoots98CF.nif": {
+   "bytes": 85600,
+   "sha256": "4e99882b3b69c75add6a66bb3891b857513f1859a04c95ce01ff6171e12fa0e3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRootsC0E7.nif": {
+   "bytes": 65980,
+   "sha256": "f76aed99ab11f84b269c6af36c3c25f209b1eb4743f13ea19985fd3a8f362ba7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRootsD9A6.nif": {
+   "bytes": 59440,
+   "sha256": "a5036bea4227bf84e2ffb77f245ffbd34646b078f6da9f8900c88e32fbab9469"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanCopingRootsEA0E.nif": {
+   "bytes": 97336,
+   "sha256": "081e3f502ced6a9192b14a96dbf7b0d0687863fd2d319364c87f0671aeabb532"
   },
   "meshes/Argonia/Xanmeer/ARGXanCounterDA76.nif": {
    "bytes": 12682,
@@ -841,9 +1237,133 @@
    "bytes": 5415,
    "sha256": "f4fad4f207e85ecea955b095e4756c7a3b8e88586f01463fddc7ce8558bbf437"
   },
+  "meshes/Argonia/Xanmeer/ARGXanDeck02F2.nif": {
+   "bytes": 37216,
+   "sha256": "58401dcbd08e36149d3b0873c1d22f857f560274a67c9a879fba2f86d47912ea"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck04BF.nif": {
+   "bytes": 22816,
+   "sha256": "01aecaf4ff1f189ab0f6a56cd61062d5c9a35c0eb127e5a2ef198554e2072989"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck0B87.nif": {
+   "bytes": 19216,
+   "sha256": "137eb20376e14d4b173303b12b6023934f27c7febf93c114e7442b0194e0701f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck1263.nif": {
+   "bytes": 19216,
+   "sha256": "bb45ee96540623eac8dd388ec6d2d4116a136f9fe406d69990b46785228f9054"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck213F.nif": {
+   "bytes": 24584,
+   "sha256": "153b0c783ab78eecfbe67e1a7388e2ebc2e908b670fafe367813860077ddf00a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck25DC.nif": {
+   "bytes": 73184,
+   "sha256": "0950da23b51e49723766aa3834696232f24fae380b6c48db95cc2835e92a6dc3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck2728.nif": {
+   "bytes": 10216,
+   "sha256": "06dae59035c96a0dc05da8adb942dbfca0cf69c94171ae9639d2b10b6f2d73f3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck27EC.nif": {
+   "bytes": 22816,
+   "sha256": "02e49b0c5bf65d52db8702590deb21462fde1ed77ff31f1f898e972775b7853a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck29A6.nif": {
+   "bytes": 19216,
+   "sha256": "6e87e85731c99c3b480d92ba464555a81eb1356b89a58512935bcc75fa0f3f5b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck2D0E.nif": {
+   "bytes": 37216,
+   "sha256": "deaeb824e2615f64f7bdc38dfbadb9d77fe8aefe577f100e6c19176d934ea8ea"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck2E51.nif": {
+   "bytes": 80416,
+   "sha256": "bad4edd5e47719cdc996616fb25a77359f3b09a6a99c639dcc5f8a6836d5794c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck39A7.nif": {
+   "bytes": 10216,
+   "sha256": "086f4f42b9c5c86c71af726988a7089f3d0b8b87a4b998e823cb444ecd6cd0ff"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck5015.nif": {
+   "bytes": 37216,
+   "sha256": "37e1ce1e38a2a6db2a5f28173fc6ce249789a384a60786771b06da3701c57c54"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck5EA5.nif": {
+   "bytes": 37152,
+   "sha256": "af4e7e0376e21a067a40bd401ba7164521dea2b4faa861af93a793b5b5438a67"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck64D5.nif": {
+   "bytes": 44416,
+   "sha256": "229aeaec2a7d157b56fdba6589881548dbb48653887f560cc3f2520a2aa48e30"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck7BB7.nif": {
+   "bytes": 24616,
+   "sha256": "bee6bf616e233350b4554f600a13cf7f7ace5f80086e3957732d36d67a7dd0b5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck7C2F.nif": {
+   "bytes": 53384,
+   "sha256": "7949064f0b59f774416a55e1dc1ed236d6afbd2144ce971b9d17d3e538018ce2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck7E0A.nif": {
+   "bytes": 40816,
+   "sha256": "e113e7be7fd1a3ff18205daff7cb196775d59703d60a44d03b15f7ad7604df79"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck7E26.nif": {
+   "bytes": 37152,
+   "sha256": "529f699128bb5f4a7f0fdd1c1e7320a4eb311a213b33b5859c2cc4d648658878"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck82FE.nif": {
+   "bytes": 24616,
+   "sha256": "ab184fe71250d7e4068bcf8ed4adf41bb97750c00ebf27bdb49740172031f295"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck8DB7.nif": {
+   "bytes": 19216,
+   "sha256": "f96db81ece37a8cbe4f4bae959ccf6b7e619e3130946b1ef84de6883ede1322e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeck8E1D.nif": {
+   "bytes": 13816,
+   "sha256": "b6da866145501a77aaa4ca20b884ec08150e424f788c92ecb9c11ac920de1e88"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckAB06.nif": {
+   "bytes": 12016,
+   "sha256": "d6189f854427ad49c9096b894a15d30014d5d821933805ef4fdadda246217483"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckB683.nif": {
+   "bytes": 73216,
+   "sha256": "6eef9bbc3680f9f1830450be8d67e39a8fade7a2fd3e0359f7a864726fb102aa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckBE16.nif": {
+   "bytes": 40816,
+   "sha256": "834cca92e561584c9380082025910dfc426dec25e19bc408218873021b7797ed"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckD5EA.nif": {
+   "bytes": 73216,
+   "sha256": "9b183fea1ad826ba1f346be2af465a445d7ee0799346ffb3e92feb388edb3e54"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckDAFD.nif": {
+   "bytes": 44416,
+   "sha256": "6dfaded3c579f0eba40ce761a038bc0423cdc8882149600202cde5ba982fa560"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckDB34.nif": {
+   "bytes": 30016,
+   "sha256": "41563cac0465953b0513d99aa4e96e630ee2b11d65aed1f6f15cbb90a4bc4607"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckE602.nif": {
+   "bytes": 26416,
+   "sha256": "9fca3cd0042c4679fca236a2d47ff69faebfc69b3c957efabc43255a83e633e2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckE888.nif": {
+   "bytes": 22816,
+   "sha256": "a629d13bed2b8afa0b396caac79dc0ea4559b50a6a0e7fe1d05097a42336dba9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanDeckF87E.nif": {
+   "bytes": 37216,
+   "sha256": "f35932baea370f1ca58a194671ace8215b2ac93f9be63cc2624260070c2fa6c4"
+  },
   "meshes/Argonia/Xanmeer/ARGXanDisc65A8.nif": {
-   "bytes": 2568,
-   "sha256": "a5665994e8b7c044cac33a488567eca5396109669056feab430dcae090ba5ed1"
+   "bytes": 3246,
+   "sha256": "b7d21441d5a305a3d6465c472bde7cd1fded8b28f227099f38f5c96b4c00704e"
   },
   "meshes/Argonia/Xanmeer/ARGXanDrape4DE6.nif": {
    "bytes": 29633,
@@ -1421,6 +1941,30 @@
    "bytes": 14308,
    "sha256": "6eab0b4ea5b319df1f24a0721c9e6a67e2150dc3fc577a5c2ec632eb8641c7db"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFigure48C1.nif": {
+   "bytes": 10218,
+   "sha256": "2a58bb8fbddc8705915f1c6cd452991d224b10963a7dcbd0de827f200cf675a6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFigureCEAA.nif": {
+   "bytes": 50838,
+   "sha256": "42335ee84d0078459d387d3f9da5cd4ced436b72fee31917951b0f6eef002447"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFigureF671.nif": {
+   "bytes": 61588,
+   "sha256": "71f79dff3df715ca19cd0499df77fb741d71617c6f3e85bc57e68fd27be0cacd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFigureFC6D.nif": {
+   "bytes": 50660,
+   "sha256": "1a519cb0435dd4c75f8f898d43ca777e20048bb74d81ab13171672d44028818b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowl03FF.nif": {
+   "bytes": 21867,
+   "sha256": "811715b187a8c0136763a06f625895119043583ee19565e8b8482ab55cfc6970"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowl19C4.nif": {
+   "bytes": 21899,
+   "sha256": "386b75b0f40e62dc91afc066e1a2a0db5eb82dac2d77f500cb9cc2a26eb58b98"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFirebowl3835.nif": {
    "bytes": 20972,
    "sha256": "a3010e9f7d096a460e0ae391143da99cefd837bbb0750d3530a2bbe4d13fc822"
@@ -1429,17 +1973,69 @@
    "bytes": 21899,
    "sha256": "26e0dcc2ad921468aa3211ac43b26332d5348cf4980278b9990d3f8cabddad98"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowl88CF.nif": {
+   "bytes": 21867,
+   "sha256": "bd6dbba4a6434f8fc41222c4c4a8008ebcf7468861b77b6bfb89b5d876b25cdc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowl9E38.nif": {
+   "bytes": 21899,
+   "sha256": "f029cfd7f4b04eccff6b5ce0ec67230bb80f07e415914adaf59d2b57106331ca"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFirebowlB469.nif": {
    "bytes": 21899,
-   "sha256": "12a7e9f15bdc0bfef6da144914a62a36ba0c1a20cd740db5a92053658eed9779"
+   "sha256": "e7372b1997a41cfaea5e1322023a1081774b765c90427fff7dc49862c3dd8bc6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowlCB31.nif": {
+   "bytes": 21867,
+   "sha256": "f15e85f1b3f3f043a71a4d969595e1296117be14fba35c48e0b343bca95e14f2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFirebowlDF0D.nif": {
+   "bytes": 21899,
+   "sha256": "76efe88bf27f133c7b45f3e1ca8512b45d9727485ff1b7883f2c607e65b214d5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags14C9.nif": {
+   "bytes": 79055,
+   "sha256": "2709d37db581f39889746701b6b1e74e52775daadf039197f447fe975031f79a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags2FA0.nif": {
+   "bytes": 71983,
+   "sha256": "0840726381e476548d0e267d2d3e9ee45ba261b97313d4cf757db2d09faf2d9f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags3A17.nif": {
+   "bytes": 73355,
+   "sha256": "0ca647e67ff22c812236b6dff0007876554f14eec55bae6a6e54d698481d2141"
   },
   "meshes/Argonia/Xanmeer/ARGXanFlags41E0.nif": {
    "bytes": 119299,
    "sha256": "a2f8bc3bbacc97f907570709cb4a009856db1556dc7d39b6cf2d85f3122ff3b6"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFlags57F8.nif": {
+   "bytes": 65737,
+   "sha256": "2501c40a45dce290b7051f1145c733c09743b75add91abbc6b627efb8d3ebec2"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFlags6DDA.nif": {
    "bytes": 37265,
    "sha256": "c23e800a74ac444118d9b7acd68fb3e91229d6ec3bef46f80488fba78e536161"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags6F3D.nif": {
+   "bytes": 12599,
+   "sha256": "3b8381569971b350bc12b4bac35d585459a50432bf3165d803439a23372c3835"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags8042.nif": {
+   "bytes": 60433,
+   "sha256": "2bd21a9b5d0c1f7b53ea920668d3918adf39ddc80cbdf802518617b27f39d29a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags9180.nif": {
+   "bytes": 71023,
+   "sha256": "90a9afc1546f9850d51ca7dda32f39f32e23d136617053d25d0facca0e953a5e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags9359.nif": {
+   "bytes": 60939,
+   "sha256": "79646a8d3a85a9e5b65c6457600d9b0fe6a77ec286db16199db67bfe9021be82"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlags9B1D.nif": {
+   "bytes": 38139,
+   "sha256": "7ea4f349b6fee7a58a00b38bec0c7ec8729386f22270086aec43aafcbe67fc79"
   },
   "meshes/Argonia/Xanmeer/ARGXanFlags9C78.nif": {
    "bytes": 58283,
@@ -1448,6 +2044,18 @@
   "meshes/Argonia/Xanmeer/ARGXanFlagsA29F.nif": {
    "bytes": 40491,
    "sha256": "538fd91042bf82e58e9b972b296ccf4f85607e1c58e6fa10ad1e95ffe7e53c8e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlagsA59C.nif": {
+   "bytes": 42469,
+   "sha256": "f220f573c4d9889ede27602d2ef950849992d8579cd55aa2c2af156d6f1cef49"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlagsB624.nif": {
+   "bytes": 63057,
+   "sha256": "d7190a2e1de9b424acd0536baf5a739c933d753148864087920d748e6d8727c0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlagsD14B.nif": {
+   "bytes": 39593,
+   "sha256": "1ea5e5c23abc352e7f2122113d8955a38ddea9aeae203a16f2d9af5e0dbd5083"
   },
   "meshes/Argonia/Xanmeer/ARGXanFlagsDCA4.nif": {
    "bytes": 161761,
@@ -1469,9 +2077,21 @@
    "bytes": 10955,
    "sha256": "567f0684ba2ca35bae4dd4e2a3b45c257b26071250f8e0a0c1214a81cf90c354"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFlight28B5.nif": {
+   "bytes": 20063,
+   "sha256": "c0710c661eaa99a7c4fdb5f501cb7498b3caf65cba9a5a0e5dc344e158dca4f3"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFlight2E2F.nif": {
    "bytes": 386195,
    "sha256": "e7986882970a98ada11eea320189e983a2f447b39ce2f765edba9825483d045e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlight3A8B.nif": {
+   "bytes": 62831,
+   "sha256": "acad4b346d6498953018062ea7c6280f31ca45d69fa8829b50e326a137cbe4c5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlight42DF.nif": {
+   "bytes": 11422,
+   "sha256": "408085508af6882756458d9219991bf1dd411e2df999be290adb203baa14a548"
   },
   "meshes/Argonia/Xanmeer/ARGXanFlight5F51.nif": {
    "bytes": 21176,
@@ -1488,6 +2108,18 @@
   "meshes/Argonia/Xanmeer/ARGXanFlight6C8D.nif": {
    "bytes": 243719,
    "sha256": "f285372bcf62d4bc503697a01f562d6d063388740c520ea5be88b691b6e7b2c0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlight6DDD.nif": {
+   "bytes": 195675,
+   "sha256": "bb4f0fbdc0af7e4b13847f31528d51c6e8b6f0d0793b33eec186591235937d28"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlight6E87.nif": {
+   "bytes": 36551,
+   "sha256": "b25be4f602af82838cf4a59d625555946b13969bb3a846211c7dacd4598ad288"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFlight708D.nif": {
+   "bytes": 17819,
+   "sha256": "707d211a79bfde136af2914ec77522cfd263cdc86c561796cc3e04aa88b7f403"
   },
   "meshes/Argonia/Xanmeer/ARGXanFlight7267.nif": {
    "bytes": 40091,
@@ -1509,6 +2141,10 @@
    "bytes": 14002,
    "sha256": "30a988133282ed798bfa1dba1425b3ca20a88762c8389a13fffc6f43ce8f1375"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFlightC25E.nif": {
+   "bytes": 76823,
+   "sha256": "ee3ccff0ed1ff215db904d472700504c5073b0bd7ac874aa07d9cf2b2a2ddc79"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFlightC51D.nif": {
    "bytes": 23699,
    "sha256": "a164a8b9935db84f9510471b8ba261dc53eee75e724cca7c99d4738606ef1b88"
@@ -1529,9 +2165,45 @@
    "bytes": 14002,
    "sha256": "711ec3437eb24ca9b890f7af9f8f00fa04abfd0ade12031ea267e7d4bad63424"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFlightF423.nif": {
+   "bytes": 15995,
+   "sha256": "52af78d5b71855127f46cfedcae8e40ac421eb9b2d351fbe8e7029e6da28321f"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFlue46E6.nif": {
    "bytes": 13556,
    "sha256": "591112e1f982b23e594593b2f3913a51a273eecba0d3a0cca693efdff6d271b7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliage04C3.nif": {
+   "bytes": 212116,
+   "sha256": "dfd973059a54a58157641d82a07359bb36d80b1d416d6bc910df2695937a6167"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliage27A5.nif": {
+   "bytes": 193068,
+   "sha256": "251ca49d1ae0a75620af8a375184db3122e6bd29d8b78d6baf3de48e0f027811"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliage33DF.nif": {
+   "bytes": 212148,
+   "sha256": "cb0db946ac745e023be41470a8d69ead1c3718ecf5dabf2464fef5b384b3d58a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliage5052.nif": {
+   "bytes": 211348,
+   "sha256": "1cb298149350893c43701ea5cb7228a4c239b93e0048f156a5605dc40250192e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliage9D1B.nif": {
+   "bytes": 212212,
+   "sha256": "aff9a7209750bb628958d20cdbffeebd081df2105622528ae3f260e9e99ad276"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliageC6BE.nif": {
+   "bytes": 212948,
+   "sha256": "2452171e44990b564197dc229853da5c0c4f298bfcb0224463434bf715ef7f5e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliageE8C3.nif": {
+   "bytes": 192812,
+   "sha256": "2491f36f47be4df0ed2af14b8f28553e602ca54d49b52cc03627b3107e0ae0fa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFoliageF6C2.nif": {
+   "bytes": 212500,
+   "sha256": "2ff828af022df7bbfe30919cd612cdcdee7f22662031744d3a2845a4d7dd8a67"
   },
   "meshes/Argonia/Xanmeer/ARGXanFrieze10CE.nif": {
    "bytes": 67195,
@@ -1545,9 +2217,25 @@
    "bytes": 56791,
    "sha256": "9ae65dcc3745ecf38d6f988a76633356452215695c4619d43688586635b1ea07"
   },
+  "meshes/Argonia/Xanmeer/ARGXanFrieze7054.nif": {
+   "bytes": 42787,
+   "sha256": "beed6bc40595cf6cd1dc8700c4fb4cbf43afcebdeee3e6528bc491ac3ade0ed6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFrieze72D0.nif": {
+   "bytes": 88267,
+   "sha256": "c26efee8a5da61951395abd452d1ba1b0d0239e41f1c524ee3da6f0b4b16f24d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFrieze9B09.nif": {
+   "bytes": 39187,
+   "sha256": "f0a0c749d4545da59e824d04aa8a6af414275dd491a3d1f6383702a9128637d2"
+  },
   "meshes/Argonia/Xanmeer/ARGXanFriezeA9C8.nif": {
    "bytes": 95335,
    "sha256": "5c34a23854f168dba1a085d9f18f1781cb9e74452e7284b04e29f13ff7fa9080"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanFriezeEFAD.nif": {
+   "bytes": 60259,
+   "sha256": "620c366a9c7954c38ed1fdb6efaaa9f1446874245d321a5691489b93053b3455"
   },
   "meshes/Argonia/Xanmeer/ARGXanGableA3AC.nif": {
    "bytes": 2008,
@@ -1617,9 +2305,101 @@
    "bytes": 59177,
    "sha256": "e227dd86cb75880f950519fc33e47c59d843f7aed844c1824b4e31171acd633c"
   },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeaf195C.nif": {
+   "bytes": 95746,
+   "sha256": "7c632ed42fdb8683d1cccb4bcb015804f4ff96969bb869c2b0b6787c04ec39ac"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeaf4BAB.nif": {
+   "bytes": 72360,
+   "sha256": "cdb55cf4d314f65fc0fa1bfda0dcb43ee80b171f850cded617499c16ebdc105e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeaf5285.nif": {
+   "bytes": 242592,
+   "sha256": "a89815e7d398c02a22e8a1f6225f9022da733bee9f7b98e53186ab78f68af452"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeaf7A59.nif": {
+   "bytes": 99804,
+   "sha256": "f385b342d91e30cc1a580c6a57e17ca80d91d36d8a63b347981094a03c1e3a2a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeaf98E9.nif": {
+   "bytes": 242502,
+   "sha256": "77766641b9ff7ec1f22d4bd3406fa242a1e76dfc603028a1282393ee1bdd45fd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeafB1DE.nif": {
+   "bytes": 94306,
+   "sha256": "78584dc0289537007259924873bd5c69f39c291211ec43f5c60b825b48152103"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGateLeafF410.nif": {
+   "bytes": 136522,
+   "sha256": "c3e841eb32e79601c2d9b9098467840a10f7151f2db82dcb48a74494d20fae86"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGauge2374.nif": {
+   "bytes": 210143,
+   "sha256": "f393a917fa6e6b64561b3233fc3a4b3994b2f0f66c206ece02f7296958393d22"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGauge7328.nif": {
+   "bytes": 321195,
+   "sha256": "47627589a6d19b19bfc69b020be6b79f9b9ddfed74de60eefee384bc35fce629"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGauge84D6.nif": {
+   "bytes": 208343,
+   "sha256": "74bf9a8cd07fa16d9523f8dcd918dde836c5a943314cad88859b4e3518fa3094"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGaugeEF15.nif": {
+   "bytes": 300865,
+   "sha256": "e284d51a882d8db06b7d9d8f5f5e7da3b2a83cea13a803a63c98bca5d349dd2b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrille5D29.nif": {
+   "bytes": 47493,
+   "sha256": "37b88bcba92c095f65f55c1d9d53b7fd5b531a1f940eb3463200ff68d614da19"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrilleB5D3.nif": {
+   "bytes": 47941,
+   "sha256": "567315c95fdf381395d899a654d5e8fbbd5db99b46e8696d7a3eda6359965cca"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrilleB931.nif": {
+   "bytes": 47493,
+   "sha256": "94962f897fa031deef81a28d1f02039bf93ddb6ad0603ccd7bfd948a4eabbcd2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit0D0B.nif": {
+   "bytes": 39401,
+   "sha256": "15154a77ccc7e9ef1efcadb8795c3e52d4dd1f892e65ec744938678843e4d31d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit12B3.nif": {
+   "bytes": 108005,
+   "sha256": "7a0990f618140979950c7ad8bb2330d5fc2902d8a1aa7bf64170cbe3061b264d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit1F3C.nif": {
+   "bytes": 39517,
+   "sha256": "3f62277b13bb7fa74f5b060a0dae4e200282486b782d04f1efc0f4a400daa28f"
+  },
   "meshes/Argonia/Xanmeer/ARGXanGrit39CD.nif": {
    "bytes": 166041,
    "sha256": "945831c4e6243312cb07c302193f79d6476dd1c6860b7ea5104b44a79759213e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit4689.nif": {
+   "bytes": 39217,
+   "sha256": "5f6005386c89d78f1a8ddb5db1d6e338070cb103859a24405ee37a48b133e5c6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit4A9D.nif": {
+   "bytes": 38321,
+   "sha256": "286e5a73b395816ac6afa9d9ebea20c67bd025b9ad4549c732acd8d7f897dd12"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit4AA7.nif": {
+   "bytes": 38309,
+   "sha256": "13957d77cd331c5d4744c7057b5b92b024d2573a4041d36be14c43471684ef2c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit55C4.nif": {
+   "bytes": 134305,
+   "sha256": "c7079ffd3cc54bd841cc79b52c4ff0d39718e018436af044f8c3d85583a47753"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit55EF.nif": {
+   "bytes": 39509,
+   "sha256": "8d72815b72cc8554797a5d90b45295750269db8d4384f9b13fcd7ac894b8d86d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit58BA.nif": {
+   "bytes": 63833,
+   "sha256": "8cca62c7f741dfc92919220b2e23d312a064321e5fc5568690759a469d6554de"
   },
   "meshes/Argonia/Xanmeer/ARGXanGrit5AF6.nif": {
    "bytes": 378721,
@@ -1633,6 +2413,18 @@
    "bytes": 192302,
    "sha256": "a0de790fdb618d26b598c99f498ff9042269371d8a33baaed3087361fb02ca76"
   },
+  "meshes/Argonia/Xanmeer/ARGXanGrit6197.nif": {
+   "bytes": 133529,
+   "sha256": "ade705a8e77195450dcbd0bea8349a51aa07d49f99e1ec97cd3a8bf3d8dc920f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit6562.nif": {
+   "bytes": 38661,
+   "sha256": "bc732f476d842568eca99c106ea0d5c1578670237f1ccd460d4c698d9ef07c12"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit6F54.nif": {
+   "bytes": 131893,
+   "sha256": "426b80ea4b94c601c02eacbb54cb47a4ed8b557858b2b534a3e3fdce462affc6"
+  },
   "meshes/Argonia/Xanmeer/ARGXanGrit6FBD.nif": {
    "bytes": 178305,
    "sha256": "60336709047ca46d28eeb6673b4c41d6e2d39809437b9f6f54069e74736e90f0"
@@ -1641,9 +2433,21 @@
    "bytes": 380821,
    "sha256": "53b0251419179f7d2fd5936b63c6a44b34770663227549238dd75df380edc395"
   },
+  "meshes/Argonia/Xanmeer/ARGXanGrit7B8B.nif": {
+   "bytes": 142873,
+   "sha256": "78f635eae90852d17f2407b8da517cd83dc07d7941cf179aebf68308821ce0b2"
+  },
   "meshes/Argonia/Xanmeer/ARGXanGrit81A5.nif": {
    "bytes": 180981,
    "sha256": "aeeef341f20b6f3e64eed3e06bcf992187f17cc7f63af7735662f4f570aa80dc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit8D84.nif": {
+   "bytes": 135597,
+   "sha256": "63566b3984ff215f37981672794b5508f15087003ae4893838508ecc88fd9a84"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGrit92A5.nif": {
+   "bytes": 126945,
+   "sha256": "3975ca344c1e11a38083160d29d932061679c5b56c8a57b7b55718c3c29666f8"
   },
   "meshes/Argonia/Xanmeer/ARGXanGrit9422.nif": {
    "bytes": 253501,
@@ -1673,6 +2477,14 @@
    "bytes": 191754,
    "sha256": "934f6335e294300eddcd6e3876aca21b851f86b64b069005e3c8b5f189f769af"
   },
+  "meshes/Argonia/Xanmeer/ARGXanGritCEA2.nif": {
+   "bytes": 136897,
+   "sha256": "62dc7d45e28eabb21de09f75aeb308657f66b8c756b06a047f3d9b56471d04e8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGritD69B.nif": {
+   "bytes": 132449,
+   "sha256": "a0f8f5ee7241565b0ff2c176cfe057109c76e5254f3764a2d83931e24c320844"
+  },
   "meshes/Argonia/Xanmeer/ARGXanGritDB28.nif": {
    "bytes": 299198,
    "sha256": "60d37915ae7a390e64a45295aeed39ccbc835ab01774def41347212f54fdf67b"
@@ -1688,6 +2500,22 @@
   "meshes/Argonia/Xanmeer/ARGXanGritEE69.nif": {
    "bytes": 177985,
    "sha256": "71a5bbfb64964f47759084402c068f55df1089d6cd0451ae12c559fede63ffed"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGritFC80.nif": {
+   "bytes": 134937,
+   "sha256": "6792a08806a84da5724d993f278e6d4644c9600c78c536e1c105e4be98c9ac14"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGuideF502.nif": {
+   "bytes": 9637,
+   "sha256": "9af1a9c30a22c36c7fd841e855ac230938b48d962f117043d37025ebf94d66c2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGutter0023.nif": {
+   "bytes": 15077,
+   "sha256": "746a65800e0a3c17b4990e911c01496d636acff95e7642522cc313076bc55fb3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanGutter6A9F.nif": {
+   "bytes": 126629,
+   "sha256": "0a89c20ad7e19fee37a0ef0175f0c325f3a5d01e75a66500718afd29e6b684e3"
   },
   "meshes/Argonia/Xanmeer/ARGXanHead086F.nif": {
    "bytes": 1044846,
@@ -1759,31 +2587,31 @@
   },
   "meshes/Argonia/Xanmeer/ARGXanHouse4537.nif": {
    "bytes": 79445,
-   "sha256": "f6448df5c635e68c57d73186e19734177e7d077d3d46d9b4fc4994820c248c4e"
+   "sha256": "860c490298eb296a89aac990fadc970764723e7166f63fe5b6442b6b007e4408"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouse4D02.nif": {
    "bytes": 164785,
-   "sha256": "89e4257d264c3aefe28e286c1359d580ffe836e4bb9999c20d00d301537be565"
+   "sha256": "f23fd961567b3d8dea9465f35646947ca887f0437eb38b63b33d0b9f9e32f4e9"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouse58CE.nif": {
    "bytes": 70345,
-   "sha256": "603630036502fba810147833ca7d01d6c51a6f08be4715ea8653aefd3f0393a5"
+   "sha256": "5efbcaa2f1a1c79495d078c568c3c36a4627daffbf04fa8a1fa33a343944b5cb"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouse9927.nif": {
    "bytes": 98882,
-   "sha256": "4aa6b953e69833830931b255d1190a85af272ab7a929c4be47b108a6afda6410"
+   "sha256": "6e2566f288c368d0661dd4e50cd9296118796222fd4c5d02c474dcaf5a37af5a"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouseCD97.nif": {
    "bytes": 116764,
-   "sha256": "2c97ece4b26048058fbcac27329b6e7e9adf6893119f397eead43f358dcd7261"
+   "sha256": "ec3e267b47f5a0c4caa56eebb59d3380a4c5afede88a45202ba87f4c02aafd01"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouseDDCC.nif": {
    "bytes": 119674,
-   "sha256": "b11b0f545dcf1b19cbbe5cdb7d9aa8b6e74929db3d2e7ecfe19f2996bba04b65"
+   "sha256": "c39429c568459907656d7ca364f89b3508d1257df03bc3ff0a01744f1aeb9265"
   },
   "meshes/Argonia/Xanmeer/ARGXanHouseF932.nif": {
-   "bytes": 353386,
-   "sha256": "93e0d84d6e44600e44c4fa3d4a07df9c678e3478d36e6f662133458e2f155276"
+   "bytes": 353066,
+   "sha256": "483f30a890551fc1bd1a4bff334188058cda32497124c72294a134d9bfd7b4aa"
   },
   "meshes/Argonia/Xanmeer/ARGXanHungTools0A72.nif": {
    "bytes": 37582,
@@ -1865,6 +2693,10 @@
    "bytes": 412013,
    "sha256": "5d32b34fe2abfa157fb9daa9d3f5fc83d86eeee99b5f1f08fbb23d5268975626"
   },
+  "meshes/Argonia/Xanmeer/ARGXanIrisEC0F.nif": {
+   "bytes": 194256,
+   "sha256": "f3ac0a3ea2f34fa8072214edf98d87e6d68b594c2d01e99119b7e37f6630ea12"
+  },
   "meshes/Argonia/Xanmeer/ARGXanJawBar404C.nif": {
    "bytes": 184861,
    "sha256": "e03962d8359c9e58e2aa9f63eb559e2e6b189472b24d0860bc7494cda1e0d167"
@@ -1877,17 +2709,53 @@
    "bytes": 24251,
    "sha256": "c3d96b344ad7464b27afbda5b372abeb60506873a5690434e5373f0975e892f8"
   },
+  "meshes/Argonia/Xanmeer/ARGXanKerb183C.nif": {
+   "bytes": 6512,
+   "sha256": "9d59a2e8065cde21aee806845618b17c7015c6d523bd7e40ae6aab0462a5b0d3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb250A.nif": {
+   "bytes": 6512,
+   "sha256": "d00d214107ac979a47876a06e6e8905aae241802d6d894865d11fc91d176b24f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb2A19.nif": {
+   "bytes": 24784,
+   "sha256": "bf02a87a9cfde7e83da40db415a2c4fa8f4786272858abae32b18488fb8f5458"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb2E11.nif": {
+   "bytes": 6544,
+   "sha256": "33b19926bfcf19f7deadbe2e917aebd28e855dc7846559e8e122bc56dabf4d99"
+  },
   "meshes/Argonia/Xanmeer/ARGXanKerb3553.nif": {
    "bytes": 5212,
    "sha256": "8c22ade688da9349ff60f30ad9f5e53522f1a1d741f3a9076d28a55fa27cf157"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb3C6B.nif": {
+   "bytes": 6544,
+   "sha256": "42b88eb3b48d66fcd7179aabde71f4dd845425b535033f54510ac4aafbf00c4d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb3CDC.nif": {
+   "bytes": 6544,
+   "sha256": "951cf962c5381d3ef298d7ed96ec368f3ce0f8231f84eaa44db397c8fe7e99b3"
   },
   "meshes/Argonia/Xanmeer/ARGXanKerb3D86.nif": {
    "bytes": 5212,
    "sha256": "a55e75e674ddfede39c41469af8c37687e439b57563bf741e118d972057515e5"
   },
+  "meshes/Argonia/Xanmeer/ARGXanKerb4264.nif": {
+   "bytes": 6544,
+   "sha256": "ce3826b2fca683fd956653ae9c69aa6a876ab0ecb299e1ee7c413e0ecb729f59"
+  },
   "meshes/Argonia/Xanmeer/ARGXanKerb4384.nif": {
    "bytes": 37180,
    "sha256": "e2782b8d40594ec9e22673bfea6fa0be9b1aa2efd90ad874348806092a31c58c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb4B85.nif": {
+   "bytes": 19368,
+   "sha256": "df0a2158f6a268754c826abd32b46eeecf13d1d709b1993e04d8d4f0c0209a8a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb6068.nif": {
+   "bytes": 6544,
+   "sha256": "a4c32435fd845110459fc7c970166599fc30705be4d68fc96f4a6bd0471c5d5b"
   },
   "meshes/Argonia/Xanmeer/ARGXanKerb6C70.nif": {
    "bytes": 45172,
@@ -1909,6 +2777,22 @@
    "bytes": 37180,
    "sha256": "e3eb14cadbb4da68a090f6a7d2df670d44a812ca38cc3bb016effa650b5af5ea"
   },
+  "meshes/Argonia/Xanmeer/ARGXanKerb7E56.nif": {
+   "bytes": 6512,
+   "sha256": "6c4742add1cdb64b46b82ef07fc8c60c70ec0d467e4dbc5da9e953b7c7f42b81"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb8056.nif": {
+   "bytes": 6544,
+   "sha256": "7624e5a3eb3b055095bd9ebac756b5793b10d20f6cc80b1c20d5d0b9aeeda5a3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb819E.nif": {
+   "bytes": 6512,
+   "sha256": "e888d1c01dc8217aa57d209964c86c7b0f48347ab9545d938c49228c660c8d14"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerb9026.nif": {
+   "bytes": 6544,
+   "sha256": "9db26da3ad460938b5d13cb97b57d73fccfeae10ae71255c13e1efd9a67bacbf"
+  },
   "meshes/Argonia/Xanmeer/ARGXanKerb964A.nif": {
    "bytes": 58708,
    "sha256": "ab3df17dc5cb524d4023d09032fd3528bee97ce4484a81cb1b820815bd5ecaa7"
@@ -1917,13 +2801,33 @@
    "bytes": 45172,
    "sha256": "56e7a49228d8187cb615059c37b702d489ccdd6e7eb5c1218f537f7c86a41e7e"
   },
+  "meshes/Argonia/Xanmeer/ARGXanKerbA276.nif": {
+   "bytes": 6544,
+   "sha256": "2510035e820158ee36b70fa0444106c27f94a4544cfcef72313a7a34bdd4d4f3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerbCBF2.nif": {
+   "bytes": 6544,
+   "sha256": "caf3cfc3188286ebabfc98893400e9f60a80f4360cd69aaef2ffffb9ce863b53"
+  },
   "meshes/Argonia/Xanmeer/ARGXanKerbCCA2.nif": {
    "bytes": 6544,
    "sha256": "598acde7295fc941cab0591dabf2c8d83a49a73aa4324d151fbd8f6d4f292424"
   },
+  "meshes/Argonia/Xanmeer/ARGXanKerbDC71.nif": {
+   "bytes": 6544,
+   "sha256": "d56da2c9d131a28f881382ad1b7f69f4df1623a11fff48fa1ff7530a57b354d0"
+  },
   "meshes/Argonia/Xanmeer/ARGXanKerbE56A.nif": {
    "bytes": 3880,
    "sha256": "ba1444ce6ac6d46d2e6db4187f9bfea8a941225d3ca23e7e35e6eb90c06577f3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerbEE76.nif": {
+   "bytes": 6544,
+   "sha256": "656cc6dd49c113523fa7e26850266a5e3bb0f960542a4f6cf43f9fd273ee4ad9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanKerbFFFE.nif": {
+   "bytes": 6544,
+   "sha256": "1501e7f7c4fe8a6894e299ec133a4738512f3ea53629e4059ff5d04978b2cc5b"
   },
   "meshes/Argonia/Xanmeer/ARGXanLadder1D70.nif": {
    "bytes": 45482,
@@ -1957,9 +2861,13 @@
    "bytes": 11368,
    "sha256": "220af9b284d9e6b0c89c8fded54bb7e533d12dda89138a706748fee0a86e232b"
   },
+  "meshes/Argonia/Xanmeer/ARGXanLeafBossedBAE5.nif": {
+   "bytes": 178928,
+   "sha256": "9c9a7e740b82840e8839cd9d5572d079bccf41c2be279cecb27ff18c17208a24"
+  },
   "meshes/Argonia/Xanmeer/ARGXanLeafC9EB.nif": {
    "bytes": 20906,
-   "sha256": "53732af501f96baae31093b4c782e92303a77d23290495a3266527b1e987e2ab"
+   "sha256": "387a0e494be9d0d31a11fbc568463b10a5c01b20d0f6dba2ba0c30a49f15e14a"
   },
   "meshes/Argonia/Xanmeer/ARGXanLeaning1159.nif": {
    "bytes": 18461,
@@ -1985,17 +2893,37 @@
    "bytes": 19225,
    "sha256": "e43fb3a6632051338728918a980025e772c21f092e4cb4784d73f33d6b8f37ee"
   },
+  "meshes/Argonia/Xanmeer/ARGXanLever9799.nif": {
+   "bytes": 17614,
+   "sha256": "b80d633ff026677ff2cef92a8baf2f867b57c95b27a0c8eae5fafe2af16feb38"
+  },
   "meshes/Argonia/Xanmeer/ARGXanLianas150A.nif": {
    "bytes": 68747,
    "sha256": "3d3d41baa6371761f6ba4aea72a0cf52ebbf08a7f44ed1bc19931481b9f4cbf9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLianas3D71.nif": {
+   "bytes": 97943,
+   "sha256": "e5dd852f39d39557e54dfede0df693f1ca801ea1078597d6569bdbd9b11fd6df"
   },
   "meshes/Argonia/Xanmeer/ARGXanLianas46B0.nif": {
    "bytes": 66587,
    "sha256": "8e04f81bf7f2f4b7d09b6272fa439d7ac632c0939e3f9b30119c608f51b7fbde"
   },
+  "meshes/Argonia/Xanmeer/ARGXanLianas4F15.nif": {
+   "bytes": 65099,
+   "sha256": "b25647ef3ac14227b45c32f3f138378a68229300b350f126eb962709e528e02a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLianas6C13.nif": {
+   "bytes": 95671,
+   "sha256": "0425ac581ebb441e0048834bf9eaa940f7b8e663021ef74468ce0eb3e75bc3fa"
+  },
   "meshes/Argonia/Xanmeer/ARGXanLianas766D.nif": {
    "bytes": 64551,
    "sha256": "cf6fc73759260235e3d983c6555f2cba9c45332e71d5cdec6ad2b82a47f2d7ac"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLining3C4E.nif": {
+   "bytes": 79835,
+   "sha256": "37861de1b7571f8cab61d7b626c3d928c71b42df5982ef352ede8dfe87b6d48f"
   },
   "meshes/Argonia/Xanmeer/ARGXanLittle0203.nif": {
    "bytes": 46525,
@@ -2101,17 +3029,37 @@
    "bytes": 46525,
    "sha256": "98e8903dc7631be1cc4996ae3528b1eb494975d70eb70024731262da5d7229da"
   },
+  "meshes/Argonia/Xanmeer/ARGXanLoad5508.nif": {
+   "bytes": 21881,
+   "sha256": "2ed3da4492dd7fbcd5b39e93ac3c11327855e704f88898f66c2dbfb06bc15afc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLoad5E3E.nif": {
+   "bytes": 35593,
+   "sha256": "c796da8e43a6452c30bbe3ce1909118c5d1c4ba6bdbb1392c6d96f1bdf642138"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLoad90AF.nif": {
+   "bytes": 35593,
+   "sha256": "0bd072a94dccc36114c0eacf45841b04328e2a29c6c738e986e9349e7ece9e01"
+  },
   "meshes/Argonia/Xanmeer/ARGXanLoggia458A.nif": {
    "bytes": 95643,
-   "sha256": "3c802ea9142a2cb7d727f85763f599c85287a775f0476d6c9df55541b8ed9a8b"
+   "sha256": "abfa5b91b86f7d8e8676073657044f3d341d73db5c9b4db6447491377657855d"
   },
   "meshes/Argonia/Xanmeer/ARGXanLoggiaABB5.nif": {
    "bytes": 184207,
-   "sha256": "534c41311e494784b41465eeb12bff875dfe8afffe4361e77513a3267d284b10"
+   "sha256": "ba3606c4f600f55408670808a8736d0f8d18200377c52c57c3393a3060241f81"
   },
   "meshes/Argonia/Xanmeer/ARGXanLoggiaDC07.nif": {
    "bytes": 111295,
-   "sha256": "2a242015a8d9f9954d20fe4d370392da77cf96b7f80f3797d8213d3195d677e1"
+   "sha256": "9fcddefa2832f969bbb3efe20e78644b080a6c132655bf980135877c1595dee5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLowTable08F4.nif": {
+   "bytes": 23604,
+   "sha256": "289024c1edfad967f4fd2fbd87652d00a91b6b284d026d6c75d7729ae60ce6e3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanLowTable0C1C.nif": {
+   "bytes": 23604,
+   "sha256": "b13e8db91f9730796ff4dfa23debac028c44d1a4bffa2973bad93d4120beee7a"
   },
   "meshes/Argonia/Xanmeer/ARGXanLowTable4709.nif": {
    "bytes": 24612,
@@ -2141,9 +3089,25 @@
    "bytes": 24612,
    "sha256": "101dec9f5f75dbe796877f5dc9407613b19147de143e6c5c5137c4ebdfca2c70"
   },
+  "meshes/Argonia/Xanmeer/ARGXanMarker8984.nif": {
+   "bytes": 266910,
+   "sha256": "89c1020074b730cae318bc8a141a1210812332557bb83d1cf5620e3ec36a1c46"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMarkerF5AD.nif": {
+   "bytes": 266910,
+   "sha256": "bf2fd36976f54bbb32c05bd9df9ae2a29658f98fc91ce8217f9cff41f5efdc96"
+  },
   "meshes/Argonia/Xanmeer/ARGXanMooring9F03.nif": {
    "bytes": 6841,
    "sha256": "766d5a04805fb841591f891cde324b2aa57afc20cb7c0bc3c9f00df670e0a0f9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMooringPlinth0292.nif": {
+   "bytes": 71935,
+   "sha256": "afca11197fb133898bd489a5206500f263e2e97406edd990e565528aaf777b98"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMooringPlinthE742.nif": {
+   "bytes": 70807,
+   "sha256": "36486542bf6cae77402d7ba4ef7e10cd9034ac12e375a6d06f852b32effabeea"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin0010.nif": {
    "bytes": 6683,
@@ -2156,6 +3120,10 @@
   "meshes/Argonia/Xanmeer/ARGXanMossSkin0536.nif": {
    "bytes": 21099,
    "sha256": "d5d45670b254ae1ff138d2f7f586a7e16476cd4b220284b49b11074b02c0eed9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkin05AE.nif": {
+   "bytes": 11107,
+   "sha256": "9117e67ef027c4ae42bd0d1d973b530cab5e9fcb3bf3d5c427b4a11294ef6f13"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin06F9.nif": {
    "bytes": 11923,
@@ -2177,6 +3145,10 @@
    "bytes": 7067,
    "sha256": "dc9a827bc0876a87d8165a93f7ef05ae4c4f1da5f505da36e9960d5a12a811e2"
   },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkin0D5A.nif": {
+   "bytes": 8015,
+   "sha256": "be9cee409c5582e5351b583c7afc41c169b8c1fa8bee95455c6f0db99cace1b7"
+  },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin0D6C.nif": {
    "bytes": 13771,
    "sha256": "a4e49c6da79ddd3f472f610ca9d8e442a753e1a0f04bdb960f5623a6b2338933"
@@ -2184,6 +3156,10 @@
   "meshes/Argonia/Xanmeer/ARGXanMossSkin12A0.nif": {
    "bytes": 2576,
    "sha256": "786a13a10d1d5b86f80107346a454033544a08a9a7a01774e7a16a259861561c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkin1355.nif": {
+   "bytes": 3715,
+   "sha256": "44ad23fff944ff63a94561586366ec01fb2a55aebae790618d34ae04acd9f182"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin1586.nif": {
    "bytes": 3684,
@@ -2200,6 +3176,10 @@
   "meshes/Argonia/Xanmeer/ARGXanMossSkin2033.nif": {
    "bytes": 23947,
    "sha256": "79a0c90d3a7cdabe048acf8ed5b92c5d29ad11330f4eb491365df0ee8345e1a8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkin218D.nif": {
+   "bytes": 10907,
+   "sha256": "5559de4974550442256d8b58e6f0237d97d4c14fa1f02825c0045e83bff506fa"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin2552.nif": {
    "bytes": 3384,
@@ -2224,6 +3204,10 @@
   "meshes/Argonia/Xanmeer/ARGXanMossSkin3567.nif": {
    "bytes": 13575,
    "sha256": "67dd53c6dfc8f3078a1ba4adedb490ccacf52e268ce5d4604c035ef22a9ebe74"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkin44C3.nif": {
+   "bytes": 8483,
+   "sha256": "2b14d32318c28ad6475374f41473d0156a220412c3abff193435eef8dad3a963"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkin4752.nif": {
    "bytes": 32443,
@@ -2281,6 +3265,10 @@
    "bytes": 17511,
    "sha256": "fcc15fdfb0f6d6b35347e87a4acbca6a44cdb25614bcb87d3a88774a6f0846a9"
   },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkinA9E9.nif": {
+   "bytes": 5831,
+   "sha256": "566e72859a55838b75b25284d31d2a11b6a90c66f7aaf6ab756676c7a6faf2f9"
+  },
   "meshes/Argonia/Xanmeer/ARGXanMossSkinAD1D.nif": {
    "bytes": 8451,
    "sha256": "12f2b881ae83b7bd653c062728b05c13bb41d4081ad8235019c98a5bed91c809"
@@ -2289,6 +3277,10 @@
    "bytes": 4052,
    "sha256": "7187a873e133254aacc4577021120fcb3b8d834005be904da8c180e0b38e8432"
   },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkinB83D.nif": {
+   "bytes": 9971,
+   "sha256": "9cd2b6062fb4e3663c4eb4f96d1334405c6feae8a66810f619b7a3fc001e6373"
+  },
   "meshes/Argonia/Xanmeer/ARGXanMossSkinC415.nif": {
    "bytes": 14627,
    "sha256": "48fa961b3dc805837581e2372c3435861d8e8dacb7c41a61b829798dfd59c382"
@@ -2296,6 +3288,10 @@
   "meshes/Argonia/Xanmeer/ARGXanMossSkinC5DE.nif": {
    "bytes": 7723,
    "sha256": "4afd0f20433d2e4c47b4c2d573f9772608113f9711c467b96ff757516d49513e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanMossSkinD2C3.nif": {
+   "bytes": 3279,
+   "sha256": "9289865e6ba481654f188fbc2308f3c360327ae40e17f15e95251daa999972db"
   },
   "meshes/Argonia/Xanmeer/ARGXanMossSkinD898.nif": {
    "bytes": 17903,
@@ -2325,6 +3321,10 @@
    "bytes": 13311,
    "sha256": "847268f799c44be5222e05f5132c33f94fe367d8b4f085feda2dce81a06c7fd1"
   },
+  "meshes/Argonia/Xanmeer/ARGXanNest9065.nif": {
+   "bytes": 25316,
+   "sha256": "71a04ef129f29066bd02a1c5f5204c7ccba7639a3dd461f2766ec97a346c8611"
+  },
   "meshes/Argonia/Xanmeer/ARGXanNewel038F.nif": {
    "bytes": 5954,
    "sha256": "44621c46694896d0d472374d161fc77144ac636abee841576f56e97d909a8b24"
@@ -2345,6 +3345,10 @@
    "bytes": 5021,
    "sha256": "1d6084be45f8a780e23c8b110f2767ce545d60cba5e702f9486234301a8447d8"
   },
+  "meshes/Argonia/Xanmeer/ARGXanNewel67B8.nif": {
+   "bytes": 5021,
+   "sha256": "9c257fc4260e1705f6695c9ce0796bb91a35e81bf3261440f32b584020d06c50"
+  },
   "meshes/Argonia/Xanmeer/ARGXanNewel6D0D.nif": {
    "bytes": 5954,
    "sha256": "07302e3bc3a195f44d9eb213bc8aa152af2b6c74fdc78a403a1b3950269f0054"
@@ -2357,6 +3361,14 @@
    "bytes": 5021,
    "sha256": "4437cec2179fc1c7112464c58735a0dbc2ca334d4842a0058e9e57badf308a27"
   },
+  "meshes/Argonia/Xanmeer/ARGXanNewel8403.nif": {
+   "bytes": 5954,
+   "sha256": "2d91827ac3960f642135a6605bc8b18c110b76d1e0d47f5af6176ee6b652c726"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanNewel88FB.nif": {
+   "bytes": 5954,
+   "sha256": "8fc61170e81390a045c70120c8dfcfd93dfcc8b369bbbe2300e1ae794cdf543b"
+  },
   "meshes/Argonia/Xanmeer/ARGXanNewel944E.nif": {
    "bytes": 5021,
    "sha256": "119e960e39e754cde416d2a254337f37087456caa529dde98957afb6e507d360"
@@ -2364,6 +3376,10 @@
   "meshes/Argonia/Xanmeer/ARGXanNewel95F5.nif": {
    "bytes": 5018,
    "sha256": "b5507a5113d18ef73cbcc07756447882dd64d55b1d82105e7a92f0984e1b8ebd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanNewelAB20.nif": {
+   "bytes": 5954,
+   "sha256": "a3d144117cdf38a605e293810347737b0ac13aa42e4a677b8c0d49245325d0cd"
   },
   "meshes/Argonia/Xanmeer/ARGXanNewelB3DE.nif": {
    "bytes": 5954,
@@ -2533,6 +3549,198 @@
    "bytes": 88599,
    "sha256": "837e4ed5f282580176a58193baff81862f16393aa9b6f914c21b2cd93d370442"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPainterE9CC.nif": {
+   "bytes": 69015,
+   "sha256": "7e98099b7640e3810c11072b62fb6e7e4e187f723fbe96f24bd1a42431e6e88f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm0698.nif": {
+   "bytes": 53776,
+   "sha256": "a46d620895bf46956ef3e3f95c9828ebded74ec7d8d76787111decbe1f3652c6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm0805.nif": {
+   "bytes": 53458,
+   "sha256": "6966b67edfb7c772f71b9a09fb7f8e29b0840af8a474b20a0dfbdf9551d246db"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm1F7F.nif": {
+   "bytes": 53140,
+   "sha256": "0c1101cba91a8c557f97d2c13752989db2c2818a3aca10c7f8af841009945187"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm284A.nif": {
+   "bytes": 61040,
+   "sha256": "038ac448eaa47e4c2a10f8640b7beec3882b146e359cb096344ea2d4fb86d6c4"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm2D1B.nif": {
+   "bytes": 53458,
+   "sha256": "87d4f8892e63e04e3d85b5594ede0008547fe672292dbc326c7957f2cc487dd8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm45F1.nif": {
+   "bytes": 60722,
+   "sha256": "3c1378bee3f0fee7220ee1312e2e491fd4c46d10e616c5ef0e385e06c7cb6022"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm4993.nif": {
+   "bytes": 53458,
+   "sha256": "fb0eebea6444d523361d57ce51ceefa6687bc02b63c5121c673ffcbf9f7d53d3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm6D10.nif": {
+   "bytes": 53140,
+   "sha256": "f479fdb73437b8d6481287b93808ad22bf7985ac66ba36f1e869b0d1821d968c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm761D.nif": {
+   "bytes": 53458,
+   "sha256": "9f263addc00f44453fe606998cfcb10ff6dc37e026c73e434be6c404f0231cfa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalm9656.nif": {
+   "bytes": 53458,
+   "sha256": "bafa9985df6e3d863fda1cf1c84c6a6cb3f8552a12c30ef34091a5af1601fa06"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalmACCD.nif": {
+   "bytes": 53776,
+   "sha256": "53544781f84ff0b808f3906295f7aba48a559992f66e157102fe60fa3479ed14"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalmB041.nif": {
+   "bytes": 71010,
+   "sha256": "51b9747b1b29f156596eadd676c492af769045df71ea645a870de60a3ffb7fc1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalmDDE1.nif": {
+   "bytes": 70692,
+   "sha256": "a0abfb12ee52dd80786b2ca43599a937d3209c17ace467b979a452f3efa8f1ac"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalmDFED.nif": {
+   "bytes": 53140,
+   "sha256": "9012d6b69da628cd809d2d4cf81bd5dc953bfdfef8eacd27dea3a9bc618646ff"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPalmFDC3.nif": {
+   "bytes": 10216,
+   "sha256": "e13b374e4762843a37db49a0cb9d47bfe014933d525b8c295cd6a59925e7bcf7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel0393.nif": {
+   "bytes": 125290,
+   "sha256": "7cc1b3380ed883cc5519172bcb1928e154351a49e7aec48f9e8fb40d49c1a023"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel10BA.nif": {
+   "bytes": 125290,
+   "sha256": "4d46e0ef93d9d8e919c09eb7f5992f4a21e04eccfc4c57185f191d73b2f2a995"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel130D.nif": {
+   "bytes": 125290,
+   "sha256": "a0c85996b6b73d51e373264dd6bab46d4cb424522d6010d4f1b8297d5dcff585"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel1784.nif": {
+   "bytes": 125290,
+   "sha256": "1789034047a113537346c55179157dcf9ec76769cad884b8a8dd25b6b74359ca"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel1AA5.nif": {
+   "bytes": 125290,
+   "sha256": "d7f45cf19415124d7e6e74e5ca443fc50e3763c459c6640b4b324e1ee25c23af"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel212F.nif": {
+   "bytes": 125290,
+   "sha256": "3687fb7808deafed50e220b8445491359a85e24db73584a0d15f9d1ecc698099"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel2819.nif": {
+   "bytes": 125290,
+   "sha256": "73c0a5a83f5f71552895bdf2cab53a66e1ab528964e604b74a9a05fabcc49ddf"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel2ADD.nif": {
+   "bytes": 125290,
+   "sha256": "285b8ed89adde6edb27d74919dcb8a0cd80c90eebeae7b9a7a91a20718530029"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel2F25.nif": {
+   "bytes": 125290,
+   "sha256": "f35f7d4a92fbd7fa41c9985604ec2913ae8e1acb79886b5a6d7774fe003c836e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel3735.nif": {
+   "bytes": 125290,
+   "sha256": "01826a7c54d3f91c0ff0da7b2d90b8cffefd038bb1202e27e23ca3b040856d9e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel4136.nif": {
+   "bytes": 125290,
+   "sha256": "eab00dd9b793a0a4d185b986d14fb5e04734861bc878f34d73412aa861d326c4"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel47A6.nif": {
+   "bytes": 125290,
+   "sha256": "5c3ac8223b84cdcc94112ad5ee991f5153598feaa6714e23824a80e4a5ea1f41"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel5E04.nif": {
+   "bytes": 125290,
+   "sha256": "b8d7f941781671cf112af71099499fa0dfe3cb669271d07b9e86627a6d455de2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel5FA7.nif": {
+   "bytes": 125290,
+   "sha256": "06c87d3b57e090335140f284d5d39f1924b531ed2d3e4cd88e04d69d2cb6ed63"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel5FDB.nif": {
+   "bytes": 125290,
+   "sha256": "652fdf02c85bc657e1be02b868b705406a47b549a8698de2349c94e69947fb38"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel63DD.nif": {
+   "bytes": 125290,
+   "sha256": "fbcffe5a8c02f42b43b7c7c9af9a0985ca181e5ed44a960f6ad6176946ae7c95"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel7472.nif": {
+   "bytes": 125290,
+   "sha256": "1303d717c50c10b2fe1b47b4bf45f171f40494be263ea59a3b52539913d7e67a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel80FA.nif": {
+   "bytes": 125290,
+   "sha256": "0bde7545972702d20bf02c680298e98f14918b7200d4b4b03432fee86c74cc51"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel88F9.nif": {
+   "bytes": 125290,
+   "sha256": "816c385831911a1aabecd2d955ac2f0d03b25c11eb21b64d0b82c905e36dbe86"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel96CC.nif": {
+   "bytes": 125290,
+   "sha256": "471a62fa88c354d180fe0b951e636f190c370f1e4c9bb9815315ee5115309a5a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel979E.nif": {
+   "bytes": 125290,
+   "sha256": "c73dcce355cf183033930ac45c84b4ebe8d55770a55c6ab96fd4d04857117100"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanel9E2A.nif": {
+   "bytes": 125290,
+   "sha256": "5e32283345d8d1686d0fc9bdd54c7f5808c26367dcedfd079508868dd27b99d3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelA1AC.nif": {
+   "bytes": 125290,
+   "sha256": "f5cec6990ac45d97e15b52d3f8cc7bcf53f18a9fe12607adc54ac1968ee9f5bf"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelB062.nif": {
+   "bytes": 125290,
+   "sha256": "6df2a8850c937652d52548f5c5de81e5a14d75c8b6a07c004694f10ee5da4299"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelB0A0.nif": {
+   "bytes": 125290,
+   "sha256": "7045680d87ea659768cd335c2d9ccd8660ce6c5b632f4b6cb880b5495849660c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelB26C.nif": {
+   "bytes": 125290,
+   "sha256": "3e88fcf18c1b32f0ed25ceabd7ee4eee570f122f8a519d0b730714ed8832a792"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelBB7B.nif": {
+   "bytes": 125290,
+   "sha256": "fbf5d1ea617383f84c8ec8d32b92db8458bb952e0b02e7c1401d7a31c405ab3b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelC086.nif": {
+   "bytes": 125290,
+   "sha256": "47195ac38377b96d0ad5994c0fcea6d7981f252898c6f7fc0c92a613c8d68d5f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelDDE4.nif": {
+   "bytes": 125290,
+   "sha256": "81bcabb9e78fc5f768d43f776ace29a14df29b3a67c95dc70ada4120032c08b8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelF602.nif": {
+   "bytes": 125290,
+   "sha256": "6597bce1e018a5f363c7b47316d06aa71be70cfe955e8cac3a7b2909788e9774"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelF691.nif": {
+   "bytes": 125290,
+   "sha256": "8d4a99dc388655664ec9878e55aa4db24a870f328befdccb06710bd1bc56ab70"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPanelFA31.nif": {
+   "bytes": 125290,
+   "sha256": "41d9c969bed67a546f57fe739fb4ffc82f8d9291650251db2e0b4c231950e171"
+  },
   "meshes/Argonia/Xanmeer/ARGXanParapet612D.nif": {
    "bytes": 9199,
    "sha256": "841b73a124c3aced4ab9bae25ac6fd0db7b9d5f749ec7ad932f0348d577becc1"
@@ -2561,6 +3769,10 @@
    "bytes": 73207,
    "sha256": "00e82f9f76fb2cedd1c05c2e95aa94aaf681f4cf6569bf8ed99d87bcfbb422ad"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPassage7DEC.nif": {
+   "bytes": 84979,
+   "sha256": "64ddb8d73f195a0dc1c62153701b26540ee0bb97c0f21cdb0703968c232f5ba7"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving010F6C7.nif": {
    "bytes": 3717,
    "sha256": "0c0c4cfe1ffde20c99127d54dcdd4d9008c86cc2598e6dd4d8110e4a679a1df0"
@@ -2568,6 +3780,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving01E5DE8.nif": {
    "bytes": 1589,
    "sha256": "6c31540f5b3c239c5c041de1fb6bbbbe4bb90f8c2a47b2036f8ae9af5d3c6491"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving040A791.nif": {
+   "bytes": 1589,
+   "sha256": "d3ce9526b80c0b9806faa68b0c3f1c5e16b4ced235ea33fdf9ec5417e74df6f9"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving05AE55C.nif": {
    "bytes": 1665,
@@ -2581,6 +3797,14 @@
    "bytes": 1797,
    "sha256": "ac55b127fa34308587b893a8c16d3ae8d41682e5149cd8fd57212e01f185a46b"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving0C3788D.nif": {
+   "bytes": 1589,
+   "sha256": "d95b93ae3383e80554603d009f7777c441d3a2fd4cef108dae951cbbefb2afe2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving0E94.nif": {
+   "bytes": 1434,
+   "sha256": "21745f47b3d99c0200fe291e1d86957887dbcc869ba3840e1d64c50473127026"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving0EE213C.nif": {
    "bytes": 1361,
    "sha256": "8f3270129a90744d272121a5bdd87695661ec21481ed446d07b6b0e49ca04bc9"
@@ -2588,6 +3812,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving0F37260.nif": {
    "bytes": 1589,
    "sha256": "a55672b856889a0a620d74dd3dbe75c115931ebd9ae5dc1221b8108bed77baf9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving0F42816.nif": {
+   "bytes": 1589,
+   "sha256": "c081d032c3f624406b3167b1c4376484670598502f7c9f2355ce1d175e2a5da2"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving0FD3458.nif": {
    "bytes": 1361,
@@ -2600,6 +3828,22 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving112C6FB.nif": {
    "bytes": 2005,
    "sha256": "05a43c1b3dddde9f3c9ea09aa09f63ef88b264607e037ad7faf4087c6c11a0d2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving115A1CB.nif": {
+   "bytes": 1589,
+   "sha256": "aad05d3c6672227e765903c444024f3491a6c33e1227946e7bf8dcedfc43a8db"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving121E7AA.nif": {
+   "bytes": 1437,
+   "sha256": "95bcffa322ab044911a85d2a4c0f991f7b5cc2cb9f691f66e55cb84e8abf2608"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving13DADDF.nif": {
+   "bytes": 1589,
+   "sha256": "c0bb54d80c33fd024c685406f2611b7a8dc61b08473ea0278579f90301d7b3ae"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving14CB766.nif": {
+   "bytes": 1589,
+   "sha256": "4c39b01e16e85aeaf6d7ad4a1f910c301301c934ae8746f4b81a88477c424dcd"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving15067E6.nif": {
    "bytes": 1513,
@@ -2617,9 +3861,17 @@
    "bytes": 2421,
    "sha256": "47066f6e129f20f1ee089f256df325ba92d26d2436f48dbd7d3ef8c789f081e9"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving183F8A6.nif": {
+   "bytes": 1677,
+   "sha256": "117940d39dc3e69391405dde361add6615ce4772ba542306dc42d626d3c35440"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving1D65F6E.nif": {
    "bytes": 2037,
    "sha256": "895501a3dbe6078f29f71a5e8415299bebf69917b4878db48ed7535ef496ab34"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving1E8FC6B.nif": {
+   "bytes": 1513,
+   "sha256": "d8c11da86d3ea238f2764ba919df81ddf0226f13dadfe3dae15a16022fc86d02"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving1EEEB8B.nif": {
    "bytes": 1361,
@@ -2633,6 +3885,10 @@
    "bytes": 1589,
    "sha256": "1c29b392f769e722284cc9c754b3f5439a1a3562e370a77108a028a8bed919df"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving261BDEC.nif": {
+   "bytes": 1513,
+   "sha256": "e159f65506a97b8631e904fc5d35df5cac100bf16ccbafc2b264c1be1983a5f4"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving28244B1.nif": {
    "bytes": 1513,
    "sha256": "5d087168383c99e81de6fe0cb53c6c0a4cd5264be8214ac3ac95146838b84eab"
@@ -2641,9 +3897,17 @@
    "bytes": 1589,
    "sha256": "0f226871ade66755987f6fd3e80992e78c1bbd72aedb0e7b4f0a12c5f425872b"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving2BF788D.nif": {
+   "bytes": 1589,
+   "sha256": "c4f51e1ec96250796a3d3271e5d25f495c696ff533969f9ccbbceb2c15d27a6b"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving2E2AF7E.nif": {
    "bytes": 1513,
    "sha256": "9bdd23f3102f884d35ea264e251d470de37b0060ee59fbe0cde54f79f80c4575"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving2E3279D.nif": {
+   "bytes": 1589,
+   "sha256": "83ce0ef26f5e1ef7673c98549e7642ed213e60917e050d23befcd95d72e6f2e1"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving2E85DDB.nif": {
    "bytes": 1437,
@@ -2664,6 +3928,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving33EE63E.nif": {
    "bytes": 4109,
    "sha256": "9016805e315fa1a3af7941ec1b68ba5182b4a32bfd13a955b74f9dc1fd41ff6e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving3630B9A.nif": {
+   "bytes": 1361,
+   "sha256": "eba3abecf4e8e2b118d133c0dfa2f82bc517d8e61a2dca59e5b2705243ed1ded"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving37AF.nif": {
    "bytes": 1586,
@@ -2700,6 +3968,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving422BA0B.nif": {
    "bytes": 2517,
    "sha256": "3dc9f51b266a94f5f744e55a6de849476bfb66f79bcc9b36052d9e8313c97dc7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving42B2129.nif": {
+   "bytes": 1361,
+   "sha256": "6eb8cdc21fbb36b2e3c7381eda8d6fe95d17d5eb55b99c3e11ae6652c1fceba5"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving4336.nif": {
    "bytes": 1434,
@@ -2797,6 +4069,10 @@
    "bytes": 1361,
    "sha256": "c26d223a2fa901055e2273515a82ba81af5d5b6b6b22f921c622c4922572c171"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving710278F.nif": {
+   "bytes": 1437,
+   "sha256": "9c10caae3b46527dcb0f8949786c48492c2f912398f21281c5021fe0e6952ec9"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving75E6900.nif": {
    "bytes": 1361,
    "sha256": "edbbcb37da892c3e235c3a618b96408637eb9222e55a9ae96d9ad915b4bc8c02"
@@ -2804,6 +4080,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving777F127.nif": {
    "bytes": 2169,
    "sha256": "619946d2e972800c61de3d9b90444717f64a83173302625908cca4c619cf189c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving77FDC01.nif": {
+   "bytes": 1513,
+   "sha256": "6c77e7cf8be26af7b1f2104c4f012874e983cc4383f05e9aa4847269d842120d"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving7905369.nif": {
    "bytes": 2421,
@@ -2821,6 +4101,10 @@
    "bytes": 2877,
    "sha256": "fa54a588d582b82b50e8115bd088086471e51d76b53570fecff1e30470207ed7"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving851F6EA.nif": {
+   "bytes": 1589,
+   "sha256": "7cb348ea1e0dc5303426b314c34ee24b38b44925137d222bea57b30689308894"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving8526.nif": {
    "bytes": 1358,
    "sha256": "428e81e041e7074525476ecfa792b8771c3d784f064d1c48c73a1edc946b32af"
@@ -2828,6 +4112,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPaving859BF2B.nif": {
    "bytes": 1557,
    "sha256": "cc9db0854e3a857c62b9382d5d6d3e5ddb314433321d97591d0cd4a520adf296"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving871BACB.nif": {
+   "bytes": 1361,
+   "sha256": "36a3bd690845c23e5a0be5b5837a399c4fa60c252a2143fbdbd280817da884d8"
   },
   "meshes/Argonia/Xanmeer/ARGXanPaving8770BC6.nif": {
    "bytes": 2333,
@@ -2877,6 +4165,14 @@
    "bytes": 1361,
    "sha256": "d233329d31a54045ad47c17e79cef530b5981b1e4546a09c6f32a64c88212812"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPaving9B91016.nif": {
+   "bytes": 1513,
+   "sha256": "3cdbe4d006c41b020818fd2e08d3bebfbf5ca2b4682911264011b755c9f720f7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPaving9CBF667.nif": {
+   "bytes": 1589,
+   "sha256": "2411ef77552d3d6f8e47d7a7ea733bd426d8f93c1e31fff8c3530bc432a4a411"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPaving9D9C.nif": {
    "bytes": 1358,
    "sha256": "49cf509a8de00b071def03264e9dd2e371d050026df82b3889e72d2e3fb5ca7a"
@@ -2889,9 +4185,17 @@
    "bytes": 1361,
    "sha256": "4c047ef3456d1c9f43f5cbfc918cfb774bc7fd1bb7d5b9a3228c814a0ad29431"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPavingA0B9591.nif": {
+   "bytes": 1589,
+   "sha256": "ac8b607a3b1ef6086aa4d041d5f058bc65ed6f71e7410422738723023fc2aa33"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPavingA260680.nif": {
    "bytes": 2333,
    "sha256": "5b0657db8a42b102ea70a89115d1740486e1ae3e8563755ee001daf3aef4e0d8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingA261858.nif": {
+   "bytes": 1589,
+   "sha256": "0afa06d504f33851b7732cda0703b6b23fb750700510032cd9de37736d28722b"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingA323125.nif": {
    "bytes": 1677,
@@ -2901,9 +4205,17 @@
    "bytes": 1586,
    "sha256": "53109d6f42145a19f48042b67d8b7adc4ad2de17e48834406a70a11c8cd409ea"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPavingAC13F07.nif": {
+   "bytes": 1589,
+   "sha256": "fe91f7577d225c736f8117d9dc83fbc077a10e254582bee79667af103bf3aadb"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPavingAEF7664.nif": {
    "bytes": 1589,
    "sha256": "a34926e9d19dcd585ba63d6100a1a173800f34b08243858d1f0fdea7e725b8a6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingB322AA5.nif": {
+   "bytes": 1513,
+   "sha256": "abf53155ba45dd7ca126b4bd314d7600cac124395a383110a5ebc75b44f76f8c"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingB362116.nif": {
    "bytes": 1589,
@@ -2912,6 +4224,10 @@
   "meshes/Argonia/Xanmeer/ARGXanPavingB379E75.nif": {
    "bytes": 1665,
    "sha256": "e7a44c806214dd6c9e047efee2db6409b13a5fd749639753eb496f535c5d4b77"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingB6FA854.nif": {
+   "bytes": 1589,
+   "sha256": "ecbcbd3becd85b93c354a8e94abbe1d9345cbaf955c51c992e1249f20fe19720"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingB787A09.nif": {
    "bytes": 3177,
@@ -2928,6 +4244,14 @@
   "meshes/Argonia/Xanmeer/ARGXanPavingBB77186.nif": {
    "bytes": 2421,
    "sha256": "24c3e29c0b72aa453c45d2ae78eee6fef7bd2ced3814114f24051e332771655d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingBE3EF4A.nif": {
+   "bytes": 1361,
+   "sha256": "bca452586a1415cd6bc1991a411eec27b1ec5e3fbb6dbb8831f8cfb63a189229"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingBF6B959.nif": {
+   "bytes": 1361,
+   "sha256": "55404b4d06c57b43943f82f1ccc9a96a3960fd145b9e76150d120e2963bbf1b3"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingBFAF4E6.nif": {
    "bytes": 2005,
@@ -2961,6 +4285,10 @@
    "bytes": 1437,
    "sha256": "4e4858a67a0db8bf337c2d12622f6b6360e1eb55f113ea5256705f0491c37968"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPavingCF8B431.nif": {
+   "bytes": 8037,
+   "sha256": "277325071c41ff9d0402d616d115af3ba4dd5ae173ed5828eef23af009c233af"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPavingD70F15E.nif": {
    "bytes": 2037,
    "sha256": "cb53b68717415855b1a266ea3e57d68993c53e650890e4c20d1e45985281fbd3"
@@ -2979,11 +4307,15 @@
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingD8D6.nif": {
    "bytes": 1358,
-   "sha256": "7b314982e0db65e39977b98224d6698d008c7dbc1df5a72b8040bdab559d28de"
+   "sha256": "0211713f5a28fc1270b4f9c8f4d87e1dc31af75fdac6ae0f9f81582aa9076263"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingDA197BD.nif": {
    "bytes": 1513,
    "sha256": "58bae5217a46673ed42c7c80b0be40a41e64672f575ca62dab14a6895b213d93"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingDBAA.nif": {
+   "bytes": 1358,
+   "sha256": "18627b9e4a503d1a178c5e1e52c22d939bd389a7801b0b8d720ab2a010b8f498"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingDC45AF0.nif": {
    "bytes": 2157,
@@ -3000,6 +4332,14 @@
   "meshes/Argonia/Xanmeer/ARGXanPavingE19C.nif": {
    "bytes": 1358,
    "sha256": "26d04d2e71f64b934b0b7bd314c7a79932e5df9519caa769abc30b8ba5023141"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingE318.nif": {
+   "bytes": 1358,
+   "sha256": "707619d0f9345ae4f057870ab5a193ccb9acde8474a9c4a04824f9945716cdf5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPavingE40E177.nif": {
+   "bytes": 1513,
+   "sha256": "1461b7dd4d9acb85a2e68a8066c91bb7c6b106f717a1026204017f9338e99956"
   },
   "meshes/Argonia/Xanmeer/ARGXanPavingE430EF8.nif": {
    "bytes": 1437,
@@ -3057,9 +4397,101 @@
    "bytes": 1358,
    "sha256": "a51e49c2a27d855fb53d1749f5416cb752084ab31abe1ccd150c51c3dd71bf64"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGate2513.nif": {
+   "bytes": 7133,
+   "sha256": "337837bca8997a7b143fdfdc35a162c186e3b36ce982c946cdb82e695246c956"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGate431E.nif": {
+   "bytes": 30593,
+   "sha256": "9558e3761cdf9d29c862cdb9c25c54ced21c04678adb422c7edb1de5f39cfcdd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGate5781.nif": {
+   "bytes": 29257,
+   "sha256": "996547687ec796d36f5538cd5cb2305e1c7feebd24a9faf4a0ee0657bb39d25b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGate9AE3.nif": {
+   "bytes": 7133,
+   "sha256": "41fe199b65ea4d8dbf3401d57ec0fdd1df5fe49c0a6ac8f494d37b5afbee41b3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGateCCD4.nif": {
+   "bytes": 29257,
+   "sha256": "6efaa8ded641c18feebfae2fd253df43023ca4f0785a21023d7e1fc8d25320d1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGateE078.nif": {
+   "bytes": 30593,
+   "sha256": "e54f5ad43946034ff64ce2adb4b0a5e030a36efdec6f7990c9f7654ae74357c0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGateE148.nif": {
+   "bytes": 18303,
+   "sha256": "86b73e61510cd9828d6e8ddc6a1709591c834dfde29fd7d77e8c171672818399"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPictureGateE63B.nif": {
+   "bytes": 18303,
+   "sha256": "2dd647e6628638563c2925fcfb9c5632dfbb845b82f0c82a40fe5230493e812e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier00B8.nif": {
+   "bytes": 22403,
+   "sha256": "a7c8958e390cd5f53baec5611f16390900f0a3e2e7c4b7f7179d554626038489"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPier0D47.nif": {
    "bytes": 23723,
    "sha256": "90bfcc20dcd3f05dc6837a8fcddbc19b19dddff4edc15f7eafb5735837c5b7a6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier0E49.nif": {
+   "bytes": 26143,
+   "sha256": "f845bb6103184c12a14b9148b488858cfdb1d296c462a2667708dbb483bdff44"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier194E.nif": {
+   "bytes": 23671,
+   "sha256": "8f674c83e6bf67061860baa07bc10d88fac6c18b5e33f5d8410cbfe2a60b9373"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier2483.nif": {
+   "bytes": 22539,
+   "sha256": "0d1b8359871317e1c741f698fceaf5a13f43091ddad253f21d313008c1f0e785"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier27AE.nif": {
+   "bytes": 24939,
+   "sha256": "c15cc1b5c5b4b62bde77fc47e07b2215757830358c6d88c78cfd2977449e0546"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier28AE.nif": {
+   "bytes": 22403,
+   "sha256": "5d2d9cf9eceb8c8a557e71a6c667a810869fffe1a919c09e70c66f1db80d7360"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier2DDD.nif": {
+   "bytes": 22403,
+   "sha256": "8c04296bee9cc3432e219ddc5f515eb151f7e400f8d20c0a87b02e48edf04b0a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier37B3.nif": {
+   "bytes": 26207,
+   "sha256": "51170fa151f9bfa7a6ca335fadcc633e8938008a44779ed1f805e442c52a3bd7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier3F7C.nif": {
+   "bytes": 31279,
+   "sha256": "73c7d775258e7b80394fb9b31a22c7b44db24769d50b2b4ca08ec2feef8623cd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier524C.nif": {
+   "bytes": 28743,
+   "sha256": "e8596dadd3e9461d37d447e98c2e8df4e87f1fec0c2bb55bbf51afb8f84dc5f2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier527D.nif": {
+   "bytes": 22403,
+   "sha256": "ae1649a692b26d59f54595ef16e8a037c6ae0aa64b293fccfa213e5b0145dfa7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier528A.nif": {
+   "bytes": 22403,
+   "sha256": "18681a8d7803e3bf3b6045337fc1da0434ab18e560233f7b55642ddeddbafed0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier5DB8.nif": {
+   "bytes": 27475,
+   "sha256": "3bd8b8a4f6e50ef074e8ff2d9b124fcd47fe3d4bf16932b32214296f69127258"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier6DE1.nif": {
+   "bytes": 24939,
+   "sha256": "712d16de0ac7b0ab13ec75a64864a85f6d894f48632e1079428a0fe879bd54e9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier774B.nif": {
+   "bytes": 22403,
+   "sha256": "d3d55e664600d3d61b1e0ac7957f5dc4f6f7939a17d4f2075759d383ba693d5c"
   },
   "meshes/Argonia/Xanmeer/ARGXanPier7F9E.nif": {
    "bytes": 7876,
@@ -3073,21 +4505,109 @@
    "bytes": 7876,
    "sha256": "26176b20c3d6e07e34e6e7b319b6b332d8c6fe6bb17d756b530820cf72306f1c"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPier90AC.nif": {
+   "bytes": 27475,
+   "sha256": "9aebd4a9f8561a505ec1cef099dd3d2bbbde5b5799f0d2b150f432cd8c7a94bd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPier962E.nif": {
+   "bytes": 31279,
+   "sha256": "72aa438e86d9f842ffadbaa5dc45ed07d0f25ba4dc62524b084a5c49bb299fd7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierABB8.nif": {
+   "bytes": 14432,
+   "sha256": "c47afafd5ef2b4f80c5c11fd697f3be5c8e2b66c770b329adca4518ddbde66cc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierAD15.nif": {
+   "bytes": 23671,
+   "sha256": "f65d838562783f823048d4136910f0f2e90112b8270d919b6603c962908a9ac5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierBAD8.nif": {
+   "bytes": 30011,
+   "sha256": "99700f0b9f98624cb4afcd08c56c73fdcb64914954566633d9bd790bab7c2025"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierBF0B.nif": {
+   "bytes": 22339,
+   "sha256": "dece4891ad6869a3bc2f0952d297bd23d07fc16c16b8859cbdfd1b525f060083"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierD239.nif": {
+   "bytes": 22403,
+   "sha256": "3b244613fff1a774c3ad37f3f60408b5431eef4bd8c9a438866f59c3b5fae33e"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPierD631.nif": {
    "bytes": 12228,
    "sha256": "a3a0a7cd5f243e97b063b68779f70f303b74d58193463ffa8020c6d6ac0c2858"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierD664.nif": {
+   "bytes": 22403,
+   "sha256": "fc9909ad460767506297f64ae883eb2fea0c9a6a01c58954b920e099764f9002"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierD782.nif": {
+   "bytes": 23671,
+   "sha256": "805fb3413b224267be97c334850b546d4f05edbadbbbaaab0af99cfc76e5a22f"
   },
   "meshes/Argonia/Xanmeer/ARGXanPierD947.nif": {
    "bytes": 14432,
    "sha256": "7d2366d1a235634dd4d3ee789bcd50a5e0b8546ff974cd1d9785b5ef6f19a059"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPierDEB4.nif": {
+   "bytes": 25619,
+   "sha256": "dfb2ab581ae131296ca2b315d038b8a81354a27c62f1a10f557815ece021fe40"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPierE359.nif": {
    "bytes": 7876,
    "sha256": "603df52cfa26c1e98258d54898c1512f2c931c0228ca689f2ed475f1fe7225ae"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPierEE2B.nif": {
+   "bytes": 24939,
+   "sha256": "b6256609eccf809f5996b9a46ddd760be0a647d0b48e4955e2c4d55fbb15c166"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierEE98.nif": {
+   "bytes": 27475,
+   "sha256": "377198de9eaaae63cb324bf1fb5ceb20b7ea934e92b951221bc592eee39a37fc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPierFB73.nif": {
+   "bytes": 25619,
+   "sha256": "a61fd3ce4ddd7bf9facf6c618a7cc12ba0af952b192f8cd8055a2f9e014d7dd0"
+  },
   "meshes/Argonia/Xanmeer/ARGXanPierRope03B9.nif": {
    "bytes": 11432,
    "sha256": "883ce269598204ca52301e33e7f5f4878925881d2a27542bb5f82b96411fb9d3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlate0D83.nif": {
+   "bytes": 3017,
+   "sha256": "73259eaf18bb357ce1fb0cc66447607cea4f8e48207d68eca2517acb9707fd69"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlate69AA.nif": {
+   "bytes": 3017,
+   "sha256": "82a69c04051144d10506031e99c8c3ae6a71b387efc85aa470a5d081b8efb394"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlate8B07.nif": {
+   "bytes": 69221,
+   "sha256": "04a17cfa8c5f407af954ca37fca509bcee02e219f2c2f65bb988237798e8c30f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlate8DA8.nif": {
+   "bytes": 70903,
+   "sha256": "f25a0efab81aab97f2d9ce029f9b3c0bede2a61f40a49fb3ccbe58c6ad1e0981"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlateA97F.nif": {
+   "bytes": 3017,
+   "sha256": "0cf13142e7de28847061af2c823ddb4891e5587fb7d6a2a0cd881335ee6d6971"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlateAA8E.nif": {
+   "bytes": 65405,
+   "sha256": "8cafc2532ed2d134794f9302c933f6238ae47c1e6fd725117917d6268d2517df"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPlateEB81.nif": {
+   "bytes": 69221,
+   "sha256": "331628f552fd1fa67398713eff69dd8b3fe66072517192de763a37cf1e6d455d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPort6915.nif": {
+   "bytes": 10236,
+   "sha256": "36fa9a89801a8609be2a8ebfafc9323bb041d1e5c142e19bba8f78f79b51a6e8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPortBDD3.nif": {
+   "bytes": 10236,
+   "sha256": "c1cb99e5b5421f0716e541bdd313f62746416b9bb42e726b15d83298bde77f1f"
   },
   "meshes/Argonia/Xanmeer/ARGXanPortal91AE.nif": {
    "bytes": 30560,
@@ -3097,61 +4617,69 @@
    "bytes": 9110,
    "sha256": "e1993fe260c94b41ef0e3bc0d2d90189b1ecd73725dafdc6900e5956858d2147"
   },
+  "meshes/Argonia/Xanmeer/ARGXanPrintMark1535.nif": {
+   "bytes": 66842,
+   "sha256": "5e96702e1ba4c1ab141fc85510df7e87cd32a165204b46d3f47821eb0138f4d9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanPulley0DFB.nif": {
+   "bytes": 150941,
+   "sha256": "10cd175b9d1b4163b516dc67c0ec555a942fc73c01af56417dced2bb628901cd"
+  },
   "meshes/Argonia/Xanmeer/ARGXanQuarry0506.nif": {
-   "bytes": 23631,
-   "sha256": "53c773e92c48626b07acb583c4f2975361e793ef9f33983326d1bbda9cd7d2f9"
+   "bytes": 60447,
+   "sha256": "a869649bce6aac408c677eab0e1817184900f9fe41fc2100daa77d145a3aa2df"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry1EA0.nif": {
-   "bytes": 30495,
-   "sha256": "59705fc0199606d29ead3c5898832d1133a8be74b84a94226c8c88e7b7aaab46"
+   "bytes": 81551,
+   "sha256": "099604c6e3192412f5c344dca859dadbb2ea790ddc041d88380cdfbd5a84415b"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry322F.nif": {
-   "bytes": 34531,
-   "sha256": "b12d21acc27875854fd28d5e9f74a0c98b6b6ed2ae6cc261978c4e9fb1cc7dd5"
+   "bytes": 88963,
+   "sha256": "9576f929cba3c51af84a1fa89a92ba4c8cd348cd898fd1ea9bd09ff69fe4166b"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry3CCA.nif": {
-   "bytes": 30739,
-   "sha256": "2419d904842b2d55c6626e0007b09c53a0ab47b8886b14b09500e7c79c4766f4"
+   "bytes": 82595,
+   "sha256": "f5f649607457b1a7c53fdd04aba353267c8655780e3615df4f78b09ce5dbfd73"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry61C4.nif": {
-   "bytes": 20969,
-   "sha256": "8bb9221d65954de5a630748a6726d51a655f591257466775ac43345f72dca692"
+   "bytes": 48889,
+   "sha256": "f88059961a2165ce00ea0177c6c8e8219ab33800da6cb650615101db9d339943"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry63F0.nif": {
-   "bytes": 18365,
-   "sha256": "1786141116172e3f52ad2b6f409ab3c550b0aaaa8f54d17830a476b63dbe0dab"
+   "bytes": 58381,
+   "sha256": "8bf5696524425f2c9d341c5048ab43c11bfbb0141599deb2fef2a987be9b7b3f"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry66C7.nif": {
-   "bytes": 25235,
-   "sha256": "f17384fc92ebff6c905e9a12fe41c15d1691de705be50952f4c792c9083b8638"
+   "bytes": 70995,
+   "sha256": "7ab16fb01916cda4984c174316b06983add8856c7c353d3dc93b85781dc931aa"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry6B74.nif": {
-   "bytes": 25743,
-   "sha256": "9528f141188091d8a1592d92b24fefc09b4ec0b350b529697ac23f467ef615ed"
+   "bytes": 69215,
+   "sha256": "6d85319ad6f9ea839eeb841d0bf8b14fe27de7883308f4736aa957894db9624d"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarry8D96.nif": {
-   "bytes": 25055,
-   "sha256": "b843db2c596330bbbb428fbe8feb86056fd31d0fbf09361b9f289b3def5be92d"
+   "bytes": 65503,
+   "sha256": "e819d1761722737f8747774fc769c4c687573f23f66be4b43196366d3a3f886c"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarryA020.nif": {
-   "bytes": 19143,
-   "sha256": "115ee07037531c8f2bd675c973c2d69a6f286a2af094e280a33fdc9297c2ee00"
+   "bytes": 43903,
+   "sha256": "72f85d63852d6f66efe96f4acdc06c0c74b29374d57482e3f63512da2e5ad3a9"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarryB428.nif": {
-   "bytes": 35895,
-   "sha256": "8989ff8fd74e24191159f45821ce94923ce830743d67421c3662ab1c118465ac"
+   "bytes": 94063,
+   "sha256": "823072ace9ef8ba1b323bf374971b2bbb5f295b4e0d1eba48c0f311521e9843f"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarryCCFD.nif": {
-   "bytes": 18867,
-   "sha256": "50582cc8d0aa77cd1682b391ab2956d3d1e407b05146baf0997a9e05ba743393"
+   "bytes": 50211,
+   "sha256": "34ef22279a3d3387298d6901e7d6ec95717a5dac5d5219289413ffa7783628a1"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarryD24F.nif": {
-   "bytes": 23671,
-   "sha256": "0cc48bd45ae7a5c6d5f98a5447400e534545d8c33e62df977add07d86f286337"
+   "bytes": 59735,
+   "sha256": "647468969a37688a8335683b1d9ad9aceaf64411f024d237ed5a0742786370b5"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuarryD659.nif": {
-   "bytes": 35359,
-   "sha256": "750bef8936460dacab6b27a246ec2d5ca50289cb20236a521e7df78e1b81e7e1"
+   "bytes": 97111,
+   "sha256": "fb73da36e35444202e4a052e881ecc52776ca79b3d5879eb9cca2b960c0c3214"
   },
   "meshes/Argonia/Xanmeer/ARGXanQuay589E.nif": {
    "bytes": 8734,
@@ -3212,6 +4740,22 @@
   "meshes/Argonia/Xanmeer/ARGXanRagged9E98.nif": {
    "bytes": 22235,
    "sha256": "39a620663a6b2822ab19a0c3b9d30c62567941a1788e6db47aecc67999553754"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRail5AEC.nif": {
+   "bytes": 86259,
+   "sha256": "a64ca54db8857ea66611017df6c29ef5ec9f1dfaafbe758f905e420a3fc01dbb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRailB704.nif": {
+   "bytes": 87859,
+   "sha256": "a0150c82817fc1eab78ac70ac67ac7a04eae9d45fc96cde10d3e53edff1839b5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRailCD90.nif": {
+   "bytes": 88307,
+   "sha256": "21db9a3fd1dbeb2f9327b1b059399baa95a84e8a186ae41793443f4c1f7d9947"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRailEB5D.nif": {
+   "bytes": 120411,
+   "sha256": "b967e86d9cfcbe6f22e5f63947b784f2364e8dac18dbec093d40be002bd6a852"
   },
   "meshes/Argonia/Xanmeer/ARGXanReedMat064C.nif": {
    "bytes": 173255,
@@ -3313,6 +4857,154 @@
    "bytes": 176071,
    "sha256": "ae14280ae5fd8ca773ff6b1d86fce49e8cdaece5dd941e9c139056f7b18755f2"
   },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment1C9D.nif": {
+   "bytes": 11294,
+   "sha256": "6225c3beb5f422c42ba1a69a2ff1785a0691ade04955f48db0273c45d2b7c4b2"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment20A2.nif": {
+   "bytes": 13958,
+   "sha256": "7052345956e506eff1b37934ee6e42a247037c90898d1056966ece82f130b1b0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment3E17.nif": {
+   "bytes": 13958,
+   "sha256": "cad541b4130be1c5bcb6a157ec4c3cbc0fe18486647db95ef1fd34c4272503dd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment4770.nif": {
+   "bytes": 16622,
+   "sha256": "e2c36a3edf97ab175ae51763af286cb363833dd20b2a859b4a2909ddc7073091"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment5546.nif": {
+   "bytes": 11294,
+   "sha256": "d56399b34c0d818fe605756307cc918812ecacb9d1d4ae2f52ec78561e5f5b36"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment5C24.nif": {
+   "bytes": 11294,
+   "sha256": "146454f9edfd550fa121d91fbeaa870121399405f9e185eb2f0381292dd9ca99"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment5E66.nif": {
+   "bytes": 13958,
+   "sha256": "4b0e018eb224bb75a617671c6a48073889c69981bf5c14070dd3d4c4108105f5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment60F9.nif": {
+   "bytes": 11294,
+   "sha256": "0555aa2c34e57f1ffd66756f81300a40480c80e4ede31eb06e4fdde6e57402e3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment6D39.nif": {
+   "bytes": 11294,
+   "sha256": "05c8e81e4f4353fe0cd1619d94dca62ee86c82fabdc2d70b298728c6bbb7cb2e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment74D3.nif": {
+   "bytes": 11294,
+   "sha256": "93f0bed5f7f48475e50cbbd14233755acccc1997da441b2d74dffcb57f3069eb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment7890.nif": {
+   "bytes": 13958,
+   "sha256": "405955e22bd1d87d3fb4b02ca5bf2bf16f650e7b3f56bc5b486931d0076cb3a7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetment8200.nif": {
+   "bytes": 11294,
+   "sha256": "2d88fd2c04f30e72c595139795357d096808e89c8b9dfe1fd4d7bcdf620bb9fb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentA20B.nif": {
+   "bytes": 11294,
+   "sha256": "364cda41d0f3c79c77012744f2ac1b060c9eb3352149aceb4bee524f3b2d81dd"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentA611.nif": {
+   "bytes": 13958,
+   "sha256": "60b2a40249840df02b2829602f5d37d72e8568eed1f290e5f5c47305a92dc896"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentBB27.nif": {
+   "bytes": 11294,
+   "sha256": "2bdb7c0b23195147204f21129f65ffda1deba1652ba7137c784da41268b216aa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentDBE7.nif": {
+   "bytes": 13958,
+   "sha256": "79b100ad0f3b54558d0e33a36f749cd24e555e8b2e46ab06423659333c83c792"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentE61D.nif": {
+   "bytes": 11294,
+   "sha256": "82dd54a9dcb0ecce4606e5ba30cae93d4fed22787cbaa4f4c6b3ba80444911db"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentE88A.nif": {
+   "bytes": 21950,
+   "sha256": "9bfd66120de9a7c4c42780803afbd93842101240fccd7db4297cdbdbb5fea1de"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentEFA6.nif": {
+   "bytes": 4634,
+   "sha256": "5b8a1d620febab9cc8887946014317a97c8a480863c4e1dcf1181bc2a6c3ba96"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentF64C.nif": {
+   "bytes": 13958,
+   "sha256": "e1b16ef6f3356b53cccc59c83ac93aa88a76efad3c82122df1e30d20ddc81f40"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentF89E.nif": {
+   "bytes": 8630,
+   "sha256": "5f7d2f3a98b1a5816886b6de2815d5051dadc6106ea4dfe596dfe9cb0901e41d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRevetmentFAD3.nif": {
+   "bytes": 13958,
+   "sha256": "2390ab9405768074b2c83d2472cd4c0fe70e3c8722c8acbf2241c78dc0fb5304"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon00CD.nif": {
+   "bytes": 8627,
+   "sha256": "8f7079ef76099e4cd407cb0644029869017674f19666354468f11a415cfcd0e1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon299E.nif": {
+   "bytes": 3299,
+   "sha256": "383d02386b5030a92d2d57940c107faef58576b865d9ae4ac664a5419d5a9aeb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon4563.nif": {
+   "bytes": 32603,
+   "sha256": "1dcf69d716bc12f216e75cc6733f6829fa447874e3631ce21489e3efa2e61bc8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon4C71.nif": {
+   "bytes": 11291,
+   "sha256": "851b207c247ca2b98edd9bd02e38dfa7f0dabf85f70d01f932d7b659f2900ea0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon554B.nif": {
+   "bytes": 19283,
+   "sha256": "b87574a4e1d6a9250e689bc834c2e5faf06dcef3c914695c88c939ca66831d59"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon6360.nif": {
+   "bytes": 32603,
+   "sha256": "38bc8e4d2599b0ef855af8bbb973f5a4e96ae1115e1b43c8197bd4028ceb5cb8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon6A79.nif": {
+   "bytes": 3299,
+   "sha256": "780c7d3e353b6ece2bbc5c225d4a9c2c1a0f4db0fa614732f1c6bd930c1ac227"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon6BBB.nif": {
+   "bytes": 5963,
+   "sha256": "4f5807593a394bd80716daae1a558dc9960140ce8dc6042a61fc0b372813e044"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon7710.nif": {
+   "bytes": 35267,
+   "sha256": "a1b90c8180b16744c983a2d426a7dff3b3abadcec4ec0e1a77953e2d8f2ea562"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon8BF3.nif": {
+   "bytes": 16619,
+   "sha256": "57d19ea528d12c48f270ffe51250a94762841ab7c6872dedaf071da66315c6aa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbon9C7D.nif": {
+   "bytes": 3299,
+   "sha256": "c20a2d337f0085124b9f15d98055d19ad9f89755f5476ce0ec4d1a29fdbaab3c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbonA6C8.nif": {
+   "bytes": 3299,
+   "sha256": "6fd6bf4690890316aaf612451669c524e09083879c8fb06f275bd4a0937a9a23"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbonC123.nif": {
+   "bytes": 3299,
+   "sha256": "422fbc4e7a9213d262454d877a6acae96205e5793d34c60079e15c147ffd15a6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRibbonF7F5.nif": {
+   "bytes": 8627,
+   "sha256": "bbae90b144566819437c35b2d860b0aaedb6f3543ff2005d23bf70f55c60b716"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRidge4F24.nif": {
+   "bytes": 30644,
+   "sha256": "0153b898c97ab94229bb1418d543cfdfb94c5278224977fcf395219486e486f5"
+  },
   "meshes/Argonia/Xanmeer/ARGXanRockRoofA837.nif": {
    "bytes": 33472,
    "sha256": "1714971cd74bcc66263fc1eb828638307bc59171771b390ea14c4fe63e619bd5"
@@ -3352,6 +5044,10 @@
   "meshes/Argonia/Xanmeer/ARGXanRootsA7D1.nif": {
    "bytes": 267934,
    "sha256": "cf618fe69ef46894b53dacb054bc67c2d51cd44cbd1e2f4b5763120f8e9e659a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanRootsB74C.nif": {
+   "bytes": 320065,
+   "sha256": "166999f784b88728a765b9bfd86436c9899217f374df577f0ac291e5955d073a"
   },
   "meshes/Argonia/Xanmeer/ARGXanRootsCF93.nif": {
    "bytes": 302630,
@@ -3613,6 +5309,18 @@
    "bytes": 33474,
    "sha256": "b9c3df19fe2631d81c90f9d95a8eb324457fe938cfc0bf1d80c05d5f9c9a3988"
   },
+  "meshes/Argonia/Xanmeer/ARGXanSluiceCD77.nif": {
+   "bytes": 65932,
+   "sha256": "5a3d40e84d2cf3b4452e681a41d490fbdfa4724df7f1d580081f4b96f40fb25a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanSocket2597.nif": {
+   "bytes": 7125,
+   "sha256": "bddd1f84574fe84fece06f2fe8a7872984afe7e8e675f5f220c0f5585f58282b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanSpikes4A0B.nif": {
+   "bytes": 10611,
+   "sha256": "5827d349301872b9b657d99adc5df98150436fd80e5a3a4c7d85c7fb0a0ce459"
+  },
   "meshes/Argonia/Xanmeer/ARGXanSplitFlags1833.nif": {
    "bytes": 103807,
    "sha256": "3d882f518654a6c3ce2b822308e87341985e5ad8324a894e7ebfa796c550d447"
@@ -3628,6 +5336,18 @@
   "meshes/Argonia/Xanmeer/ARGXanSplitFlagsC422.nif": {
    "bytes": 126762,
    "sha256": "3dd7213f0888f9d82167c3644214c4702e9b2b7da90201ec6fa802ef12aab3bc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanStair09A5.nif": {
+   "bytes": 155987,
+   "sha256": "c47d6362bc0c6dd30faadec9a67dce59305fd3bd7889d6912f2ba031e9027dd1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanStair8018.nif": {
+   "bytes": 155987,
+   "sha256": "e361cc5881d2b85cb32761a328bafd3ec63b98cd77b9c98b168fc94c14828360"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanStairBD30.nif": {
+   "bytes": 155987,
+   "sha256": "9b7e1586db3da712f53af1004c06b7d3b6bd45f2a66b72b64cf749a92221550f"
   },
   "meshes/Argonia/Xanmeer/ARGXanStarTableA712.nif": {
    "bytes": 25952,
@@ -4201,9 +5921,229 @@
    "bytes": 113308,
    "sha256": "77adb2fb8a846342b2957e821ab5a9efe25b957134581535ff066a3823281f66"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTablet05DA.nif": {
+   "bytes": 74046,
+   "sha256": "25dff6e9fd461a06e4d464f74b68ff01773bd418134b1171f3e0740db0f942a3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet09AD.nif": {
+   "bytes": 77786,
+   "sha256": "6ad22f1483eb54b1c53574807a3027dbc538924043acab2c0884ce660ba36c4a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet0F1A.nif": {
+   "bytes": 56054,
+   "sha256": "dc6e53754ff044b952c1eaadf2db74c7c96364350dd1fe52a0478ec321109e41"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet106E.nif": {
+   "bytes": 220954,
+   "sha256": "b6e77ce7beba59c79fcbd9c979168943f3f945037a91eb0edd2ba48f8d04506a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet1108.nif": {
+   "bytes": 74046,
+   "sha256": "da0dab42948b01ee9c05990d965b0d2d7fdd29d8489ee4b3cb2ceb5b4f131943"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet1463.nif": {
+   "bytes": 149546,
+   "sha256": "f350154a809ad6d181583d62559ccc6f1cfc40bf0824e8e38114a782fb51c47e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet162C.nif": {
+   "bytes": 83320,
+   "sha256": "4c518187e0c99544afc602013ec70b1353f2f4ce3d9823909c6422cbb96ea5c6"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet1936.nif": {
+   "bytes": 56190,
+   "sha256": "8d4fecee25262ecc830dd77f087b96d77662d75aec796641a6ecb8f920e8cc9c"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet1E0B.nif": {
+   "bytes": 76422,
+   "sha256": "677982af0366627d6e8961dd3e67201d6a37d8b1dc65f9f8e13a6b3688cfdbcc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet2FC2.nif": {
+   "bytes": 12738,
+   "sha256": "4526abe9275d206b1c3edd73b94e99064b83e706654c31279f85a223ca6c6166"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet30AE.nif": {
+   "bytes": 74046,
+   "sha256": "2e568a8d70da1a36314d82ae1b3ffda0d7efff918cc767e1199fbb64dea3d45b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet3CFA.nif": {
+   "bytes": 78104,
+   "sha256": "48240201e9f93138ae4410f9a52eea4c66609b1b28ece83babb4fbc3ee11c7ad"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet3D58.nif": {
+   "bytes": 50660,
+   "sha256": "b0d718813c11e4c9a7384a5c4a0887735558998f93a577fcea573fc0b9e2c882"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet4887.nif": {
+   "bytes": 221196,
+   "sha256": "9a87424241667bcd323da58df7d0953b39a5581a42973da77f7e1aa26b436211"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet526A.nif": {
+   "bytes": 78104,
+   "sha256": "43124fc7ed730af3922d939572faf773bf59f4288ca6c35c3dd6d068fbe320be"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet56C8.nif": {
+   "bytes": 118352,
+   "sha256": "6331413a5262d580c850e2abc2dc3f1fe4871f3f810b552b0912672040c96ac9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet6988.nif": {
+   "bytes": 78104,
+   "sha256": "d6f4e5f6b40e3b4135fa74ff7b8893e2faf53539756025f5ffb0a69169adea6a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet69D9.nif": {
+   "bytes": 78104,
+   "sha256": "15e013923e1eec7831b94a2e95c4c9461ab7249f1d5a8b8ab46c16a85c905214"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet6C7A.nif": {
+   "bytes": 50660,
+   "sha256": "903ab603d9c53b117d2f2cc242d9eb66be92aec325ca41a81a5a9caa8b21ad8b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet6F37.nif": {
+   "bytes": 14150,
+   "sha256": "c15cec75a543c8f8fd9c240ba11b570683890e1159af9a9bee652a3296b5fd41"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet7A07.nif": {
+   "bytes": 78104,
+   "sha256": "7a214459f581856381aff190b0516055879b92b0dfe5d3ce363ab647f582ae1b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet7AF5.nif": {
+   "bytes": 56054,
+   "sha256": "abc9d67dde09829bc5bca8822ca7db9eb52896b7eb1e3f4a8686ed84acf84e17"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet7CE5.nif": {
+   "bytes": 72606,
+   "sha256": "4e157861713374a5df4933c1138697b7da5862dd8b34a6cbb2e693dcc72da1b5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet7E0F.nif": {
+   "bytes": 68410,
+   "sha256": "00703edb7c3ff24b703895355de51ce1843214581af8e08c1c87e3feec505384"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet7F05.nif": {
+   "bytes": 74046,
+   "sha256": "79a9ee333f341765c5f3c4ee29e13c1c34b0704009e495634650671edfa85092"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet84C2.nif": {
+   "bytes": 72606,
+   "sha256": "1efd4901589d1fa8c7db5cc60430a4ff402f81c5aa6745896b8cfad141492d34"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet8AD9.nif": {
+   "bytes": 134830,
+   "sha256": "f832c2901ba98a2996b2716205fa77b4306a2c219b521690aa655365ce1595ca"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet90AA.nif": {
+   "bytes": 76422,
+   "sha256": "dfb1a418850af0565c86cda77664767037a683cf36cf90c5bcf02a550faea3fb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet9696.nif": {
+   "bytes": 68410,
+   "sha256": "0eadb278fd55fc969a3e9059fb52738d27d75e4b6c0705718dd41249ef1e0a4d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet97EB.nif": {
+   "bytes": 83320,
+   "sha256": "712eebabfa795f029e0167fc0ac1cb9b3eeea4f42fc83714b155f3b597152701"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTablet9833.nif": {
+   "bytes": 78104,
+   "sha256": "7376d56827550d603c59efdcdc63500e6ce567ca5ddbea82473174a16ecb4304"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletA32B.nif": {
+   "bytes": 76422,
+   "sha256": "ae9d4bf50606627a2ada8e7f9bede95a3ffa26bd649d0a78039d5432badabea8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletB774.nif": {
+   "bytes": 56190,
+   "sha256": "4b724baf08749d0bb276267d0766f4a98dc312455e9133487d3e701abc1f92e5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletBE46.nif": {
+   "bytes": 72606,
+   "sha256": "8e478975349f342d00238becae13cce7ba9483ba7c93acb00325c938a0ea84c8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletC0F7.nif": {
+   "bytes": 78104,
+   "sha256": "7abfd45781284145b2fe471f7c6f6d56435ffd92dfc460328d62cae66c6c03f7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletC38C.nif": {
+   "bytes": 149546,
+   "sha256": "7d6d135cd8279332002c7ed71af36ca297b241993010c706a581d777b52036ba"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletC846.nif": {
+   "bytes": 77786,
+   "sha256": "c2cdd54ade06738577a5b7f845a2b30e8820cd1bb07db53af31cd72dd6672176"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletCA54.nif": {
+   "bytes": 74682,
+   "sha256": "3f4ae8c693f3e5df2694937d6bfbaf93233b8c7f8290d9b1785f4100fb26a371"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletD360.nif": {
+   "bytes": 72606,
+   "sha256": "6dcfa68cee1cbb55166aa0165bb94456723db5e3e72d065130746017bd2ca6ef"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletD5D0.nif": {
+   "bytes": 74046,
+   "sha256": "63910d150dbd8533712e226e7e97dbc983a3c09d3a3a25f0bb879c3d895e45c3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletD89E.nif": {
+   "bytes": 72606,
+   "sha256": "3a282781e3f08365caf387a62971c913ce121426d8fb3e2bc8b8006ed87efa41"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletDCD8.nif": {
+   "bytes": 50660,
+   "sha256": "92d0283795d0a76abe948d8b431bbb979889bc2c8cb8932410e64f4b08007802"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletDEE9.nif": {
+   "bytes": 134830,
+   "sha256": "80f79f47c06fce79b690a4bb0ea14367832dd3e2d8153e720f5323566f6e468a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletE133.nif": {
+   "bytes": 68410,
+   "sha256": "ec9210b9bf877b08ac6e138ee0fa3a61839982848ec3b19153a87757d2f4d19b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletE397.nif": {
+   "bytes": 131588,
+   "sha256": "434788d2c8199eb01bcd554304adfb3569d71896ba955c92327d20ad48e7bd9d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletE942.nif": {
+   "bytes": 15562,
+   "sha256": "99bcfad7bd48cc32b7cb10723748184a2136cc00857881930eb5c152bc5e4445"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletF03B.nif": {
+   "bytes": 76422,
+   "sha256": "cbd2c38d7d21452bf57c8b3482cdd8000181bb5e2b8c2f384cb8b7fabc765dbc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletF5B1.nif": {
+   "bytes": 350606,
+   "sha256": "5fa98a5400b55069a1e83655bbe7a102a6cb695f2fe81a4ee5c4da507bc3ee05"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletF6D1.nif": {
+   "bytes": 56054,
+   "sha256": "3aa6b1c4b74718ae2454a468e6ea63f2efb00dc348b33a24dd9ea8a70c1df22f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTabletFBCD.nif": {
+   "bytes": 131588,
+   "sha256": "b635a5509fec351275a8d0412b20d5b0960d91549cbc2ab52d9246af03b57f56"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTackle93E7.nif": {
+   "bytes": 104318,
+   "sha256": "70dba3e6f4e166dc6b2d42a7a63eecb5c6d70fb769a30c4c78ead67dd85781ea"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTackleFA5F.nif": {
+   "bytes": 52478,
+   "sha256": "e156ce72a27e8c49f9f220d0312c11ea8e00747cebb9df36b34ca08d715910a8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanThreshold1AC8.nif": {
+   "bytes": 42621,
+   "sha256": "113fa8c68aa8f87638b161779eea0c5ab353b64eb4cb9e39926f050d6ca1157f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanThreshold6748.nif": {
+   "bytes": 3021,
+   "sha256": "a4fb11e64f37cdc691e47c34fd70a14872d60ea398fc00da64d9a028f1102070"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier0D59.nif": {
    "bytes": 9370,
    "sha256": "02fe1aae62a895da7e3c123139cbc5aac22f6fc283df8eb05ad00c108503e876"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier1038.nif": {
+   "bytes": 16203,
+   "sha256": "e232254fb3d5d9a46df09a90b2b2cbf963638be6abcd95903fc83014277ddcd7"
   },
   "meshes/Argonia/Xanmeer/ARGXanTier135A.nif": {
    "bytes": 16672,
@@ -4221,6 +6161,10 @@
    "bytes": 14871,
    "sha256": "d14affd6159f40dbeffdbb66fcb6cb47acd5584a34967519690c8ded02065d7b"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTier3AF1.nif": {
+   "bytes": 27481,
+   "sha256": "031d17b9adcf361a6962754e5332d30257f2996a33e05bed6775ae68461e51a9"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier3C5A.nif": {
    "bytes": 19171,
    "sha256": "eff858ede37ffa3024e22fcd3d39b86af28be36720928aeee5314e5e82ba9089"
@@ -4229,17 +6173,33 @@
    "bytes": 19171,
    "sha256": "0a768daf07256f69433ffbf36e22879456cf3f60bc371235450f8f684d002b90"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTier3D1B.nif": {
+   "bytes": 16177,
+   "sha256": "6fac6e7f0a06607cfb12204c5a56c5d3187666b6af043910e54c12680838a4e9"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier3E96.nif": {
    "bytes": 26180,
    "sha256": "cf79694df34c85caaecd792ef0b88a3238ebd1a1464ee5943e41035d385a71a5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier4271.nif": {
+   "bytes": 31927,
+   "sha256": "ccc5e1c4a3f8f4150064b2896ab5c84b09c3bd6c92f2f65e0a7a245b92b6e3bc"
   },
   "meshes/Argonia/Xanmeer/ARGXanTier4427.nif": {
    "bytes": 14845,
    "sha256": "3e1de972075fb362d0aaae4819c67a8f536e1d50aff60c21fe1587dc314d1cb6"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTier46AE.nif": {
+   "bytes": 16203,
+   "sha256": "8bc3d651fa981cf3ccebbe78284e1c0a831dace0dffdd3e96b9d86e2e303153c"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier48BF.nif": {
    "bytes": 19171,
    "sha256": "742b242c8c2df722746f20ce2b66b070a7ce35e9c2cc2f549d6655837d92f345"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier496F.nif": {
+   "bytes": 16177,
+   "sha256": "fb67a1ffc57f6ad014953198ea2572ebf22dff211d902a9235b3c9484a2ba461"
   },
   "meshes/Argonia/Xanmeer/ARGXanTier4BD5.nif": {
    "bytes": 14036,
@@ -4249,9 +6209,25 @@
    "bytes": 11152,
    "sha256": "840c0dfc0bf0b6105afa25ffbd7a918a56b548a4c03bc9e84d4f82318882fb88"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTier543E.nif": {
+   "bytes": 21923,
+   "sha256": "36fb67bf2599e89b1e775db6e50588fcb7ea84e35841c7d1d29301f5400ff1df"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier565A.nif": {
+   "bytes": 20503,
+   "sha256": "0f060c40f13406afd2af09acf850693010e1bac2a184ac11f33f78c6b0d45ce9"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier5C97.nif": {
    "bytes": 26009,
    "sha256": "1d888d8b4970f0b4cb7a93f505ac19c3c2f3e55e4307ef39304589bc3aace735"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier623A.nif": {
+   "bytes": 16145,
+   "sha256": "77bd19d7feff80c2457e5cb0bbbdbea287928a628c87a96ad61bc7e6e25ce5bb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTier63C1.nif": {
+   "bytes": 16145,
+   "sha256": "4a707a62e4e05d749d43cba344ca838ed49780257f86e9d37dcea09689d84e75"
   },
   "meshes/Argonia/Xanmeer/ARGXanTier654E.nif": {
    "bytes": 16177,
@@ -4293,6 +6269,10 @@
    "bytes": 11987,
    "sha256": "d341f1482af562ef51a7df67d15a95b89aacc1bb7a21718242d5518b4706f522"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTier87E0.nif": {
+   "bytes": 16203,
+   "sha256": "829e4553269aba1090151cabc20e6e04486696962facade000524560a00a9b3c"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTier88B3.nif": {
    "bytes": 16203,
    "sha256": "08cd5de1f32beadc0ec0b72696b0b9fbb8f232e09779cc533cd28e808fe999a9"
@@ -4317,6 +6297,10 @@
    "bytes": 11711,
    "sha256": "229c1ffb3a100e9fa76493ccad32a51d7effdc1f568bbffd27e5f97e7e1af220"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTierB316.nif": {
+   "bytes": 17839,
+   "sha256": "5d7135190fd93e0e7a4f69091ea5e057fb6e45fcbb8edf23dc2b0a40048c9c4a"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTierB391.nif": {
    "bytes": 19171,
    "sha256": "df5dbd5c000447bbed7b64591857bb0c4f58245c6afdee232e192ff16bd5d646"
@@ -4324,6 +6308,10 @@
   "meshes/Argonia/Xanmeer/ARGXanTierB574.nif": {
    "bytes": 21923,
    "sha256": "36e2b9488d4cbedd560b9b06779aac4d5bda0e87b4d94fc01387c7009ad1753e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierC1C2.nif": {
+   "bytes": 27481,
+   "sha256": "f327702cc712699770b233316fc1706f14cc85a0f6e74419a7d797062cec57f8"
   },
   "meshes/Argonia/Xanmeer/ARGXanTierC2DA.nif": {
    "bytes": 14036,
@@ -4333,6 +6321,10 @@
    "bytes": 16203,
    "sha256": "3b87939cc731c9736b66f17af66bb7f6a80b1913596205a3119197cadbce27d4"
   },
+  "meshes/Argonia/Xanmeer/ARGXanTierCB00.nif": {
+   "bytes": 39455,
+   "sha256": "d9407b887abc04df15ea68c5763d73bfc3a8fdbd06f1958d4d9bc2efa7645adb"
+  },
   "meshes/Argonia/Xanmeer/ARGXanTierCBDE.nif": {
    "bytes": 11152,
    "sha256": "65786f44122c54a169e4ce72027f386c6f81e7241923b6663bdfed1a8c2de274"
@@ -4340,6 +6332,22 @@
   "meshes/Argonia/Xanmeer/ARGXanTierCF0E.nif": {
    "bytes": 14871,
    "sha256": "103a408001a51e3a9a1e2b651087f71dd9c0e36dd07dfc700140bb2655954c22"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierD56F.nif": {
+   "bytes": 20503,
+   "sha256": "e9ce9786adfc12c73f739f16750c5adc41ff9298fdfe0b3ba29794c36a5a870d"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierDB0A.nif": {
+   "bytes": 40927,
+   "sha256": "7cab8627c00a07f04e1df3fd2c2c04eaf296f9c5085b7ce7afa41fd2ca57ecb9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierDCD7.nif": {
+   "bytes": 17839,
+   "sha256": "03470a1e93fef594b42d95fa79b443706a602d4738a15d52e5004662cb85aeae"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierDD8E.nif": {
+   "bytes": 16203,
+   "sha256": "32881f55abac9bb0ddd632472a6110b19f08b4333b307e5f87b556b5cadc15b9"
   },
   "meshes/Argonia/Xanmeer/ARGXanTierE0E2.nif": {
    "bytes": 16177,
@@ -4364,6 +6372,10 @@
   "meshes/Argonia/Xanmeer/ARGXanTierECDA.nif": {
    "bytes": 16672,
    "sha256": "086c5b32cf705c2b530f61c144df67f7ee07cf940dcf2e08e83a39a36a483694"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTierF2D1.nif": {
+   "bytes": 10379,
+   "sha256": "e8f05baddb4ae6cc3a5ee7e0f4612d37118cae48d6bcdefd1be9f794d3160470"
   },
   "meshes/Argonia/Xanmeer/ARGXanTierF7F3.nif": {
    "bytes": 16203,
@@ -4396,6 +6408,10 @@
   "meshes/Argonia/Xanmeer/ARGXanTripodC061.nif": {
    "bytes": 59628,
    "sha256": "c4f4139e5dc0b6eef0dd4f74aed931f7744e9bf93267684682ca318d56d5e09a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanTroughD5F4.nif": {
+   "bytes": 17847,
+   "sha256": "e5b51f9bf4d5d3281911794f9fed6d474bcf9bc6b9406064e3163bfc852e7701"
   },
   "meshes/Argonia/Xanmeer/ARGXanTumble1D67.nif": {
    "bytes": 14110,
@@ -4457,6 +6473,14 @@
    "bytes": 108244,
    "sha256": "bab9a9d0f025bb1dcd340034b5e1a93414ee0cc25ecb1cff0cd386556203036b"
   },
+  "meshes/Argonia/Xanmeer/ARGXanVesselED7A.nif": {
+   "bytes": 22677,
+   "sha256": "a2a6bd5002c019e5403bb66511a07ad1a690296aa345b753d6e44f03388503b3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall0155.nif": {
+   "bytes": 22705,
+   "sha256": "59bdae4bc8ae17c9724992664a05f5b768bef7d746007d31b9d2829044dab57d"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWall0576.nif": {
    "bytes": 1511,
    "sha256": "9f9e598633664f770c4c46ce61efa64a2c40507a1216ba9bfbe66e12998c0638"
@@ -4480,6 +6504,14 @@
   "meshes/Argonia/Xanmeer/ARGXanWall204B.nif": {
    "bytes": 25401,
    "sha256": "7b353eaf906d49723062b9e691dc3a1b6303b3d2bb24a6b3589ae758b1ee8b5f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall256F.nif": {
+   "bytes": 18373,
+   "sha256": "0d288613f9c03dc43721dc89b4988674dedfa71e13f455a79462cb606df068e4"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall2716.nif": {
+   "bytes": 24265,
+   "sha256": "6820453bac3a48cf3942f4f04d040d31882ccf5280753eac90cb661ea369fe1a"
   },
   "meshes/Argonia/Xanmeer/ARGXanWall282A.nif": {
    "bytes": 55260,
@@ -4513,6 +6545,10 @@
    "bytes": 58849,
    "sha256": "ed8b693485b8dad89f0f6b08dba2ab52b72a1e30a330fec63571b02af9d460e9"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWall51D6.nif": {
+   "bytes": 18373,
+   "sha256": "db338fe58afaed81aedd3f13007da66a2f6dcc7bb3cd4d848d4fc7b65d60771d"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWall521D.nif": {
    "bytes": 9965,
    "sha256": "d536cdb8575b8f3eaf66e84a6c340cf886a158d3f82120fdd94d09c6dd91a36f"
@@ -4524,6 +6560,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWall54F3.nif": {
    "bytes": 35944,
    "sha256": "f2f97a0cd5e8085722ac54b3df97917811638c295110f71383f6fc408550fee3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall55D2.nif": {
+   "bytes": 6613,
+   "sha256": "c37a908297090e06168a2ce4422bc3e51e78410bb7deecf99e86e3f5234aaba2"
   },
   "meshes/Argonia/Xanmeer/ARGXanWall574F.nif": {
    "bytes": 43611,
@@ -4545,6 +6585,14 @@
    "bytes": 43551,
    "sha256": "70fa0cb3f08e571662a87d1a63930b66f85e1ca8eb21c27bea726915791fc3e7"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWall5BB6.nif": {
+   "bytes": 23657,
+   "sha256": "b5a3204835fb157444b39d02b8512e0d8acb6500b016c525dd3f6033850022ec"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall5D3B.nif": {
+   "bytes": 16425,
+   "sha256": "fa623967a2a178002cb8ded99a1f5a5f458a35d14c10924574df3053c2cb4f50"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWall6008.nif": {
    "bytes": 40269,
    "sha256": "bafaa2636f284f43a3b7564e4fe67db5b4704dd9ff6d8e7d265522c8a9880752"
@@ -4552,6 +6600,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWall624C.nif": {
    "bytes": 15937,
    "sha256": "5b5ae5fbe343be5242d3429d71fe614bb4cd77aa1c299eadfb3626eb6f6834bc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall645D.nif": {
+   "bytes": 18373,
+   "sha256": "b73b4284bd60a235aec611b420c23fc16158dbb8e3ac39e3f6cd53e3a0cb7c6f"
   },
   "meshes/Argonia/Xanmeer/ARGXanWall68B1.nif": {
    "bytes": 18677,
@@ -4593,6 +6645,10 @@
    "bytes": 97394,
    "sha256": "d8b1605d5a0f80217bb8d89f703e77a10661d89732836ba53c8a307acf2cfdd3"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWall9192.nif": {
+   "bytes": 1511,
+   "sha256": "fa1e5294850d22171dfcba465304840dd7c7794b87537a163dfc2cd31982313f"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWall930A.nif": {
    "bytes": 1511,
    "sha256": "43c10b8c40e9b654bd2c0204c89b2952cb8a8789fa256e61479f0a73518a7a30"
@@ -4600,6 +6656,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWall94D6.nif": {
    "bytes": 26821,
    "sha256": "021515e4754aa8ed7e35761a8aff4b90706824a4ab8f0e936ca086a8f78e45cc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWall998F.nif": {
+   "bytes": 9494,
+   "sha256": "65d9d7b3b283d653cf9711d144a97e7346ca83bf0e15c8fd305baa4993b4284c"
   },
   "meshes/Argonia/Xanmeer/ARGXanWall9B6D.nif": {
    "bytes": 24805,
@@ -4609,9 +6669,21 @@
    "bytes": 26821,
    "sha256": "9cec4f7cf02134d61953ebc8ba5d62fd0bd83ed8ab09d4d837af5bdc409554dd"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallA46E.nif": {
+   "bytes": 9049,
+   "sha256": "5003ad829aaaaab973772f7bdd85c46441d31feb4d2a86900613b6acde3cbcbd"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallA80F.nif": {
    "bytes": 25401,
    "sha256": "3400e2ab792695fe40c76cbb3df3d7cbb50e1652ef90beb4237ba71dc0323592"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallAB6A.nif": {
+   "bytes": 1511,
+   "sha256": "2ca17d0dc10d59af4cbd02c459253bf62e0390dddb3ad1a81ceeabc7b02d828a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallBA5D.nif": {
+   "bytes": 9049,
+   "sha256": "16235705034c16285e1447348c5d1f9543506ea5bf5afe4b6d81915a3cc2bdd9"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallBB46.nif": {
    "bytes": 17877,
@@ -4629,9 +6701,21 @@
    "bytes": 62091,
    "sha256": "d5e1caf6d9287742d62ca23bbc1a3d163909170ad319f1bf44e040124a9a744c"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper04F4.nif": {
+   "bytes": 23960,
+   "sha256": "6e78e6b130085d6828a9bdc98dafaf429a2f33d12fb8709859615dc913a5d2c9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper0600.nif": {
+   "bytes": 32672,
+   "sha256": "bcb688bcf93e1c65d917acb72d0914e8ab38550cc864efc13e4ec5c9007b2bba"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper07FB.nif": {
    "bytes": 22304,
    "sha256": "492727590544fc5f25ee4cac03fa4f5b0c9cbf1904d18606963877f43ce70a48"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper0830.nif": {
+   "bytes": 20144,
+   "sha256": "ecf464241fcf85a397dc7ada6d29b584c75d7b86416a8dacdcf9f4d299321459"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper09A3.nif": {
    "bytes": 7040,
@@ -4661,9 +6745,17 @@
    "bytes": 24987,
    "sha256": "4bbb4a94d690d9d761f1a4685b92998e6bd0ec1b93b1a49a76b94f531d84382f"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper1B08.nif": {
+   "bytes": 21675,
+   "sha256": "0216225c0b0fbf6808c1e267799d85485b83b3dd5029b4d356c8ac6950bffecc"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper1BE9.nif": {
    "bytes": 21003,
    "sha256": "499ec161235f404a691ac16ffff96f16e0ecfb19fa35108a864fbcd19fe8c47f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper1F23.nif": {
+   "bytes": 27291,
+   "sha256": "4068a5f0e9de2581b8ec16330aa9c255fe0abf474125635536a7e1e8738af4c5"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper1F59.nif": {
    "bytes": 25491,
@@ -4673,9 +6765,25 @@
    "bytes": 5624,
    "sha256": "0804b5b23fe43c8eb851c3bffb582e9b02a260134e213360fb6ab39f277a6b41"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper29C1.nif": {
+   "bytes": 15728,
+   "sha256": "95871cee1a2c995a45ed5b664423c00fd49517085e69df5752feb4b28c4a79eb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper2CEA.nif": {
+   "bytes": 8816,
+   "sha256": "eb90948fb69de3d2da9ad03c785eadfa99e30395f3e90c1255b6b8fdb5562054"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper30EE.nif": {
    "bytes": 9368,
    "sha256": "55b69c78ab4a5cf756181dd57405e25d40f587c1396023beae5a9e4fafc8c8e9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper3148.nif": {
+   "bytes": 18176,
+   "sha256": "f128409fedfee1f87bce898e35b83d95863249c3d75538f6ebc45175511cac83"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper38F8.nif": {
+   "bytes": 18920,
+   "sha256": "cdeec16a6b111e3445579d6a4ed54ec3f4204972f4aafb041a8872d8e6da5cf9"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper3941.nif": {
    "bytes": 16023,
@@ -4689,6 +6797,14 @@
    "bytes": 13539,
    "sha256": "506a2411fe94459b63867aa2ee978a01279514f729589ee92343d9e9ef680fbc"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper3CAC.nif": {
+   "bytes": 24152,
+   "sha256": "baa38295a835fc9874a4f10305ae13ac45dbc8113fd1b44d7cf1b2291b94cbeb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper3CCD.nif": {
+   "bytes": 22976,
+   "sha256": "951ac9b3639f5200560b1d584426a4b9d7a0090f4b2c10152fa6f4eb45070d76"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper3D4C.nif": {
    "bytes": 34995,
    "sha256": "e6a8b8d2bcc8ddacd3c6f77d577e9ae9f4a13b6ead39350770444357964765cb"
@@ -4700,6 +6816,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper42A3.nif": {
    "bytes": 32480,
    "sha256": "c6cc2eb20ab14fc1180a172662206bb172cbe5856c100645219634b7cf7a13eb"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper42E8.nif": {
+   "bytes": 50991,
+   "sha256": "5ed34c97442743dc9af796f1863b2bcfac7121d2c5d1cff1d73103a8834469df"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper42FC.nif": {
    "bytes": 15315,
@@ -4713,9 +6833,21 @@
    "bytes": 19695,
    "sha256": "d3b59c537f53042f4c35ded730a13deffd073ace3dfa4dbfca70c2d8cae58ae1"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper472C.nif": {
+   "bytes": 24375,
+   "sha256": "e8dd0e99ce637869f5654c14e59b0a5f62af719e6faefdcbe7284497c17ad2cf"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper4BBA.nif": {
    "bytes": 22472,
    "sha256": "a1e50d4c626d8c7a0e24cede8145b1ddc0227d9ae98e449f61eb95eb94905029"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper4BDA.nif": {
+   "bytes": 12320,
+   "sha256": "b9bd735b68a1c23522525558d28d4fd2bf5f76bd1ed59a0006cee6501d167ac3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper4D20.nif": {
+   "bytes": 51207,
+   "sha256": "06fa1f53a5ab93e5d36c1c1f7152558601cee8f27c8103614007f48fc5d0094b"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper4D29.nif": {
    "bytes": 62019,
@@ -4729,9 +6861,17 @@
    "bytes": 12416,
    "sha256": "8a877859fbf73a0604394e3b08be2338d14a7205f34548b6f6b8ee45d627d1a1"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper4E98.nif": {
+   "bytes": 26840,
+   "sha256": "d18c2a879b01d9cc55ad4028e5d0d9bf249d60b8a4c0270a415be448f1583881"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper4F0C.nif": {
    "bytes": 16815,
    "sha256": "d7cea9d55ae33d972a43acb2848b2ab9bedbeb8f7873abe9162765e6013a98b8"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper4FF4.nif": {
+   "bytes": 24279,
+   "sha256": "d405575296923ebebefc3846f9297c4ce5d410b7b6dd891365a666854778a0de"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper520B.nif": {
    "bytes": 12872,
@@ -4748,6 +6888,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper59E4.nif": {
    "bytes": 9440,
    "sha256": "fffd6100c6ebf917dffe57e06369114f38c8fdfe5c3eac62ad76a91218e39398"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper5C93.nif": {
+   "bytes": 4568,
+   "sha256": "73ed9141e63bcbc7803271338df28bd7fa1e94c775718aa376c386fe11fc88ac"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper5CA7.nif": {
    "bytes": 12632,
@@ -4821,6 +6965,10 @@
    "bytes": 25736,
    "sha256": "2c18179c16d948e94eca979a8c6c9f5d7b72d57e8ba4a0c1a7353b769174aad3"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper8E80.nif": {
+   "bytes": 10928,
+   "sha256": "0c80ac9b5ddb7b8ca2b8312b8df90a469fbc191d244b7f10df2aee0ccde4c059"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper8E9E.nif": {
    "bytes": 22808,
    "sha256": "0a47bc68aaec818da1bcf9bb449cbdf69bfc20c5d78458c8433305453e5b78e6"
@@ -4828,6 +6976,14 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper90C5.nif": {
    "bytes": 22160,
    "sha256": "0f341c489fad9584e1e11afbe9a7aca7b542eda62c02c49c068a766a25858a19"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper920B.nif": {
+   "bytes": 31616,
+   "sha256": "4b9c0522b8660675cc9768eb82f59ab40e4890179ddd2ebce6810cb57f2fd0a3"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper9485.nif": {
+   "bytes": 48351,
+   "sha256": "1ad397342279b36a2505862645161eac6289d06208ff8f4d8131c1300d051df9"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper9935.nif": {
    "bytes": 11840,
@@ -4844,6 +7000,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper9C54.nif": {
    "bytes": 5240,
    "sha256": "ca923aeda0afedecbbf05b331449a7a8c881f9eb53883f743a92f2b3e3fefde7"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeper9D1B.nif": {
+   "bytes": 21512,
+   "sha256": "08b2a9538c7d6084e25265f9fb2dedc24a0732f8f4a22958e9d0c4615308e5d0"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeper9F9A.nif": {
    "bytes": 22208,
@@ -4881,6 +7041,10 @@
    "bytes": 43131,
    "sha256": "26cf5fb0ea40e25e7bb2c84643a8b95f153ee7cf07ee658415654ccb6c1ed523"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperABF6.nif": {
+   "bytes": 26312,
+   "sha256": "ef568b786d727ef14466eb95759a7eb0598fa35acfa906d2d83e5c2df6e1a14e"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperAC3B.nif": {
    "bytes": 20768,
    "sha256": "bd20608292cf631b1f12d85c5b5448dc0bf776d3c653fb95960be50e5bcc20bc"
@@ -4888,6 +7052,26 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperB075.nif": {
    "bytes": 21495,
    "sha256": "4e866e64cd2c0fd1af8cf8799e52d556e3854a576e7db6176a79e1b4e47c2ec9"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperB152.nif": {
+   "bytes": 12008,
+   "sha256": "8c4e12b28dea7da0382d089563c6a69d3f83c4368cef52b166e20ee2f8fbb592"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperB6BA.nif": {
+   "bytes": 13592,
+   "sha256": "43e484fa0d28aab0ab59bae7f4cc0924c7a6eedb6c6b20d1db42c96d0cd15348"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperB6CC.nif": {
+   "bytes": 27248,
+   "sha256": "c76e2461ad3f2e37705762f44222abd9c31fc5db6c7a5ffd61402d8a25fac936"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperB6DA.nif": {
+   "bytes": 3416,
+   "sha256": "bec6440e1242b547270b1e99f0dfbd8a5714783aea072dfb78ddbc7bc7d98e3b"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperBD53.nif": {
+   "bytes": 28592,
+   "sha256": "b57c6cd262510617916eb651fbf29d7aff7d78198723a80e7d6c1e2c222dfdf7"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperC149.nif": {
    "bytes": 17696,
@@ -4921,9 +7105,17 @@
    "bytes": 18831,
    "sha256": "a60b1239c1f20f850a986923132a0801cecdd74fb4b74cb4f0f7d880cf3c6c30"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperCDAE.nif": {
+   "bytes": 16424,
+   "sha256": "e9a8f68d5a754e25a36139fe4e691c968537219246cb0439efde16fc83d8c097"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperD01A.nif": {
    "bytes": 2504,
    "sha256": "8af3f62dc17150ed448006fa7067d3fbeac00844087f3ea3f8c8e6b8ed534f6f"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperD08A.nif": {
+   "bytes": 47427,
+   "sha256": "6efb608954bab41bc760df74d7d8c0f70878d1a042a9b8a1383eb72f56d33d2f"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperD345.nif": {
    "bytes": 12416,
@@ -4937,9 +7129,21 @@
    "bytes": 15315,
    "sha256": "0742653bc9f73369a9e7f638219aa04aefdce4290735f9c01de3d350eb45e8dd"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperD870.nif": {
+   "bytes": 19304,
+   "sha256": "c13019c2122f66e20722e64c0b0c231d05141fe1aea4048efd49558e889510c7"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperD982.nif": {
    "bytes": 3536,
    "sha256": "e61308135b9e1da3e664f354460cd91919dfca3914eefe8eb378fad144b0bf83"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperD9F4.nif": {
+   "bytes": 25736,
+   "sha256": "29b9e60393760224b075fa39c63f7f391ce5d31f1abc4c4fca252cc0c18a9cd0"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperDC36.nif": {
+   "bytes": 14264,
+   "sha256": "c180269aef37e7145268f4cf2f8090e86e006aa2dae398a44546b8e3983995d6"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperDCD8.nif": {
    "bytes": 45987,
@@ -4964,6 +7168,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperE139.nif": {
    "bytes": 7064,
    "sha256": "0ab0f5196df7eee16602d6c2350763d83a33987a23ac3cd23cea9d61275f7401"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallCreeperE5F6.nif": {
+   "bytes": 33080,
+   "sha256": "21515f1fdf0d19d153783752408015a33d3a793a9df51ddac22668f3836485d7"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallCreeperE669.nif": {
    "bytes": 5696,
@@ -5013,6 +7221,18 @@
    "bytes": 53877,
    "sha256": "95c6f843fe34bbc9e17cf43d82fb8310d59a5faaa213c8b38de5ef4bc18d1440"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallD2E3.nif": {
+   "bytes": 18373,
+   "sha256": "b504ec15e55b77ca6cc571a0823670b5afa82b0cc43abc8dd8532f2d44e29ad1"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallD4C2.nif": {
+   "bytes": 18373,
+   "sha256": "77b505169e5bcad9af1cd9645434164b62db212f62cb09f6755bc2def42fa08e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallD70C.nif": {
+   "bytes": 1511,
+   "sha256": "92ce78882cadd146e1a3a41939c49445cb1c290bef2ae37e914aba48effbec1b"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallD74A.nif": {
    "bytes": 7559,
    "sha256": "eedf2a6ad4309f2ce1a103adfb71a7f203327de509ebff78aa75208a82d75ddf"
@@ -5029,9 +7249,17 @@
    "bytes": 7559,
    "sha256": "c43d45d377de7485fc7fd3b41bf540fe3335f2f0e2ee34aa8f75bdb726f8c9d7"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallDE45.nif": {
+   "bytes": 16889,
+   "sha256": "de5a5018d577fac78ffebce6780a0db5cb4852867e408c10cf76c777e38d52c6"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallDF02.nif": {
    "bytes": 18677,
    "sha256": "09f5858b3ccd1b31fdc59659628c6355c8b1e15436cacba723ddb7b854fbfbd5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallE8BE.nif": {
+   "bytes": 13381,
+   "sha256": "670e8647d24a963bf238f5f58a5df72da34f296e7f8b811bc4a80006802ff112"
   },
   "meshes/Argonia/Xanmeer/ARGXanWallEA17.nif": {
    "bytes": 1511,
@@ -5057,6 +7285,10 @@
    "bytes": 40269,
    "sha256": "5a376ec279f3cb0bbcb311d16f5a9fef9c44c327d7de101ee3dfaeecdc6ad20f"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallF471.nif": {
+   "bytes": 24233,
+   "sha256": "34e1225301c2502ff82f21646ba20d56bf1fbfa8095aa779e282ec204bd90e88"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWallF80C.nif": {
    "bytes": 26815,
    "sha256": "cd5d622af2d01b99ba4ed5eb656be6644f3bc5fcb68082b5c25f9ab121ef3c4a"
@@ -5065,13 +7297,37 @@
    "bytes": 25401,
    "sha256": "6d91c42f5cba3693b7dfc59c66b2d24eb9a457526eba38354eb02e8634e9ca08"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWallFD29.nif": {
+   "bytes": 18373,
+   "sha256": "fd448de67d40164e22f45c5806f3ffd11aea29cae9c88c0173249d8a6dc79a1a"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWallFDF0.nif": {
+   "bytes": 18373,
+   "sha256": "376e454e9164bc5d9e0e1fce5aecff020d20d3f9a53d52b9bb1ca34651215e37"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWash02B4.nif": {
+   "bytes": 293848,
+   "sha256": "9f3d9d51a2ee2aa35b0906d1598f6dcfaa9c274ae7ae4b81d743958e5a32a89e"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWash04A0.nif": {
    "bytes": 293848,
    "sha256": "6f14e1fa20d8b0dc7e7c016741ed01194dd5cfe6fc450a647e079c2bdd0b5d6d"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWash1C43.nif": {
+   "bytes": 293848,
+   "sha256": "ca0cecccf48851dc12d2ab0bc36fc70c9bf5a5b9c057566222e0ff9bb3acf20a"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWash25B5.nif": {
    "bytes": 293848,
    "sha256": "cfb602875fe1022a7c1810ac301c15f15688df5e2c26220b417b3a50676bc900"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWash43E3.nif": {
+   "bytes": 293848,
+   "sha256": "4e7ba677e2e65c457fd30e1015c99745c39bbd1fd462e794425cb5bdd062b984"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWash5F85.nif": {
+   "bytes": 293848,
+   "sha256": "87e445754955527696182dbed804a1dc563f1e85e1038bd854ef6cd4f1d496d1"
   },
   "meshes/Argonia/Xanmeer/ARGXanWash66D3.nif": {
    "bytes": 293848,
@@ -5088,6 +7344,18 @@
   "meshes/Argonia/Xanmeer/ARGXanWashB7DB.nif": {
    "bytes": 293848,
    "sha256": "4d4b5297006b67fb92e8c506eed77f754b9c4a855a7523007c373d9338dc882e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWashC742.nif": {
+   "bytes": 293848,
+   "sha256": "f187329c3e86228b93dc35bcb8130bc23f4da663a0946467f053e6bbee92b1c5"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWashF524.nif": {
+   "bytes": 293848,
+   "sha256": "f2ac128de578e1317f8a03e2951ad75211ba7cf0c6935b30b98136318d238acc"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWashFDF1.nif": {
+   "bytes": 293848,
+   "sha256": "33f80da70658e7c8aa1620100127f10f96434351403ba0d6061de1c7d9d70995"
   },
   "meshes/Argonia/Xanmeer/ARGXanWashing01A2.nif": {
    "bytes": 74023,
@@ -5112,6 +7380,10 @@
   "meshes/Argonia/Xanmeer/ARGXanWeeds01B1.nif": {
    "bytes": 23021,
    "sha256": "2cbe6ba7bc5d6307b8c11e265f22ce39c0690406dbc3df3edf6dee7136182ffa"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWeeds1EE6.nif": {
+   "bytes": 28037,
+   "sha256": "cd337cac567fbcfe13035008e2fd36824ced1e63716ccc488544a350b76b5b5f"
   },
   "meshes/Argonia/Xanmeer/ARGXanWeeds219F.nif": {
    "bytes": 24005,
@@ -5157,9 +7429,17 @@
    "bytes": 16181,
    "sha256": "7d5e22237b2b8fff3791abffcf72e601c588e689075d7b8c4b8281d121584341"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWeeds9F2A.nif": {
+   "bytes": 13205,
+   "sha256": "ba4c24e585f5901cc05e217b3574f04c0207f945fe54de266310a9c25cd66c57"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWeedsA5EF.nif": {
    "bytes": 24653,
    "sha256": "11eec4c05101c2edee1f8a6ce76e06cad4f58289a12c037441808ddca819632e"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWeedsB869.nif": {
+   "bytes": 54029,
+   "sha256": "46b6da381539fe54b6ef297fe62dc9091f485370f5b84365804b245d017d4874"
   },
   "meshes/Argonia/Xanmeer/ARGXanWeedsBDAA.nif": {
    "bytes": 26213,
@@ -5177,6 +7457,10 @@
    "bytes": 36965,
    "sha256": "1c7f128302c0ac0d39293bf243d5b4f2fd07bee0b378160f06057eea95061ff4"
   },
+  "meshes/Argonia/Xanmeer/ARGXanWeedsD101.nif": {
+   "bytes": 33509,
+   "sha256": "ab8bdeaed3d2fa7876ab8ee35aeb3f0d23384e834eadb2b96c9d06d3aeec66c8"
+  },
   "meshes/Argonia/Xanmeer/ARGXanWeedsD6C9.nif": {
    "bytes": 22565,
    "sha256": "0685698d53316eb45c65ccd4b9065a1ff62fb654b2e6990f294a0a1651ed4be6"
@@ -5184,6 +7468,14 @@
   "meshes/Argonia/Xanmeer/ARGXanWeedsD8E6.nif": {
    "bytes": 20741,
    "sha256": "5bd6a66da5feb8e64a751c9379adc52e798ae33eaef9f82aa948a25976a65fec"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWheel1E0C.nif": {
+   "bytes": 170204,
+   "sha256": "54119133dc48746340dede0a4ec1d9aa8e11a6cbf914f18fed968652dc48fe40"
+  },
+  "meshes/Argonia/Xanmeer/ARGXanWorksLadder01D0.nif": {
+   "bytes": 41823,
+   "sha256": "922ca24d1980cd58f913873991b752a4569d89b1257365e5523b74c188c21ac9"
   },
   "meshes/Argonia/Xanmeer/ARGXanWorksLadder1F60.nif": {
    "bytes": 38467,
