@@ -1031,8 +1031,8 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 91.6,
-    "passed": 7,
+    "is": 91.7,
+    "passed": 8,
     "of": 17,
     "unread": [],
     "short": {
@@ -1044,11 +1044,10 @@
      "lantern-inn": 89.6,
      "tower-and-shell": 91,
      "leviathan-camp": 92.6,
-     "BasketRoom": 93,
-     "HuntersHutRoom": 94.9
+     "BasketRoom": 93
     },
     "from": "cities/show-woven-floating",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    }
   },
   {
@@ -1173,8 +1172,8 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 91.6,
-    "passed": 7,
+    "is": 91.7,
+    "passed": 8,
     "of": 17,
     "unread": [],
     "short": {
@@ -1186,11 +1185,10 @@
      "lantern-inn": 89.6,
      "tower-and-shell": 91,
      "leviathan-camp": 92.6,
-     "BasketRoom": 93,
-     "HuntersHutRoom": 94.9
+     "BasketRoom": 93
     },
     "from": "cities/show-woven-floating",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    }
   },
   {

@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, The rail in leviathan_camp.py sits at local x -9.73 and y -5.39. It needs straps to the eaves. The hut picture now shows the changed sacking and chaff. Next read HuntersHutRoom first with the grid and two zooms.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next review BasketRoom.
 
 ## For the lead
 
@@ -21,7 +21,7 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | MootRoom | 96, 96.3 | C1 93, C4 93 | passed |
 | RibHall | 100, 96.2 | B3 89, C3 91 | passed, against the hunters' hut |
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
-| HuntersHutRoom | 96, 94.9 | C3 85, C2 90 | short, changed since |
+| HuntersHutRoom | 96, 96.67 | see studies/close | passed |
 | BasketRoom | 93, 93.4 | A1 87, B2 89 | short, changed since |
 | leviathan-camp | 95, 92.6 | B2 82, B3 86, C3 87 | short, changed since |
 | tower-and-shell | 91, 91.3 | C4 80, C2 85 | short, changed since |

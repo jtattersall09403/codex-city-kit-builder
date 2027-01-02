@@ -3,123 +3,116 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "f1551cf6bd38baf29902c08d8cd31e0591e635fcd5550c73a23b491f275f6152"
+  "0ec2eb12f7c839e1c14944c07c7da95163b37ee07752866d9ee42316c695e234"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 95,
-   "says": "Level: rails, lashings, beds, herbs and hides give as much as the study; floor mats flatter and the pelts plainer in colour, offset by more hung goods."
+   "score": 96,
+   "says": "The timber joints, bound reed work, suspended stores, layered rugs and bedding carry detail across the room. Some repetition in the drying plants and angular strands in the pelts cost a little natural variation. Both beds and the low work surface sit within reach of the central aisle."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "thatch roof, rafter, roped post and three hung herb bunches",
+   "shows": "Sheaves of grain, greenery and flowers suspended on a twisted line in front of a bound post.",
    "wrong": [],
    "small": [
-    "faint see-through ghost lines where rafter and post cross"
+    "Leaves in the green bunch repeat at very even intervals."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rafters and reed roof, two hung fish, pelt, rope coil, net, tooth string and the lantern",
+   "shows": "Hide, hanging fish and hoop of rope beneath crossed roof timbers beside a glowing lamp.",
    "wrong": [],
    "small": [
-    "hung fish are smooth pale shapes, toy-like",
-    "net hangs as a flat sheet"
+    "A dark fleck shows beside the lamp rib."
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lantern, three hung herb bunches on a line, roof battens and the window",
+   "shows": "Lantern, drying flowers, grass and leaves under curved roof rails.",
    "wrong": [],
    "small": [
-    "window is a flat pale glow"
+    "The same three bunches as at left recur in another order."
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rafter lashed to post, purlins and window frame",
+   "shows": "Sloping brace meeting a bound upright above the lattice window.",
    "wrong": [],
    "small": [
-    "lashing is a stack of rings"
+    "The grain turns sharply at the window corner."
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "rope coils, rails, post wrap and a fringed rolled mat slung on cords",
+   "shows": "Loops of rope beside a rolled woven mat slung above the bed.",
    "wrong": [],
    "small": [
-    "mat fringe is flat spiky cards"
+    "Loose ends beneath the roll look like angular flat strips."
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pelt on the bed, reed basket, tall baskets with rushes and roots, net and a white jar",
+   "shows": "Wall pelt, coiled line, long net and baskets behind the bedding.",
    "wrong": [],
-   "small": [
-    "white jar is very smooth and bright beside the rest",
-    "pelt on the bed lies stiff, its edge standing off into air"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "leather bag and gourd on the wall, hide on a ladder frame, rolled mat",
+   "shows": "Stitched bag, suspended bottle, hide stretching frame and a bedroll by the window.",
    "wrong": [],
    "small": [
-    "hide lies over its frame with no lacing to the rails"
+    "The pelt nearly fills the frame so its tension cords are hard to pick out."
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "bound window frame, post with rope wrap and reed wall",
+   "shows": "Bound window sill and a wrapped post against the reed wall.",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "rolled mat on a slatted bed end with woven blankets",
+   "shows": "Woven bolster and striped blanket on the low left cot.",
    "wrong": [],
-   "small": [
-    "blanket ends in a straight hard edge"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "bed edge, tipped basket, floor mats, low round table",
+   "shows": "Loose straw on layered mats between bed and knife table, with tipped basket beyond.",
    "wrong": [],
-   "small": [
-    "floor mats are flat cut-out cards lapping one another"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "low table, patched floor mats and the second bed blanket",
+   "shows": "Rim of table, straw and mat edges against the right cot.",
    "wrong": [],
    "small": [
-    "floor cloths read as flat rectangles laid as decals",
-    "right blanket has sharp faceted creases and a split-looking fold"
+    "A few long straw lengths look ruler straight."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "shaggy pelt over a blanket on the right bed against the reed wall",
+   "shows": "Ridge of fur over coarse bedding along the reed wall.",
    "wrong": [],
-   "small": []
+   "small": [
+    "The fur changes direction in abrupt bands along its crest."
+   ]
   }
  ],
- "enough": "these pictures show the whole of it"
+ "enough": "The named scene cameras show the occupied space, supports and fittings at full resolution."
 }
