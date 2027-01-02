@@ -2,7 +2,7 @@
 
 2 January 2027. Thirteen of seventeen passed. The lighter bank and all room revisions built and 17 tests passed.
 
-In hand, A test from world coordinates showed the horizon alone. shots.js now uses the explorer local positions again, so camera changes require repacking just that scene. Next repack the camp, verify the lake camera, read four comparisons.
+In hand, All 159 large pieces are in view. Repacked the camp before using the single-frame renderer and checked the corrected lake approach. The new draft/seen.json awaits cold readings. Next compare the four short ones, take two cold readings and check the pickup list.
 
 ## For the lead
 
