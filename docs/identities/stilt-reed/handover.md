@@ -1,8 +1,8 @@
-# Stilt-reed in progress
+# Stilt-reed handover
 
-All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
+All six outdoor scenes and nineteen interiors passed their studies. The kit scored 96.2. The latest checks gave the quilts 95 and 96, chart 96, awning 98, shade sail 96, villa wall 96, plaster 96 and back channel 95.
 
-In hand, The new picture and previous reading are in progress/views and draft/seen.json. Next fresh picture and closeup readings.
+The complete source and measured costs are on kits/id-stilt-reed. The rebuilt bank trunks are in lake.py. All 55 pictures have readings in draft/seen.json. The handover, main check and matching export are the release checks for this commit. Intake and shared changes are listed below.
 
 ## For the lead
 
@@ -56,6 +56,7 @@ Every square's own words are in `studies/close/<name>.json`, the pairs in the `.
 
 The second reading found two small differences after repair. In bone-post-8 the crown looks radial, but both the dome and its loose clay use the same planar map in bone.DOME_UV, x/4 and y/4 with a constant offset. No strip converges at the pole. In lake-table-10 the reader would prefer a side bench. I kept the selling counter on the same joists as the rest of the row for the clear path at the foot of the stair. The two added drying rails, one on the west wall and one above the rear shutter, are the herbalist’s working stock. These fittings and mats scored 97, 97 and 96 in their separate review.
 
+The final bank reading found no fault at walking distance. Small differences include sparse moss and a symmetrical fork in C3. A round plaster chip still recurs under some windows despite the staggered rear sheet origins. The plaster itself scored 96. The walk sampled 4,614 outdoor points and all nineteen rooms.
 ## Start here
 
 `docs/handover.md` at the root says what is needed: Blender and the NIF writer.
