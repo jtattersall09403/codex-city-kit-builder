@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, The build wrote 481 models and 29 sheets from the branch, with no tracked draft differences. The first layout run preceded model output so its missing files are inconclusive. Next pack the scenes and walk the complete export.
+In hand, The assembled build reproduces the inherited collision faults. FalseBank in leviathan_camp.py has the largest fall-through area. The original pictures come first to isolate what changed. Next draw all views and start with HuntersHutRoom.
 
 ## For the lead
 
