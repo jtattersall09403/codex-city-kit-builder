@@ -467,8 +467,8 @@ def basket_room():
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["fish"][1:]+ITEMS["bowls"][:2], "a red snapper on its side, a knife, a bowl", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "for sale", ITEMS["trade"], "river herbs in bottles for a buyer", "full")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["home"], "a flute, a toy turtle, a shell", "full")
-    for i, (n, q, why) in enumerate((("murk jar", 3.28, "drinking water"), ("fish basket", 3.68, "the day's catch"), ("tied sack", 4.02, "salt"), ("wicker basket", -.10, "fish skins, for boots"), ("small lidded basket", -.55, "hooks and gut"), ("rope coil", 1.03, "the trap's lines"))):
-        r.stand(f"store{i+1}", n, q, why, 3.05, keep=[(*w, .95), (-1.15, -.1, .7)], inner=1.7)
+    for i, (n, q, why) in enumerate((("murk jar", 3.28, "drinking water"), ("fish basket", 3.68, "the day's catch"), ("tied sack", 4.02, "salt"), ("wicker basket", -.10, "fish skins, for boots"), ("small lidded basket", -.38, "hooks and gut"), ("rope coil", 1.03, "the trap's lines"))):
+        r.stand(f"store{i+1}", n, q, why, 2.88, keep=[(*w, .95), (-1.15, -.1, .7)], inner=1.7)
     r.left = [dict(id="floor", at="zone:A", why="they climb out of the well here with a full creel")]
     r.gives = [dict(kind="service", what="quiet boots of fish skin, and the grandmother teaches how to go unheard", new=True)]
     return r

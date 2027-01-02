@@ -2,7 +2,7 @@
 
 2 January 2027. Eight of seventeen passed. HuntersHutRoom scored 96 and 96.67 and its export succeeded.
 
-In hand, The hut export succeeded with 481 models. In tower_shell.py the smoker, hide, rail and stores now have separate places. The camp gallery has suspension cords and a roof solid. Woven and floating floors follow the openings more closely. Next build and inspect BasketRoom and the collision report.
+In hand, The new floor edges left the cane basket and the lidded basket without level support. Their positions are revised in reed_island.py and tower_shell.py. Draft records are mid build. Next recheck their supports before writing models.
 
 ## For the lead
 
