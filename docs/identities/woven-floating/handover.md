@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, wide.py and shots.js draw the named views and two zooms from the local explorer. The first paint stopped on the required CC0 grass download. Next resume painting with network access and build.
+In hand, The build wrote 481 models and 29 sheets from the branch, with no tracked draft differences. The first layout run preceded model output so its missing files are inconclusive. Next pack the scenes and walk the complete export.
 
 ## For the lead
 
