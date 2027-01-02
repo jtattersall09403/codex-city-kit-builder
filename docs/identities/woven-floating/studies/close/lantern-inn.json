@@ -7,13 +7,13 @@
   "lantern-inn-3-right.jpg"
  ],
  "renders_sha": [
-  "29cdcef00850e2f3d7cf0f5532ec9329af0f56405ffcf2677736aa29aff99aa2",
-  "b9bfc83ac6a2d7540a0ad7bb4069179cbe442ee8390ab5fafb09eb0d73a3f9a8",
-  "646af9c6a9e3473b2ba94f0587e9a14eda0bc4225aef7f06e6c71b691afe1ff1"
+  "0e619c6b1800400361cbc71c0a33e8553938178d5c5dbd3415ac178e056ce2ba",
+  "ec6eaa6f0dbfee533cdbc76c43254a91cc4c24960f7e8b984c18a3023dd7528a",
+  "4e1689a7ad5500d4298b2e767fbb5a8708c4ff9a2abdc82f439ff2c160b235f8"
  ],
  "whole": {
-  "score": 92,
-  "says": "Strong stitched hide, bound arch, boats and working deck. Study has deeper wet fringes on raft and pilings, stronger door ironwork and more varied wear across the approach."
+  "score": 95,
+  "says": "Layered brass, varied stitched panels, thick bound door surround, working deck and two finely built boats carry the scene. Less surface wear at the waterline, especially on the posts, and a simpler ring collar."
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "Clouds and treetop",
    "ours": null,
    "render": 1,
-   "there": "No built subject",
-   "says": "Only sky and distant leaves.",
+   "there": "No built detail to pair",
+   "says": "Sky and distant foliage only",
    "score": null
   },
   {
@@ -35,8 +35,8 @@
     3.4
    ],
    "render": 1,
-   "there": "Rolled brass lip with tied rim under it",
-   "says": "Comparable layered section and finer ties, slightly smoother metal.",
+   "there": "Rolled metal flange with raised studs and tied rib ends",
+   "says": "More separate fittings here, slightly cleaner lip and one tiny detached stud at the left.",
    "score": 96
   },
   {
@@ -49,17 +49,17 @@
     3.4
    ],
    "render": 1,
-   "there": "Loop on tapered neck over shallow crown",
-   "says": "Study has finer collar shaping and wear. Two studs appear clear of our roof. Dark brass is intended.",
-   "score": 91
+   "there": "Round lifting eye on tapered stem over concentric ridges",
+   "says": "The study has a more articulated collar and more pitting. Ours has finer hardware around the rim.",
+   "score": 94
   },
   {
    "square": "A4",
    "shows": "Open sky with streaky cloud",
    "ours": null,
    "render": 1,
-   "there": "No built subject",
-   "says": "Only sky and clouds.",
+   "there": "Open sky",
+   "says": "Only cloud and sky",
    "score": null
   },
   {
@@ -68,7 +68,7 @@
    "ours": null,
    "render": 1,
    "there": "No built subject",
-   "says": "Far plants, water and haze only.",
+   "says": "Distant trees, mist and water",
    "score": null
   },
   {
@@ -81,9 +81,9 @@
     9.6
    ],
    "render": 2,
-   "there": "Bowed patched skins and tied ribs beside reed arch",
-   "says": "Bold irregular stitch edges and deep arch nearly equal the study. Fewer intermediate ties on vertical ribs.",
-   "score": 96
+   "there": "Painted fish and grain across irregular patches over lashed double arch",
+   "says": "Strong strand detail and deep trim, with softer seam relief than the study.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -95,22 +95,22 @@
     9
    ],
    "render": 3,
-   "there": "Shoal painted over seams behind a caged lamp",
-   "says": "Strong grain and lacing plus a more elaborate hanger offset slightly softer pigment edges.",
+   "there": "Sweeping shoal on joined skins beside caged light and bird sign",
+   "says": "The tied lantern bracket has especially good depth. Banner edges are straighter and less worn.",
    "score": 97
   },
   {
    "square": "B4",
    "shows": "Distant forest, tip of floating beacon and wicker trap",
    "ours": [
-    6.5,
+    4.9,
     7,
     8,
-    8.6
+    9.1
    ],
    "render": 3,
-   "there": "Buoy with faceted lamp on tied float",
-   "says": "The little beacon has full framing, suspension and float bindings.",
+   "there": "Ribbed trap and tripod light on bound reed float",
+   "says": "Distinct cage neck, struts and wrapped buoy carry at least as much construction detail.",
    "score": 100
   },
   {
@@ -123,9 +123,9 @@
     10
    ],
    "render": 1,
-   "there": "Chevron seat and tied bundles ending in frayed curl",
-   "says": "Comparable strand detail with richer loose ends, slightly angular outer bend.",
-   "score": 96
+   "there": "Chevron mat and bound bundles curling to loose fibres",
+   "says": "Richer frayed ends, slightly angular turn under stem.",
+   "score": 98
   },
   {
    "square": "C2",
@@ -137,9 +137,9 @@
     10
    ],
    "render": 1,
-   "there": "Weathered approach with some moss at edges",
-   "says": "Good grain and seams but little wet wear or growth trailing over the edge. Intact boards as planned.",
-   "score": 88
+   "there": "Grained boards, weeds and moss beside wrapped piling",
+   "says": "Good individual grain and grass between boards. Less varied damp wear and almost no trailing growth on the pile.",
+   "score": 94
   },
   {
    "square": "C3",
@@ -151,9 +151,9 @@
     10
    ],
    "render": 1,
-   "there": "Curved ribbed skiff with oar and thwart",
-   "says": "Well built interior. Study has more pronounced overlapping hull strakes and worn edges.",
-   "score": 92
+   "there": "Deep sided skiff with ribs, oar and cross seat",
+   "says": "Convincing fitted timbers with slightly less distinct plank edges and fewer scuffs.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -165,10 +165,10 @@
     10
    ],
    "render": 1,
-   "there": "Rope-wound upright with cut top and bare lower shaft",
-   "says": "Crisp cord twist but oversized even coils and smooth cut. Lacks clinging growth and rough crust below rope.",
-   "score": 79
+   "there": "Bark post with fat coils beside raised prow",
+   "says": "Study has encrusted shells and weed streaks down the lower post. Here it is bare and the top rope turn ends in a flat tab.",
+   "score": 83
   }
  ],
- "whole_sha": "9712733892c45bacde4d48a026cad87e1076a04486face3cde8f00056e3a6871"
+ "whole_sha": "4f18782cecc42e7c088d9cd237873d9f5e8f1531acb3ab46b8e5716af0a2b9d9"
 }

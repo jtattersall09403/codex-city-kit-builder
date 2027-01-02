@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Ten of seventeen passed. LanternRoom also passed furnishing after the per-storey reservation cure.
+2 January 2027. Eleven of seventeen passed. LanternRoom export succeeded at db0c8f74. Lantern inn now clears both reviews.
 
-In hand, The 398 near and 84 far models agree with the manifests. The stair in book_bells.py is clear but needs a longer landing. The remaining contacts are the bank apron, three roofs and a basket lid. Next retry the LanternRoom export and read the new island views.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next correct the bone tips, join the roof seams and give the loft a landing.
 
 ## For the lead
 
@@ -23,9 +23,9 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
 | BasketRoom | 96, 95.58 | A2 76 | hide moved, draw again |
-| leviathan-camp | 85, 85.33 | skull, ties, bone tips | changed since |
+| leviathan-camp | 92, 92.42 | bone tips, placement | short |
 | tower-and-shell | 90, 91.58 | door, panels | changed since |
-| lantern-inn | 92, 92.78 | sign, straps | short |
+| lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |
 | TowerHall | 91, 92.08 | B4 70 | changed since |
 | ShellRoom | 89, 91.08 | C2 74 | changed since |
@@ -60,9 +60,9 @@ So the first work is to draw all pictures, look, take out what went wrong, then 
 | reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
 | TowerHall | 91, 92.08 | B4 70 | changed since |
 | HullStore | 95, 95.42 | see studies/close | passed |
-| lantern-inn | 92, 92.78 | sign, straps | short |
+| lantern-inn | 95, 95.11 | see studies/close | passed |
 | tower-and-shell | 90, 91.58 | door, panels | changed since |
-| leviathan-camp | skull and door patches | paint the sockets in `carve.py` | the baked skull sheet: an edge at every island |
+| leviathan-camp | 92, 92.42 | bone tips, placement | short |
 
 ## Checks at the pause
 

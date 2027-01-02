@@ -8,43 +8,43 @@
   "lantern-inn-3-right.jpg"
  ],
  "renders_sha": [
-  "67e94deb53ad09b5e6bd41b695de5521c844b7ac636385b582f00a6ca2ed1c63",
-  "253af5b7257d4a3a02b9a5c0866fa841cefa28a50049fac7f802e0bd7241db0d",
-  "29cdcef00850e2f3d7cf0f5532ec9329af0f56405ffcf2677736aa29aff99aa2",
-  "2bda56630ad5f5aae9627c7f8371bb982f5df416a02b1a115b1f3a0a0aa06ceb",
-  "b9bfc83ac6a2d7540a0ad7bb4069179cbe442ee8390ab5fafb09eb0d73a3f9a8",
-  "646af9c6a9e3473b2ba94f0587e9a14eda0bc4225aef7f06e6c71b691afe1ff1"
+  "c467bb0e621a337ccc224df39f9b2ff134d60d8efe6ebba98f626409ace77f92",
+  "d2b6daace826d701f1a7e940d8b61501a0b5bd79f4f50985f6185287b7de9a18",
+  "0e619c6b1800400361cbc71c0a33e8553938178d5c5dbd3415ac178e056ce2ba",
+  "d074a47ef0782eb8b2654c6ab5b4572f739fdb560e4d79a13aed10cfc273ab67",
+  "ec6eaa6f0dbfee533cdbc76c43254a91cc4c24960f7e8b984c18a3023dd7528a",
+  "4e1689a7ad5500d4298b2e767fbb5a8708c4ff9a2abdc82f439ff2c160b235f8"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Hide grain and stitch detail carry around the back. Raft lacks deep hanging water growth and wet lower bundles."
+   "score": 96,
+   "says": "Layered cap and sewn paintings hold up from across the channel. Less weed trails from the float."
   },
   {
    "render": 2,
-   "score": 90,
-   "says": "Full working shore with layered shelter and racks, but repeated log seams and angular rope stand out."
+   "score": 96,
+   "says": "Rich bindings and drying gear fill the approach, with slightly more uniform timber grain."
   },
   {
    "render": 3,
-   "score": 92,
-   "says": "Strong silhouette and skin patchwork. Door straps are hair-thin, posts and waterline show little encrustation."
+   "score": 95,
+   "says": "The door surround, boats and panel work carry the view. Piling bases and raft edge lack some wet growth."
   },
   {
    "render": 4,
-   "score": 90,
-   "says": "Wall and raft read well from side. Banner distortion and plain rail joints stand out."
+   "score": 95,
+   "says": "The woven traps, wall pictures and fitted landing have depth. The rail joints and sign edge are simpler."
   },
   {
    "render": 5,
-   "score": 91,
-   "says": "Rich bindings and grain on hide and reed, stepped door gaps and barely visible hardware."
+   "score": 95,
+   "says": "The thick bound entry, individual strands and hide grain stand up close. Some softer stitches and isolated rim hardware."
   },
   {
    "render": 6,
-   "score": 92,
-   "says": "Fine lamp and hide detailing. Detached stud, stiff sign and thin exposed waterline strip weaken close view."
+   "score": 95,
+   "says": "The lamp has fine fittings and the deck is fully equipped. The hanging panel is flatter and the float fringe thinner."
   }
  ],
  "squares": [
@@ -58,18 +58,16 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "Turned cap lip and tucked hide ribs",
+   "shows": "Rivets along rolled lid over vertical ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Brass lifting loop and cone over patched panels",
+   "shows": "Lifting hoop, flared base and upper patches",
    "wrong": [],
-   "small": [
-    "Tiny isolated studs appear above roof"
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -88,7 +86,7 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Boat motif, stitched skins, jars and tied raft rim",
+   "shows": "Boat painting crossing sewn skins, jars and mooring",
    "wrong": [],
    "small": []
   },
@@ -102,7 +100,7 @@
   {
    "render": 1,
    "square": "B4",
-   "shows": "Mooring line tied to offshore stake",
+   "shows": "Tree island beyond slack tether",
    "wrong": [],
    "small": []
   },
@@ -118,7 +116,7 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Lily pads beneath mooring",
+   "shows": "Water lilies below bound rim and pile",
    "wrong": [],
    "small": []
   },
@@ -132,11 +130,9 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "Rush clumps in water",
+   "shows": "Reed clumps in front of raft edge",
    "wrong": [],
-   "small": [
-    "Repetitive angles in stalks"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -148,14 +144,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Loop and raised centre on seamed brass cap",
+   "shows": "Metal hoop and ridged cone with fastenings",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Roof edge above trees",
+   "shows": "Pale sky with sliver of eaves",
    "wrong": [],
    "small": []
   },
@@ -169,21 +165,21 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Bundled arch shelter under patterned yard",
+   "shows": "Patterned yard above round reed shelter",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Glowing patched panels, drying frame, goods by entry",
+   "shows": "Fish and sail painted over stitches behind drying frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Door arch, lamps and approach bridge",
+   "shows": "Arched doorway, hanging light and approach to inn",
    "wrong": [],
    "small": []
   },
@@ -197,36 +193,34 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "Cot inside shelter and bank with logs",
+   "shows": "Bench under shelter and shore behind timber",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Reed bow beyond tied logs",
-   "wrong": [
-    "Abrupt transverse grain breaks repeat down logs"
-   ],
-   "small": []
+   "shows": "Tied logs in front of canoe",
+   "wrong": [],
+   "small": [
+    "Similar dark bark marks at regular intervals"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Pier and lashed logs",
-   "wrong": [
-    "Rope stands up in a polygonal bridge over top log and bark has repeated hard seams"
-   ],
-   "small": []
+   "shows": "Rope over stack of logs beneath walkway",
+   "wrong": [],
+   "small": [
+    "Upper rope bows clear of log briefly"
+   ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Chest on dock beside lamp foot and woodpile",
+   "shows": "Chest by lamp foot and end of jetty",
    "wrong": [],
-   "small": [
-    "Small wood disk barely visible in sand"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -238,20 +232,18 @@
   {
    "render": 3,
    "square": "A2",
-   "shows": "Rim and neck of loop",
+   "shows": "Rolled cap and left side of lifting ring",
    "wrong": [],
    "small": [
-    "Small stud clear of rim silhouette"
+    "A rim stud sits a few pixels off the left silhouette"
    ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Loop and rolled metal eave",
+   "shows": "Ring foot above layers of metal and ribs",
    "wrong": [],
-   "small": [
-    "Stud appears detached above cap"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -270,23 +262,21 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Fringed bundle and rack against fish wall, tied door arch",
+   "shows": "Straw hanger, fish panels and sheaf above arch",
    "wrong": [],
-   "small": [
-    "Dark triangular gaps above stepped door planks"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Lamp beside painted wall and narrow sign",
+   "shows": "Lamp bracket over painted curving motif and sign",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Islet, reeds and marker lamp",
+   "shows": "Beacon tip under trees and reed beds",
    "wrong": [],
    "small": []
   },
@@ -309,17 +299,17 @@
   {
    "render": 3,
    "square": "C3",
-   "shows": "Ribbed skiff against rope post and raft fringe",
+   "shows": "Bound piling against open boat and reed float",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Boat stem, tied posts and lily pads",
+   "shows": "Tethered prow by thick rope turns on jetty post",
    "wrong": [],
    "small": [
-    "Very flat cuts on post tops"
+    "A flat tab protrudes at the top rope turn"
    ]
   },
   {
@@ -332,23 +322,23 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "Sun and left eave",
+   "shows": "Sun and outside tip of cap",
+   "wrong": [],
+   "small": [
+    "Tiny separate stud off left rim"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Ring silhouette and ridged metal roof",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
-   "square": "A3",
-   "shows": "Finial and roof edge",
-   "wrong": [],
-   "small": [
-    "Small studs silhouetted clear of cap"
-   ]
-  },
-  {
-   "render": 4,
    "square": "A4",
-   "shows": "Corner of metal lip",
+   "shows": "Right rim with sky above",
    "wrong": [],
    "small": []
   },
@@ -362,17 +352,15 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "Two overlapping lamp arms, buoy and bridge",
+   "shows": "Hanging shades above landing with distant beacon",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Heron banner in front of painted wall",
-   "wrong": [
-    "Heron visibly stretched sideways on rigid rectangular sheet compared with wall bird"
-   ],
+   "shows": "Heron skin sign and painted hides behind deck cargo",
+   "wrong": [],
    "small": []
   },
   {
@@ -385,39 +373,37 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Fish trap, lashed support and dock gap",
+   "shows": "Tied diagonal timber by trap on boards",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Boat behind rail end and wrapped pile",
+   "shows": "Skiff beyond pile and low rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Rail in front of raft",
-   "wrong": [
-    "Crossbar passes straight through post with no visible joinery"
-   ],
-   "small": []
+   "shows": "Slender handrail in front of raft and tether post",
+   "wrong": [],
+   "small": [
+    "Rail crosses upright without visible fixing"
+   ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Rail below raft rim",
+   "shows": "Grained rail and underside of reed float",
    "wrong": [],
-   "small": [
-    "Diagonal texture break on rail"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Mast tip and patterned sail",
+   "shows": "Top of mast with bound patterned spar",
    "wrong": [],
    "small": []
   },
@@ -431,23 +417,23 @@
   {
    "render": 5,
    "square": "A3",
-   "shows": "Laced hide tucked below brass rim",
+   "shows": "Brass rim above tight stitches",
+   "wrong": [],
+   "small": [
+    "Small fastener clearly separated from left edge when enlarged"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Laces across patches under eaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
-   "square": "A4",
-   "shows": "Stitches and ribs above grain emblem",
-   "wrong": [
-    "Stud sits clear of roof"
-   ],
-   "small": []
-  },
-  {
-   "render": 5,
    "square": "B1",
-   "shows": "Rolled sail and stays against trees",
+   "shows": "Mast and lines against island",
    "wrong": [],
    "small": []
   },
@@ -470,11 +456,11 @@
   {
    "render": 5,
    "square": "B4",
-   "shows": "Bound arch and grain emblem",
-   "wrong": [
-    "Stepped square board ends leave triangular holes below arch"
-   ],
-   "small": []
+   "shows": "Sheaf above tied double arch",
+   "wrong": [],
+   "small": [
+    "Outer bundle has an angular crown"
+   ]
   },
   {
    "render": 5,
@@ -504,25 +490,25 @@
   {
    "render": 5,
    "square": "C4",
-   "shows": "Bound jamb, plank door and ring",
-   "wrong": [
-    "Straps are thin lines without clear hinge ends or fasteners"
-   ],
-   "small": []
+   "shows": "Riveted planks and bound jamb on threshold",
+   "wrong": [],
+   "small": [
+    "No obvious outside pull on door"
+   ]
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Rim above stitched hides",
-   "wrong": [
-    "Right stud hangs clear of roof edge"
-   ],
-   "small": []
+   "shows": "Upper stitched hides and small brass fittings",
+   "wrong": [],
+   "small": [
+    "A tiny stud hovers above rim line"
+   ]
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Lashings under eave and shoal",
+   "shows": "Overhanging metal above curved wall and lashings",
    "wrong": [],
    "small": []
   },
@@ -543,25 +529,23 @@
   {
    "render": 6,
    "square": "B1",
-   "shows": "Braced lamp and arch",
-   "wrong": [
-    "Square plank ends leave holes under arch"
-   ],
+   "shows": "Caged lantern on braced tied crossarm",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Shoal and top of sign",
+   "shows": "Painted hide behind bird standard",
    "wrong": [],
    "small": [
-    "Gap under sign crossbar without visible suspension"
+    "Straight top of banner has no visible ties"
    ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Sign edge and distant trunks",
+   "shows": "Trees above rushes with sign corner",
    "wrong": [],
    "small": []
   },
@@ -575,29 +559,25 @@
   {
    "render": 6,
    "square": "C1",
-   "shows": "Door pull beside post and paddles",
-   "wrong": [
-    "Wire-thin straps across door lose definition against grain"
-   ],
+   "shows": "Door base, post and upright paddles",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Heron sign over cargo and rope",
+   "shows": "Jars against wicker and coiled rope under sign",
    "wrong": [],
-   "small": [
-    "Very stiff flat sign face"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Trap, buoy and raft edge",
-   "wrong": [
-    "Narrow strip arcs away from raft with open water showing through"
-   ],
-   "small": []
+   "shows": "Trap on raft edge beside pile and floating light",
+   "wrong": [],
+   "small": [
+    "Narrow outer strip appears separated from reed rim"
+   ]
   },
   {
    "render": 6,
