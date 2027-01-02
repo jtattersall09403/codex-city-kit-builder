@@ -2,7 +2,7 @@
 
 2 January 2027. Thirteen of seventeen passed. The lighter bank and all room revisions built and 17 tests passed.
 
-In hand, The initial selector edit duplicated the filter inside the zoom loop. Verified one single frame, seven views of the camp with zooms and all handover views in wide.py. Next draw the lake frame and read the new pictures.
+In hand, A test from world coordinates showed the horizon alone. shots.js now uses the explorer local positions again, so camera changes require repacking just that scene. Next repack the camp, verify the lake camera, read four comparisons.
 
 ## For the lead
 
