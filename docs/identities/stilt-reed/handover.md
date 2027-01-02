@@ -2,7 +2,7 @@
 
 All 25 studies passed before cold review. The follow-up reader passed the roof at 96 and found the awning rail at 92. The guard bedding at 90, rear roots at 91 and shop chart at 88 have new work for review.
 
-In hand, The original throws still bridged the rail. Fitted covers in gear.py follow the sling and save 15372 room triangles. The rear posts in lake.py have arched knees and individual forks. The awning poles in handworn.py now stand outside the cloth. Next build and inspect the changed bedding, rear posts, awning and copyist chart.
+In hand, Both tests in tests/test_stilt_reed.py pass. The second reader found no broken pictures on the repaired set. The two small remaining points are answered under Cold review. The isolated checker passed before the latest chart and bedding changes. Next check the cost and draw four final changes then rerun both gates.
 
 ## For the lead
 
@@ -51,6 +51,10 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 
 Every square's own words are in `studies/close/<name>.json`, the pairs in the `.jpg` beside it.
 
+
+## Cold review
+
+The second reading found two small differences after repair. In bone-post-8 the crown looks radial, but both the dome and its loose clay use the same planar map in bone.DOME_UV, x/4 and y/4 with a constant offset. No strip converges at the pole. In lake-table-10 the reader would prefer a side bench. I kept the selling counter on the same joists as the rest of the row for the clear path at the foot of the stair. The two added drying rails, one on the west wall and one above the rear shutter, are the herbalist’s working stock. These fittings and mats scored 97, 97 and 96 in their separate review.
 
 ## Start here
 

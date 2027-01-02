@@ -313,3 +313,26 @@ def test_fine_eaves_use_more_bundles_on_the_same_plan():
     assert coarse.count < fine.count < 40000
     for a,b in zip(coarse.hulls, fine.hulls, strict=True):
         np.testing.assert_allclose(a,b)
+
+
+def test_guard_quilts_stay_between_the_rails_and_short_of_the_pillow():
+    import gear
+    for length, seed in ((.94, 7), (1.31, 13)):
+        quilt = gear.sling_cover(length, seed)
+        low, high = quilt.bounds()
+        assert min(low[1], -high[1]) > -.36
+        assert -.94 < low[0] < high[0] < .63
+        assert low[2] < .44 and high[2] < .60
+        assert quilt.count <= 6000
+
+
+def test_bank_roots_keep_the_same_dressed_bearing():
+    import lake
+    from stock import BARK
+    def vertices(bank):
+        m = lake.trunk(seed=2, buttressed=bank)
+        assert m.count < 2500
+        return m.merged()[BARK.mat][0].reshape(-1,3)
+    front, rear = vertices(False), vertices(True)
+    np.testing.assert_allclose(front[front[:,2]>2.5], rear[rear[:,2]>2.5])
+    assert not np.array_equal(front[front[:,2]<.5], rear[rear[:,2]<.5])
