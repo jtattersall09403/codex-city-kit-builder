@@ -1,0 +1,171 @@
+{
+ "leave": "The small house on the right with its own stair: ours is the divers' camp, a roofless ruin on a low step. The far left wing of the pyramid that runs out of the picture. What lies under the water: the preview's water hides it.",
+ "study_sha": "651eab3b7488c6e3ec12f05517c81e95a3ebfb3382d9f31ffd03118cadd00d0d",
+ "renders": [
+  "temple-from-the-lake.jpg",
+  "temple-foot-of-the-stair.jpg",
+  "temple-from-the-bank.jpg",
+  "temple-at-the-temple-door.jpg"
+ ],
+ "renders_sha": [
+  "65b81515672aa59984333302b8e5c8d36bc17fdceb73f4453a8c9d609c119e69",
+  "7f50ced04fc91aede824dd38472f67ba45eb038c14ab408f1325a8dc1d04e110",
+  "d87f47c3bd0f16effd0b1118cf775bed1dd31cf87918571af134dda21216021a",
+  "db45eb4eb7678047c64c4209472e4ac91a56ec641578a4b0435c4917976b5599"
+ ],
+ "whole": {
+  "score": 95,
+  "says": "The temple has richly layered masonry, carved jaws, worn stairs and a detailed summit. The main loss is at the collapsed corner where rigid roots span the masonry and the debris fills the hollow beneath the ledge."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Forest canopy and branches high above the break.",
+   "ours": null,
+   "render": 1,
+   "there": "No paired surface.",
+   "says": "Only canopy above the masonry.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Summit sanctuary with a deep entrance, layered geometric cornice, stepped parapet and inset masonry.",
+   "ours": [
+    1.8,
+    1.3,
+    8.5,
+    7.8
+   ],
+   "render": 4,
+   "there": "Double recessed frieze, staggered coping, framed openings and inscribed jambs flanked by bowls.",
+   "says": "Ours has greater depth in the frieze, richer entrance carving and convincing rough joints.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "At lower left, the upper right stair coping with worn blocks abutting the terrace.",
+   "ours": [
+    4,
+    6.8,
+    6.5,
+    10
+   ],
+   "render": 4,
+   "there": "Rounded coping with a deep seam, lichen speckles and glyphs on the adjoining edge.",
+   "says": "Ours matches the worn profile and adds fine grain and distinct carved marks.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Canopy and edge of the separate house roof.",
+   "ours": null,
+   "render": 1,
+   "there": "No paired surface.",
+   "says": "Canopy and excluded house.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "At the broken terrace, roots descend from the trunk into cracks and hook over ragged block ends beside the excluded wing.",
+   "ours": [
+    1.4,
+    4.4,
+    3.65,
+    6.37
+   ],
+   "render": 1,
+   "there": "Ridged branching roots cross cracked blocks and fork down the terrace.",
+   "says": "The study has more convincing root contact. Thick strands in ours lift clear of the stones and meet the trunk in separate pointed ends. The broken blocks have fine cracks.",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "Cutaway terraces left of the stairs with a deep breach, carved borders, stained recessed panels and fallen blocks.",
+   "ours": [
+    0.8,
+    3.55,
+    4.24,
+    7.8
+   ],
+   "render": 2,
+   "there": "Painted panels and hanging growth above a slope of small rubble and staggered block ends.",
+   "says": "The study has a deeper undercut below a broken projecting ledge with fine roots in the hollow. Ours has rich loose stone but the breach reads as a shallow filled slope.",
+   "score": 89
+  },
+  {
+   "square": "B3",
+   "shows": "Stair flight with worn edges, segmented cheeks and a projecting carved open jaw with curled cheek ornament.",
+   "ours": [
+    4,
+    3.65,
+    7.9,
+    8.3
+   ],
+   "render": 2,
+   "there": "Jointed mossy flight between broad coping stones with scaled open jaws and fans of pointed feathers.",
+   "says": "Ours matches the relief and wear, with more fine sculpture on the jaw and crest.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Separate small house with a broad carved cornice, red joints, low platform and stair.",
+   "ours": null,
+   "render": 1,
+   "there": "The independent house has no pairing.",
+   "says": "The camp replaces this house by design.",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "Splayed root tips crossing fallen stone and broken paving into the lake.",
+   "ours": [
+    1.15,
+    5.55,
+    4.44,
+    7
+   ],
+   "render": 1,
+   "there": "Roots drape over displaced blocks, one running straight along the rim before turning down.",
+   "says": "The study has more delicate tapering forks gripping rubble. Ours has angular turns and fewer thin branches at the tips, with comparably varied fallen stone.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "Low masonry apron along the base of the wall, with stained joints and a worn lip.",
+   "ours": [
+    1.6,
+    6.75,
+    4.28,
+    8.05
+   ],
+   "render": 2,
+   "there": "Broken coping above a framed band of faded symbols between exposed blockwork and stairs.",
+   "says": "Ours has deeper breaks and painted detail, though the exposed lip has less fine pitting.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Last exposed stair treads and coping ends at the waterline.",
+   "ours": [
+    4.23,
+    6.8,
+    7.95,
+    8.41
+   ],
+   "render": 2,
+   "there": "Staggered joints across softly rounded stained treads, with broad sloped blocks at both ends.",
+   "says": "Ours matches the surface wear and adds irregular seams on the visible treads. Submerged work excluded.",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "Water with a sliver of the separate stair and shore.",
+   "ours": null,
+   "render": 1,
+   "there": "No paired surface.",
+   "says": "Water and excluded house stair.",
+   "score": null
+  }
+ ],
+ "whole_sha": "adfea9a3c0522dba738bce525d65345e90373ba9fbe349d0ebecb4abddc0f6b0"
+}

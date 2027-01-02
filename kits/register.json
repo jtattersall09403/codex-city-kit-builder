@@ -342,7 +342,7 @@
     "ysan"
    ],
    "by": "kits lane xanmeer",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "evidence": "docs/identities/xanmeer/requirements.md",
    "repo": "kits",
    "branch": "kits/id-xanmeer",
@@ -351,32 +351,28 @@
     "cities/show-xanmeer"
    ],
    "score": {
-    "is": 92.4,
-    "passed": 7,
-    "of": 11,
+    "is": 95.7,
+    "passed": 14,
+    "of": 14,
     "unread": [],
-    "short": {
-     "WaterHall": 83.7,
-     "QuarryCave": 84,
-     "drowned-temple": 89,
-     "IdolHall": 89
-    },
+    "short": {},
     "from": "cities/show-xanmeer",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    },
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "1 January 2027: 1,085 models, 1,481,154 triangles for the four scenes, seven rooms and thirteen furnished spaces; no model over its kind (docs/cost.md)",
+   "cost": "2 January 2027, 1,730 models with 2,375,905 triangles across five scenes, nine rooms and thirteen furnished open spaces. Includes 69 alternate entries.",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
    "pieces": "43 functions that take their sizes: outside 25, inside 3, fittings 15, and 14 furnishing groups",
-   "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
+   "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py. For the waterworks see cities/show-xanmeer/reservoir.py and alternates.py.",
    "parts": [
-    "kits/xanmeer-stone/"
+    "kits/xanmeer-stone/",
+    "cities/show-xanmeer/furnish_check.py"
    ],
    "borrows": [
     {
@@ -633,21 +629,21 @@
     "tribal-camp-m2-m71"
    ],
    "by": "kits lane xanmeer",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "evidence": "docs/identities/xanmeer/requirements.md",
    "repo": "kits",
    "branch": "kits/id-xanmeer",
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "1 January 2027: 1,085 models, 1,481,154 triangles for the four scenes, seven rooms and thirteen furnished spaces; no model over its kind (docs/cost.md)",
+   "cost": "2 January 2027, 1,730 models with 2,375,905 triangles across five scenes, nine rooms and thirteen furnished open spaces. Includes 69 alternate entries.",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
-   "pieces": "3 functions over the other two kits' pieces (drown, silt, egg_tier), and 2 furnishing groups",
-   "take": "kits/drowned-xanmeer/USE.md; the worked example is hall() in cities/show-xanmeer/temple.py",
+   "pieces": "Drowning, silt and egg tiers, two furnishing groups, sluice, rain trough, pipe, collector, cistern, grille, ridge, wet print, vessel, collar and nest",
+   "take": "kits/drowned-xanmeer/USE.md; the worked example is hall() in cities/show-xanmeer/temple.py. For the waterworks see cities/show-xanmeer/reservoir.py and alternates.py.",
    "folders": [
     "kits/drowned-xanmeer",
     "cities/show-xanmeer"
@@ -657,21 +653,20 @@
     "xanmeer-ruin"
    ],
    "score": {
-    "is": 92.4,
-    "passed": 7,
-    "of": 11,
+    "is": 95.7,
+    "passed": 14,
+    "of": 14,
     "unread": [],
-    "short": {
-     "WaterHall": 83.7,
-     "QuarryCave": 84,
-     "drowned-temple": 89,
-     "IdolHall": 89
-    },
+    "short": {},
     "from": "cities/show-xanmeer",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    },
    "lends": [
     "`drown` puts any kit's piece under water"
+   ],
+   "parts": [
+    "kits/drowned-xanmeer/drowned.py",
+    "kits/drowned-xanmeer/hydraulics.py"
    ]
   },
   {
@@ -2663,13 +2658,13 @@
    "kind": "family",
    "state": "exported",
    "by": "kits lane xanmeer",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "repo": "kits",
    "branch": "kits/id-xanmeer",
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "1 January 2027: 1,085 models, 1,481,154 triangles for the four scenes, seven rooms and thirteen furnished spaces; no model over its kind (docs/cost.md)",
+   "cost": "2 January 2027, 1,730 models with 2,375,905 triangles across five scenes, nine rooms and thirteen furnished open spaces. Includes 69 alternate entries.",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
@@ -2687,8 +2682,8 @@
     "culture.sky-blue",
     "delve"
    ],
-   "pieces": "30 functions that take their sizes: ruins 9, halls 4, carved 4, relics 13, and 9 furnishing groups",
-   "take": "kits/xanmeer-ruin/USE.md; worked examples temple.py, lamp.py and pit.py in cities/show-xanmeer",
+   "pieces": "Vaults, passages, ruins, reliefs, idols, furnishings, picture gates, mural courses, ramps, shutters, stairs, rails, wheel, chain drive, weights, levers and traps",
+   "take": "kits/xanmeer-ruin/USE.md; worked examples temple.py, lamp.py and pit.py in cities/show-xanmeer. For the waterworks see cities/show-xanmeer/reservoir.py and alternates.py.",
    "folders": [
     "kits/xanmeer-ruin",
     "cities/show-xanmeer"
@@ -2723,18 +2718,13 @@
     "tribal-camp-m9-m70"
    ],
    "score": {
-    "is": 92.4,
-    "passed": 7,
-    "of": 11,
+    "is": 95.7,
+    "passed": 14,
+    "of": 14,
     "unread": [],
-    "short": {
-     "WaterHall": 83.7,
-     "QuarryCave": 84,
-     "drowned-temple": 89,
-     "IdolHall": 89
-    },
+    "short": {},
     "from": "cities/show-xanmeer",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    },
    "lends": [
     "any old or broken stone place: `moss_skin` (moss over an edge, step, wall or floor), `vault(worn=, lined=)`, `roots(bole=)`, `trail`, `cut_fall`, `rubble` with `scree`, the thieves' `tripod`, `hoist`, `cargo`, `saw`; the vakka stone for any Argonian shrine"

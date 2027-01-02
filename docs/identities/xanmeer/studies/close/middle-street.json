@@ -1,0 +1,175 @@
+{
+ "leave": "The puddles: the game's own rain makes them. The fruit laid along a wall top. The pitted cube in the foreground, which is no known thing. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and food, jars, baskets, table and benches, cauldron, loom, mats and what lies on them, crops and flowers.",
+ "study_sha": "1ec72c8abf04c41e22be3c16f35c0d4c252eec90032f044ccbb8ab9a52934e37",
+ "renders": [
+  "street-the-middle-street.jpg"
+ ],
+ "renders_sha": [
+  "59b1c603cf2423dd12ee1f579e6b63c12e5d048ff5b2b1ec556b41ce5aacd807"
+ ],
+ "whole": {
+  "says": "The carved arcade, painted roofline, canopy and goods have comparable depth and fullness. The foreground beds and walkway lose some of that richness in long straight edges, sparse seam growth and isolated fronds.",
+  "score": 95
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Tendrils descending over a chipped painted wave band between stepped ledges.",
+   "ours": [
+    0,
+    0,
+    2.7,
+    2.2
+   ],
+   "render": 1,
+   "there": "Vines overlap weathered tile, curled wave motifs and deep stepped trim.",
+   "says": "The worn pigment, visible joints and individually hanging leaves equal the study.",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "Raised roof course with vines and a glimpse of cloth over a pole.",
+   "ours": [
+    2.7,
+    0.5,
+    4.8,
+    3
+   ],
+   "render": 1,
+   "there": "Striped fringed cloth hangs across a stepped roof crowded with trailing foliage.",
+   "says": "Our layered fringe and leaves add depth over a similarly finished cornice.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Sky and treetops.",
+   "ours": null,
+   "render": 1,
+   "there": "No built counterpart.",
+   "says": "Sky and distant trees only.",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "Sky and distant canopy.",
+   "ours": null,
+   "render": 1,
+   "there": "No built counterpart.",
+   "says": "Sky and distant canopy only.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Square pier with layered capital, diagonal tool marks and inset emblem against rough masonry.",
+   "ours": [
+    0.6,
+    1.9,
+    2.9,
+    6.7
+   ],
+   "render": 1,
+   "there": "Double capital, carved figures on adjoining faces, mottled shaft and thick base.",
+   "says": "The relief and wear are richer, with equally distinct massing.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Colonnade ending at a recessed doorway with hanging goods, wood pile and pots.",
+   "ours": [
+    3,
+    2.6,
+    5.3,
+    6.2
+   ],
+   "render": 1,
+   "there": "Two carved piers, irregular blockwork, stacked timber, hanging cloth and goods along the mat.",
+   "says": "The pillars and wall have strong relief and the bay is full, though the recessed entrance reads less clearly.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Red cloth canopy sagging between poles with hanging panels and a second frame beyond.",
+   "ours": [
+    4.4,
+    3,
+    6.8,
+    5.3
+   ],
+   "render": 1,
+   "there": "Canopy on lashed timber, draped striped cloth, a second frame and goods along the walk.",
+   "says": "Rope bindings, woven surfaces and hanging folds give at least equal depth.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Low riverside parapet with raised end stones and vines.",
+   "ours": [
+    7.5,
+    4.4,
+    8.9,
+    5.4
+   ],
+   "render": 1,
+   "there": "Stepped pale end post with short lengths of wall showing through leaves.",
+   "says": "The stone grain and stepped cap read well. Growth obscures more of the joints here.",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "Worn paving beneath a long stocked mat with weeds around the pillar foot.",
+   "ours": [
+    1.6,
+    5.3,
+    4.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "Mottled flags with scattered shoots, grouped jars and stocked mat beside the pier.",
+   "says": "The display is full. The study has more continuous creeping growth at the foot and rougher seams.",
+   "score": 94
+  },
+  {
+   "square": "C2",
+   "shows": "Irregular stone pavement with deep seams and spreading growth beside the omitted cube.",
+   "ours": [
+    2,
+    6.7,
+    4.6,
+    9
+   ],
+   "render": 1,
+   "there": "Offset flags with green staining and shoots at wide joints.",
+   "says": "The study has more broken contours, branching cracks and fine growth tracing the joints. Several of our bevels meet in long straight wedges.",
+   "score": 89
+  },
+  {
+   "square": "C3",
+   "shows": "Bed corners with recessed joints, rounded cap and pitted faces beside a narrow path.",
+   "ours": [
+    5.8,
+    5.4,
+    7.4,
+    7.3
+   ],
+   "render": 1,
+   "there": "Pitted caps across the path, a long greenish curb and sparse hanging fronds.",
+   "says": "The study shows more joint depth and rounded individual stones. The nearest long face looks continuous and two hanging fronds appear detached.",
+   "score": 87
+  },
+  {
+   "square": "C4",
+   "shows": "Long stone bed edging with a thin inner partition meeting a thicker wall, exposed soil.",
+   "ours": [
+    6.6,
+    5.35,
+    8.3,
+    6.8
+   ],
+   "render": 1,
+   "there": "Parallel stone strips around coarse soil with small stepped posts.",
+   "says": "The posts show wear. The long rims have much less variation in profile, fewer visible joints and more abrupt bevels than the study.",
+   "score": 90
+  }
+ ],
+ "whole_sha": "0254b8e3c6cb7ed6eb3f21d82d1be7851d334a574c42056daf631841a6c8de79"
+}

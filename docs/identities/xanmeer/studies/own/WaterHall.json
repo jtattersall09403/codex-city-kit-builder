@@ -1,0 +1,668 @@
+{
+ "renders": [
+  "WaterHall-from-the-door.jpg",
+  "WaterHall-back-to-the-door.jpg",
+  "WaterHall-from-the-west-ledge.jpg",
+  "WaterHall-out-of-the-pool.jpg",
+  "WaterHall-the-sealed-door.jpg",
+  "WaterHall-the-star-chamber.jpg",
+  "WaterHall-the-way-under-the-ledge.jpg"
+ ],
+ "renders_sha": [
+  "23874836b8508a960a00b2023a866fdce08edcfce863a757243fb100da8a418f",
+  "7a11cc817dc2ad4ce985d1f77bf7bcc29dea22c8056a508deddd019facfe5911",
+  "a6968ee708f02aaa83a1c71afecbcad6a7c20b8f4b566360829ef0df300daf61",
+  "7d8c37b1fb4152efe1f7c62d8491a741cecc2d213060e528e18d9e78d644981f",
+  "2cef6b378940f01394a331570bcde5e9ca1658c809a7027582ec0cbed07089e6",
+  "d36879b2619f7a929c90caabab5b2a14503fdd5e147c96afd3ae7cc6e39ba2fb",
+  "acca998764a761b43026ea99bcbd060ab938db9fd2e195458a2a517b7cc00bbc"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Layered roof, individual scales, reliefs and full ledges carry detail from foreground to disk. Roof courses are slightly regular."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "The recesses, braziers and vessels frame a clear route to the door. The root fork and contact with the coping look less natural up close."
+  },
+  {
+   "render": 3,
+   "score": 97,
+   "says": "The disk has relief and patina, with a stocked altar, flanking niches and roots descending across multiple masonry levels. Stair staining is more uniform."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "Deep stocked recesses, leaning tablets, patterned platform, mat and offerings give comparable detail and fullness."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "The incised seal, scaled coils, pitted wall and uneven threshold give rich detail around an appropriately clear approach. A few paving cracks look drawn."
+  },
+  {
+   "render": 6,
+   "score": 96,
+   "says": "The corbels, recessed statues, furnished altar and irregular paving carry the detail even across the open approach."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The low passage has deeply stepped masonry, varied pitting, inset glyph bands and worn stairs. The clear floor suits its use."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Left ceiling and glyph frieze over hooded serpent",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Corbel courses leading to the shaft and gable",
+   "wrong": [],
+   "small": [
+    "The projection of the courses is very even across the long span."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Opposite shaft lip and staggered roof slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right capitals with stepped relief under carved frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Scaled coils rising beside urn and chipped coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Left offering niche, sun disk, altar and green stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Right niche with jars and root spanning ledge to ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Two coiled serpents flanking a recess behind ledge goods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Root bend and worn coping beside serpent post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Side panel of the post beside the pool and a worn sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Pool and uneven foreground coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Carved return on stair post and submerged passage lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Fangs below corbels beside the trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Corbel courses meeting the stone gable",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Slab ceiling and offset roof blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fretted capital and raised head under stepped roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Fork of trunk against pale coiled serpent",
+   "wrong": [],
+   "small": [
+    "The short fork ends in an unusually straight cut across the grain."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Urns by ledge, niche with idol, brazier and timber door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Niche with decorated pots, brazier and opposite stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Draped rootlets beneath coils and stocked recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Exposed roots gripping broken pool rim",
+   "wrong": [],
+   "small": [
+    "A narrow root disappears into the face of the near coping without a visible split."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Capped serpent post between separated coping stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Pool between low stone curbs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Staggered paving and roots against wall of pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Staggered wall courses beside projecting frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Sun face with raised rays and glyph rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Ceiling blocks above trunk and open jaws",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Banded frieze and capitals over hooded serpent",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Figurine and dishes recessed beside jar and disk frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Sun rays above offerings, altar and decorated stair post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Tree crossing pool edge by cluster of vessels and niches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Sloping niche jambs, vessels and carved lower lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Jar alongside chipped ledge stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Draped root beside stair cheek",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Green treads and sloping stone cheek descending into pool",
+   "wrong": [],
+   "small": [
+    "Green staining follows the treads in fairly uniform bands."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Roots beneath glyph lintel at pool surface",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Faded zigzag band and uneven ashlar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Corner joint and stepped vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Offset blocks above patterned trim",
+   "wrong": [],
+   "small": [
+    "Some stone joints on the underside miss the face joints"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Roof ledges and wall frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Cabinet and cups on carved shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Serpent tablet beside idol and jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Orb on tiered base, painted figure tablet and bowl",
+   "wrong": [],
+   "small": [
+    "Thin prongs protrude above the sphere."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Kettle and dishes in recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Cabinet base on dark paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Woven mat before decorated platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Gold and coins over patterned lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Paving beside platform",
+   "wrong": [],
+   "small": [
+    "Streaked patch on central slab."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Hood and overlapping scales beside stepped capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Irregular dark wall joints beside symbol band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Pitted wall and painted end of lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Side niche cap at wall corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Coils narrowing to foot of mossy plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Stained wall stones beside left door jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Snake door with three circular sockets",
+   "wrong": [],
+   "small": [
+    "Sockets have very plain sharp rims."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Large jar beside recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Pitted paving at pier and column base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Cracked floor slabs and low blocks along wall",
+   "wrong": [],
+   "small": [
+    "The floor fissure turns in sharp straight segments with little wear along its sides."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Threshold and worn seams by jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Grouped vessels beside sill over fissured paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Projecting corbels over patterned band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Layered ceiling stones meeting corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Stepped roof flanking gable",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Roof underside over rear niche",
+   "wrong": [],
+   "small": [
+    "Abrupt texture changes across narrow strips."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Dark opening at base of stone wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Small recessed statue beyond platform and bowls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Orb surrounded by bowls before stocked shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Carved slab propped beside idol",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Irregular paving by opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Flags beside platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Stone border and altar foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Jar against leaning panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Close pitted left upper wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Pitted roof slabs and projecting left course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Stepped right course against slab ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Near upper masonry joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Glyph strip under left ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Relief band ending at left jamb and rising steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Right relief panels, projecting blocks and stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Colored symbols in right wall strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Lower left masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Floor seam and left jamb at foot of steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Mottled floor slabs meeting right jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Pitted lower wall under relief",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Two axial views, one along the ledge, the seal, both sides of the star table and the submerged passage cover the four walls and the route."
+}

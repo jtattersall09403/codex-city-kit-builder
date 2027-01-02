@@ -1,0 +1,251 @@
+{
+ "room": "DiversCamp",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.42
+   },
+   "why": "finds are cleaned and priced here",
+   "must": true,
+   "pose": [
+    24.028,
+    -8.806,
+    1.05,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "corner": "nw",
+    "in": "zone:A",
+    "back": "n"
+   },
+   "why": "the lead diver sleeps by the door",
+   "must": true,
+   "pose": [
+    20.388,
+    -6.955,
+    1.05,
+    1.5708
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "corner": "se",
+    "in": "zone:A",
+    "back": "s"
+   },
+   "why": "the second diver",
+   "pose": [
+    23.303,
+    -11.316,
+    1.05,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "one eats while the other cooks",
+   "pose": [
+    21.568,
+    -11.628,
+    1.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "crab and root",
+   "pose": [
+    21.7,
+    -9.25,
+    1.19,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "the best of the finds",
+   "owner": "the divers",
+   "contents": "salvage",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    22.182,
+    -6.687,
+    1.05,
+    0.0
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "rack",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:A",
+    "back": "s"
+   },
+   "why": "what was caught this morning",
+   "pose": [
+    19.698,
+    -11.389,
+    1.05,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "rope",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.78
+   },
+   "why": "the spare line",
+   "pose": [
+    24.183,
+    -10.583,
+    1.05,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "finds",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the divers",
+   "amount": "full",
+   "why": "bronze, jade and shell, wiped and set in rows",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:05ADA1",
+    "King of the Murkmire.esp:19DFC8",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "King of the Murkmire.esp:1AD5D1"
+   ]
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sort"
+   },
+   "why": "finds are wiped here",
+   "pose": [
+    23.25,
+    -8.85,
+    1.05,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "water: nobody drinks from the lake",
+   "pose": [
+    19.532,
+    -9.981,
+    1.05,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "net-2",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "sieves the mud",
+   "pose": [
+    24.049,
+    -9.637,
+    1.05,
+    4.7124
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the divers' cloths dry here on the kit's own rail"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the kit's own rail of tools hangs over the bench"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "broken stone: the wall leans, and nobody hangs a thing on it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {
+  "ARGXanHungToolsD403": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
+ "narrow": []
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "The iron tripod: our pot stands on the hearth stones. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: bedding, cloaks, tool board, hung food, wares on shelves, pot and flames, table and stools, jars, baskets, mats, wall hangings, hooks and cords overhead.",
+ "study_sha": "c7d8f342b58463ce86218fb647159251229caa3864d210eed09332be1797f554",
+ "renders": [
+  "stair-street-7.jpg",
+  "stair-street-13.jpg"
+ ],
+ "renders_sha": [
+  "2ea67c1f27ebc92685dfe7115af93d195deee0e12dd1e3daf3fd39917af1f6ef",
+  "35ab02e1d4f65d344b68d3f43f66de055aabdaf7faf810efa52f32db5a8bd8c1"
+ ],
+ "whole": {
+  "says": "Walls, frieze, beds, niches and ledges are as well made and as full as the study; the window corner is a little thinner",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Painted relief serpent frieze on green tile, stone cornice band, weathered ashlar with red joints",
+   "ours": [
+    0,
+    0,
+    2.5,
+    2.6
+   ],
+   "render": 1,
+   "there": "Serpent frieze, cornice and coursed stone",
+   "says": "Level in relief, tile and stone",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "Hanging lantern with dark frame and yellow panes, chain, frieze and beam behind",
+   "ours": [
+    3.8,
+    0,
+    5.4,
+    3.1
+   ],
+   "render": 1,
+   "there": "Near lantern, ceiling and frieze",
+   "says": "Level in every part",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Plank ceiling and beam, strings of onions, peppers, garlic and a dried fish",
+   "ours": [
+    5,
+    0.5,
+    7.8,
+    3.2
+   ],
+   "render": 1,
+   "there": "Beam, plank ceiling, frieze and hung stand-ins",
+   "says": "Ceiling and beam level; the hung food is a stand-in",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Hanging fish and garlic, ceiling boards, frieze turning the corner, head of shutter",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.2
+   ],
+   "render": 1,
+   "there": "Ceiling, beam and frieze turning the corner",
+   "says": "Level; hung food not counted",
+   "score": 99
+  },
+  {
+   "square": "B1",
+   "shows": "Peg rail with a draped cloak, a hanging flask/lantern and a coiled rope on big ashlar",
+   "ours": [
+    0,
+    2.8,
+    2.9,
+    6
+   ],
+   "render": 1,
+   "there": "Rail with three cloths on coursed stone",
+   "says": "Level wall; cloths are stand-ins",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "Lintelled lamp niche, knife rack, rope, bed with folded blanket, pillow and slat frame",
+   "ours": [
+    2.8,
+    3.3,
+    5.2,
+    7
+   ],
+   "render": 1,
+   "there": "Lamp niche, coursed wall, plinth bed and timber frame",
+   "says": "Niche, frame and wall level; rope and knives are stand-ins",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Shelves full of pots, patterned basket, barrel, niches, red-blanket bed, cauldron on iron hanger over fire",
+   "ours": [
+    4.8,
+    3.5,
+    7.6,
+    7.1
+   ],
+   "render": 1,
+   "there": "Niches, ledges of pots, barrel, plinth bed and hearth",
+   "says": "Level in ledges and niches; the study hearth is a touch cleaner cut",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Woven wall hanging, banded chest, basket, hammer and tools, open shutter on the window",
+   "ours": [
+    7.7,
+    2.9,
+    10,
+    6.4
+   ],
+   "render": 1,
+   "there": "Window wall with shutter and sills, a hanging, loose laths against the wall",
+   "says": "The study corner reads as stacked made things with two heavy hammers; ours has a thin jumble of laths and a paler plain shutter",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "Bed with blanket, pillow, woven pad on timber frame on a plinth with inlaid stepped band, rush mat",
+   "ours": [
+    0,
+    6.6,
+    2.5,
+    9.8
+   ],
+   "render": 1,
+   "there": "Plinth with stepped inlay band and timber frame",
+   "says": "Level; bedding is a stand-in",
+   "score": 99
+  },
+  {
+   "square": "C2",
+   "shows": "Plinth with inlay band, fringed rush mats, broken flagstones with mossy joints",
+   "ours": [
+    2.4,
+    6.2,
+    5.8,
+    9.3
+   ],
+   "render": 1,
+   "there": "Plinth with inlay band, reed mat, flagstones",
+   "says": "Level in band, joints and stone",
+   "score": 99
+  },
+  {
+   "square": "C3",
+   "shows": "Three-legged stool, hearth kerb, table legs, cracked flagstones",
+   "ours": [
+    5.8,
+    6,
+    7.9,
+    9.5
+   ],
+   "render": 1,
+   "there": "Cracked flagstones, hearth kerb and table leg",
+   "says": "Floor level; stool is a stand-in",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "Slatted table with clay mug, flatbread plate, bowls and fish, turned legs and rails",
+   "ours": [
+    7.5,
+    5.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Table stand-in over flagstones and the wall kerb",
+   "says": "Floor and kerb level",
+   "score": 98
+  }
+ ],
+ "whole_sha": "48d3dcd1cce151968cafe1b3412b4ca9abae77be21dd2c41faeec0ed4e9ca476"
+}

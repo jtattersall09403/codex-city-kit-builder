@@ -1,0 +1,601 @@
+{
+ "renders": [
+  "GateRoom-at-the-air-well.jpg",
+  "GateRoom-from-the-scales.jpg",
+  "GateRoom-the-cistern.jpg",
+  "GateRoom-the-measuring-gate.jpg",
+  "GateRoom-the-throat.jpg",
+  "GateRoom-above-the-gauge.jpg"
+ ],
+ "renders_sha": [
+  "cd0448100c9583175713e3e50dbd9d88828f5c0425e91f77ebe341d0ce14c4a9",
+  "001bb5b03c7d4a468338affffa75c3202e9fd3b3588b7154ffca2a33d381efbc",
+  "b1eef4c939a6441eed5c6e51433f84d5719801a13bc5e189521ece3d2d8a1460",
+  "7aaf411794e7be0d9d465df5beef2403eed833223499f18c2c3353eca795fc5f",
+  "8e6e3eb8dedbf3e67daf9cb2de3d802184375e290674a03917a6bf0486bd2b3d",
+  "75b653597cf2dd88f8ea4ef1cf28dd435f65ef631737172aae7db32b9680dd52"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "Deep paired wall carvings frame the bird panel. Wave courses, gauges, overhead ornament and roots carry detail all around the well. The blunt teeth show less wear than the study."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "The ringed panels, ladder and floor signs form a readable sequence. Supplies sit in sheltered corners and leave the pool approach clear. Pier plaques repeat more uniformly than the study."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The pipe collars and suspended weight flank a clear gauge. Stepped serpent piers, recessed courses, painted bands and a carved rim fill the curved wall at several depths. Some chain bends are angular and the upper blocks are more uniform than the study."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "The wheel and braced gate sit clearly between the two gauges. Staggered weights leave the left opening legible. Carved waves, bolted pulleys, chain loops and patterned stonework match the study in depth and fullness. The tooth edges and wheel finish show less wear."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "The succession of carved openings, projecting panels, mottled paving and stair cheeks carry detail into the distance. The serpent panels repeat exactly but the stone surfaces vary well."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "The built-up pulley, gauge symbols, dressed weight and overlapping relief fill the wall as richly as the study. The raised pigment edges are cleaner and sharper, with less local wear."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Open jaws and ringed eye under the patterned cornice",
+   "wrong": [],
+   "small": [
+    "The three teeth end in blunt square faces."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Layered cornice and branching roots beside the hand mark",
+   "wrong": [],
+   "small": [
+    "The narrowest roots have angular bends."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Roots fork over a carved lintel above orange points and the right hand mark",
+   "wrong": [],
+   "small": [
+    "Finest hanging strands break into dashes over the pale stone."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right pier and stepped crest on a carved neck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Forked stalks and paired wave bands beneath the left neck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Left foot and fish gauge, painted wing feathers and sloped end of the low sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Long beak and eye over zigzag border, paired gauge and right end of sill",
+   "wrong": [],
+   "small": [
+    "The beak tip is unusually sharp beside the rounded stone sill."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Reeds and waves jutting out beside the right pier",
+   "wrong": [],
+   "small": [
+    "Fine stone streaks run across the sides of the stalks."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Left sill and wave tip at pool edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Open water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Open pool under the tip of the right sill support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Right sill below the rounded ends of the wave bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Tall pier against striped masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Tall coursed pier between striped wall and ringed figure panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Hand, bird and foot doors with ring pulls and separate capitals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fish panel and ring over ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Brazier between storage jars and wall signs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Snake plaques, corner supplies, ladder foot and clear path along the pool",
+   "wrong": [],
+   "small": [
+    "The same pale snake plaque repeats across adjacent pier faces."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Steps to wooden door, ladder, fire bowl rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Jars beside wrapped handle and back bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Hand on first crossing slab",
+   "wrong": [],
+   "small": [
+    "Thin finger pieces sit proud of the paving with very crisp edges."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Foot and fish on the remaining crossing stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Glyph band on brazier and green paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Jar over brown patch on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Pipe with bolted collar against recessed masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Jointed left pier beside the hand mark and fine roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right pier, scale, projecting stone course and chain edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Interlocked chain in front of the curved upper wall",
+   "wrong": [],
+   "small": [
+    "The bends in the links look angular up close."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Lower pipe collar beside two projecting wall bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Serpent plaque on stepped base, fish gauge and low wave carving",
+   "wrong": [],
+   "small": [
+    "A diagonal patch interrupts the wave carving beneath the left pier."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Matching plaque beside the gauge, chain and top of the weight",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Painted bands and narrow stone ledge turning the corner",
+   "wrong": [],
+   "small": [
+    "The grain stretches across the narrow return of one block."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Stained lower wall, carved border and descending pipe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Pipe and carved rim at the pool edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Suspended round weight and low carved border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Lower wall blocks behind a patterned stone border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Coursed pier with stepped capital beneath a patterned beam and striped corner wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Left pulley and bolted wall plate beside the painted tail and crest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Open toothed jaws, reed heads and right pulley bracket below ceiling beams",
+   "wrong": [],
+   "small": [
+    "The teeth have unusually crisp, even edges for weathered stone."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Chain drops beside a striped wall return, carved beam and right pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Raised weight beside animal marks on the gauge above a narrow lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Jointed wheel spokes, layered wave relief and collar on the pipe through the left opening",
+   "wrong": [],
+   "small": [
+    "The wheel hub shows faint horizontal streaks."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Clamped spokes beside carved lintel and hanging chain",
+   "wrong": [],
+   "small": [
+    "The wheel rim has faint regular bands across its surface."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Chains entering weight loops beside gauge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Left brazier on a carved pedestal, serpent plaques and open paving",
+   "wrong": [],
+   "small": [
+    "A dotted gap shows at the seat of the bowl."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Serpent pier beside the braced gate, channel lip and painted hand",
+   "wrong": [],
+   "small": [
+    "The fingers of the hand have unusually sharp thin edges."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Right gate pier and edge of channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Low weight behind right brazier",
+   "wrong": [],
+   "small": [
+    "Fine dotted line at bowl seat."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Pitted upper courses of left passage wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Left stepped header and narrow carved band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Right header, lintel underside and carved return",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Right upper blocks meeting lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Dark joints and left carved jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Left stacked capital, serpent panels and far stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Repeated lintels, right wall relief and stair cheek",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Right pillar against rough masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Plinth against lower left wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Mottled threshold and left pillar base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Right threshold and uneven passage paving",
+   "wrong": [],
+   "small": [
+    "One rectangular patch of mottling ends abruptly on the threshold."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Low curb under right wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Pitted projecting stone courses, moss along their bevels.",
+   "wrong": [],
+   "small": [
+    "Grain streaks across the nearest bevel."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Ceiling bay and narrow border over the wall return.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Long stained ceiling slabs between supporting ribs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Deep rib with a recessed joint and patchy discoloration.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "End of the pale masonry over the striped wall and gauge top.",
+   "wrong": [],
+   "small": [
+    "A fine slit between pale stones shows the stripe behind."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Spoked pulley, shaft, fasteners and chain above a two-tone wall course.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Second chain passing beside a ledge with hanging growth and raised green reeds.",
+   "wrong": [],
+   "small": [
+    "Links look angular at this distance."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Red crest and gold trim projecting from the serpent panel below the roof.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Stone gauge with projecting ticks and two colored figures.",
+   "wrong": [],
+   "small": [
+    "The small figures have very thin projecting tips."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Shadow of the suspended chains on blockwork beside the banded weight.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Incised band and metal edging on the weight beside overlapping reeds and waves.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Carved waves and scrolls below the serpent with two ochre points.",
+   "wrong": [],
+   "small": [
+    "The points have very sharp corners compared with the wear on nearby stone."
+   ]
+  }
+ ],
+ "enough": "The gate and return walk cover the wheel, weights, tipping stone, raised doors and bridge. Follow the channel into the throat and air well, then look across the tank. A closer view below the gauge shows the chain track and rims."
+}

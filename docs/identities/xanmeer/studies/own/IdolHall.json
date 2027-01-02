@@ -1,0 +1,486 @@
+{
+ "renders": [
+  "IdolHall-from-the-hall-door.jpg",
+  "IdolHall-over-the-fallen.jpg",
+  "IdolHall-the-largest-god.jpg",
+  "IdolHall-the-thieves-at-work.jpg",
+  "IdolHall-back-over-the-heap.jpg"
+ ],
+ "renders_sha": [
+  "b8ef7acba535f95c3f486b6bcfa31acbd7d1d48d33d6acfaf9218a0b5f056b5e",
+  "3638f326825925979e2bf2bef70f538780928e20d47b9f2518f7eae35b84386f",
+  "049140c8c546b840be02bbe54bafdb0b30a83d1c18a4021e8cc98da62b7ad2bd",
+  "229fb86bf16c94cfbb5ca68db43b8f629e2b271d1d1cc495d647adb09830e860",
+  "ee24f441d9f8fab39536e1ed437b226b584ff1700c61cf912679f5adbcda79f2"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Layered jaws, chipped reliefs, bundles and a strapped load give the approach comparable depth and density. Fewer individual implements stand out in the aisle."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Distinct carved scales, knuckles, worn paint, miniature offerings and broken stone hold up against the study. The overhead strands are less natural."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The pitted vessel, carved limbs and varied tiers give the shrine substantial depth. The crown has simpler edges and the angular root tips are less convincing."
+  },
+  {
+   "render": 4,
+   "score": 98,
+   "says": "Chains, lashings, timber grain, frayed matting, rope coils and debris fill the working area while leaving room to handle the load."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "The layered relief edges, uneven rubble, tooth gaps and carved scales carry detail through the reverse view. Some overhead growth is stiff."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Stepped courses of roof blocks above a dark painted border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Hanging rootlets below a slot between the beams beside the stepped crown",
+   "wrong": [],
+   "small": [
+    "A few branching tips look wiry against the stone."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Patchy growth trailing over stone ribs above the idol",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Short strands down the edges of ceiling stones over glyphs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Stacked square spiral relief beside a carved eye",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Scales around a raised nostril and a tipped inscribed frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Small fire bowl between a fallen leg and the seated figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Leaf forms and layered square ornament on a fallen head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Basket of grain amid rubble beneath a jaw",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bundle in a basket beside the fangs and scattered chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Overlapping carved stones with battered rims and loose flakes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Cord over cut stone on a fringed mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Dark joints and root fringe across staggered roof courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Roots crossing masonry beside a painted stone crown",
+   "wrong": [],
+   "small": [
+    "The stronger branches have sharp bends and abrupt ends."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Fangs beneath a stepped headpiece framed by overhead stonework",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Notched roof edges with sparse dangling strands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Inverted feet and fingers against slabs beneath a broken rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Painted frieze and banded arm above a broad knee",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Ribbed bowl held above a smaller burning dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Masonry corner over a tipped foot and plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Bracelet, raised arm and fingers over knee",
+   "wrong": [],
+   "small": [
+    "A thin dark slit runs through the cuff."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Turtle and tiny figure below green stained foot and glyphs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Small offerings on two stepped ledges beside a fire pedestal",
+   "wrong": [],
+   "small": [
+    "The two front pieces sit precariously far out on the lip."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Carved base leaning behind scaled shin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Undersides of projecting blocks over corner frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Fine hanging growth against blocks left of crown",
+   "wrong": [],
+   "small": [
+    "Some thicker strokes look cut off square against the wall."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Raised snout with individual fangs below a tiered crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Strands along pitted stone courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Painted signs above stained wall and overturned pedestal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Cuffed arm cupped beneath the bowl above mossy knee",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Pitted bowl and elbow above fire stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Low framed opening beside tipped inscribed stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Four fingers draped across a knee, raised feet behind",
+   "wrong": [],
+   "small": [
+    "Fingertips are rather square and the moss blurs across the knuckles."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Turtle and miniature seated figure under large three-toed foot",
+   "wrong": [],
+   "small": [
+    "A dotted seam runs across the foot."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Little carved animals along the front and side of the dais",
+   "wrong": [],
+   "small": [
+    "The front figures overhang the ledge quite far."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Carved base tipped beside pile of stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Roof courses converging over a painted corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Trailing growth above the relief heap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Hoist poles bound together under a roof ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Projecting masonry with green pitted edges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Brazier beside a leaning carved base and scaly knee, chips down the steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Reptile head with layered crest beside a bound load",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Chain hoist and hanging stone in front of upright carved panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Stacked supplies along stone pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Carved slabs with flecks of broken stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Rope coil beside fraying mat and loaded timber runners",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Loose chips and coiled line over cracked paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Lantern and small box at base of pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Hoist binding seen above the pile below notched roof courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Hanging roots crossing a long painted wall band",
+   "wrong": [],
+   "small": [
+    "The heavier angular strokes against the wall look like sticks."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Roof ribs stepping into a corner with fine growth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Painted edge of a thick relief panel under the eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Profile of a fallen head with carved pupil and chipped teeth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Plank door with three braces beyond the tilted stone pile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Banded forearms and ribbed carving among fallen frames",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Raised knee and vertical strip of glyphs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Fallen fragments between the jaw and the edge of the paved aisle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Worn edges and small stone flakes across overlapping reliefs",
+   "wrong": [],
+   "small": [
+    "The narrow upper fragment appears nearly flush with the panel at one end, making the break hard to read."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Narrow strip of paving beside a mossy plinth with a row of painted signs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Glyph border and recessed side panel",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Entry and return show both slopes, door and vault. The heap and throne views cover the whole figure, the fallen seats and the slabs close to the eye. The work view shows the sled and tackle."
+}

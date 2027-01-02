@@ -1,0 +1,658 @@
+{
+ "renders": [
+  "temple-from-the-lake.jpg",
+  "temple-foot-of-the-stair.jpg",
+  "temple-fallen-corner.jpg",
+  "temple-the-divers-camp.jpg",
+  "temple-from-the-bank.jpg",
+  "temple-the-gate-of-claws.jpg",
+  "temple-at-the-temple-door.jpg"
+ ],
+ "renders_sha": [
+  "65b81515672aa59984333302b8e5c8d36bc17fdceb73f4453a8c9d609c119e69",
+  "7f50ced04fc91aede824dd38472f67ba45eb038c14ab408f1325a8dc1d04e110",
+  "20ddd34963bd5741c3a348aed6b42a26cea6a4b04b7a41ef44f70ff1718b3a9e",
+  "9fb69f87975d0c5efd9b920d727f8a2724614bca5b7a25a7241080aa1cc2b4a6",
+  "d87f47c3bd0f16effd0b1118cf775bed1dd31cf87918571af134dda21216021a",
+  "3a55e8677e3854bfe750e639354bfd263055327c446ef75dd7f8894d46ad60f5",
+  "db45eb4eb7678047c64c4209472e4ac91a56ec641578a4b0435c4917976b5599"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Layered setbacks, carved courses, guardian heads, broken wall and camp fill the approach with comparable depth and detail."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Staggered joints, stained stone, undercut jaws and rubble give both sides of the long flight convincing depth."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Broken masonry, exposed fill and root forks carry the collapse. Main roots have less varied bends than the study."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Broken coping, weathered joints and a fully arranged hearth, sleeping space, stored supplies and wall gear carry the detail indoors."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "The back has deep frets, cascading growth, a split corner and a continuous carved walk with distinct stone joints."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "The broad gate has fewer worn edges but detailed serpent panels, stepped caps, sculpted guardians and paving through the opening."
+  },
+  {
+   "render": 7,
+   "score": 96,
+   "says": "Layered lintel, serpent jambs, twin basins and individual flags carry the close view. Stair wear is a little uniform."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Tree crown against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Capped shrine corner above a window and bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Jamb and right end of shrine frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Palm tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Side stair behind exposed roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Collapsed wall and scattered stones below painted band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Twin open jaws framing two flights of stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Flooded walk beside low open camp doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Broken coping and root ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Loose blocks entering lake",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Foot of broad stairs at lake surface",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Lake below edge of walk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Trunk and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Left capstones and fretted eaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Right end of cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Sky and leaf tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Roots threaded between displaced wall stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Recessed fret over painted terrace and left guardian",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Right guardian and growth spilling over coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Squared spirals and hanging greenery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Root fork across overturned blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Left rail meets submerged patterned plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Jointed lower treads and offset rail block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Foliage over low carved waterline course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Sky over crowns and tip of sloping rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Corner windows beneath double fret cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Door edge and basin at stairhead",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Palm fronds and low tree crowns along the lower edge of a broad stretch of sky.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Paired jaws above sloping side wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Branching roots covering a broken fret and loose blocks",
+   "wrong": [],
+   "small": [
+    "Several main roots follow similar bends on the front of the broken wall."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Rubble slope beside stair wall and jaw pedestals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Stairs descending in front of camp doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Foot of side wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Root tips over carved footing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Top corners of tipped blocks above lake",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Last step disappearing into lake",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Side wall and broken rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Back wall with gear hung below gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Jagged top stones and open sky",
+   "wrong": [],
+   "small": [
+    "The high wall below the broken crest shows little variation in depth."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Inside corner and tilted cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Storage beside bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Bedding, basket and shelves with dishes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Supplies and vessel beside cot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Cot along wall",
+   "wrong": [],
+   "small": [
+    "There is little visible gear along this stretch of bedside wall."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Furniture legs and flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Scattered hearth bricks around embers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Fire ring and cooking pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Stool by bed and floor joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Clear sky filling the square above and left of the roof, with no structure visible.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Rear window under projecting cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Rear shrine with inset roundel behind tree",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Open sky to the right of the upper temple, above the distant end of the terrace.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Detached wall and terrace path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Hanging growth across two tiers of fret and painted panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Roots beside a breach spilling onto walk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Receding outer walk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Bank at gap between platforms",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Flagged walk with carved vertical edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Paved corner with narrow carved base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Lake beyond walk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Tree and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Frilled open jaws beside lintel end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Glyph lintel and crown slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Right lip of gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Trunk and leaves with distant stair edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Guardian on tiered serpent pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Serpent relief at gateway with ruined steps beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Profile of jaw above side pier and nested panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Ground at tree base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Shrub and bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Pavement joining bank between jambs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Right edge of approach flags at bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Sky above roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Uneven capstones and first band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Roof joints above inset fret",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "End finial and foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Bowl on carved pedestal beside mossy parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Window and serpent jamb beside barred wooden door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Figured jamb and basin beneath window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Corner masonry and flagged passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Rounded rail beside recessed fret and moss",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Jointed worn stairs meeting broad flags",
+   "wrong": [],
+   "small": [
+    "The rounded wear is very even across successive tread noses."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Right rail and glyph strip below basin foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Flagstone walk and carved rim",
+   "wrong": [],
+   "small": [
+    "The stone joint cuts through a small glyph."
+   ]
+  }
+ ],
+ "enough": "The lake, climb and broken corner cover both stairs and the western collapse. The bank covers the rear shrine and eastern terraces. Close views show the camp, the freestanding gate and the summit entrance."
+}

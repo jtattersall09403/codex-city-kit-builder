@@ -1,0 +1,182 @@
+[
+ {
+  "id": "DrownedTemple-fire-1",
+  "kind": "hearth",
+  "at": [
+   1519.0,
+   -647.5,
+   79.1
+  ],
+  "width": 0.85,
+  "light": true,
+  "fixture": "HearthB2A9"
+ },
+ {
+  "id": "StairStreet-fire-1",
+  "kind": "hearth",
+  "at": [
+   14766.29,
+   192.5,
+   350.56
+  ],
+  "width": 0.85,
+  "light": true,
+  "fixture": "Hearth6913"
+ },
+ {
+  "id": "StairStreet-fire-2",
+  "kind": "brazier",
+  "at": [
+   15764.84,
+   1092.0,
+   830.55
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ },
+ {
+  "id": "StairStreet-fire-3",
+  "kind": "lantern",
+  "at": [
+   14105.0,
+   -603.4,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-4",
+  "kind": "lantern",
+  "at": [
+   14980.0,
+   -1146.6,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-5",
+  "kind": "lantern",
+  "at": [
+   15746.5,
+   -603.4,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-6",
+  "kind": "lantern",
+  "at": [
+   16464.0,
+   -1146.6,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-7",
+  "kind": "lantern",
+  "at": [
+   14031.5,
+   -63.0,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-8",
+  "kind": "lantern",
+  "at": [
+   15267.0,
+   -157.5,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-9",
+  "kind": "lantern",
+  "at": [
+   16352.0,
+   -157.5,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-10",
+  "kind": "lantern",
+  "at": [
+   16443.0,
+   714.0,
+   694.75
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "CrocodileLight-fire-1",
+  "kind": "brazier",
+  "at": [
+   30800.0,
+   -294.0,
+   197.12
+  ],
+  "width": 1.04,
+  "light": true,
+  "fixture": "Firebowl3835"
+ },
+ {
+  "id": "IdolPit-fire-1",
+  "kind": "hearth",
+  "at": [
+   46609.64,
+   689.5,
+   -207.9
+  ],
+  "width": 0.85,
+  "light": true,
+  "fixture": "HearthCC67"
+ },
+ {
+  "id": "Reservoir-fire-1",
+  "kind": "brazier",
+  "at": [
+   61276.6,
+   -1090.6,
+   145.6
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ },
+ {
+  "id": "Reservoir-fire-2",
+  "kind": "brazier",
+  "at": [
+   61923.4,
+   -1090.6,
+   145.6
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ }
+]

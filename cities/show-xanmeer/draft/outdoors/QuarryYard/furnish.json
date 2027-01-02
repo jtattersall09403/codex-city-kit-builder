@@ -1,0 +1,161 @@
+{
+ "room": "QuarryYard",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "why": "picks are sold and mended here",
+   "must": true,
+   "pose": [
+    0.128,
+    11.265,
+    -3.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "their supper",
+   "pose": [
+    5.852,
+    9.85,
+    -2.907,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.63
+   },
+   "why": "for the pot",
+   "pose": [
+    5.782,
+    11.564,
+    -3.05,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "sacks",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.86
+   },
+   "why": "nails",
+   "pose": [
+    8.06,
+    10.986,
+    -3.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "picks, chisels, nails and torches",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "HearthFires.esm:00300F",
+    "Skyrim.esm:01D4EC",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:02F2F4"
+   ]
+  },
+  {
+   "id": "crate",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.46
+   },
+   "why": "cut tiles in straw",
+   "pose": [
+    4.06,
+    11.49,
+    -3.05,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "board",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.16,
+    "height": 1.8
+   },
+   "why": "picks and wedges for sale",
+   "pose": [
+    0.162,
+    11.671,
+    -1.558,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the rock of the bench above"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the ledge runs on"
+  },
+  {
+   "id": "wall-Aw",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the ledge runs on"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the pit"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

@@ -1,0 +1,78 @@
+[
+ {
+  "id": "figure",
+  "name": "small god of green stone",
+  "kind": "misc",
+  "model": "ARGXanLittle figure",
+  "size": [
+   0.15,
+   0.19,
+   0.3
+  ],
+  "weight": 2.0,
+  "value": 100,
+  "like": [
+   "Skyrim.esm:08F997",
+   "King of the Murkmire.esp:19DFC9",
+   "HearthFires.esm:00C1DE"
+  ],
+  "why": "the held statues are of Dibella and of dwemer make; the amber and spriggan dolls show no Argonian god"
+ },
+ {
+  "id": "turtle",
+  "name": "carved stone turtle",
+  "kind": "misc",
+  "model": "ARGXanLittle turtle",
+  "size": [
+   0.27,
+   0.34,
+   0.14
+  ],
+  "weight": 2.0,
+  "value": 60,
+  "like": [
+   "Skyrim.esm:08F997",
+   "King of the Murkmire.esp:19DFC9",
+   "HearthFires.esm:00C1DE"
+  ],
+  "why": "the held turtle doll is stitched, not carved; a carver's shelf needs his own work"
+ },
+ {
+  "id": "lizard",
+  "name": "carved stone lizard",
+  "kind": "misc",
+  "model": "ARGXanLittle lizard",
+  "size": [
+   0.18,
+   0.63,
+   0.1
+  ],
+  "weight": 2.0,
+  "value": 60,
+  "like": [
+   "Skyrim.esm:08F997",
+   "King of the Murkmire.esp:19DFC9",
+   "HearthFires.esm:00C1DE"
+  ],
+  "why": "no held animal figure is a crocodile"
+ },
+ {
+  "id": "headlet",
+  "name": "carved snake head",
+  "kind": "misc",
+  "model": "ARGXanLittle headlet",
+  "size": [
+   0.25,
+   0.27,
+   0.25
+  ],
+  "weight": 2.0,
+  "value": 80,
+  "like": [
+   "Skyrim.esm:08F997",
+   "King of the Murkmire.esp:19DFC9",
+   "HearthFires.esm:00C1DE"
+  ],
+  "why": "no held figure has the feathered snake, the sign of this people"
+ }
+]

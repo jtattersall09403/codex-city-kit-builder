@@ -1,0 +1,417 @@
+{
+ "people": "the Argonians before the Duskfall, and whoever hides in their halls now",
+ "about": "What the priests left stands as they set it down, in rows, for a purpose. What newcomers brought lies on top of it, in one corner, near a light and a way out.",
+ "colours": {
+  "cloth": [
+   "faded red"
+  ],
+  "clay": "great painted urns",
+  "wood": "none of the first builders'; the newcomers' is raw or off a ship",
+  "metal": "green bronze, a little gold",
+  "light": "daylight down a shaft, a bowl of fire, glowing stones; the newcomers' lanterns"
+ },
+ "habits": [
+  "Offerings stand in pairs and rows on steps, never in heaps.",
+  "The dead lie on benches with a stone under the neck.",
+  "The living sleep off the floor or on bales, between the light and the door.",
+  "Thieves pack what they take in straw. Tools lie where the work stopped.",
+  "Nothing of draugr, no fur."
+ ],
+ "kinds": {
+  "temple": [
+   "offerings in a row",
+   "watch corner"
+  ],
+  "sealed": [
+   "offerings in a row"
+  ],
+  "den": [
+   "berths",
+   "mess table",
+   "cargo",
+   "lookout"
+  ],
+  "robbed": [
+   "packing",
+   "watch corner"
+  ],
+  "cave home": [
+   "stores of a cave",
+   "tools of a quarry"
+  ]
+ },
+ "groups": {
+  "offerings in a row": {
+   "says": "urns set down by a procession",
+   "rows": [
+    {
+     "id": "row-1",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.15
+      ]
+     },
+     "why": "set down with its painted side out"
+    },
+    {
+     "id": "row-2",
+     "piece": "woven urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "its lid tied and sealed"
+    },
+    {
+     "id": "row-3",
+     "piece": "painted urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.15
+      ]
+     },
+     "why": "cracked by its own oil"
+    }
+   ]
+  },
+  "watch corner": {
+   "says": "one person's bed, seat and light in a big cold room",
+   "rows": [
+    {
+     "id": "bed",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "whoever has the watch"
+    },
+    {
+     "id": "box",
+     "piece": "small crate",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.14
+      ]
+     },
+     "why": "a lamp stands on it at night"
+    }
+   ]
+  },
+  "berths": {
+   "says": "pallets along a wall, a bag at each",
+   "rows": [
+    {
+     "id": "berth",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "one of the crew"
+    },
+    {
+     "id": "bag",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.13
+      ]
+     },
+     "why": "all he owns"
+    }
+   ]
+  },
+  "mess table": {
+   "says": "the one table of a crew",
+   "rows": [
+    {
+     "id": "table",
+     "piece": "work table",
+     "role": "table",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "they eat, count and quarrel here"
+    },
+    {
+     "id": "seat",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "left"
+     },
+     "why": "whoever is first"
+    },
+    {
+     "id": "seat-2",
+     "piece": "stool",
+     "role": "seat",
+     "put": {
+      "at": "table",
+      "side": "front"
+     },
+     "why": "whoever is next"
+    }
+   ]
+  },
+  "cargo": {
+   "says": "goods that will be gone in a week",
+   "rows": [
+    {
+     "id": "crates",
+     "piece": "stack of crates",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.1
+      ]
+     },
+     "why": "silk and paper off a wreck"
+    },
+    {
+     "id": "casks",
+     "piece": "narrow barrel stand",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.02
+      ]
+     },
+     "why": "brandy"
+    },
+    {
+     "id": "sack",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.1
+      ]
+     },
+     "why": "moon sugar under saltrice"
+    }
+   ]
+  },
+  "lookout": {
+   "says": "nets, line and a chart on a wall",
+   "rows": [
+    {
+     "id": "net",
+     "piece": "net and snare rail",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ],
+      "height": 1.8
+     },
+     "why": "nets, for the look of it"
+    },
+    {
+     "id": "chart",
+     "piece": "small wall map",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.17
+      ],
+      "height": 1.7
+     },
+     "why": "which boats have paid"
+    }
+   ]
+  },
+  "packing": {
+   "says": "where thieves pack stone faces",
+   "rows": [
+    {
+     "id": "crate",
+     "piece": "small crate",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.05
+      ]
+     },
+     "why": "a face is in it already"
+    },
+    {
+     "id": "straw",
+     "piece": "deep basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.03
+      ]
+     },
+     "why": "straw"
+    },
+    {
+     "id": "rope",
+     "piece": "small wide basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.1
+      ]
+     },
+     "why": "to lower the faces"
+    }
+   ]
+  },
+  "stores of a cave": {
+   "says": "a dry wall of stores",
+   "rows": [
+    {
+     "id": "jar",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.05
+      ]
+     },
+     "why": "water"
+    },
+    {
+     "id": "sack",
+     "piece": "sack",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.03
+      ]
+     },
+     "why": "meal"
+    },
+    {
+     "id": "jars",
+     "role": "goods",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.14
+      ]
+     },
+     "goods": "stores",
+     "owner": "the household",
+     "amount": "full",
+     "why": "pickled roots",
+     "items": [
+      "_ResourcePack.esl:000118",
+      "_ResourcePack.esl:000119",
+      "_ResourcePack.esl:00011A",
+      "_ResourcePack.esl:000118"
+     ],
+     "wide": 1.3
+    }
+   ]
+  },
+  "tools of a quarry": {
+   "says": "wedges, picks and saws in order",
+   "rows": [
+    {
+     "id": "board",
+     "piece": "mason's tool board",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ],
+      "height": 1.65
+     },
+     "why": "wedges by size, from the thumb to the forearm"
+    },
+    {
+     "id": "ropes",
+     "piece": "rope coils on a rail",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.2
+      ],
+      "height": 1.75
+     },
+     "why": "line for the sledges"
+    }
+   ]
+  }
+ }
+}

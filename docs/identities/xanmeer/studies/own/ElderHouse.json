@@ -1,0 +1,233 @@
+{
+ "renders": [
+  "stair-street-8.jpg",
+  "stair-street-14.jpg"
+ ],
+ "renders_sha": [
+  "5b711565d5a0c01049668a0823ef935c7cfc436edd12618b8eda11273bf04d9a",
+  "b807a2af65f65d223b3ca012f3d60460c42f6d1bf9165c65016600760df54608"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 94,
+   "says": "Walls, frieze, niche, trough and hearth come close; the study has more small carved and worked things on the ledges and niche and a rougher hearth"
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "Stone and frieze level, but the far end and the near ledge carry fewer and plainer made things than the study's room"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Hung bundles, a gourd on a line and cords over the frieze",
+   "wrong": [],
+   "small": [
+    "stand-in: the hung herbs are flat dark slats and straw strands"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Line of gourds and dried tufts along a rope under the ceiling and frieze",
+   "wrong": [],
+   "small": [
+    "the gourds and tufts on the line are small, thin and widely spaced"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "ceiling beams, a patterned hanging basket, hung herbs, frieze",
+   "wrong": [],
+   "small": [
+    "stand-in: the hanging basket sits against the ceiling with no cord seen",
+    "stand-in: herbs are flat card strips in a thin frame"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Ceiling, beam and the frieze turning the corner",
+   "wrong": [],
+   "small": [
+    "the wall texture near the eye is smeared downward"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Coursed wall and the stone jamb of a figure niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Niche with green masks and carvings, a hanging, ledges of pots and a chair",
+   "wrong": [],
+   "small": [
+    "the masks in the niche are small on a bare back wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Far corner with ledges, a hanging, a painted stone trough, window and fern",
+   "wrong": [],
+   "small": [
+    "the window panes are a flat square grid"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Window wall with stone sills, a fern in a jar and the near stones",
+   "wrong": [],
+   "small": [
+    "the near wall stones are streaked and glossy like wet paint"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Banded wooden chest with a mat beside it",
+   "wrong": [],
+   "small": [
+    "stand-in: the chest is a plain plank box with thin wire hoops standing off it"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Chair, hearth blocks with a pan and fire, reed mat",
+   "wrong": [
+    "the hearth is smooth brown boxes with no tooling, and the tall one stands like a post before the fire"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Hearth ring, reed mat and the foot of a bed",
+   "wrong": [],
+   "small": [
+    "the hearth stones are alike rounded blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stone kerb along the wall, bed end, mat and a basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Frieze, beam end and window lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "beams, frieze, hung herbs, cord of gourds",
+   "wrong": [],
+   "small": [
+    "stand-in: herbs are flat yellow strips"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "ceiling with hanging basket, hung herbs, far lantern",
+   "wrong": [],
+   "small": [
+    "stand-in: herbs are thin strips"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Frieze edge and large near wall stones",
+   "wrong": [],
+   "small": [
+    "the near stones have stretched, blurred faces"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Window with stone jambs, lintel and double sill",
+   "wrong": [],
+   "small": [
+    "the jambs sit proud of the wall like stuck-on blocks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Wall, doorway, patterned baskets and a tall red jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Far end with a ledge of candles, a bed, table, hoops and a big jar",
+   "wrong": [],
+   "small": [
+    "a pair of bare curved hoops stands by the table with no body to be made out",
+    "the far end is dim and thinly furnished"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Stone ledge on a corbel with three clay pots",
+   "wrong": [],
+   "small": [
+    "stand-in: the near pots are smooth faceted tubes"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Bed on a log frame with pillow, fern pot and reed mat",
+   "wrong": [],
+   "small": [
+    "stand-in: the mattress is a smooth flat slab"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Flagstones, reed mats, bed frame and low table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Low table, three patterned jars and pale lumps on a ledge end",
+   "wrong": [
+    "pale faceted lumps on the near stone ledge cannot be told for any thing, like raw clay blobs"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Stone ledge with a blue stone and a tan bag under a white disc",
+   "wrong": [],
+   "small": [
+    "stand-in: the bag and its white disc lid read as flat paper shapes"
+   ]
+  }
+ ],
+ "enough": "Two views from opposite ends show the figure niche, ledges, trough, windows, doorway, both beds, hearth and stores: rich stonework, with a smooth hearth and some pale unreadable lumps."
+}

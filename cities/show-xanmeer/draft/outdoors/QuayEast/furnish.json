@@ -1,0 +1,124 @@
+{
+ "room": "QuayEast",
+ "kind": "works",
+ "things": [
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "middle": "edge"
+   },
+   "why": "fish, split and dried",
+   "pose": [
+    12.802,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "nets",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "at": "line",
+    "side": "right",
+    "gap": 0.4
+   },
+   "why": "nets, drying",
+   "pose": [
+    14.401,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "nets",
+    "side": "right",
+    "gap": 0.2
+   },
+   "why": "this morning",
+   "pose": [
+    15.312,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "fish",
+    "side": "right",
+    "gap": 0.2
+   },
+   "why": "pitch",
+   "pose": [
+    16.218,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "fish-2",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "jar",
+    "side": "right",
+    "gap": 0.2
+   },
+   "why": "crabs, still walking",
+   "pose": [
+    16.906,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the way along the quay"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the river"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "cut stone"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the falling water"
+  }
+ ],
+ "no_loose": "the edge is wet, and what lies loose there goes into the river",
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

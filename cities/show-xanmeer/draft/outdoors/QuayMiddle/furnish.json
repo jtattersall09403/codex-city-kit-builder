@@ -1,0 +1,185 @@
+{
+ "room": "QuayMiddle",
+ "kind": "works",
+ "things": [
+  {
+   "id": "jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.05
+   },
+   "why": "rain water",
+   "pose": [
+    -1.889,
+    -8.516,
+    1.27,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "why": "ash for the beds",
+   "pose": [
+    -1.241,
+    -8.544,
+    1.27,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "jar-3",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.23
+   },
+   "why": "seed yams",
+   "pose": [
+    -0.583,
+    -8.545,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "seat",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "worn hollow in two places",
+   "pose": [
+    2.165,
+    -8.484,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "basket",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.68
+   },
+   "why": "peelings for the beds",
+   "pose": [
+    2.849,
+    -8.441,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "hammers",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "wedges",
+   "pose": [
+    4.365,
+    -8.54,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "wall-goods",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.35
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "few",
+   "why": "a bucket and a basket",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE8"
+   ],
+   "wide": 0.7,
+   "pose": [
+    0.364,
+    -8.531,
+    1.27,
+    0.0
+   ]
+  },
+  {
+   "id": "stone",
+   "piece": "half-carved block",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.44
+   },
+   "why": "one of them is learning to carve",
+   "pose": [
+    1.012,
+    -8.534,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B4"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the front of the sleepers' house"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the open quay"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the channel"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the stair"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

@@ -1,0 +1,193 @@
+{
+ "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
+ "study_sha": "9dd6d675551cafde38c66b3b260f0f8fb1355a99a664558fd6c4253398a72cea",
+ "renders": [
+  "IdolHall-from-the-hall-door.jpg",
+  "IdolHall-over-the-fallen.jpg",
+  "IdolHall-the-largest-god.jpg",
+  "IdolHall-the-thieves-at-work.jpg",
+  "IdolHall-back-over-the-heap.jpg"
+ ],
+ "renders_sha": [
+  "b8ef7acba535f95c3f486b6bcfa31acbd7d1d48d33d6acfaf9218a0b5f056b5e",
+  "3638f326825925979e2bf2bef70f538780928e20d47b9f2518f7eae35b84386f",
+  "049140c8c546b840be02bbe54bafdb0b30a83d1c18a4021e8cc98da62b7ad2bd",
+  "229fb86bf16c94cfbb5ca68db43b8f629e2b271d1d1cc495d647adb09830e860",
+  "ee24f441d9f8fab39536e1ed437b226b584ff1700c61cf912679f5adbcda79f2"
+ ],
+ "whole": {
+  "score": 95,
+  "says": "The overlapping carvings, worked crossing and layered stone courses sustain detail from the threshold to the bowl. The study separates the roots and fallen faces more clearly. Ours gains deep jaws and relief panels but the two dark near faces lose detail and the roof growth forms a tight mesh."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Jointed dark ceiling ribs over a thin border of worn painted signs and a pale string course.",
+   "ours": [
+    0,
+    0,
+    3,
+    3.6
+   ],
+   "render": 1,
+   "there": "Projecting ledges of separate lengths over painted signs, stepped trim and narrow infill blocks.",
+   "says": "Comparable depth and staining. Ours has more edge breaks, with slightly abrupt cut faces.",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "Central roof slabs with dark seams, chipped margins and fine branching roots coming through the gap.",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3.1
+   ],
+   "render": 1,
+   "there": "Deep stone courses, a dense crisscross mesh at the opening and long dark angular strands hanging below.",
+   "says": "Stone joints compare well. The study has distinct tapered forks emerging in groups. Our roots cross in straight segments that obscure their attachment.",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "Deep offset roof courses beside the breach with trailing fine roots and irregular moss on the lips.",
+   "ours": [
+    5,
+    0,
+    7.7,
+    3
+   ],
+   "render": 1,
+   "there": "Dark slab soffits, pale notched edges, fine green fringe and ranks of linear shadows under the central rim.",
+   "says": "The study has clearer root branches and patchy growth. Ours has rich stone relief but evenly spaced hairlines and a dense grid of shadows merge together.",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "Outer ceiling courses stepping down to painted wall frieze, staggered joints and softly worn edges.",
+   "ours": [
+    1,
+    0,
+    5,
+    3
+   ],
+   "render": 4,
+   "there": "Layered ribs carry chipped faces and fine hanging growth above a shadowed line of colored symbols.",
+   "says": "Comparable masonry and frieze. A few edge notches recur visibly in ours.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "Corner of the toppled slab, recessed glyphs in a broad worn frame around a shadowed relief.",
+   "ours": [
+    4,
+    3.7,
+    6,
+    6
+   ],
+   "render": 5,
+   "there": "Layered stone spiral in a deep panel bounded by small colored relief signs with granular worn edges.",
+   "says": "Ours has greater relief depth and individual signs retain fine pigment and wear.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Fallen reptile carving with raised brow, recessed features and scales changing size around its muzzle.",
+   "ours": [
+    1.5,
+    4.2,
+    4.5,
+    8.3
+   ],
+   "render": 1,
+   "there": "Faceted scales, recessed eye with thick brow, open carved nostrils and a deep jaw with separate teeth.",
+   "says": "Ours adds jaw depth and green streaks. The study has softer transitions on the smallest rims.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Other fallen snout with recessed nostrils, tiled skin and relief rim behind.",
+   "ours": [
+    0,
+    3.4,
+    2.8,
+    6.9
+   ],
+   "render": 5,
+   "there": "Profile with several sizes of raised scales, carved eye, fangs, moss and a lobed collar.",
+   "says": "Ours is richer in relief at the eye, jaw and collar and equally worked across the skin.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Wall of uneven squared stone with ragged dark seams, patchy stains and narrow infill stones.",
+   "ours": [
+    6.1,
+    3.8,
+    8.8,
+    5.8
+   ],
+   "render": 3,
+   "there": "Interlocking courses with short split blocks, irregular dark joints and streaked porous faces.",
+   "says": "As varied in grain, seam shape and block sizes as the study.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Two decorated stone borders, glyph marks and curled motifs set back behind broad softened arrises.",
+   "ours": [
+    7.5,
+    3.5,
+    10,
+    9.6
+   ],
+   "render": 5,
+   "there": "Raised spiral and geometric signs retaining pigment, pitted edging and a second panel inside.",
+   "says": "Our relief, chipped margins and worn paint carry at least equal detail.",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "Cracked floor under fallen statue with chips of differing grades, gritty dark earth and raised slab margins.",
+   "ours": [
+    5,
+    6.7,
+    7.6,
+    10
+   ],
+   "render": 4,
+   "there": "Pitted pavement, soft dark dividing lines and angular cut fragments in a scatter.",
+   "says": "The study has branching sharp cracks and a more continuous range from grit to broken stone. Our larger chips look sawn and the joint is blurred.",
+   "score": 89
+  },
+  {
+   "square": "C3",
+   "shows": "Stepped crossing with rounded pitted edges, dirty seams and a scatter of rubble.",
+   "ours": [
+    1.8,
+    5.6,
+    5.8,
+    10
+   ],
+   "render": 5,
+   "there": "Worn rounded steps with moss flecks, painted reliefs, skewed joints and small clusters of chips.",
+   "says": "Ours adds inset decoration and varied heights. The study has more fine dirt banked against the risers.",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "Loaded wooden sledge with carved broken stone, fibrous mat fringe, soft padding and curved runner ends.",
+   "ours": [
+    2.6,
+    5.4,
+    5.6,
+    9.3
+   ],
+   "render": 4,
+   "there": "Timber sledge with a woven fringed mat, a painted block, a broken slab and a little green object on top.",
+   "says": "Our weave and grain are strong. The study has more sculptural broken cargo, compressed bedding and shaped runner tips.",
+   "score": 93
+  }
+ ],
+ "whole_sha": "6c89b2583d92b4c9e544e601599cf01c70fa842cf9878b13f08bb11c4898131f"
+}

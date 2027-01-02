@@ -1,0 +1,294 @@
+{
+ "renders": [
+  "QuarryCave-in-the-cave.jpg",
+  "QuarryCave-to-the-cave-door.jpg",
+  "QuarryCave-the-bedside-niche.jpg"
+ ],
+ "renders_sha": [
+  "76cb84cfcf62db0781a46a24ab95d5258ae7388376d664ed4e023912a89cd04f",
+  "2e61678b78e16914204c01446df5cfac47d90b9c13fd5da97deee74575a0fb27",
+  "ffa9677f186e08bed2d946cd50478a10960597b367577cfbc98acc85ad719c13"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "The three stocked shelves, separate groups of tools and supplies, and dressed sleeping corner match the density of the study overall. The table has fewer small dishes and the wall under the tools is spare."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "The bench tools, deep shelves with accessible stacks at the ends, hanging stores, painted jars and bedside textiles give successive layers of detail while keeping the aisle clear."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Deep reveal, individually jointed arch stones, pitted edges and stepped sill give the small bedside setting comparable detail despite a slightly angular back curve."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Curtain rail, weathered timber and glyphs turning the corner of the stone capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Stepped capital with rope courses, rafters and hanging supplies behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Lamp beneath the rough ceiling with a timber behind and hanging supplies beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Bundles spaced along a rail tied beneath the rafters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Looped rope on a projecting peg, folded red curtain and a bed under an arch",
+   "wrong": [],
+   "small": [
+    "The coil has a sharp bend at the bottom."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Block pier beside two painted jars, one raised on a plinth before a recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Three bracketed stone shelves carrying vessels, figures, food and folded cloth behind a table set for two",
+   "wrong": [],
+   "small": [
+    "The meal setting is sparse around the central bowl compared with the busy shelves."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Coil and hand tools hung between the shelves and an arched niche, with stone and sacks below",
+   "wrong": [],
+   "small": [
+    "The tools cluster near the top of the wall, leaving a bare patch above the sacks."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Curtain hem over debris and cracked green flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Stepped pier foot surrounded by chips and the fringes of two mats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Two stools and table legs on a woven mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Bench foot, burlap sacks and spare masonry beside mat on broken flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Pier head under a timber, relief panels around the rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Layered stone ledges and rope wound around the neck of the pier",
+   "wrong": [],
+   "small": [
+    "The turns lie unusually evenly with no visible tail from this side."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Parallel wood beams, a lamp and the next pier capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Bundles hanging along the ceiling beams above the wall rack and bottles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Rough rock, wall fitting and a coil partly hidden by the pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Pier edge framing draped cloth above a chest beside the open aisle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Set table under the lamp, curtained bed and small recess beyond a banded pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Shelf ends on stone corbels with nested bowls, bottles and two large patterned jars beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Spare stone and scattered chips at foot of pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Plank bench with candle and small tools beside pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Saw, small blade and fragments on the plank workbench beside a stool on a mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Folded cloth on the lowest shelf above stacked blocks and a woven sack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Mottled stone above the bedside",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Mottled rock surrounding left arch stones and raised keystone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right wedge stones above a worn curved inner rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Bare cave rock at upper right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Stone wall left of opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Rounded jamb blocks and pitted inner edge beside the candle and dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Deep arched reveal with dark wear near the foot and a projecting dish on a slab",
+   "wrong": [],
+   "small": [
+    "The back of the arch turns in short straight sections."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Mottled wall by bed end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Far edge of bed at the wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Rounded sill end below the left jamb and the raised slab above the bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Right end of sill carrying the slab, bed in foreground",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Bed surface and upright end beside the rock wall",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Opposing diagonals cover the entrance, both sleeping ledges, both piers, stores, shelves, table, tool bench and ceiling in the single room. The bedside view shows the return and sill hidden by the door pier."
+}

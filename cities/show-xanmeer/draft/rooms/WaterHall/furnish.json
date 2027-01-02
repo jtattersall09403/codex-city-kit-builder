@@ -1,0 +1,986 @@
+{
+ "room": "WaterHall",
+ "kind": "temple",
+ "things": [
+  {
+   "id": "divers-chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.16
+   },
+   "why": "what the divers have brought up and not yet carried out",
+   "owner": "the divers",
+   "contents": "salvage",
+   "lock": 1,
+   "must": true,
+   "pose": [
+    5.097,
+    0.416,
+    1.4,
+    3.2064
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "rope",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.3
+   },
+   "why": "the divers' line, long enough for the pool",
+   "pose": [
+    2.82,
+    0.27,
+    1.4,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "basket",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.72
+   },
+   "why": "lowered into the water and drawn up full",
+   "pose": [
+    -3.088,
+    0.404,
+    1.4,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.84
+   },
+   "why": "packed with moss for the pottery",
+   "pose": [
+    -4.76,
+    0.265,
+    1.4,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "mat",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:S",
+    "along": 0.62
+   },
+   "why": "whoever is on watch sleeps here, away from the damp",
+   "pose": [
+    -6.749,
+    2.018,
+    1.4,
+    3.1416
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "net",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:S",
+    "along": 0.8
+   },
+   "why": "the net that sieves the mud",
+   "pose": [
+    7.027,
+    0.901,
+    1.4,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "cask",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:S",
+    "along": 0.15
+   },
+   "why": "drinking water: nobody drinks from the hall",
+   "pose": [
+    6.868,
+    2.691,
+    1.4,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "ledge-urn-6",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "fills": "bay-3"
+   },
+   "why": "one more of the procession",
+   "pose": [
+    -5.172,
+    13.442,
+    1.4,
+    1.5708
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "basket-2",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:S",
+    "along": 0.12
+   },
+   "why": "broken pottery, sorted",
+   "pose": [
+    -6.96,
+    0.632,
+    1.4,
+    1.5708
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.06
+   },
+   "why": "what the pool gives to eat",
+   "pose": [
+    6.046,
+    0.503,
+    1.4,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "north-jar",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:N",
+    "along": 0.45
+   },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
+   "why": "small jars for the lamps, never lit again",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.0,
+   "pose": [
+    6.834,
+    19.426,
+    1.4,
+    4.7124
+   ]
+  },
+  {
+   "id": "north-jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:N",
+    "along": 0.75
+   },
+   "why": "black oil",
+   "pose": [
+    7.044,
+    17.915,
+    1.4,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "star-jar",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:T",
+    "along": 0.12
+   },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
+   "why": "salt and resin for the dead",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
+   "pose": [
+    -8.682,
+    21.664,
+    1.4,
+    4.7124
+   ]
+  },
+  {
+   "id": "urn-1",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "corner": "ne",
+    "in": "zone:N",
+    "back": "n"
+   },
+   "why": "temple water was kept in it",
+   "pose": [
+    6.472,
+    21.105,
+    1.4,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-2",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "corner": "nw",
+    "in": "zone:N",
+    "back": "n"
+   },
+   "why": "its fellow, on the other side of the sun",
+   "pose": [
+    -6.583,
+    21.099,
+    1.4,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-3",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:N",
+    "along": 0.2
+   },
+   "why": "an offering jar, stopped with wax",
+   "pose": [
+    -4.156,
+    21.335,
+    1.4,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-4",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:N",
+    "along": 0.8
+   },
+   "why": "an offering jar, open and dry",
+   "pose": [
+    4.11,
+    21.341,
+    1.4,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "ledge-urn-1",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "bay-1"
+   },
+   "why": "stands where the procession set it down",
+   "pose": [
+    -5.172,
+    6.639,
+    1.398,
+    1.5708
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "ledge-urn-3",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "bay-4"
+   },
+   "why": "the same, still full of black seed",
+   "pose": [
+    5.172,
+    6.639,
+    1.4,
+    4.7124
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "ledge-urn-4",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "bay-5"
+   },
+   "why": "lamp oil for the bowls outside",
+   "pose": [
+    5.172,
+    10.04,
+    1.398,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "ledge-urn-5",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "bay-6"
+   },
+   "why": "the largest of the five, too heavy to steal",
+   "pose": [
+    5.172,
+    13.442,
+    1.4,
+    4.7124
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "fills": "chest"
+   },
+   "why": "the priests' own chest, in the room they shut",
+   "owner": "free",
+   "contents": "the priests' offerings",
+   "lock": 3,
+   "must": true,
+   "pose": [
+    -16.839,
+    16.551,
+    1.399,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "star-urn",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:T",
+    "back": "s"
+   },
+   "why": "oil for the dead",
+   "pose": [
+    -16.891,
+    14.384,
+    1.4,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "star-urn-2",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:T",
+    "along": 0.5
+   },
+   "why": "set between the two priests",
+   "pose": [
+    -12.714,
+    22.219,
+    1.4,
+    0.04
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "altar-goods",
+   "role": "goods",
+   "put": {
+    "on": "altar"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "a skull, two feathers and a bowl the divers left out of respect",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "King of the Murkmire.esp:098ECC"
+   ]
+  },
+  {
+   "id": "shelf-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jade, shell, a turtle and old silver, in rows",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:05ADA1",
+    "Skyrim.esm:05ACE3",
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D"
+   ]
+  },
+  {
+   "id": "chest-top",
+   "role": "goods",
+   "put": {
+    "on": "chest"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "the last priest laid his flute here",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "ArgonianLakeHouse.esl:00000C"
+   ]
+  },
+  {
+   "id": "niche-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "a dish and a shell",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A"
+   ]
+  },
+  {
+   "id": "niche-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "two cups",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-6-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-6"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "a dish of teeth",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118"
+   ]
+  },
+  {
+   "id": "niche-7-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-7"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "one feather in a cup",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA"
+   ]
+  },
+  {
+   "id": "niche-9-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-9"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "resin to burn",
+   "items": [
+    "King of the Murkmire.esp:080CB0",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-10-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-10"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "a turtle shell",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC"
+   ]
+  },
+  {
+   "id": "niche-12-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-12"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "few",
+   "why": "a bowl",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA"
+   ]
+  },
+  {
+   "id": "t-row-2",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:T",
+    "along": 0.4
+   },
+   "why": "its lid tied and sealed",
+   "pose": [
+    -12.889,
+    14.391,
+    1.4,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "t-row-3",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:T",
+    "along": 0.64
+   },
+   "why": "cracked by its own oil",
+   "pose": [
+    -14.058,
+    14.395,
+    1.4,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "niche-1-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "niche-2-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E4"
+   ]
+  },
+  {
+   "id": "niche-5-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-5"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-8-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-8"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-11-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-11"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "niche-13-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-13"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "_ResourcePack.esl:000118",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-14-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-14"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:03199A"
+   ]
+  },
+  {
+   "id": "niche-15-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-15"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars and bowls of the last offering, as the priests left them",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-16-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-16"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-17-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-17"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "niche-18-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-18"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "niche-19-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-19"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-20-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-20"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "star-all",
+   "role": "goods",
+   "put": {
+    "on": "star"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "green stone and gold, one lot to a star",
+   "items": [
+    "Skyrim.esm:05AD9E",
+    "Skyrim.esm:0B9BCC",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:19DFC8"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-Ss",
+   "at": "zone:S",
+   "wall": "s",
+   "why": "temple stone round the door, with a niche on each side"
+  },
+  {
+   "id": "wall-Sw",
+   "at": "zone:S",
+   "wall": "w",
+   "why": "the watch sleeps against it; the stone is the wall's own dressing"
+  },
+  {
+   "id": "wall-Nn",
+   "at": "zone:N",
+   "wall": "n",
+   "why": "the bronze sun hangs here, higher than the eye, between two uprights"
+  },
+  {
+   "id": "wall-Ww",
+   "at": "zone:W",
+   "wall": "w",
+   "why": "a wall of niches"
+  },
+  {
+   "id": "wall-Ee",
+   "at": "zone:E",
+   "wall": "e",
+   "why": "a wall of niches"
+  },
+  {
+   "id": "wall-Qn",
+   "at": "zone:Q",
+   "wall": "n",
+   "why": "the wall beside the stair, half under water"
+  },
+  {
+   "id": "wall-Qs",
+   "at": "zone:Q",
+   "wall": "s",
+   "why": "the wall beside the stair, half under water"
+  },
+  {
+   "id": "wall-Qe",
+   "at": "zone:Q",
+   "wall": "e",
+   "why": "the drowned wall under the ledge"
+  },
+  {
+   "id": "wall-Qw",
+   "at": "zone:Q",
+   "wall": "w",
+   "why": "the drowned wall under the ledge"
+  },
+  {
+   "id": "wall-Tn",
+   "at": "zone:T",
+   "wall": "n",
+   "why": "two long niches over the two priests"
+  },
+  {
+   "id": "wall-Te",
+   "at": "zone:T",
+   "wall": "e",
+   "why": "the carved slab, and bare stone"
+  },
+  {
+   "id": "wall-Tw",
+   "at": "zone:T",
+   "wall": "w",
+   "why": "the shelves of offerings stand under two niches"
+  },
+  {
+   "id": "bier-1-dead",
+   "at": "bier-1",
+   "why": "a priest lies on it"
+  },
+  {
+   "id": "bier-2-dead",
+   "at": "bier-2",
+   "why": "a priest lies on it"
+  },
+  {
+   "id": "floor",
+   "at": "swim",
+   "why": "a beast of the water hunts here"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": [
+  "offer"
+ ]
+}

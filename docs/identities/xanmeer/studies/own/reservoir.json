@@ -1,0 +1,298 @@
+{
+ "renders": [
+  "reservoir-by-the-boat.jpg",
+  "reservoir-through-the-eye.jpg",
+  "reservoir-up-the-steps.jpg"
+ ],
+ "renders_sha": [
+  "98148cca2c4e55c67da10a36cd41fe126480f48c2b7fd3709ed67edf2c089d85",
+  "539a3780857cad6ea0bff302e6b569acc3a9e7ce0f59b015c6f53f98b009f7ef",
+  "dce4013433cca3b22acc8197b568ad57584b91eabdf48f502504f3b3fda8d8dd"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "The mooring, cracked paving and rooted coping fill the near bank. Deep carved bays and planted piers carry the detail out along both wings. The stair flank is quieter and the planted caps more uniform than in the study."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "The deep ring, pitting and staining, painted returns, layered glyph bands and strapped door sustain the study’s detail through the opening."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "The layered capitals, recessed balcony pattern, thick segmented eye and raised door ornaments retain depth up close. The painted edges are cleaner and more regular than the worn bands in the study."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Sky above the outer treetops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Left roof corner with trailing greens, coloured coping and curved eye band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Raised bowl and right cornice over the eye",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Two receding terraces with planted serpent piers, a run of carved signs, a recessed wing and the foot of the stair rail.",
+   "wrong": [],
+   "small": [
+    "The two planted pier caps have very similar leafy outlines."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "A jointed sloping rail and capped posts above a streaked brown stair flank, with a carved recess behind and a brazier beside the entrance.",
+   "wrong": [],
+   "small": [
+    "The broad triangle under the rail has stains but little relief or edge wear near the landing."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Painted double doors under the eye, ring pulls, flanking carved piers, fire and a hand relief across the terrace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Outer serpent pier over a row of recessed stone panels partly covered by growth",
+   "wrong": [],
+   "small": [
+    "The growth along the low coping keeps a fairly even hedge line."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Vines and twisting woody strands draped over the painted quay corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Uneven quay slabs opposite a narrow flight of stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Chipped painted quay block and rope coiled round a stone post, tied to the boat beside weeds and loose stones",
+   "wrong": [],
+   "small": [
+    "The post cap has a regular polygonal outline."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Curving plank hull with ribs, benches and long shaft laid inside",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Inner faces of the upper left arch wedges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Worn stepped wave band above glyph lintel and left capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Projecting decorated right capital between ring and lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Pitted arch faces with painted ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Dark joints between large wedge stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Strapped timber door with round studs beside a narrow painted pier",
+   "wrong": [],
+   "small": [
+    "Thin bright slivers between a few planks."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Door ring and serpent panel inside the circular reveal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Pitted green stone with narrow orange returns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Lower left curve of ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Weathered threshold and left foot of the arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Right pier base and broad paved path between green arch stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Projecting ring ends above the lower painted molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "The stair rail meets a pierced balcony below a leafy ledge banded in red and green.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Striped overhang above the upper eyelid and deep arch wedges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right arch segments and projecting eave below the bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sky with a few leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "The rail and its short supports beside a mottled stair wall and the stepped glyph capital of the left pier.",
+   "wrong": [],
+   "small": [
+    "The horizontal joint opens a little on the shaded return of the pier."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Recesses along the balcony edge, stone soffit and left serpent head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Right door relief beneath the balcony beside a painted glyph capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Planted outer pier with a trailing vine above the relief band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Serpent tablets on both faces of a jointed pier above a mossy stepped base",
+   "wrong": [],
+   "small": [
+    "The front tablet crosses the block joint with very little edge depth."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Left ring and wave relief above threshold, pivot and flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Right pull ring, projecting waves, pivot and stepped pier base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Paved landing between the brazier and pier bases with a recessed hand and spiral beyond",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "These three approaches take in the mooring and quay, tiered gate, door leaves, stairhead, pupil and inner threshold."
+}

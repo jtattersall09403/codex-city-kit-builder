@@ -1,0 +1,189 @@
+{
+ "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats, the lantern close to the eye.",
+ "study_sha": "b6b7a8ef83cdd814114c07cef66d18489b8bd9abf928d5eb50f24131ccba8ce1",
+ "renders": [
+  "QuarryCave-in-the-cave.jpg",
+  "QuarryCave-to-the-cave-door.jpg",
+  "QuarryCave-the-bedside-niche.jpg"
+ ],
+ "renders_sha": [
+  "76cb84cfcf62db0781a46a24ab95d5258ae7388376d664ed4e023912a89cd04f",
+  "2e61678b78e16914204c01446df5cfac47d90b9c13fd5da97deee74575a0fb27",
+  "ffa9677f186e08bed2d946cd50478a10960597b367577cfbc98acc85ad719c13"
+ ],
+ "whole": {
+  "says": "Carved capitals, worn flags, arched recesses and layered ropes give comparable richness throughout. The study packs more into the gap beside the pantry shelves and onto the dining table. A close view shows a hard wall seam beside the bed niche.",
+  "score": 97
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Streaked and pocked wall under a timber end and stained roof.",
+   "ours": [
+    7,
+    0,
+    10,
+    3.7
+   ],
+   "render": 1,
+   "there": "Beam crosses a lashed rail over a fissured wall with mottled ceiling above.",
+   "says": "Comparable wall grain and richer joinery. A straight-edged patch cuts across the roof grain on the right.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Broad blotches across rough ceiling divided by parallel timber ribs.",
+   "ours": [
+    4.3,
+    0,
+    8,
+    3.2
+   ],
+   "render": 2,
+   "there": "Deep parallel beams with streaks and knots across cracked stone.",
+   "says": "Ours has more varied grain and relief overhead.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Three successively wider stone courses with worn round leading edges and a cord at the neck.",
+   "ours": [
+    1.5,
+    0.8,
+    4.1,
+    3.5
+   ],
+   "render": 1,
+   "there": "Worn stepped cap, recessed glyph panels on two sides and several wraps of cord.",
+   "says": "Ours adds fine relief and weathered paint to the same depth of construction.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Long timber at roof seam carrying four bunches at staggered heights.",
+   "ours": [
+    3.55,
+    2.3,
+    4.75,
+    3.8
+   ],
+   "render": 1,
+   "there": "Six suspended bundles and vessels under a rope-bound rail.",
+   "says": "Full run with varied lengths and layered timber at the joint. Equal in placement and fullness.",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "Three thin slab shelves on stub brackets, stacked dishes, jars and folded goods right up to their ends.",
+   "ours": [
+    6.2,
+    3.3,
+    7.9,
+    6.5
+   ],
+   "render": 1,
+   "there": "Three shelves with eased edges and squat supports. Stacks sit at the ends with low items between.",
+   "says": "Stonework matches well. Study fills more vertical space on the middle tier and packs groups closer together.",
+   "score": 95
+  },
+  {
+   "square": "B2",
+   "shows": "Other shelf ends with figures and dishes leading toward deep stone-framed pantry niche with sill and tall jars below.",
+   "ours": [
+    3.9,
+    3.4,
+    6.3,
+    6.3
+   ],
+   "render": 1,
+   "there": "Arched niche with wedge stones, jars, shelf brackets and figures. A single high row of held items spans the gap.",
+   "says": "Ours has more depth at the arch. Study has two levels of tools and a fuller lower corner between niche and shelves.",
+   "score": 94
+  },
+  {
+   "square": "B3",
+   "shows": "Paired tall blocks of pillar shaft with a narrow seam, rope and tools on the upper course.",
+   "ours": [
+    1.8,
+    2.8,
+    3.8,
+    6.9
+   ],
+   "render": 1,
+   "there": "Two slightly offset blocks, coarse pitting, ring of cord and projecting peg with a coil.",
+   "says": "Equally strong seam and wear, with more relief in the coil.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Candle recess with a worn lip and striated inner wall beside suit of armour.",
+   "ours": [
+    2.5,
+    1,
+    8.5,
+    8.4
+   ],
+   "render": 3,
+   "there": "Deep lined arch with separate wedges, worn edges, projecting sill and candle stand.",
+   "says": "Arch adds depth. Abrupt rectangular change in wall texture to its right and visible slivers under the sill weaken the junction.",
+   "score": 93
+  },
+  {
+   "square": "C1",
+   "shows": "Mottled uneven flags under vessels and stool beside mat.",
+   "ours": [
+    7,
+    6,
+    9.8,
+    9.5
+   ],
+   "render": 1,
+   "there": "Chipped flag edges, small branching cracks, dark growth and offset levels by the sacks.",
+   "says": "Ours adds distinct broken edges and small changes of level.",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "Deep jagged paving joints following edge of dining mat under stools beside stacked stone.",
+   "ours": [
+    4,
+    6.5,
+    7.8,
+    9.7
+   ],
+   "render": 1,
+   "there": "Moss and fissures between irregular flags in a strip between mats, two stools above.",
+   "says": "Comparable depth and wear with a few finer splits in ours.",
+   "score": 100
+  },
+  {
+   "square": "C3",
+   "shows": "Greened stepped foot with pits, chipped floor and debris around it.",
+   "ours": [
+    1.8,
+    6.2,
+    4.1,
+    9.2
+   ],
+   "render": 1,
+   "there": "Two green pitted steps, loose splinters and chunks on tilted broken paving.",
+   "says": "Ours has richer floor breakup and more varied debris.",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "Bed plinth with recessed green triangle border at floor and rubble on flags.",
+   "ours": [
+    1.15,
+    5.1,
+    2.45,
+    7.9
+   ],
+   "render": 1,
+   "there": "Stone bed ledge with recessed patterned band, mat and chips near curtain.",
+   "says": "Pattern and edge depth compare well. Less loose grit visible along the bed itself.",
+   "score": 97
+  }
+ ],
+ "whole_sha": "fdaa6e6289d57ec94d3947668e0fe0f54672b59af369a9e3406e76ccb442ad66"
+}

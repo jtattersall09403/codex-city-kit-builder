@@ -1,0 +1,690 @@
+{
+ "renders": [
+  "idol-pit-1.jpg",
+  "idol-pit-2.jpg",
+  "idol-pit-3.jpg",
+  "idol-pit-4.jpg",
+  "idol-pit-9.jpg",
+  "idol-pit-10.jpg"
+ ],
+ "renders_sha": [
+  "628442f610c3dc0cc0f5d974f8c60db418ecc43eb45adfe5fa98323b29435b58",
+  "abb4924eb8f9546d94d1d65b33d477f7a8acc8568d431140b16c0708a8915b6f",
+  "6b50b360c6ca8a9d2796e72fbc4c502721c809cc70a01c8f24f656b494c2fe01",
+  "50b478e06a770291e9bad3f3041dc5d9cbb2858ab5cbbbd8b33297dee09c823e",
+  "251e4ad1c90f67ff204ff8d91fbce4097b969badff4636442d8aa71a1b9bc448",
+  "2268f63ba35e9c0ba7530019241f44b0c16059b8798a2d26970de5a247b7527b"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 85,
+   "says": "layout and idols level; walls are plain render where the study has coursed stone, fewer goods, thinner vine growth"
+  },
+  {
+   "render": 2,
+   "score": 82,
+   "says": "idols good close up; wall render smeared and flat against the study courses"
+  },
+  {
+   "render": 3,
+   "score": 83,
+   "says": "crane and idols level; long bare walls and empty ledges"
+  },
+  {
+   "render": 4,
+   "score": 86,
+   "says": "fallen carvings and hoist rich; walls plain, feathers flat"
+  },
+  {
+   "render": 5,
+   "score": 85,
+   "says": "idols and awnings read well; wall faces bare and alike"
+  },
+  {
+   "render": 6,
+   "score": 86,
+   "says": "the lived-in ledge is near; walls smeared, few goods beside the study"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "idol against trees",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "two idols and trees",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "idols, trees, crane hook",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "crane with treadwheel and palms",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "idol on the rim, pit wall, awning",
+   "wrong": [
+    "the idol's carved plinth juts out over the wall face with nothing under it"
+   ],
+   "small": [
+    "wall face plain render"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "idols, washing, table, door",
+   "wrong": [],
+   "small": [
+    "wall face plain render",
+    "stand-in: washing"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "awnings, fire, ladder, terraces",
+   "wrong": [
+    "the ladder rises through the green awning"
+   ],
+   "small": [
+    "terraces thinly furnished"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "crane foot, wall, stair",
+   "wrong": [],
+   "small": [
+    "long bare wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "pedestal, paved ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "lower pit with ladder and tripod",
+   "wrong": [],
+   "small": [
+    "pit floor bare"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "pedestal, big flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "big flags and stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "coping and idol back slab",
+   "wrong": [
+    "a black slit runs open between the coping stones and the wall below"
+   ],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "idol knees and hands from below",
+   "wrong": [],
+   "small": [
+    "fingers are flat thin strips"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "sky and slab top",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "tree and palm canopy, idol heads or sky",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and palms are plain game-plant stand-ins"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "pit wall close",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks",
+    "a black slit runs open between the coping stones and the wall below"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "idol plinth over wall",
+   "wrong": [
+    "the idol's carved plinth juts out over the wall face with nothing under it",
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "idols, ladder, bowl",
+   "wrong": [],
+   "small": [
+    "ladder ends against the idol"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "trees and crane frame",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "hung cloth and rope on wall",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": [
+    "stand-in: washing is a stiff flat sheet"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "post, tool board, wall",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": [
+    "stand-in: tool board"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "ladder, rack, crate, wall",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": [
+    "smooth brown blotch on the wall"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "awning, fire and pot, wall",
+   "wrong": [
+    "a blocky clump of red and green fragments hangs at the awning corner"
+   ],
+   "small": [
+    "stand-in: cooking pot"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "tree and palm canopy, idol heads or sky",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and palms are plain game-plant stand-ins"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "tree and palm canopy, idol heads or sky",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and palms are plain game-plant stand-ins"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "palms, crane arm and pulley",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and ferns"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "crane beam and lashings",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "stair flank and far wall",
+   "wrong": [],
+   "small": [
+    "flat bare wall"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "far walls and ledge",
+   "wrong": [],
+   "small": [
+    "long bare wall and empty ledge"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "row of idols over awning and washing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "treadwheel of the crane",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "flags and mossy kerb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "flags, kerb, grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "stacked cut blocks",
+   "wrong": [],
+   "small": [
+    "blocks are plain boxes with uniform speckle"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "stacked cut blocks close",
+   "wrong": [],
+   "small": [
+    "blocks are plain boxes, no tool marks or chips"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "hoist legs, door behind",
+   "wrong": [],
+   "small": [
+    "chain shackle is blunt brown pegs"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "washing, awning, ladder, fallen idol",
+   "wrong": [
+    "the ladder rises through the green awning"
+   ],
+   "small": [
+    "stand-in: washing"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "wall with ferns and vines, door",
+   "wrong": [
+    "ferns and vines grow out of the bare wall face with no ledge or crack under them"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "stair and wall",
+   "wrong": [],
+   "small": [
+    "stair treads thin and uniform"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "hoisted block and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "fallen idol, serpent head",
+   "wrong": [
+    "the broken head of the fallen idol hangs in the air over the rubble",
+    "the feathers of the fallen serpent head are flat stiff paddles, card-like"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "serpent feathers, door",
+   "wrong": [
+    "the feathers of the fallen serpent head are flat stiff paddles, card-like"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "stair flank masonry",
+   "wrong": [],
+   "small": [
+    "blurred close blocks"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "rope end on flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "pole foot and serpent jaw",
+   "wrong": [],
+   "small": [
+    "teeth are smooth soft lumps"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "serpent jaw and flags",
+   "wrong": [],
+   "small": [
+    "teeth are smooth soft lumps"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "large paving flags with mortar joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "idol and fronds",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "idols against sky",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "crane jib, palm, sky",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and palms are plain game-plant stand-ins"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "striped awning on poles",
+   "wrong": [
+    "the awning poles poke through holes in the striped cloth"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "idols, washing, ladder, wall",
+   "wrong": [],
+   "small": [
+    "a thin dark bar lies on the wall below the board"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "idols, red awning",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "crane over the wall",
+   "wrong": [],
+   "small": [
+    "bare wall"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "wall with ladder",
+   "wrong": [],
+   "small": [
+    "bare wall"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "wall with leaf shadow",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "hoist and fallen idol",
+   "wrong": [
+    "the broken head of the fallen idol hangs in the air over the rubble"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "ferns and vines on wall, door",
+   "wrong": [
+    "ferns and vines grow out of the bare wall face with no ledge or crack under them"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "pit wall close under idol",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks",
+    "the idol's carved plinth juts out over the wall face with nothing under it"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "idols from below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "crane and trees",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "trees and cut blocks",
+   "wrong": [],
+   "small": [
+    "stand-in: trees and plants"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "two hung cloths",
+   "wrong": [
+    "the hung cloths are stiff flat sheets folded like card, coarse and stretched in weave"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "work table, ladder, rack",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": [
+    "stand-in: work table"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "fire, awning, ledges",
+   "wrong": [],
+   "small": [
+    "terraces thinly furnished"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "bare wall and ledge",
+   "wrong": [],
+   "small": [
+    "long bare wall"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "hung cloths over flags",
+   "wrong": [
+    "the pit wall is one smeared render with stretched diagonal streaks, no courses or blocks"
+   ],
+   "small": [
+    "stand-in: washing hangs as stiff flat card"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "table legs and flags",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "ledge edge, post, stone beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "vines, door, ledge",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "From the south and north rims, both terraces, the floor of the pit and a close look up, every wall, idol, the crane, the fallen idol and the ledges' furnishing are shown large."
+}

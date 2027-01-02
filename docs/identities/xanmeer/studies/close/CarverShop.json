@@ -1,0 +1,187 @@
+{
+ "leave": "The tree stump. The tool board's exact tools are the game's own. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and fish, tool board, rope, wares on shelves and counter, cooking pan and flames, chest, jars, baskets, mats, the woven hanging, wall hangings, hooks and cords overhead.",
+ "study_sha": "0c05c165537f3fbc951960c744635b4c63d9f1db3667d3bf31241dfd2e4ad5ef",
+ "renders": [
+  "stair-street-6.jpg",
+  "stair-street-12.jpg"
+ ],
+ "renders_sha": [
+  "c9226c3f4547ceac45629a5026e7b03fa8563e1cf786d30e3a38c0de80930e1e",
+  "bbb3685bc78af7de9c8aabddcb574fe77885a24ed09c5007084e2800151c1bdb"
+ ],
+ "whole": {
+  "says": "Walls, frieze, ceiling and counter are the study's equal; the carver's corner has thinner working litter and plainer hearth stones",
+  "score": 95
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Painted serpent frieze with tile grid, moulded stone string course, ceiling beam end, coursed wall with red joints",
+   "ours": [
+    0,
+    0.5,
+    2.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "Frieze, string course, coursed wall, stone end at lower left; stand-in herb bundle in front",
+   "says": "Wall and frieze are equal in relief, tile joints and wear",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "Frieze, ceiling slab with rods, beam, hung herb bunch",
+   "ours": [
+    2.6,
+    0,
+    5.0,
+    3
+   ],
+   "render": 1,
+   "there": "Frieze, ceiling slab with rods, beam end, wall; stand-in hung herbs",
+   "says": "Equal in depth, material and wear of frieze, slab and beam",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Hanging lantern, herb bunches and dried fish on lines from the ceiling, frieze",
+   "ours": [
+    4.6,
+    0,
+    7.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "Hanging lantern, frieze, ceiling slabs with rods; stand-in hangings",
+   "says": "Lantern, frieze and ceiling equal; herbs and fish not counted",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Three whole fish and a herb bunch on a cord, ceiling, frieze",
+   "ours": [
+    7,
+    0,
+    9.8,
+    3
+   ],
+   "render": 1,
+   "there": "Frieze, ceiling, string course, wall; stand-in hangings",
+   "says": "Built work equal; the hung things are not counted",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "Window in stone surround, plank board with two ordered rows of real chisels, carved fish",
+   "ours": [
+    0,
+    2.8,
+    3.5,
+    6.4
+   ],
+   "render": 1,
+   "there": "Window surround in dressed stone, coursed wall, tool board stand-in",
+   "says": "Surround and wall equal; the board and the stump's carved fish are not counted",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "Tool board with mallets and chisels, three coils of rope on pegs, shelf end and lantern",
+   "ours": [
+    2.4,
+    2.8,
+    5.6,
+    6.0
+   ],
+   "render": 1,
+   "there": "Tool board stand-in, coursed wall, stone niche shelves with wares",
+   "says": "Wall and niche equal; the rope that filled the middle of the wall is not counted",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Stone shelves full of figurines, skulls, pots and cups; patterned weaving; counter with tools and two lanterns; crates",
+   "ours": [
+    4.5,
+    3.5,
+    7.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "Stone niche shelves with wares, stone counter top, two lanterns",
+   "says": "Shelving and counter equal in form and material; wares and hanging not counted",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "Two stone shelves with carved figurines, a clay spider, dish; arrows in a pot, two pickaxes, jug",
+   "ours": [
+    6.8,
+    4,
+    9.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "Two stone shelves on corbels with carvings; jars and hammers below",
+   "says": "Equal in stone shelves, corbels, wall depth and wear",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Hearth between stone blocks: copper pan over glowing coals, stump with carved fish, stone lump",
+   "ours": [
+    0,
+    7,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Ring of stone blocks round the hearth, pan over logs and fire",
+   "says": "Study's blocks are crisper squared stone against a dressed kerb; ours are soft, faceted, alike lumps",
+   "score": 93
+  },
+  {
+   "square": "C2",
+   "shows": "Carver's stone bench with half-carved serpent head, chisels, mallet, heap of stone chips, coiled basket ring",
+   "ours": [
+    2.6,
+    5.1,
+    4.9,
+    9.2
+   ],
+   "render": 1,
+   "there": "Carver's stone bench with serpent head block, thin tools, a few stone chips",
+   "says": "Head is as rich; ours has few, cube-like chips and an almost bare bench top, study has a dense heap of flakes",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "Stone counter with painted serpent panel, moulded top and base",
+   "ours": [
+    4.3,
+    5.8,
+    7.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "Stone counter with painted serpent panel, moulded top and base",
+   "says": "Equal in form, moulded edges, painted surface and wear",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "Two woven rush mats, clay pot, basket of stone chips, tall two-handled jar, big baskets",
+   "ours": [
+    7.3,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Cracked stone floor, stone base course; mats, pots, barrel, baskets stand-ins",
+   "says": "Floor and base equal where seen",
+   "score": 98
+  }
+ ],
+ "whole_sha": "29144a0574555656f0be240e32a4bddc6fea1dedbba9ded9ab03a96cf71b8d63"
+}

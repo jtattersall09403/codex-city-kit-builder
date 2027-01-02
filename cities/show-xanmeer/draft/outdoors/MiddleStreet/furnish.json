@@ -1,0 +1,115 @@
+{
+ "room": "MiddleStreet",
+ "kind": "works",
+ "things": [
+  {
+   "id": "jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "why": "rain water",
+   "pose": [
+    -3.164,
+    0.312,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-3",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.26
+   },
+   "why": "seed yams",
+   "pose": [
+    -1.033,
+    0.272,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "wall-goods",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.36
+   },
+   "goods": "household",
+   "owner": "the hamlet",
+   "amount": "few",
+   "why": "a basket and a pot of dye",
+   "items": [
+    "Skyrim.esm:012FE8",
+    "Skyrim.esm:0318FA"
+   ],
+   "wide": 0.7,
+   "pose": [
+    -0.148,
+    0.28,
+    4.928,
+    0.0
+   ]
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "why": "split and dry, for the whole row",
+   "pose": [
+    3.314,
+    0.296,
+    4.928,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the front of the elder's house"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the beds on the roof below"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the falling water"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the stair"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {
+  "ARGXanHungTools9DAA": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
+ "narrow": []
+}

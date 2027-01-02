@@ -1,0 +1,162 @@
+[
+ {
+  "slot": "DrownedTemple/temple-top",
+  "building": "DrownedTemple",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "WaterHall/hall-in",
+  "says": "into the hall under the temple",
+  "position": [
+   0.0,
+   -128.62,
+   575.4
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   0.0,
+   -216.09,
+   575.4
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "StairStreet/carver",
+  "building": "StairStreet",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "CarverShop/carver-in",
+  "says": "into the carver's shop",
+  "position": [
+   14222.25,
+   -568.4,
+   87.5
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   14222.25,
+   -655.9,
+   87.5
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "StairStreet/sleepers",
+  "building": "StairStreet",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "SleepersHouse/sleepers-in",
+  "says": "into the sleepers' house",
+  "position": [
+   15218.22,
+   -568.4,
+   87.5
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   15218.21,
+   -655.9,
+   87.5
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "StairStreet/elder",
+  "building": "StairStreet",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "ElderHouse/elder-in",
+  "says": "into the elder's house",
+  "position": [
+   15235.12,
+   47.6,
+   343.53
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   15235.15,
+   -39.9,
+   343.53
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "CrocodileLight/throat",
+  "building": "CrocodileLight",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "LampRooms/throat-in",
+  "says": "down the throat",
+  "position": [
+   30800.0,
+   312.9,
+   179.55
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   30800.0,
+   225.4,
+   179.55
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "IdolPit/cave",
+  "building": "IdolPit",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "QuarryCave/cave-in",
+  "says": "into the quarry family's cave",
+  "position": [
+   46296.01,
+   599.68,
+   -427.0
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   46296.04,
+   512.19,
+   -427.0
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "IdolPit/hall",
+  "building": "IdolPit",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "IdolHall/hall-in2",
+  "says": "into the hall under the pit",
+  "position": [
+   46767.67,
+   -0.0,
+   -640.5
+  ],
+  "yaw": -7.85398,
+  "arrival": [
+   46680.2,
+   0.0,
+   -640.5
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ },
+ {
+  "slot": "Reservoir/well",
+  "building": "Reservoir",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "WellStair/sky",
+  "says": "into the well stair",
+  "position": [
+   61600.0,
+   -806.4,
+   348.6
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   61600.0,
+   -893.9,
+   348.6
+  ],
+  "leaf": "ARGXanLeafBossedBAE5"
+ }
+]

@@ -1,0 +1,369 @@
+{
+ "room": "BoatStore",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "fish are gutted and herbs are sold here",
+   "must": true,
+   "pose": [
+    19.094,
+    -5.212,
+    1.27,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "fish",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.15
+   },
+   "why": "the catch of three days",
+   "pose": [
+    11.715,
+    -4.51,
+    1.27,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "waiting for the next boat",
+   "pose": [
+    17.44,
+    -3.336,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "urns",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "pitch for the seams",
+   "pose": [
+    9.727,
+    -5.207,
+    1.27,
+    1.5708
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.95
+   },
+   "why": "lamp oil from the coast",
+   "pose": [
+    18.562,
+    -3.343,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "net",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.32,
+    "height": 2.0
+   },
+   "why": "mended nets",
+   "pose": [
+    12.777,
+    -3.144,
+    2.905,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "sell",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "the boats steer in by it",
+   "pose": [
+    12.978,
+    -6.3,
+    3.272,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "rope",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "mooring rope",
+   "pose": [
+    9.498,
+    -3.669,
+    1.27,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "the boatman's takings",
+   "owner": "the boatman",
+   "contents": "stock",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    15.539,
+    -3.46,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "this morning",
+   "pose": [
+    19.155,
+    -3.917,
+    1.27,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the boatman",
+   "amount": "full",
+   "why": "fish, herbs and roots in bunches",
+   "items": [
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:034D2C",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:034D2D",
+    "ArgonianLakeHouse.esl:00000C"
+   ]
+  },
+  {
+   "id": "niche-goods",
+   "role": "goods",
+   "put": {
+    "on": "chest"
+   },
+   "goods": "tools",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "a knife",
+   "items": [
+    "Skyrim.esm:01397E"
+   ]
+  },
+  {
+   "id": "herb-3",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.6
+    ]
+   },
+   "why": "elves ear, sold by the bunch",
+   "pose": [
+    12.38,
+    -4.778,
+    3.266,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "peg-fish",
+   "role": "goods",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "goods": "for sale",
+   "owner": "the hamlet",
+   "amount": "some",
+   "why": "smoked mullet on pegs, sold one by one",
+   "items": [
+    "King of the Murkmire.esp:0FD88D"
+   ],
+   "wide": 1.0,
+   "pose": [
+    19.575,
+    -5.207,
+    2.62,
+    4.7124
+   ]
+  },
+  {
+   "id": "herb-1",
+   "piece": "drying frost mirriam",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.62
+    ]
+   },
+   "why": "healing herbs from up the river",
+   "pose": [
+    15.688,
+    -4.693,
+    3.483,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "herb-2",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.68,
+     0.66
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    16.309,
+    -4.521,
+    3.268,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "baskets",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "why": "for crabs",
+   "pose": [
+    9.624,
+    -6.13,
+    1.27,
+    1.5708
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.84
+   },
+   "why": "he mends nets here",
+   "pose": [
+    19.317,
+    -6.506,
+    1.27,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "a niche, a net and stacks of goods"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the work table stands along it"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "jars and rope stand along it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

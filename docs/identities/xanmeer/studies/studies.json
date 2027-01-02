@@ -1,0 +1,185 @@
+[
+ {
+  "of": [
+   "drowned-temple"
+  ],
+  "picture": "half-drowned.jpg",
+  "price": 0,
+  "take": "A tree whose roots have torn one corner, beast heads low on the stair, green water you can see steps in, mist between high trees.",
+  "leave": "The small house on the right with its own stair: ours is the divers' camp, a roofless ruin on a low step. The far left wing of the pyramid that runs out of the picture. What lies under the water: the preview's water hides it.",
+  "against": "docs/identities/xanmeer/studies/close/drowned-temple.jpg",
+  "verdict": "equal",
+  "says": "The temple has richly layered masonry, carved jaws, worn stairs and a detailed summit. The main loss is at the collapsed corner where rigid roots span the masonry and the debris fills the hollow beneath the ledge.",
+  "close": "close/drowned-temple.json"
+ },
+ {
+  "of": [
+   "WaterHall"
+  ],
+  "picture": "drowned-hall-inside.jpg",
+  "price": 0,
+  "take": "A roof that closes in steps to one slot of light, snakes round the piers, the sun in bronze, roots through the wall, water you see the floor through.",
+  "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
+  "against": "docs/identities/xanmeer/studies/close/WaterHall.jpg",
+  "verdict": "equal",
+  "says": "The paired galleries, staggered roof, rooted masonry and sun shrine sustain detail from foreground to far wall. Carving and recessed offerings enrich the bays. The closest left curb joint looks split into overlapping planes.",
+  "close": "close/WaterHall.json"
+ },
+ {
+  "of": [
+   "stair-street"
+  ],
+  "picture": "stair-street.jpg",
+  "price": 0.0497,
+  "take": "A jungle as high again as the hamlet, close behind it; cloth and jars on every edge; falling water in white streaks with green round it; cut stone and boats at the quay.",
+  "leave": "Thin plank walks on the quay. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: falling water and spouts (rows for the water lane), jars, baskets, washing, nets, goods in the bays.",
+  "against": "docs/identities/xanmeer/studies/close/stair-street.jpg",
+  "verdict": "equal",
+  "says": "Stone, friezes, stairs, quay and crane are as rich as the study's; the planting is poorer: repeated pale leaf mats and short creepers where the study hangs long dense curtains.",
+  "close": "close/stair-street.json",
+  "passed": "2026-12-30"
+ },
+ {
+  "of": [
+   "middle-street",
+   "CookRow",
+   "BoatStore"
+  ],
+  "picture": "middle-street.jpg",
+  "price": 0.0564,
+  "take": "Things stand along the edges and the middle is clear; food hangs between the piers; green in the joints; mats with roots drying.",
+  "leave": "The puddles: the game's own rain makes them. The fruit laid along a wall top. The pitted cube in the foreground, which is no known thing. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and food, jars, baskets, table and benches, cauldron, loom, mats and what lies on them, crops and flowers.",
+  "against": "docs/identities/xanmeer/studies/close/middle-street.jpg",
+  "verdict": "equal",
+  "says": "The carved arcade, painted roofline, canopy and goods have comparable depth and fullness. The foreground beds and walkway lose some of that richness in long straight edges, sparse seam growth and isolated fronds.",
+  "close": "close/middle-street.json"
+ },
+ {
+  "of": [
+   "CarverShop"
+  ],
+  "picture": "carver-shop.jpg",
+  "price": 0.0589,
+  "take": "The half-cut head on its block before the counter, tools in order on a board, fish and herbs from the beam, mats, shelves full in rows.",
+  "leave": "The tree stump. The tool board's exact tools are the game's own. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and fish, tool board, rope, wares on shelves and counter, cooking pan and flames, chest, jars, baskets, mats, the woven hanging, wall hangings, hooks and cords overhead.",
+  "against": "docs/identities/xanmeer/studies/close/CarverShop.jpg",
+  "verdict": "equal",
+  "says": "Walls, frieze, ceiling and counter are the study's equal; the carver's corner has thinner working litter and plainer hearth stones",
+  "close": "close/CarverShop.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 95 and 97.8; 94 and 96.5; 95 and 97.7"
+ },
+ {
+  "of": [
+   "SleepersHouse"
+  ],
+  "picture": "sleepers-house.jpg",
+  "price": 0.0562,
+  "take": "A thing of his own at each ledge, food on strings over the fire, a mat at each place where feet come down.",
+  "leave": "The iron tripod: our pot stands on the hearth stones. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: bedding, cloaks, tool board, hung food, wares on shelves, pot and flames, table and stools, jars, baskets, mats, wall hangings, hooks and cords overhead.",
+  "against": "docs/identities/xanmeer/studies/close/SleepersHouse.jpg",
+  "verdict": "equal",
+  "says": "Walls, frieze, beds, niches and ledges are as well made and as full as the study; the window corner is a little thinner",
+  "close": "close/SleepersHouse.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 97 and 99.3; 96 and 97.8"
+ },
+ {
+  "of": [
+   "ElderHouse"
+  ],
+  "picture": "elder-house.jpg",
+  "price": 0.0498,
+  "take": "A chair by the fire facing the room, bunches along the beam, mats for people who kneel, the niche as the brightest place.",
+  "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings, wall hangings, hooks and cords overhead.",
+  "against": "docs/identities/xanmeer/studies/close/ElderHouse.jpg",
+  "verdict": "equal",
+  "says": "Walls, frieze, niche, trough and hearth are as well made as the study; ours is a little barer in carved goods and weathering on the ledges",
+  "close": "close/ElderHouse.json",
+  "passed": "2027-01-01",
+  "readings": "fresh readers on 1 January, whole and mean: 96 and 98.7; 95 and 97.2"
+ },
+ {
+  "of": [
+   "crocodile-light"
+  ],
+  "picture": "crocodile-light.jpg",
+  "price": 0.052,
+  "take": "The head is built of blocks whose joints show, weed hangs from the landing, boats and bales show that it is used.",
+  "leave": "Nothing. Drawn as plain stand-ins, because they are the game's own, so not to be counted: barrels, bales, lanterns.",
+  "against": "docs/identities/xanmeer/studies/close/crocodile-light.jpg",
+  "verdict": "equal",
+  "says": "The head, teeth, tower, stair, platform and near ruin are as rich as the study's, the growth richer; the stair side lacks the rubble mound and painted corner panel and the boats are plainer.",
+  "close": "close/crocodile-light.json",
+  "passed": "2026-12-30"
+ },
+ {
+  "of": [
+   "LampRooms"
+  ],
+  "picture": "lamp-rooms.jpg",
+  "price": 0.0547,
+  "take": "A net of cargo on a rope down the shaft, the walls lined with bales, bottles and casks, a place to eat.",
+  "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: table, wares, casks, crates, bales, baskets, maps, cloaks, bedding, rugs, lanterns, flames, barrel racks, peg boards, what stands in the niche.",
+  "against": "docs/identities/xanmeer/studies/close/LampRooms.jpg",
+  "verdict": "equal",
+  "says": "Ours is the study's equal or better in ceiling, frieze, masonry and hoist; slightly less crowded along the back wall and table, where the study layers more goods.",
+  "close": "close/LampRooms.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "idol-pit"
+  ],
+  "picture": "idol-pit.jpg",
+  "price": 0.0658,
+  "take": "Creepers over every lip, ladders between the ledges, scales and joints on the gods, forest close behind them.",
+  "leave": "The water in the pit: the way into the hall is at its foot. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: pots, barrels, washing, racks, bales on the ledges.",
+  "against": "docs/identities/xanmeer/studies/close/idol-pit.jpg",
+  "verdict": "equal",
+  "says": "Idols, crane, pit tiers, stairs and paving are as rich as the study's or richer; only the flatter, banded ashlar on some pit walls is a little poorer.",
+  "close": "close/idol-pit.json",
+  "passed": "2026-12-30"
+ },
+ {
+  "of": [
+   "QuarryCave"
+  ],
+  "picture": "quarry-cave.jpg",
+  "price": 0.0489,
+  "take": "Tools on the walls in order, a table on a mat, food from the roof, a lit niche by each bed.",
+  "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats, the lantern close to the eye.",
+  "against": "docs/identities/xanmeer/studies/close/QuarryCave.jpg",
+  "verdict": "equal",
+  "says": "Carved capitals, worn flags, arched recesses and layered ropes give comparable richness throughout. The study packs more into the gap beside the pantry shelves and onto the dining table. A close view shows a hard wall seam beside the bed niche.",
+  "close": "close/QuarryCave.json"
+ },
+ {
+  "of": [
+   "IdolHall"
+  ],
+  "picture": "idol-hall.jpg",
+  "price": 0.0489,
+  "take": "A shaft of day on the heap, roots through the roof, a tripod over one face, a saw left in its cut, a face roped on a sledge.",
+  "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
+  "against": "docs/identities/xanmeer/studies/close/IdolHall.jpg",
+  "verdict": "equal",
+  "says": "The overlapping carvings, worked crossing and layered stone courses sustain detail from the threshold to the bowl. The study separates the roots and fallen faces more clearly. Ours gains deep jaws and relief panels but the two dark near faces lose detail and the roof growth forms a tight mesh.",
+  "close": "close/IdolHall.json"
+ },
+ {
+  "of": [
+   "reservoir",
+   "WellStair",
+   "GateRoom"
+  ],
+  "picture": "reservoir.png",
+  "price": 0,
+  "take": "The low tiers, pierced eye and roof bowl from the boat landing. Galleries around a square well, with a tree spanning separate stone courses. Two chained weights, a spoked bronze wheel and a low flooded passage.",
+  "leave": "Light, sky, standalone plants, fire and appearance of water are supplied by the game. The arch uses stepped courses. Furniture and loose goods are measured stand-ins.",
+  "against": "docs/identities/xanmeer/studies/close/reservoir.jpg",
+  "close": "close/reservoir.json",
+  "verdict": "equal",
+  "says": "The three spaces carry comparable depth from quay to tower, down the stair and through the gate machinery. Carved door furniture, veined leaves and chain fittings are particularly rich. The long stair cheek and some gallery shafts lack the surrounding masonry detail, and paint loss and chipped edges are less varied at the quay."
+ }
+]

@@ -1,0 +1,755 @@
+{
+ "renders": [
+  "stair-street-2.jpg",
+  "stair-street-4.jpg",
+  "stair-street-3.jpg",
+  "stair-street-5.jpg",
+  "stair-street-9.jpg",
+  "stair-street-10.jpg",
+  "stair-street-11.jpg"
+ ],
+ "renders_sha": [
+  "f2fdb89aff1bfe53111fa88f367e78feb77172c137b47b32719965ebbb7d8cc7",
+  "7dd48d9330d8c5c20390b5198ca4c23c63ed7e89870f9814ed79788b955e5dd3",
+  "84197e974d21f4c91c968bf66ed3aed51f7bbea2bd3a2959713cf855fccfe925",
+  "566c392ecf958618221f5ed436f1d3aa4911f0fd7e9cbfd6377788a6486041ca",
+  "1813853a834905c95d1e28d798cfeed3e5e50ed57886a26ea5d2ca7ca69c2753",
+  "ac740c87dcfdc4ccb255331fb29438a2c682e03196e3d6935eb5cc34a8f23c0c",
+  "675e42b9d1f608754af3c3687cb48c16114c1ce2c12f2cb82bcec01e5685ec42"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "level: terraces, stairs, crane, boat, planting and friezes are as rich as the study's"
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "rich house front; the quay before it is a wide sheet of clean paving with goods thinly set"
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "level: carved wall, window, lamp, spout, basin and colonnade give depth and wear"
+  },
+  {
+   "render": 4,
+   "score": 92,
+   "says": "full bay and carved pillars; paving clean, planters mostly one leaf, the floor stack unclear"
+  },
+  {
+   "render": 5,
+   "score": 93,
+   "says": "well carved pavilion; the court round it is bare and the lone post looks unfinished"
+  },
+  {
+   "render": 6,
+   "score": 91,
+   "says": "good stonework and stored goods; the bank is bare earth and the kerb slabs plain"
+  },
+  {
+   "render": 7,
+   "score": 88,
+   "says": "open paving and plain square kerbs with little wear or growth; the see-through strip and open rail show"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Tree crowns, head of the timber crane with rope, roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Tree tops, palms, roof edge, sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Palms, trees, pavilion roof, sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Palms and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Timber crane with wheel, drum, hung stone block, stacked blocks, terrace wall behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Great stair between two houses, planted roofs, doorway, window lamp",
+   "wrong": [],
+   "small": [
+    "stand-in: jars, bales and plants at the stair foot are plain"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Terrace houses, lit windows, hung cloths, falling water, jars and baskets",
+   "wrong": [],
+   "small": [
+    "stand-in: washing hangs flat and stiff"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Colonnade with planted roof, jars and sacks, washing on poles",
+   "wrong": [],
+   "small": [
+    "the colonnade interior reads as a dark plain wall from the water"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Quay wall stonework and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Quay wall, moored boat, water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Quay wall, water stair, boat end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Water stair, outfall, quay wall, water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Frieze, coping and trailing vine on the house front",
+   "wrong": [],
+   "small": [
+    "vine leaves read as flat cards close up"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Parapet with hung cloths and trees behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Sky and tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Ashlar wall and framed plank door",
+   "wrong": [],
+   "small": [
+    "the door is a flat plank face with two straps, no handle or ring to be seen",
+    "stand-in: jar"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "House front with windows, jars, baskets, bench, lamp pier, falling water",
+   "wrong": [],
+   "small": [
+    "stand-in: jars and baskets are plain"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Quay end with bales, baskets, lamp pier, blocks and trees",
+   "wrong": [],
+   "small": [
+    "a pale lump sticks out past the quay edge at the right and does not read as anything",
+    "stand-in: bales and baskets"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Washing on a line between two forked posts, a mooring post with net",
+   "wrong": [],
+   "small": [
+    "stand-in: washing hangs as flat stiff sheets"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Wall plinth and flagstone paving",
+   "wrong": [],
+   "small": [
+    "joints read as even black cracks with hardly any moss or grit"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Open flagstone paving with a few grass tufts",
+   "wrong": [],
+   "small": [
+    "a broad stretch of bare paving with little on it"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Paving and a square stack of dark planks",
+   "wrong": [],
+   "small": [
+    "stand-in: the plank stack is a plain square block of boards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Quay edge with posts, net, coil of rope and basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Coping and painted tile frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Heavy vine over the parapet, frieze, corner beside the spout",
+   "wrong": [
+    "a hole at the house corner beside the spout shows sky through the wall, under the cornice"
+   ],
+   "small": [
+    "vine is a dense mat of like leaves"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Trees, falling water, the top of the spout",
+   "wrong": [
+    "the coping block on top of the spout sits clear of the slab under it, with a gap showing leaves through"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sky, fronds and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Ashlar wall with red mortar and a window jamb",
+   "wrong": [],
+   "small": [
+    "the red joints are bright and even, like paint"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Wall, lit window, lamp pier, stepped spout corbels",
+   "wrong": [
+    "between the cornice end and the spout corbels a wedge of sky shows through the corner"
+   ],
+   "small": [
+    "the spout is a stack of plain square slabs"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Falling water before a carved colonnade",
+   "wrong": [],
+   "small": [
+    "stand-in: hung lantern and goods"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Colonnade end, hung cloth, jungle bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Close ashlar wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lamp pier, lidded basket, basin edge",
+   "wrong": [],
+   "small": [
+    "stand-in: basket"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Basin with wave tiles taking the falling water, outlet to the channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Stone channel and paved court with stacked blocks",
+   "wrong": [
+    "the channel water shows through and across the stone kerbs as a see-through sheet, so the walls look like glass where they cross"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Serpent frieze, hung cloth, beam ceiling of the bay, hung pots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Parapet with striped cloth and heavy vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Sky and tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "open sky and cloud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Carved pillar, store bay with barrel, sacks, hung pots and a stack of blocks",
+   "wrong": [],
+   "small": [
+    "the half black, half orange stack on the bay floor does not read as any thing",
+    "stand-in: hung herbs and barrel"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Carved pillars, pole awning, jars and crates along the wall",
+   "wrong": [],
+   "small": [
+    "stand-in: jars and baskets"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Awnings, planter walls full of leaves, path",
+   "wrong": [],
+   "small": [
+    "stand-in: planter leaves are one flat card repeated"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Planter corner, grasses and river",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Pillar foot, fern, basket of grain, split wood on the floor",
+   "wrong": [],
+   "small": [
+    "stand-in: the fern pushes into the pillar face"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Patterned reed mat on flagstones, basket, split wood",
+   "wrong": [],
+   "small": [
+    "the mat is dead flat and new, with a ruled edge"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Stone pier with hollow top and a fern",
+   "wrong": [],
+   "small": [
+    "stand-in: fern"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Planter kerb with clod soil and fronds",
+   "wrong": [],
+   "small": [
+    "soil is smooth lumps",
+    "stand-in: fronds"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Palm and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Pavilion roof with frieze on carved pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Pavilion roof corner, palm, sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Sky and tree tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Awning with fringe and a timber post with two stub arms",
+   "wrong": [],
+   "small": [
+    "the awning cloth is a smooth flat sheet",
+    "the post in front carries nothing on its arms and reads as unfinished",
+    "stand-in: post"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Carved pavilion pillars, fire bowl, stepped plinth with tile band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Pavilion stair rail, beast head, lamp pier",
+   "wrong": [],
+   "small": [
+    "the rubble under the sloping rail is jagged with dark slots between the stones"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Trees, beast head, paving and low walls",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Timber post, paving, plinth foot",
+   "wrong": [],
+   "small": [
+    "stand-in: post"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Bench on a mat before the plinth",
+   "wrong": [],
+   "small": [
+    "stand-in: bench and mat"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Plinth corner, basket with canes, ferns, mat",
+   "wrong": [],
+   "small": [
+    "stand-in: basket and ferns"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Open paving to low kerbs",
+   "wrong": [],
+   "small": [
+    "bare paving with nothing on it"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Back house parapet with vine and a striped awning",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Back house corner with frieze, roof planting, tree",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Tree crowns and ferns over a roof edge",
+   "wrong": [],
+   "small": [
+    "stand-in: a short length of branch hangs unjoined in the crown"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Trees and big-leaf plants",
+   "wrong": [],
+   "small": [
+    "stand-in: cut trunk pieces float among the leaves"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Rear wall with hung cloths, jars and bales under an awning",
+   "wrong": [],
+   "small": [
+    "stand-in: cloths, jars and bales"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Rear wall with window recesses, hung coils, barrels and crates",
+   "wrong": [],
+   "small": [
+    "stand-in: barrels and crates"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Cloths on a rack, bench, paved lane to the bank",
+   "wrong": [],
+   "small": [
+    "stand-in: cloths hang stiff"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Planted earth bank beside the lane",
+   "wrong": [],
+   "small": [
+    "the bank is smooth bare earth between the plants",
+    "stand-in: plants"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Shaded flagstones and post feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Flagstones in dappled shade",
+   "wrong": [],
+   "small": [
+    "joints are plain dark cracks with no weed"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Flagstones and a planter corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Row of large coping blocks at the foot of the bank",
+   "wrong": [],
+   "small": [
+    "the coping blocks are smooth, evenly green slabs, plainer than the other stone"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Water and far shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Water and far shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Water, a bare headland, crane tip",
+   "wrong": [],
+   "small": [
+    "stand-in: far headland is a smooth bare wedge"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Palms over a green awning, far shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Lower terrace with red awning, lamp pier, jars, fence, planters",
+   "wrong": [],
+   "small": [
+    "stand-in: jars and rack"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Channel running to the terrace edge, kerbs, stair down",
+   "wrong": [],
+   "small": [
+    "the channel water is a flat dull strip with no fall seen into the basin below"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Upper terrace with drying rack, plank stack, jars, mat, planters",
+   "wrong": [],
+   "small": [
+    "stand-in: rack, plank stack and jars"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Terrace with stone table, bench, tubs and crates under an awning frame",
+   "wrong": [],
+   "small": [
+    "stand-in: bench, tubs and crates"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Paving at the stair head, painted wall below",
+   "wrong": [
+    "a see-through green strip lies slantwise across the paving at the stair head, a flat sheet over the flagstones"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Paving beside the channel, post foot",
+   "wrong": [
+    "the same see-through green strip crosses the flagstones at the left"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Carved beast head at the head of the stair beside the channel",
+   "wrong": [],
+   "small": [
+    "grass and a loose stone poke out behind the head"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Side stair with sloping stone rails",
+   "wrong": [
+    "the near stair rail hangs clear of the wall under it, with a dark open slot between them all along"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "The seven views show the water front, the quay, the spout and basin, the middle street, the pavilion, the back lane and the top terrace: the houses, stairs and terraces are sound at a distance, with open joints and see-through sheets at the spout corner, the channel and the top stair."
+}

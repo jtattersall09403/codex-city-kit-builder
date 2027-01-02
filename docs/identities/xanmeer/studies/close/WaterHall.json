@@ -1,0 +1,187 @@
+{
+ "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
+ "study_sha": "10f6560095ec3efa54fa214869954bac2c87b0e5d6393e54e4546caad7fced1d",
+ "renders": [
+  "WaterHall-from-the-door.jpg",
+  "WaterHall-from-the-west-ledge.jpg"
+ ],
+ "renders_sha": [
+  "23874836b8508a960a00b2023a866fdce08edcfce863a757243fb100da8a418f",
+  "a6968ee708f02aaa83a1c71afecbcad6a7c20b8f4b566360829ef0df300daf61"
+ ],
+ "whole": {
+  "says": "The paired galleries, staggered roof, rooted masonry and sun shrine sustain detail from foreground to far wall. Carving and recessed offerings enrich the bays. The closest left curb joint looks split into overlapping planes.",
+  "score": 97
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Serpent head under a carved, layered capital, scales down a bent throat and open jaws.",
+   "ours": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "render": 1,
+   "there": "Fanged head with separate jaw, eye, sculpted scales and flared hood under a stepped fretwork capital.",
+   "says": "Comparable sculptural depth and finer facial work here, slightly smoother block faces.",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "Stepped masonry vault closing around a stone lined shaft over the coursed end wall.",
+   "ours": [
+    3,
+    0,
+    7,
+    3
+   ],
+   "render": 1,
+   "there": "Deep ranks of offset roof stones ending against a blockwork gable around a lined opening.",
+   "says": "Equally substantial masonry. The shaft lining has less variation in its joints.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Long corbel courses over the colonnade with staggered joints and chipped arrises.",
+   "ours": [
+    5,
+    0,
+    9,
+    3
+   ],
+   "render": 2,
+   "there": "Staggered projecting corbels with cut and broken corners over two bands of glyphs.",
+   "says": "Our relief and carved bands add depth equal to the fine erosion in the study.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Hooded serpent with exposed belly plates, deep mouth and fangs beneath carved cornice.",
+   "ours": [
+    8,
+    1,
+    10,
+    4.5
+   ],
+   "render": 1,
+   "there": "Long open snout and ribbed throat widening into a scaled hood under a banded capital.",
+   "says": "Comparable anatomy and detail. The study separates belly plates a little more sharply.",
+   "score": 97
+  },
+  {
+   "square": "B1",
+   "shows": "Coils taper onto mossy layered plinths beside a worn ledge with vessels.",
+   "ours": [
+    0,
+    4,
+    3,
+    7
+   ],
+   "render": 1,
+   "there": "Scaly coils narrowing to stacked rings over green stone feet with jars spaced by the gallery edge.",
+   "says": "Matching fullness and fine scale relief. The study has more varied damage across the plinth faces.",
+   "score": 95
+  },
+  {
+   "square": "B2",
+   "shows": "Raised bronze sun with a domed boss, patina, narrow concentric borders and pointed rays.",
+   "ours": [
+    2,
+    1,
+    4.5,
+    5
+   ],
+   "render": 2,
+   "there": "Sculpted face inside folded rays on mottled metal, surrounded by glyphs, studs and a recessed square frame.",
+   "says": "Richer relief and border detail here.",
+   "score": 100
+  },
+  {
+   "square": "B3",
+   "shows": "Serpent pier beside a twisting root spreading over the gallery lip into fine branching strands.",
+   "ours": [
+    6,
+    2,
+    8,
+    7
+   ],
+   "render": 2,
+   "there": "Bark ridges run down a thick trunk beside the coils into a dense spray of roots over the broken rim.",
+   "says": "The study twists and divides higher up, ours has equally intricate roots below and more masonry relief.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Deep splayed recess framed by rough blocks with vessels in the recess and along the shelf.",
+   "ours": [
+    7.75,
+    2.6,
+    9.75,
+    6
+   ],
+   "render": 2,
+   "there": "Recess with sloped jambs, inscribed lintel, supported sill, several small offerings and a larger vessel in front.",
+   "says": "Equal depth and fullness, richer lintel and sill here.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Stained pool wall broken by low framed doorway and exposed rootlets.",
+   "ours": [
+    7,
+    5.6,
+    9.5,
+    7.7
+   ],
+   "render": 2,
+   "there": "Roots cross a recessed opening with a decorated header and mottled stone jambs.",
+   "says": "The study has denser surface growth, ours has more carved layers and branching.",
+   "score": 98
+  },
+  {
+   "square": "C2",
+   "shows": "Exposed steps down to the water between raised stone cheeks.",
+   "ours": [
+    3.5,
+    5.5,
+    7,
+    9
+   ],
+   "render": 2,
+   "there": "Segmented steps with softened noses and green staining between sloping stone borders.",
+   "says": "Ours shows more detail at the joints and along the cheeks.",
+   "score": 100
+  },
+  {
+   "square": "C3",
+   "shows": "Worn raised edge of near landing with joints and a return beside flat paving.",
+   "ours": [
+    0,
+    7,
+    3.5,
+    10
+   ],
+   "render": 1,
+   "there": "Carved corner post beside raised coping with a long thin diagonal wedge across the slab left of the post.",
+   "says": "The carving adds detail but the wedge looks like intersecting slabs, less convincing than the worn continuous return in the study.",
+   "score": 89
+  },
+  {
+   "square": "C4",
+   "shows": "Broad landing with cracked, uneven flags, moss in the joints and low stone curb.",
+   "ours": [
+    1.5,
+    5.1,
+    4.5,
+    6.8
+   ],
+   "render": 2,
+   "there": "Uneven flags with dark fractures, streaky moss and chipped edging alongside a relief post.",
+   "says": "Comparable variation in joints and wear, more articulated coping here.",
+   "score": 98
+  }
+ ],
+ "whole_sha": "8b8c592b5cdb5516daa082f2ac145d8941e8678824b4713baeea9842290c4579"
+}

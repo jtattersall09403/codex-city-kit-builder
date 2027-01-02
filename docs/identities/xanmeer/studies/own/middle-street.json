@@ -1,0 +1,112 @@
+{
+ "renders": [
+  "street-the-middle-street.jpg"
+ ],
+ "renders_sha": [
+  "59b1c603cf2423dd12ee1f579e6b63c12e5d048ff5b2b1ec556b41ce5aacd807"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "The cooking area, hanging stores, baskets and garden displays fill the street as convincingly as in the study while leaving a path through. Worn reliefs, deep rims and growth in the paving joints hold up close. The jars and produce groups show a little more repetition than the study."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Vines trail across a faded painted serpent above a stepped capital. Gourds and dried bundles hang from a twisted line.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Striped fringed cloths hang over painted masonry amid dense trailing growth. Carved column tops and a stall roof below.",
+   "wrong": [],
+   "small": [
+    "Both cloths fall very straight across their width."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "The painted roof edge ends under trees at lower left. Sky above.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Sky with a fringe of treetop.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "A table and benches with dishes beneath a relief-carved pier against irregular dark blockwork.",
+   "wrong": [],
+   "small": [
+    "The same kneeling figure repeats on adjacent faces of the nearest pier."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Painted jars, filled baskets, spits over a fire, a woven goods mat, stacked wood and carved piers beside the path.",
+   "wrong": [],
+   "small": [
+    "The three jars repeat the same banding and finish very closely."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "A thick stone rim frames a square opening. Cloths, jars and baskets line the lane under tied awnings. Bunches of produce sit on the garden ledge.",
+   "wrong": [],
+   "small": [
+    "The bunches repeat a very similar upright pose along the ledge."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "A trailing vine spills over the low garden wall between worn, stepped stone posts. More stone borders recede toward the water.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Handled baskets with poles and a coiled lid on worn paving sprouting weeds.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "A fringed mat with produce, a round object near the masonry and mottled paving with tufts in joints.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "A worn wave relief on the masonry beside a narrow paved passage. Moss follows the base and tufts emerge in the joints beside a woven mat and table.",
+   "wrong": [],
+   "small": [
+    "A short rectangular tip of moss sticks out onto the paving at the front corner."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "A knife lies between several groups of cut goods on a table beside the beds. Its braced legs stand on the paving.",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "One walk along the open row shows the frontages, cooking bay, goods, garden beds, oven and paving at player height. Other street views belong to stair-street."
+}

@@ -1,0 +1,596 @@
+{
+ "spaces": [
+  {
+   "id": "DiversCamp",
+   "name": "The divers' camp",
+   "use": "yard",
+   "for": "the divers sort and sell what they bring up",
+   "holder": "the divers",
+   "outline": [
+    [
+     1347.5,
+     -831.6
+    ],
+    [
+     1704.5,
+     -831.6
+    ],
+    [
+     1704.5,
+     -449.4
+    ],
+    [
+     1347.5,
+     -449.4
+    ]
+   ],
+   "ground": 73.5,
+   "ways_in": [
+    {
+     "at": [
+      1281.0,
+      -640.5,
+      71.4
+     ],
+     "from": "the lake stair",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       1211.0,
+       -651.0,
+       71.4
+      ],
+      [
+       1421.0,
+       -640.5,
+       71.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      1267.0,
+      -644.0,
+      183.4
+     ],
+     "target": [
+      1575.0,
+      -644.0,
+      127.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BoatStore",
+   "name": "The boat store",
+   "use": "market",
+   "for": "river fish, herbs and passage",
+   "holder": "the hamlet",
+   "outline": [
+    [
+     16049.48,
+     -514.5
+    ],
+    [
+     16773.18,
+     -514.5
+    ],
+    [
+     16773.18,
+     -217.0
+    ],
+    [
+     16049.48,
+     -217.0
+    ]
+   ],
+   "ground": 87.5,
+   "ways_in": [
+    {
+     "at": [
+      16119.48,
+      -514.5,
+      87.5
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       16119.48,
+       -598.5,
+       87.5
+      ],
+      [
+       16703.18,
+       -598.5,
+       87.5
+      ]
+     ],
+     "wide": 1.6,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      16049.48,
+      -654.5,
+      199.5
+     ],
+     "target": [
+      16411.33,
+      -217.0,
+      157.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CookRow",
+   "name": "The cooks' row",
+   "use": "court",
+   "for": "the hamlet cooks and eats here",
+   "holder": "the hamlet",
+   "outline": [
+    [
+     14026.82,
+     101.5
+    ],
+    [
+     14904.14,
+     101.5
+    ],
+    [
+     14904.14,
+     399.0
+    ],
+    [
+     14026.82,
+     399.0
+    ]
+   ],
+   "ground": 343.53200000000004,
+   "ways_in": [
+    {
+     "at": [
+      14096.82,
+      101.5,
+      343.53
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14096.82,
+       17.5,
+       343.53
+      ],
+      [
+       14834.14,
+       17.5,
+       343.53
+      ]
+     ],
+     "wide": 1.6,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      14026.82,
+      -38.5,
+      455.53
+     ],
+     "target": [
+      14465.48,
+      399.0,
+      413.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Quay",
+   "name": "The quay",
+   "use": "quay",
+   "for": "boats and cut stone",
+   "holder": "the hamlet",
+   "outline": [
+    [
+     13991.82,
+     -1155.0
+    ],
+    [
+     16808.18,
+     -1155.0
+    ],
+    [
+     16808.18,
+     -588.0
+    ],
+    [
+     13991.82,
+     -588.0
+    ]
+   ],
+   "ground": 87.5,
+   "ways_in": [
+    {
+     "at": [
+      14061.82,
+      -1155.0,
+      87.5
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14061.82,
+       -1239.0,
+       87.5
+      ],
+      [
+       16738.18,
+       -1239.0,
+       87.5
+      ]
+     ],
+     "wide": 1.6,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      13991.82,
+      -1295.0,
+      199.5
+     ],
+     "target": [
+      15400.0,
+      -588.0,
+      157.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MiddleStreet",
+   "name": "The middle street",
+   "use": "street",
+   "for": "the way between the rows",
+   "holder": "the hamlet",
+   "outline": [
+    [
+     13991.82,
+     -175.0
+    ],
+    [
+     16808.18,
+     -175.0
+    ],
+    [
+     16808.18,
+     35.0
+    ],
+    [
+     13991.82,
+     35.0
+    ]
+   ],
+   "ground": 343.53200000000004,
+   "ways_in": [
+    {
+     "at": [
+      14061.82,
+      -175.0,
+      343.53
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14061.82,
+       -259.0,
+       343.53
+      ],
+      [
+       16738.18,
+       -259.0,
+       343.53
+      ]
+     ],
+     "wide": 1.6,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      13991.82,
+      -315.0,
+      455.53
+     ],
+     "target": [
+      15400.0,
+      35.0,
+      413.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShrineCourt",
+   "name": "The spring's court",
+   "use": "shrine",
+   "for": "the spring, and the fire over it",
+   "holder": "the hamlet",
+   "outline": [
+    [
+     13991.82,
+     672.0
+    ],
+    [
+     16808.18,
+     672.0
+    ],
+    [
+     16808.18,
+     1512.0
+    ],
+    [
+     13991.82,
+     1512.0
+    ]
+   ],
+   "ground": 599.5640000000001,
+   "ways_in": [
+    {
+     "at": [
+      14061.82,
+      672.0,
+      599.56
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14061.82,
+       588.0,
+       599.56
+      ],
+      [
+       16738.18,
+       588.0,
+       599.56
+      ]
+     ],
+     "wide": 1.6,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      13991.82,
+      532.0,
+      711.56
+     ],
+     "target": [
+      15400.0,
+      1512.0,
+      669.56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LampLanding",
+   "name": "The landing",
+   "use": "quay",
+   "for": "the crew lands its cargo here",
+   "holder": "the smugglers",
+   "outline": [
+    [
+     30543.97,
+     -812.0
+    ],
+    [
+     31056.03,
+     -812.0
+    ],
+    [
+     31056.03,
+     -427.95
+    ],
+    [
+     30543.97,
+     -427.95
+    ]
+   ],
+   "ground": 91.0,
+   "ways_in": [
+    {
+     "at": [
+      30800.0,
+      -812.0,
+      91.0
+     ],
+     "from": "the sea stair",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       30800.0,
+       -812.0,
+       91.0
+      ],
+      [
+       30800.0,
+       -427.95,
+       91.0
+      ]
+     ],
+     "wide": 1.4,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      30800.0,
+      -882.0,
+      203.0
+     ],
+     "target": [
+      30870.0,
+      -532.0,
+      133.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "QuarryYard",
+   "name": "The quarry ledge",
+   "use": "yard",
+   "for": "the family cooks, mends and sells picks here",
+   "holder": "the quarry family",
+   "outline": [
+    [
+     45431.9,
+     627.28
+    ],
+    [
+     46968.1,
+     627.28
+    ],
+    [
+     46968.1,
+     819.3
+    ],
+    [
+     45431.9,
+     819.3
+    ]
+   ],
+   "ground": -213.5,
+   "ways_in": [
+    {
+     "at": [
+      45431.9,
+      691.29,
+      -213.5
+     ],
+     "from": "the ledge",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       45431.9,
+       652.88,
+       -213.5
+      ],
+      [
+       46968.1,
+       652.88,
+       -213.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      45431.9,
+      665.68,
+      -101.5
+     ],
+     "target": [
+      46584.05,
+      716.89,
+      -171.5
+     ]
+    }
+   ]
+  }
+ ]
+}

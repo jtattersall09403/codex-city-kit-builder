@@ -1,0 +1,144 @@
+{
+ "room": "RoofEdge",
+ "kind": "works",
+ "things": [
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "middle": "walk"
+   },
+   "why": "washing, dyed red and jade",
+   "pose": [
+    -18.654,
+    -2.1,
+    4.928,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "gourds",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "right",
+    "gap": 0.4
+   },
+   "why": "gourds, just cut",
+   "pose": [
+    -15.095,
+    -2.4,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "mat-goods",
+   "role": "goods",
+   "put": {
+    "on": "mat"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "roots and onions laid out to dry",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Dragonborn.esm:017008",
+    "Skyrim.esm:01BCBC"
+   ]
+  },
+  {
+   "id": "sort-board-all",
+   "role": "goods",
+   "put": {
+    "on": "sort-board"
+   },
+   "goods": "kitchen",
+   "owner": "the cooks",
+   "amount": "full",
+   "why": "the cut roots and the kitchen knife",
+   "items": [
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:01397E",
+    "Dragonborn.esm:017008",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666"
+   ]
+  },
+  {
+   "id": "garden-rim-all",
+   "role": "goods",
+   "put": {
+    "on": "garden-rim"
+   },
+   "goods": "kitchen",
+   "owner": "the cooks",
+   "amount": "full",
+   "why": "gourds and onions on the sunny coping",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22"
+   ]
+  },
+  {
+   "id": "brine",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "left",
+    "gap": 0.14
+   },
+   "why": "brine to put down the cut roots",
+   "pose": [
+    -17.87,
+    -2.4,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the way"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the beds"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the way"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the stair's head"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

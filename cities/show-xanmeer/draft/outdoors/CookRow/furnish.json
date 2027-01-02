@@ -1,0 +1,334 @@
+{
+ "room": "CookRow",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "roots are cut here",
+   "must": true,
+   "pose": [
+    -19.239,
+    3.595,
+    4.928,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "the hamlet's one pot",
+   "pose": [
+    -9.053,
+    2.75,
+    5.071,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "grain",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.97
+   },
+   "why": "saltrice",
+   "owner": "the hamlet",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -8.239,
+    5.319,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.2
+   },
+   "why": "water",
+   "pose": [
+    -17.566,
+    5.41,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "supper is after dark",
+   "pose": [
+    -12.984,
+    3.35,
+    6.923,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "a knife, roots and eggs",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:0318FA"
+   ]
+  },
+  {
+   "id": "hang-4",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.46,
+     0.68
+    ]
+   },
+   "why": "a second bunch, hung later and still green",
+   "pose": [
+    -13.852,
+    4.364,
+    6.917,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "b-hang-4",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.84,
+     0.66
+    ]
+   },
+   "why": "a second bunch, hung later and still green",
+   "pose": [
+    -9.089,
+    4.279,
+    6.914,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "urn",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "lamp oil",
+   "pose": [
+    -7.304,
+    3.396,
+    4.928,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "table-all",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "bowls, cups, flatbread, a pot of stew and roots half cut",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:065C98",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:0319E5",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "shelf-1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "oil, vinegar and the big jugs",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "shelf-1-low1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "the hamlet's bowls",
+   "items": [
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E3",
+    "Dwarfsphere.esp:501865",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:0B9BDC",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Skyrim.esm:0B9BCC"
+   ]
+  },
+  {
+   "id": "shelf-1-low0-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "bread, roots and onions",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:023D77"
+   ]
+  },
+  {
+   "id": "plates",
+   "piece": "plate rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.8
+   },
+   "why": "the plates of the whole hamlet",
+   "pose": [
+    -12.541,
+    5.613,
+    6.472,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DA"
+  },
+  {
+   "id": "tools-c",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.3,
+    "height": 1.9
+   },
+   "why": "knives, hooks and a cleaver",
+   "pose": [
+    -15.676,
+    5.724,
+    6.52,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "a niche and the drying net"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "goods stand along it"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the work bench stands along it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {
+  "ARGXanHungTools5ED5": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
+ "narrow": []
+}

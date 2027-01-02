@@ -1,0 +1,131 @@
+{
+ "XanWall": {
+  "by": "masonry.stone"
+ },
+ "XanRed": {
+  "by": "masonry.stone"
+ },
+ "XanInner": {
+  "by": "masonry.stone"
+ },
+ "XanFlag": {
+  "by": "masonry.stone"
+ },
+ "XanSlab": {
+  "by": "stone.slab"
+ },
+ "XanRock": {
+  "by": "stone.rock"
+ },
+ "XanTrim": {
+  "by": "trim.trim"
+ },
+ "XanPaint": {
+  "by": "trim.trim"
+ },
+ "XanRelief": {
+  "by": "trim.relief"
+ },
+ "XanMetal": {
+  "by": "metal.pair"
+ },
+ "XanWood": {
+  "by": "wood.timber"
+ },
+ "XanFibre": {
+  "by": "fibre.sheet"
+ },
+ "XanCloth": {
+  "by": "cloth.cloth"
+ },
+ "XanLeaf": {
+  "by": "leaf.leaf"
+ },
+ "XanMoss": {
+  "by": "moss.moss"
+ },
+ "XanTurf": {
+  "by": "root.cushion"
+ },
+ "XanCave": {
+  "by": "stone.rock"
+ },
+ "XanTread": {
+  "by": "stone.rock"
+ },
+ "XanFrond": {
+  "by": "root.cushion"
+ },
+ "XanGoods": {
+  "by": "goods.goods"
+ },
+ "XanGlow": {
+  "by": "glass.window"
+ },
+ "XanCarve": {
+  "by": "stone.hide"
+ },
+ "XanVotive": {
+  "new": "the offering figure in a folded kilt, carved and baked by lite/carving.py",
+  "tried": "XanGods maps the straight kilt and old collar. The new folds, pendant and breast change the surface and its UV islands. A tiling stone sheet would run scales across the eyes and teeth.",
+  "since": "2027-01-01",
+  "only_here": "the sheet fits only the god_votive sculpt. The baker and carving tools are shared."
+ },
+ "XanGods": {
+  "new": "the carved skin of the two seated gods, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanBeasts": {
+  "new": "the carved skin of the feathered head, the cobra, the half-cut head and the bronze sun, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanEarth": {
+  "new": "the torn core of a tier and the bark of its roots, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanSmall": {
+  "new": "the masks of green stone pieces and the carver's small figures, baked with their own shape by lite/carving.py",
+  "tried": "stone.slab and metal.pair laid over the same shapes: a mask had no joints between its pieces and no eyes",
+  "since": "2027-01-01",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanDry": {
+  "by": "stone.slab"
+ },
+ "XanWeave": {
+  "by": "weave.weave"
+ },
+ "XanRoot": {
+  "by": "root.sinew"
+ },
+ "XanEmber": {
+  "by": "embers.embers"
+ },
+ "strips": {
+  "kits/xanmeer-stone/outside.py": {"thatch": "folded leaves of small weeds growing between street flags"},
+  "kits/xanmeer-stone/fittings.py": {
+   "woven mat": "matting pressed round a bale of wool and bent in two directions at its corners, never a mat on a floor or a wall"
+  }
+ },
+ "XanKneeling": {
+  "new": "the carved skin of the two seated gods, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanWorks": {
+  "new": "the carved skin of the feathered head, the cobra, the half-cut head and the bronze sun, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanSnake": {
+  "by": "stone.hide"
+ }
+}

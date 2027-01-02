@@ -1,0 +1,709 @@
+{
+ "room": "LampRooms",
+ "kind": "store",
+ "things": [
+  {
+   "id": "coil",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.2
+   },
+   "why": "for the boats",
+   "pose": [
+    0.267,
+    2.523,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "chest-a",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "what the watch is allowed",
+   "owner": "the smugglers",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    0.375,
+    3.658,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "stool-a",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.78
+   },
+   "why": "the watch sits here",
+   "pose": [
+    0.357,
+    5.598,
+    0.0,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "crate-a",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "torches",
+   "pose": [
+    6.287,
+    0.262,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "bed-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.2
+   },
+   "why": "one of the crew",
+   "pose": [
+    2.09,
+    6.748,
+    -3.95,
+    1.5708
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "captain-chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.84
+   },
+   "why": "brandy and moon sugar from Morrowind, and the key is the captain's",
+   "owner": "the smugglers",
+   "contents": "cargo",
+   "lock": 3,
+   "must": true,
+   "pose": [
+    3.906,
+    6.864,
+    -3.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "table",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.52
+   },
+   "why": "they eat and count here",
+   "must": true,
+   "pose": [
+    3.536,
+    0.609,
+    -3.95,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "left"
+   },
+   "why": "one of the crew",
+   "pose": [
+    4.556,
+    0.609,
+    -3.95,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "the crew's lamp",
+   "pose": [
+    3.536,
+    0.609,
+    -1.583,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "map",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.74,
+    "height": 1.7
+   },
+   "why": "which boats have paid",
+   "pose": [
+    2.126,
+    0.056,
+    -2.589,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:C",
+    "along": 0.25
+   },
+   "why": "silk and paper, off a wreck",
+   "pose": [
+    6.22,
+    0.332,
+    -7.9,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "lamp-c",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "store",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "left burning for whoever comes down",
+   "pose": [
+    5.026,
+    5.115,
+    -5.783,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "rope-c",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:C",
+    "along": 0.84
+   },
+   "why": "for lowering jars",
+   "pose": [
+    7.052,
+    1.359,
+    -7.9,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "niche-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "for sale",
+   "owner": "the smugglers",
+   "amount": "some",
+   "why": "temple bronzes not yet sold",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:02A563"
+   ]
+  },
+  {
+   "id": "niche-5-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-5"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "some",
+   "why": "cups and a bowl",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "net",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.9,
+    "height": 1.8
+   },
+   "why": "nets, for the look of it",
+   "pose": [
+    1.172,
+    0.13,
+    -2.515,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "net-a",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.12,
+    "height": 1.85
+   },
+   "why": "nets, for the look of it",
+   "pose": [
+    6.029,
+    0.13,
+    1.485,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "sack-a",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "sand, for fires",
+   "pose": [
+    3.572,
+    6.969,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "rope-c2",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:C",
+    "along": 0.55,
+    "height": 1.8
+   },
+   "why": "for lowering jars",
+   "pose": [
+    7.213,
+    3.339,
+    -6.301,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "sack-c",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:C",
+    "along": 0.1
+   },
+   "why": "moon sugar under saltrice",
+   "pose": [
+    6.971,
+    6.366,
+    -7.9,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "map-2",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "the shoals round the light, with the wrecks marked",
+   "pose": [
+    4.296,
+    7.18,
+    -2.589,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
+   "id": "table-all",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "cups, bread, a map weighted with coins, and tonight's bottle",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98",
+    "King of the Murkmire.esp:19DFC8",
+    "King of the Murkmire.esp:0F26BF",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:02C35A",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:0E7EF0",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:064B2E"
+   ]
+  },
+  {
+   "id": "niche-7-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-7"
+   },
+   "goods": "for sale",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "temple bronzes that nobody has bought yet",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0A3267",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E4"
+   ]
+  },
+  {
+   "id": "niche-10-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-10"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "the better bronzes, for a buyer who is late",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:05ACE3"
+   ]
+  },
+  {
+   "id": "niche-3-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "lamp oil and a wick",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:00000B",
+    "Dwarfsphere.esp:501865"
+   ]
+  },
+  {
+   "id": "niche-6-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-6"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "whose bed it is: a cup, a shell, a light",
+   "items": [
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "niche-9-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-9"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "dye and lamp oil",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014",
+    "Dwarfsphere.esp:50186A",
+    "King of the Murkmire.esp:0F7A99"
+   ]
+  },
+  {
+   "id": "niche-11-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-11"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "candles and string",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:0A91A4"
+   ]
+  },
+  {
+   "id": "niche-2-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "a turtle of amber and a skull cup",
+   "items": [
+    "King of the Murkmire.esp:0F7AE7",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "niche-4-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "candles of resin",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0A3262",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "niche-8-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-8"
+   },
+   "goods": "stores",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "dye for silk",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Dwarfsphere.esp:50186A",
+    "Dwarfsphere.esp:50186B",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "seat-1-all",
+   "role": "goods",
+   "put": {
+    "on": "seat-1"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "a boot, a flute and a folded shirt",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:03C9FE",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "ropes-s2",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.22,
+    "height": 1.9
+   },
+   "why": "for lowering jars",
+   "pose": [
+    5.411,
+    0.102,
+    -2.251,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "niches with the bronzes in them"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door and the jaws that hold the bar"
+  },
+  {
+   "id": "wall-Aw",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the watch sits along it"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the stair goes down along it"
+  },
+  {
+   "id": "wall-Bn",
+   "at": "zone:B",
+   "wall": "n",
+   "why": "niches and a bed"
+  },
+  {
+   "id": "wall-Be",
+   "at": "zone:B",
+   "wall": "e",
+   "why": "beds and the chest"
+  },
+  {
+   "id": "wall-Bw",
+   "at": "zone:B",
+   "wall": "w",
+   "why": "the stair goes down along it"
+  },
+  {
+   "id": "wall-Bs",
+   "at": "zone:B",
+   "wall": "s",
+   "why": "the table and a deep niche"
+  },
+  {
+   "id": "wall-Cn",
+   "at": "zone:C",
+   "wall": "n",
+   "why": "four jars as tall as a man"
+  },
+  {
+   "id": "wall-Cs",
+   "at": "zone:C",
+   "wall": "s",
+   "why": "crates to the height of a chest"
+  },
+  {
+   "id": "wall-Ce",
+   "at": "zone:C",
+   "wall": "e",
+   "why": "sacks and a barrel"
+  },
+  {
+   "id": "wall-Cw",
+   "at": "zone:C",
+   "wall": "w",
+   "why": "the foot of the shaft's light"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

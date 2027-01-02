@@ -1,0 +1,187 @@
+{
+ "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings, wall hangings, hooks and cords overhead.",
+ "study_sha": "cd748545e2914772e1d05984ab605b5d4021b1bbcfda1881d4373a4f693dd59b",
+ "renders": [
+  "stair-street-8.jpg",
+  "stair-street-14.jpg"
+ ],
+ "renders_sha": [
+  "5b711565d5a0c01049668a0823ef935c7cfc436edd12618b8eda11273bf04d9a",
+  "b807a2af65f65d223b3ca012f3d60460c42f6d1bf9165c65016600760df54608"
+ ],
+ "whole": {
+  "says": "Walls, frieze, niche, trough and hearth are as well made as the study; ours is a little barer in carved goods and weathering on the ledges",
+  "score": 95
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Bundles of dried herbs and a net bag on cords before the serpent frieze and ashlar",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3
+   ],
+   "render": 1,
+   "there": "Frieze, cornice, ashlar and hung stand-ins",
+   "says": "Level in frieze and stone; bundles are stand-ins",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "Serpent frieze, cornice, ceiling slats and beam, cords",
+   "ours": [
+    1.8,
+    0,
+    4.6,
+    3
+   ],
+   "render": 1,
+   "there": "Serpent frieze, ceiling slats, cords and gourds",
+   "says": "Level, and ours has more hung work",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Ceiling beam with a cord hung with feathers, dried things, gourd and herbs",
+   "ours": [
+    5,
+    0.6,
+    8,
+    3.6
+   ],
+   "render": 1,
+   "there": "Beam, ceiling, frieze, woven basket and hung stand-in",
+   "says": "Beam and ceiling level; the study's line of dried things is richer but mostly stand-in herbs",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "Hanging herbs and net-hung gourd, cornice, big ashlar side wall",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "Ceiling, frieze and big side-wall stones",
+   "says": "Level; hung things are stand-ins",
+   "score": 99
+  },
+  {
+   "square": "B1",
+   "shows": "Big weathered ashlar and the stone jamb of a niche with green masks",
+   "ours": [
+    0,
+    2.6,
+    2.8,
+    6
+   ],
+   "render": 1,
+   "there": "Coursed wall and stone niche jamb with green figures",
+   "says": "Level in stone and jamb",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Niche of green masks, turtle shell and lamps, woven hanging, wicker chair, spear, jar, shelves",
+   "ours": [
+    2,
+    3,
+    4.7,
+    7.8
+   ],
+   "render": 1,
+   "there": "Stone niche with green masks and carvings, woven hanging, chair and jars",
+   "says": "Study masks are larger, fuller ranks on a deeper niche with cloths and turtle shell; ours are a few small pieces with bare wall between",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "Stone tub with ferns, window, woven hanging, shelves of figurines and stones, jars, mats",
+   "ours": [
+    4.6,
+    3.3,
+    7.9,
+    6.2
+   ],
+   "render": 1,
+   "there": "Painted trough with ferns, window, hanging, ledges of figures and pots",
+   "says": "Trough, window and ledges level; the study's ledges have a few more small carvings",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Side wall of ashlar, window reveal with cloth, jars, bed",
+   "ours": [
+    7.4,
+    3,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "Side wall stones, window reveal, bed and fern jar",
+   "says": "Level in stone and reveal; the study's hung cloth is a stand-in",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "Carved banded chest with metal straps and lock plate, rush mat",
+   "ours": [
+    0,
+    6.2,
+    3,
+    9.6
+   ],
+   "render": 1,
+   "there": "Flagstones, reed mat and the chest stand-in",
+   "says": "Floor and mat level; the carved chest is left out on purpose",
+   "score": 97
+  },
+  {
+   "square": "C2",
+   "shows": "Hearth kerb blocks and fire with logs and embers, chair legs, pot, rush mat",
+   "ours": [
+    3.2,
+    6.3,
+    5.8,
+    9.4
+   ],
+   "render": 1,
+   "there": "Hearth blocks round a fire with a pan, chair, reed mat",
+   "says": "Study stones are rougher with broken edges and a deep bed of embers and logs; ours are smoother brown boxes",
+   "score": 93
+  },
+  {
+   "square": "C3",
+   "shows": "Hearth blocks, low wooden bench, rush mats, bed foot",
+   "ours": [
+    5,
+    6,
+    8.2,
+    9.6
+   ],
+   "render": 1,
+   "there": "Hearth ring, reed mat, low table and bed foot",
+   "says": "Level in mat, floor and bed frame; hearth stones a little smoother",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "Stone kerb along the wall foot, ashlar, mat, bed foot",
+   "ours": [
+    7.6,
+    5.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Stone kerb, coursed wall, mat and bed end",
+   "says": "Level in every part",
+   "score": 100
+  }
+ ],
+ "whole_sha": "1d2756bfa43b16b2825e0d012206be81a292d43fd4dc386dc86df89595628882"
+}

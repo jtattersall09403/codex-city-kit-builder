@@ -1,0 +1,164 @@
+{
+ "leave": "Nothing. Drawn as plain stand-ins, because they are the game's own, so not to be counted: barrels, bales, lanterns.",
+ "study_sha": "55c9c81b41f72fd8aa0824894a0f8189a187138841a8fce73b5e435d29201787",
+ "renders": [
+  "crocodile-light-2.jpg",
+  "crocodile-light-1.jpg",
+  "crocodile-light-9.jpg"
+ ],
+ "renders_sha": [
+  "1ed0118bb917996ed19a0e3783d40bda14c1ac006831bafdbc4e54ddf6b2b8f0",
+  "d39279888096349d839ad39ff3cc85a84f8cb6cd449ace6286656c5f8b7061c5",
+  "a6de09a18906504ec262a5ea229913c2e0b69769b41d26794a3e3910eaa904b6"
+ ],
+ "whole": {
+  "says": "The head, teeth, tower, stair, platform and near ruin are as rich as the study's, the growth richer; the stair side lacks the rubble mound and painted corner panel and the boats are plainer.",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plain evening sky with cloud",
+   "ours": null,
+   "render": 1,
+   "there": "sky",
+   "says": "sky or water only, not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "sky; the crest blocks of the head's back, jointed cracked stone",
+   "ours": [
+    3.9,
+    2.7,
+    5.2,
+    3.7
+   ],
+   "render": 1,
+   "there": "Scaled crest blocks with moss",
+   "says": "Ours against the study: richer in quality and detail.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "sky; the nostril bumps of the snout, rounded jointed stone",
+   "ours": [
+    4.7,
+    1.1,
+    6.4,
+    3.6
+   ],
+   "render": 2,
+   "there": "Scaled jointed snout bumps",
+   "says": "Ours against the study: richer in quality and detail.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "plain evening sky with cloud",
+   "ours": null,
+   "render": 1,
+   "there": "sky",
+   "says": "sky or water only, not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "ruined tower with a zigzag band, broken tilted blocks, leafy growth",
+   "ours": [
+    0,
+    4.7,
+    2.3,
+    7.0
+   ],
+   "render": 1,
+   "there": "Banded tower, tilted blocks, growth",
+   "says": "Ours against the study: equal in quality and detail.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "side of the head: tower, coursed head, glyph band, teeth, platform with cornice, hanging weed, plants",
+   "ours": [
+    2.7,
+    3.4,
+    5.0,
+    6.7
+   ],
+   "render": 1,
+   "there": "Side of head, teeth, glyph band, platform, plants",
+   "says": "Ours against the study: equal in quality and detail.",
+   "score": 98
+  },
+  {
+   "square": "B3",
+   "shows": "jaws with fire bowl, round tower, barrels, pedestals, stair with balustrades, rubble, lantern, boats, painted panel",
+   "ours": [
+    5.0,
+    4.0,
+    7.7,
+    6.8
+   ],
+   "render": 1,
+   "there": "Jaws, fire bowl, drum tower, stairs, pedestals, jars, boats",
+   "says": "No rubble mound right of the stair, no painted panel on the platform corner, boats flat and dark.",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "far shore, boats, a low flat ruined platform with stones",
+   "ours": [
+    7.6,
+    5.6,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "Low platform with one stone, a boat end, far bank",
+   "says": "Slightly fewer stones on the platform.",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "the near ruin's wall hung with long vines, its reflection",
+   "ours": [
+    0,
+    6.2,
+    2.3,
+    7.8
+   ],
+   "render": 1,
+   "there": "Ruin wall hung with vines",
+   "says": "Ours against the study: richer in quality and detail.",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "open water and reflections, no built thing",
+   "ours": null,
+   "render": 1,
+   "there": "water",
+   "says": "sky or water only, not counted",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "open water and reflections, no built thing (a game boat)",
+   "ours": null,
+   "render": 1,
+   "there": "water",
+   "says": "sky or water only, not counted",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "open water and reflections, no built thing",
+   "ours": null,
+   "render": 1,
+   "there": "water",
+   "says": "sky or water only, not counted",
+   "score": null
+  }
+ ],
+ "whole_sha": "921af4aa38ee9354bfab34f1c0dda05c419c82da3db09c298baf1b52333b01c9"
+}
