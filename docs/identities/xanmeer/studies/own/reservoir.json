@@ -5,15 +5,15 @@
   "reservoir-up-the-steps.jpg"
  ],
  "renders_sha": [
-  "d7b0de15a284dd2288dbaefa94abd084adf08d2e3fa01ffa674355916e69f6ec",
-  "ca48d4d50bb73a01db32b306d602173d6ff06d93bf20bab14e6d04f95120da08",
-  "18f2706d2ff8295020652d4c858f20d40b8fa303dd5fb5f46c47dfed054e3392"
+  "0a41fe311c047a9f433773a1fc81e4d93503843a60a8bd900ed459cf25c4786a",
+  "24cda02a5eb035e4d808e18e74c47b7f1e60e19b7838212496d8260b6dfd47ac",
+  "e753785a56323cbbb356faf327769b3a9bfe0c9eb8bdd8e8246f4df3987a7f64"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The quay has a working mooring, bow knot, rubble and weeds between uneven flags. Layered planted walls and reliefs carry the detail across the far bank. The quay edges and post have less varied weathering than the study."
+   "says": "The quay has broken paving, roots, chips, detailed ropework and a fitted boat. The terraces carry layered masonry, reliefs and planting across their full width. The post and stair edges are more regular than in the study."
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 97,
-   "says": "The deep segmented eye, openwork balcony, stepped glyph capitals and raised serpents give detail from roof to threshold. Both fire bowls flank a clear approach. A narrow joint opens in the side rail."
+   "score": 96,
+   "says": "Projecting door reliefs, ring pulls and pivots, carved capitals and the deep jointed balcony carry detail down to the landing. The flanking serpent panels repeat more exactly than the surrounding worn stone."
   }
  ],
  "squares": [
@@ -58,21 +58,21 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two planted terraces with serpent piers, recessed glyphs and bands of foliage",
+   "shows": "Two planted terrace corners with serpent panels and a band of small glyphs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stone stair and open rail against coursed blocks, descending steps and left gate pier",
+   "shows": "Stone stair rail across rough masonry beside a brazier and the left door",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Raised serpent doors, flanking decorated piers, right fire bowl and broad stepped approach",
+   "shows": "Eye rim over paired doors, layered piers and steps down to the basin",
    "wrong": [],
    "small": []
   },
@@ -86,32 +86,30 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Deep green fret on the corner of a capped quay block with a thin red course",
+   "shows": "Vines and twisting woody strands draped over the painted quay corner",
    "wrong": [],
-   "small": [
-    "The long cap edge is less chipped and overgrown than the study."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Uneven quay paving facing the submerged foot of the side stair",
+   "shows": "Uneven quay slabs opposite a narrow flight of stairs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Rope turns around a flared mooring post and droops to a bow knot beside weeds and broken stone",
+   "shows": "Cracked green pedestal beside rope turns around a stone post, with chips at its foot",
    "wrong": [],
    "small": [
-    "The pale bollard has even vertical streaks and less patchy wear around its foot than the study."
+    "The cap of the mooring post has a conspicuously regular polygonal rim on close inspection."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Timber hull with overlapping boards, ribs and cross benches",
+   "shows": "Moored plank boat with internal ribs, cross benches and side pegs",
    "wrong": [],
    "small": []
   },
@@ -204,14 +202,14 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Leafy corner above the painted cornice and cutout balcony rail",
+   "shows": "Planted roof corner behind the stair and balcony edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Left eye arc under painted courses with trailing growth",
+   "shows": "Striped overhang above the upper eyelid and deep arch wedges",
    "wrong": [],
    "small": []
   },
@@ -232,62 +230,58 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Stone stair rail and rough wall beside a stepped capital and serpent panel",
+   "shows": "High end of the stair rail beside a stepped capital over a jointed pier",
    "wrong": [],
-   "small": [
-    "A sliver of sky shows at the joint between two supported handrail lengths."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Balcony underside and fretwork above left hinge and raised serpent head",
+   "shows": "Recesses along the balcony edge, stone soffit and left serpent head",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Right serpent and hinge alongside a stepped capital with a glyph border and two painted bands",
+   "shows": "Right door relief beneath the balcony beside a painted glyph capital",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Outer pillar carrying plants above patterned wall",
+   "shows": "Outer terrace pier with foliage above a carved border",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Stepped pillar bases and fine serpent pictures",
+   "shows": "Serpent panels on adjoining piers with broad stepped bases",
    "wrong": [],
    "small": [
-    "Panel border runs over a course joint without a break."
+    "The same serpent and dots recur on adjacent faces with little variation in wear."
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Left flame bowl on carved pedestal, door ring and two raised rows of waves",
+   "shows": "Left ring and wave relief above threshold, pivot and flagstones",
    "wrong": [],
-   "small": [
-    "Fine vertical streaks stretch down the outside of the bowl."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Right ring, copper pivot, zigzag bands and matching pedestal along the sill",
+   "shows": "Right pull ring, projecting waves, pivot and stepped pier base",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Paved landing between pedestal and stair end with planted terrace beyond",
+   "shows": "Paved landing between the gate and fire stand, with planted terrace beyond",
    "wrong": [],
    "small": []
   }
