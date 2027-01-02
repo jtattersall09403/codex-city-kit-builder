@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, setup and the handover review in docs/identities/woven-floating. Next read the lane instructions and build all views.
+In hand, The checkout reuses the stilt ignore rules in .gitignore because generated maps can be repainted. The seven passes stay closed. Next read places and requirements then build and draw.
 
 ## For the lead
 

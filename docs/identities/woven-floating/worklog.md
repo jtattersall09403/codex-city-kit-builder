@@ -62,3 +62,4 @@
 - **Reed island was moved from dusk to morning**, where its reed can be judged.
 - **Paused** on the owner's order at about 18:45Z, with one build after the last reading that nobody has looked at. The [handover](handover.md) lists it.
 - Taking over woven-floating after finishing stilt-reed on PR 25. Setup passed. Draw the ten changed scenes and rooms before judging them.
+- Bring main into the lane and exclude generated sheets. The checkout reuses the stilt ignore rules in .gitignore because generated maps can be repainted. The seven passes stay closed. Next read places and requirements then build and draw.
