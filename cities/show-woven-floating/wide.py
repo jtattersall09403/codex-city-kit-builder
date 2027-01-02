@@ -23,9 +23,7 @@ def views(names, all_views=False):
             yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}.jpg"))
             if name in names and stem in targets:
                 for suffix, angle in (("left", 21), ("right", -21)):
-                    if not all_views and name not in names and stem not in names:
-                continue
-            yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}-{suffix}.jpg"),
+                    yield dict(view, scene=scene["id"], to=str(OUT / f"{stem}-{suffix}.jpg"),
                                zoom=1.9, aim=angle)
 
 
