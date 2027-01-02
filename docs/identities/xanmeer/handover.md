@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — First combined reading 90 / 89.58. Cure the dock corners, low gallery and crossband over a door in reservoir.py. R10 built 1635 models. Refresh coverage. Camp and yard pictures registered.
+**In hand** — New lower gallery, pier collars, carved steps and cistern band return in reservoir.py and wells.py. Recheck all three parts. Street progress refreshed. Record yard, island sides and room views after rebuild.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -135,3 +135,33 @@ def bollard(r=.24,h=.84):
     m.lathe(SLAB,(0,0,0),[(a*r,b*h) for a,b in profile],12,.87,smooth=False)
     m.solid((0,0,h*.5),(r*1.66,r*1.66,h))
     return weather(m,damp=.52,green=.29)
+
+
+def mooring_plinth(w=.94,h=1.,seed=1):
+    """Stepped returns protect the cut spiral on each of the four faces."""
+    m = Mesh()
+    rng = random.Random(seed)
+    for z,d,H,t in ((0,1.18,.17,.78),(.14,1.07,.11,.68),(.22,.92,.55,.64),
+                    (.74,1.,.09,(.85,.32,.18)),(.81,1.18,.21,.94)):
+        block(m,(0,0,h*z),(w*d,w*d,H*h),ch=.041,R=rng,rough=.068,tone=t)
+    for j in range(4):
+        A = rot(j*math.pi/2)
+        path = [(-.36,.26),(-.36,.68),(.31,.68),(.31,.31),(-.15,.31),(-.15,.505),(.09,.505)]
+        for (x,z),(u,v) in zip(path,path[1:]):
+            a = abs(u-x)*w+.087
+            b = abs(v-z)*h+.087
+            block(m,A@((x+u)*w*.5,-.474*w,min(z,v)*h-.043),
+                  (a,.12,b),A,.013,R=rng,rough=.058,tone=(.31,.76,.62))
+    m.solid((0,0,.5*h),(w,w,h))
+    return weather(m,damp=.44,green=.39)
+
+
+def collar_course(w=.9,seed=2):
+    m = Mesh()
+    rng = random.Random(seed)
+    for z,d,h,t in ((0,1.16,.12,.81),(.11,1.06,.18,(.89,.39,.23)),
+                    (.28,1.12,.11,(.26,.64,.61)),(.37,1.25,.16,.95)):
+        block(m,(0,0,z),(w*d,w*d,h),ch=.025,tone=t,rough=.04,R=rng)
+    for i in range(4):
+        _band(m,'wave',-.48*w,.48*w,.13,.136,-w*.53-.009,A=rot(i*math.pi/2))
+    return weather(m,damp=.17,green=.24)

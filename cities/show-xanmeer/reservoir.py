@@ -130,8 +130,15 @@ def outdoors():
     P.put(ruins.moss_skin,(-2.32,-29.02,.604),PI,L=1.82,way=((.54,0),(.04,0),(0,-.45)),much=.49,ragged=True)
     P.put(ruins.grit,(-3.49,-30.16,.607),w=1.91,d=.87,n=26)
     P.put(outside.flight,(-5.2,-29.01,-.61),PI,w=2.05,h=1.2,down=.63,cheeks=0)
-    for x in (-6.47,-3.93):
-        P.put(outside.newel,(x,-29.31,.54),w=.47,h=.58,panel="maze")
+    P.put(wells.mooring_plinth,(-6.94,-29.74,.565),w=1.16,h=1.21)
+    P.put(wells.mooring_plinth,(-3.84,-29.45,.565),w=.56,h=.69,seed=4)
+    P.put(ruins.coping_roots,(-7.22,-29.34,1.57),width=1.09,height=.19,spread=.75,drop=.99,seed=4)
+    P.put(outside.wall_creeper,(-7.74,-30.27,.64),L=1.01,h=1.15,face=.1,full=1.,seed=9)
+    P.put(outside.weeds,(-6.99,-30.69,.604),w=1.55,d=.76,n=21,broad=True,seed=21)
+    P.put(ruins.grit,(-6.93,-30.83,.617),w=1.35,d=.48,n=34,seed=8)
+    for x in (-7.58,-6.94,-6.34):
+        P.put(ruins.moss_skin,(x-.31,-30.39,.594),L=.63,way=((.19,0),(0,0),(-.44,0)),ragged=True,much=.49)
+
     P.put(water.ridge,(-5.2,-27.24,-.54),L=4.02)
     for x in (-8.48,-3.03):
         P.put(wells.bollard,(x,-29.44,.59))
@@ -212,6 +219,21 @@ def well():
     P.put(halls.architrave,(-3.55,15.05,2.74),L=7.1,h=.48)
     for s in (-1,1):
         P.put(outside.pier,(s*3.52,14.91,-1.84),h=5.06,w=.58,core=True)
+    # A return at low water. Stop the lip at the stair, leaving a dry walk
+    # behind its two shoulders and recesses for the offerings.
+    landing(P,-3.67,10.32,-.055,7.34,5.08)
+    P.put(apron,(0,10.4,-.48),w=7.31,d=5.,h=1.4)
+    P.put(outside.flight,(-1.71,10.32,-1.84),w=1.72,h=1.785,going=.245,
+          cheeks=.26,dish=.025,cracked=True)
+    for s in (-1,1):
+        P.put(outside.pier,(s*1.12,14.28,-.055),w=.45,h=3.24,core=True)
+        P.put(wells.collar_course,(s*1.12,14.28,2.36),w=.48)
+        P.put(fittings.firebowl,(s*2.62,13.67,-.055),r=.37,h=1.07)
+        P.put(outside.flags,(-3.53 if s<0 else 0,10.36,-.033),w=3.53,d=4.52,seed=17+s)
+    P.put(halls.architrave,(-3.52,14.22,2.69),L=7.04,h=.48)
+    P.put(outside.kerb,(-.52,10.3,-.085),L=3.97,h=.31)
+    P.put(outside.newel,(-.48,10.46,-.055),w=.45,h=.62,panel='maze')
+    P.put(outside.newel,(-2.99,10.46,-.055),w=.45,h=.62,panel='maze')
     # The two stair flights do not share the same projection.
     for x,y,z,yaw in ((-6.,5.,0.,0.),(6.,10.4,H,PI)):
         P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H,seed=2 if x>0 else 7)
@@ -233,6 +255,11 @@ def well():
                 z = low if j==0 else H
                 P.put(outside.pier,(x,y,z),h=(j+1)*H-z,w=.86,core=True,seed=j+1)
             P.put(outside.pier,(x,y,n*H),h=(3-n)*H,w=.85,core=True)
+            for z in (H-.87,2*H-.86,3*H-1.01):
+                P.put(wells.collar_course,(x,y,z),w=.88,seed=round(z))
+            if y>6:
+                P.put(wells.collar_course,(x,y,H+.65),w=.8,seed=11)
+                P.put(wells.collar_course,(x,15.08,2*H+.12),w=.62)
     for z,y in ((2*H,4.84),(H,10.57)):
         P.put(wells.rail,(-3.5,y,z),L=7.)
     P.put(wells.rail,(-7.76,4.82,2*H),L=3.7)
@@ -277,7 +304,8 @@ def well():
     P.lights = [light((0,8,11.6),'the opening at the head of the well',3300,17),
                 light((0,8,4.5),'light returned from the pool',670,13),
                 light((0,6,1.5),'the flooded foot',210,9)]
-    P.views = {'at the stairhead':((6.08,5.04,8.93),(-1.,12.31,5.09),16),
+    P.views = {'the lower gallery':((1.26,5.02,1.56),(-.51,12.9,1.33),19),
+               'at the stairhead':((6.08,5.04,8.93),(-1.,12.31,5.09),16),
                'from the upper rail':((1.75,4.63,9.01),(-1.69,10.67,3.92),15),
                'from the foot':((.7,4.26,1.65),(-1.,12.2,5.26),16),
                'from the middle landing':((-1.9,11.95,H+1.64),(.6,1.4,4.35),16)}
@@ -390,7 +418,10 @@ def gate():
         P.put(outside.wall_creeper,(s*3.54-1.6,13.99,5.88),L=3.2,h=2.16,seed=14+s)
         for z in (1.03,5.81):
             P.put(wells.ribbon,(s*6.92,0 if s<0 else 14,z),-s*PI/2,L=14.)
-            P.put(wells.ribbon,(-6.95 if s<0 else 3.48,13.91,z),L=3.47)
+            if s>0 or z>3:
+                P.put(wells.ribbon,(-6.95 if s<0 else 3.48,13.91,z),L=3.47)
+            else:
+                P.put(wells.ribbon,(-6.95,13.91,z),L=1.38)
     P.put(halls.architrave,(-7.,.44,6.19),L=14.,h=.58)
     P.put(wells.ribbon,(-6.97,2.18,2.99),L=13.94)
     for j in range(6):

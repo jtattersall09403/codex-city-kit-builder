@@ -199,3 +199,4 @@
 - Provide a real segmented picture opening and independent matching finishes so the builder need not hide a solid backing behind the reflection. Size the heavy ram explicitly and give pin heights and runs that fit at both ends.
 - Incising the finer surface brought the upper rail to 95 and held the stairhead and foot at 95. The full gate and landing each clear their own square checks as well. R9 imported an earlier pictures module while alternates changed, so a fresh complete build is running.
 - The combined reading caught what the individual views missed. The painted ribbon must stop either side of the cistern. Build the lower level into the far wall rather than leaving piers alone. Dress the mooring steps. Middle reading of 87, 90, 92 kept.
+- A low landing with its own steps and angled sight line lets a swimmer see the foot of the shaft. Corner spirals on weathered blocks replace the thin sign by the boat. Keep the waterline band only on solid wall.
