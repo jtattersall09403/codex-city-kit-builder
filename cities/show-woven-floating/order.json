@@ -1,0 +1,77 @@
+[
+ {
+  "space": "ReedYard",
+  "made_by": "reed_island.py:yard",
+  "for": "the dart-maker sells, fish dries, boats are loaded"
+ },
+ {
+  "space": "MootRoom",
+  "made_by": "reed_island.py:moot_room",
+  "for": "the tribe meets; the raft-masters sell passage"
+ },
+ {
+  "space": "HomeRoom",
+  "made_by": "reed_island.py:home_room",
+  "for": "a family sleeps and lets a mat"
+ },
+ {
+  "space": "BookRaft",
+  "made_by": "book_bells.py:build",
+  "for": "the scholar's counter for books he has finished with"
+ },
+ {
+  "space": "TowerRoom",
+  "made_by": "book_bells.py:tower_room",
+  "for": "a scholar sells books and scrolls"
+ },
+ {
+  "space": "BellRoom",
+  "made_by": "book_bells.py:bell_room",
+  "for": "the dry room of books under the lake"
+ },
+ {
+  "space": "RiderRoom",
+  "made_by": "book_bells.py:rider_room",
+  "for": "riders and painters live inside the rafts of their dead"
+ },
+ {
+  "space": "RibHall",
+  "made_by": "leviathan_camp.py:rib_hall",
+  "for": "hunters sleep between the ribs; the herb-wife sells"
+ },
+ {
+  "space": "HuntersHutRoom",
+  "made_by": "leviathan_camp.py:hut_room",
+  "for": "two brothers' hut"
+ },
+ {
+  "space": "TradeBank",
+  "made_by": "lantern_inn.py:build",
+  "for": "a trader on the bank sells picks and oil and buys what should not be seen"
+ },
+ {
+  "space": "LanternRoom",
+  "made_by": "lantern_inn.py:lantern_room",
+  "for": "an inn inside a lamp"
+ },
+ {
+  "space": "HullStore",
+  "made_by": "lantern_inn.py:hull_store",
+  "for": "spare hides and what is hidden behind them"
+ },
+ {
+  "space": "TowerHall",
+  "made_by": "tower_shell.py:tower_hall",
+  "for": "five families sleep here when the river is up"
+ },
+ {
+  "space": "BasketRoom",
+  "made_by": "tower_shell.py:basket_room",
+  "for": "fishers over their trap"
+ },
+ {
+  "space": "ShellRoom",
+  "made_by": "tower_shell.py:shell_room",
+  "for": "jewellers who dive in under the wall"
+ }
+]

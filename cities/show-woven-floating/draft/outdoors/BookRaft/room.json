@@ -1,0 +1,150 @@
+{
+ "shell": "BookRaft",
+ "title": "The scholar's counter",
+ "outdoors": true,
+ "world": [
+  13608.0,
+  -357.0,
+  32.2
+ ],
+ "turn": 0,
+ "operator": "the scholar of the first tower",
+ "about": "a scholar sells books that he has finished with",
+ "arrival": [
+  -0.7,
+  -2.0,
+  0.0,
+  -0.337
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -0.7,
+    -2.0,
+    0.0,
+    -0.337
+   ],
+   "arrival": [
+    -0.7,
+    -2.0,
+    0.0,
+    -0.337
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    1.1,
+    0.3,
+    0.9,
+    1.15
+   ],
+   "extent": [
+    1.9,
+    0.5,
+    0.7
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "counter-under",
+   "position": [
+    0.99,
+    0.349,
+    0.4,
+    1.15
+   ],
+   "extent": [
+    1.8,
+    0.22,
+    0.42
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    -0.3,
+    2.02,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar2-spot",
+   "position": [
+    1.21,
+    2.05,
+    0.0,
+    0.8
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar3-spot",
+   "position": [
+    -0.89,
+    2.02,
+    0.0,
+    2.0
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.9,
+    -1.5,
+    0.0
+   ],
+   "hi": [
+    1.9,
+    1.5,
+    3.4
+   ],
+   "floor": 11.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "gives": [],
+ "built": {
+  "by": "Argonian"
+ }
+}

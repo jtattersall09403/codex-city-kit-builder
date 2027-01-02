@@ -1,0 +1,147 @@
+{
+ "WrFibre": {
+  "by": "fibre.sheet",
+  "note": "its thatch row through strand.shag, for lite/reed.py"
+ },
+ "WrWood": {
+  "by": "wood.timber"
+ },
+ "WrEarth": {
+  "by": "plaster.plaster",
+  "note": "mud render: hearths, bells, beds"
+ },
+ "WrTurf": {
+  "by": "cliff.cover"
+ },
+ "WrMetal": {
+  "by": "metal.pair"
+ },
+ "WrPane": {
+  "by": "glass.window"
+ },
+ "WrCloth": {
+  "by": "cloth.cloth"
+ },
+ "WrGoods": {
+  "by": "goods.goods"
+ },
+ "WrRoots": {
+  "by": "moss.moss",
+  "note": "trailing roots and weed under the rafts"
+ },
+ "WrSkin": {
+  "by": "hide.hide",
+  "note": "scraped hide, bone, horn and shell"
+ },
+ "WrLit": {
+  "by": "hide.panels",
+  "note": "oiled hide with figures, lit from behind"
+ },
+ "WrSoft": {
+  "by": "soft.soft",
+  "note": "wool blankets woven with their borders and fringe, and a skin with its hair on, from kits/core/sheets/soft.py"
+ },
+ "WrStraw": {
+  "by": "strewn.strewn",
+  "note": "loose straw, reed ends and dust cut out, from kits/core/sheets/strewn.py"
+ },
+ "WrPainted": {
+  "by": "painted.painted",
+  "note": "two long painted friezes and ten carved faces, from kits/core/sheets/painted.py"
+ },
+ "WrHung": {
+  "by": "hung.hung",
+  "note": "fish with their scales and fins, a joint in its net, herbs leaf by leaf, from kits/core/sheets/hung.py"
+ },
+ "WrWicker": {
+  "by": "root.withies",
+  "note": "the round house and the fish fences: withies on stakes"
+ },
+ "WrMud": {
+  "by": "soil.trodden",
+  "note": "the hunters' camp: trodden mud, wet in its hollows"
+ },
+ "strips": {
+  "kits/woven-reed/fields.py": {
+   "thatch": "single blades of long grass on the turf bank and leaves of standing reed, never a roof or a wall"
+  },
+  "kits/woven-reed/fittings.py": {
+   "reed wall": "canes laid flat round a ring or cut off square: a round shelf, a gallery's tread, the front edge of a cane top; no wall stands",
+   "woven mat": "the top of a round table: one disc three hands wide, woven finer than a mat and drawn to its rim"
+  },
+  "kits/woven-reed/lived.py": {
+   "woven mat": "the round seat of a drum, one disc a hand and a half wide, sewn on a bundle",
+   "thatch": "single stems let fall on a floor among the strewn straw, never a roof",
+   "reed wall": "single long reeds dropped on a floor, two faces each: no wall stands"
+  },
+  "kits/woven-reed/skins.py": {
+   "rope and lashing": "the thread of a seam in hides: thousands of stitches of four triangles each, where one lashing costs forty",
+   "thatch": "the free ends of one tuft hung over a tie in a wall of bundles: two triangles each, no roof"
+  },
+  "kits/woven-reed/woven.py": {
+   "reed wall": "the two corners between a round-headed door and its square frame, and the depth of the doorway: pieces cut to an arch, which a straight panel cannot fill",
+   "woven mat": "a mat cut round to a floor's edge, one worn through by feet, and the dusk seen in a window; mat_over lays four straight sides"
+  },
+  "kits/woven-reed/dress.py": {
+   "woven mat": "the cloth tied down over a jar's mouth and the sides of three sacks: coarse stuff drawn round a body, which no flat mat can follow",
+   "thatch": "the heap of cut reed inside one basket, a disc two hands wide"
+  },
+  "kits/floating/afloat.py": {
+   "reed wall": "the reed seen from above or below on a floor, a raft's underside or the shaft of a well: pieces cut to any outline, no wall stands",
+   "thatch": "armfuls of cut reed laid flat for a floor to walk on, each its own way, never a roof",
+   "woven mat": "the mat over a humped bridge, which follows its arch step by step"
+  },
+  "kits/woven-reed/things.py": {
+   "reed wall": "single blades of grass on a turf bank: eight thin triangles a tuft, no wall"
+  },
+  "cities/show-woven-floating/lantern_inn.py": {
+   "boards": "the blade of an oar: one carved piece that thins to its edge, no laid board"
+  },
+  "kits/woven-reed/paint.py": {
+   "boards": "the paint on a rider's raft: cut to his bands and bent with the deck, each on its own one of the four boards"
+  }
+ },
+ "WrWeave": {
+  "by": "weave.weave"
+ },
+ "WrEmber": {
+  "by": "embers.embers"
+ },
+ "WrRiver": {
+  "by": "wild.river_stone",
+  "note": "the stones round a hearth"
+ },
+ "WrBone": {
+  "new": "sheets/beast.py old_bone as a whole sheet, for ribs larger than a house",
+  "tried": "the bone row of beast.beast: it stretches on a rib a forearm thick",
+  "since": "2027-01-01"
+ },
+ "WrBeast": {
+  "new": "a sheet baked with its models by lite/carving.py: no other piece can wear it",
+  "since": "2027-01-01",
+  "tried": "sheets/hide.py's bone over a modelled skull: three readings called it smooth and all alike"
+ },
+ "WrFaces": {
+  "new": "a sheet baked with its models by lite/carving.py: no other piece can wear it",
+  "since": "2027-01-01",
+  "tried": "painted.face on a modelled mask: readers saw paint without carving"
+ },
+ "WrBoards": {
+  "by": "wood.painted"
+ },
+ "WrLitB": {
+  "by": "hide.panels"
+ },
+ "WrVellum": {
+  "by": "vellum.vellum"
+ },
+ "WrPelt": {
+  "by": "pelt.pelt"
+ },
+ "WrNet": {
+  "by": "net.fine"
+ },
+ "WrTide": {
+  "by": "tide.tide"
+ }
+}

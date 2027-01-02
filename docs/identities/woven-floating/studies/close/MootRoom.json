@@ -1,0 +1,182 @@
+{
+ "leave": "the bare floor boards; ferns and standing water on the floor: this hall is lived in and dry; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "e61653592e37f7aef644dc8060d58e3ce05502edd0fd5a64930a95304b3e1998",
+ "renders": [
+  "reed-island-6.jpg",
+  "reed-island-7.jpg"
+ ],
+ "renders_sha": [
+  "fd5484bddebbf61fb6d29e9c7f08d446d87322bc130c46027be464ee700de219",
+  "d1f7148bb0668bfec9d55aa490cf4b67642411b9f47b9fc357cabba21d8aa2b1"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "as rich overhead and on the walls, fuller in places; floor bedding thinner and bolsters plainer"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "herringbone reed-mat vault, thick reed-bundle rib with twisted rope lashings, pole, hanging net",
+   "ours": [
+    0,
+    0,
+    3.2,
+    3.2
+   ],
+   "render": 1,
+   "there": "woven vault, lashed reed rib, poles, hung goods",
+   "says": "level: weave, reeds and rope as deep as the study",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "three receding lashed reed ribs, mat vault between, cross poles, lamp, top of lattice window",
+   "ours": [
+    2.6,
+    0,
+    5.4,
+    3.4
+   ],
+   "render": 1,
+   "there": "receding lashed ribs, mat vault, cross poles, lamp",
+   "says": "level in form and depth",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "vault of herringbone mat with lashed ribs and cross poles",
+   "ours": [
+    5,
+    0,
+    7.4,
+    3.4
+   ],
+   "render": 1,
+   "there": "ribs with lashings, mat vault, poles, hung shells and basket",
+   "says": "level; ours as full",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "big lashed reed rib crossing mat vault with wall poles and a net bag",
+   "ours": [
+    6.6,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "thick lashed rib, mat wall, two poles, rope ties, shell basket",
+   "says": "level; shells are rough lumps",
+   "score": 97
+  },
+  {
+   "square": "B1",
+   "shows": "reed column lashed with thick rope, wall rail, hanging cloth and net of floats",
+   "ours": [
+    0,
+    1.6,
+    3,
+    6.2
+   ],
+   "render": 2,
+   "there": "lashed reed columns, mat wall, net rack, hung herbs",
+   "says": "level in columns and rope; nets a little thin",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "lattice end wall with round panes, paired lamps, hung baskets, laid table with stools",
+   "ours": [
+    3.9,
+    2.5,
+    6.4,
+    6.1
+   ],
+   "render": 1,
+   "there": "lattice end wall with wheels and lanterns, hung shelves with pots",
+   "says": "study round panes and laid table a little richer; ours as full",
+   "score": 95
+  },
+  {
+   "square": "B3",
+   "shows": "ritual post with crossbar, shells and herbs, lamp, reed ribs, ladder rack, bed rolls",
+   "ours": [
+    6,
+    2,
+    8.4,
+    7
+   ],
+   "render": 1,
+   "there": "reed columns, hung shell frame, herbs, shelves, bolster",
+   "says": "level; study has the ritual post and ladder rack, ours has hung goods as full",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "spear rack on mat wall, hung net and basket, lashed rib, reed bench",
+   "ours": [
+    7.6,
+    2.8,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "rope coils on a rail before a bound window, lashed column",
+   "says": "level in density and material",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "rib foot with rope lashing, reed-bundle bolster with spiral cut end, rush litter floor",
+   "ours": [
+    0,
+    5.6,
+    3.4,
+    10
+   ],
+   "render": 1,
+   "there": "long tied reed bolster, rib foot, mat wall, woven floor",
+   "says": "study bolster ends and floor litter richer; ours bolster is a faceted tube",
+   "score": 93
+  },
+  {
+   "square": "C2",
+   "shows": "rush litter floor boards with a pool rim and ferns (floor boards, ferns, water are left out)",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "left out: rush boards, pool rim, ferns and water are in the leave list",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "ring kerb of lashed reed bundles round a steaming pool",
+   "ours": [
+    3.5,
+    6.3,
+    6.2,
+    9
+   ],
+   "render": 1,
+   "there": "clay fire pit with logs, flames, pot and stone ring",
+   "says": "as rich as the study pool in form and material; water itself not counted",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "long reed bolster with cut end, rib foot, plank floor",
+   "ours": [
+    6.2,
+    6.4,
+    9.6,
+    10
+   ],
+   "render": 1,
+   "there": "reed bolsters, lidded basket, cup, column foot",
+   "says": "study spiral bolster end and deep littered floor richer; ours end discs faceted",
+   "score": 93
+  }
+ ],
+ "whole_sha": "d3a59a8ffca5db77f80430f241706e17960caace020504e895335468b254e3fb"
+}

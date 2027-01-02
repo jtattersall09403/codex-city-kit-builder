@@ -1,0 +1,300 @@
+{
+ "renders": [
+  "lantern-inn-7.jpg",
+  "lantern-inn-7-left.jpg",
+  "lantern-inn-7-right.jpg"
+ ],
+ "renders_sha": [
+  "ed13aa1ee54aff2a81a6673382902d866599d0725cb9b10e7c7fc28d1ec17ec6",
+  "d4993ef1ea3dc5e73a1e3625b2c4ed286f419a0ed1052adf91d7bdad37c39db7",
+  "414d50bece30c416d8bfee169b2baf970a29a8e53713395af83993fdc26a9730"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "A convincingly packed working hull. Heavy rib joints, supple mesh, split skins, detailed overhead stowage and a clear central path carry the view. The lower boards lack the damp mottling and battered ends of the study."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "The net changes tension around the floats and weighted edge. The fitted rack, lashings and wrinkled painted sheet give this side comparable depth and detail. Less staining on the low boards."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Laced hides, layered rolls, lath repairs and full rope loops sustain the close view. The wood at floor level has less variation in wear and the suspension block is starkly square."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Curved scarred rib over planks, projecting hook under stacked poles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Angular wooden slings holding spare spars above the light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Drying rail through a post under successive roof ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Lath patch, suspension rope and block under the deck",
+   "wrong": [],
+   "small": [
+    "The block under the suspension cord looks square and unworked."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Bowed fine mesh bag over lathwork, stringer crossing ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Nets and coiled line above bench, keg on stand, chart and stacked crocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Split laced skins hanging over tied rolls, crate near the end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Lantern hanging close in front of coils and peg rail, crossed reeds against hull",
+   "wrong": [],
+   "small": [
+    "The twist texture makes a chevron seam down the nearest coil."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Net hem over the bench with a bail pot and two filled sacks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bench feet beside clear plank aisle, cross decking visible in seams",
+   "wrong": [],
+   "small": [
+    "Boards end in one conspicuously straight line."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Rolls along rail foot, straw scattered across deck",
+   "wrong": [],
+   "small": [
+    "Several straw lines converge at an exact point."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Hooped bins of dry stores beside netted wooden box",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Wood floats on net rope by crossed reeds under knotty ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Hook above pegged arch with narrow weave between ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Suspended pole rack with bound lamp and frame beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Ceiling beams over painted panel and lantern hanger",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Fine diamond mesh in front of reed repair and rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Peg rail with coils and folded net under stringer",
+   "wrong": [],
+   "small": [
+    "The coil nearest the rib has a central chevron seam."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Bowed mesh above covered crate, tapped keg before painted sheet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Creased painted sheet in frame, side lantern and hem of drying skin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Rope-edged net drooping beside pot handle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Two filled sacks and pot on near bench beside small wares",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Jug and pot along bench with barrel stand at end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Lidded crate and stacked pots set on either side of plank seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Iron bracket and lantern hanger beside wrinkled panel under deck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Laced skins folded over pole below beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "End grain of rail crossing upright beside rib and lathwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Wood block around lamp rope below ragged reed panel",
+   "wrong": [],
+   "small": [
+    "Sharp square corners on the hanging block."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Painted bird motif behind covered crock and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Split leather with rope stitches and wavy edges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Two open reed repairs behind brace between curved ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Three coils over rail and projecting pins behind tied lamp",
+   "wrong": [],
+   "small": [
+    "The rightmost peg sits low inside the loop. Its weight appears to rest on the rail above."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Gaps in aisle boards between keg stand and crate, crocks stacked beyond",
+   "wrong": [],
+   "small": [
+    "Unusually straight butt joint with little damage along the ends."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Pointed hide ends over corded rolls with sacks behind",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Three filled bins grouped by post and rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Plank wall behind grain bin below rope tail",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
+}

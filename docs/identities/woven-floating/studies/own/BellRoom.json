@@ -1,0 +1,132 @@
+{
+ "renders": [
+  "book-bells-6.jpg"
+ ],
+ "renders_sha": [
+  "f24206d6f58c6e68e47006a32670ed555628766bc8d5308058bb4682232b8b8a"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "frieze, hatch, mat, lanterns and shelving are as rich as the study; short only in a ragged rail edge and loose cord ends, shelf goods being the game's own"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "painted frieze of boats, birds and figures between two round rails, shelf top below",
+   "wrong": [
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks"
+   ],
+   "small": [
+    "stand-in: books are plain flat blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "frieze and a lit hanging lantern over a cracked clay wall",
+   "wrong": [],
+   "small": [
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "frieze between two lanterns, shelf tops with books",
+   "wrong": [],
+   "small": [
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks",
+    "stand-in: books are plain flat blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "lantern on a rope, frieze and the top shelf of books held by cords",
+   "wrong": [
+    "the cords across the standing books stop in the air, tied to no post"
+   ],
+   "small": [
+    "stand-in: books are plain flat blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "pole shelf of books beside a round roped hatch door",
+   "wrong": [],
+   "small": [
+    "stand-in: books are plain flat blocks",
+    "books stand behind cords that end short of the posts"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "round hatch door with roped spokes, cracked wall and a far shelf",
+   "wrong": [],
+   "small": [
+    "dark wall stains read as flat decals pasted on the clay"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "candle on a writing table behind a chair, shelves of books",
+   "wrong": [],
+   "small": [
+    "stand-in: chair, candle and books"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "near pole shelves with stacked and standing books",
+   "wrong": [
+    "the cords holding the standing books end in mid air beside the posts"
+   ],
+   "small": [
+    "stand-in: books are plain flat blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "foot of a pole shelf, the round mat's edge on the earth floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "round woven mat and chair leg",
+   "wrong": [],
+   "small": [
+    "stand-in: chair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "woven mat, chair and table legs, shelf feet",
+   "wrong": [],
+   "small": [
+    "stand-in: chair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "mat edge and the lower boards of the pole shelf",
+   "wrong": [],
+   "small": [
+    "stand-in: books are plain flat blocks"
+   ]
+  }
+ ],
+ "enough": "one round room seen whole from its door"
+}

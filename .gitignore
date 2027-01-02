@@ -10,3 +10,9 @@ shell.npy
 cities/gideon/interior/rooms/*/shell.npz
 cities/*/draft/Data/
 cities/*/draft/.build/
+# Repaintable sheets and caches (source art belongs outside draft/maps)
+cities/*/draft/maps/**/*.png
+cities/*/draft/maps/**/*.pkl
+cities/*/draft/maps/written.json
+cities/*/draft/maps/.*.lock
+cities/*/draft/maps/*.npz

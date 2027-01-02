@@ -8,7 +8,7 @@ import shared  # noqa: E402
 
 
 def test_levels():
-    assert shared.shared('kits/core/lite/hull.py') and shared.shared('docs/water.md') and shared.shared('tests/test_hull.py', 'import hull')
+    assert shared.shared('kits/core/lite/hull.py') and shared.shared('docs/water.md') and shared.shared('docs/images/solved/net.jpg') and shared.shared('tests/test_hull.py', 'import hull')
     assert not shared.shared('kits/wreck-timber/w.py') and not shared.shared('docs/identities/water/brief.md') and not shared.shared('docs/kits.md')
     assert not shared.shared('tests/test_w.py', "city = 'show-wreck'") and not shared.shared('kits/core/furnish/made/x.json')
 

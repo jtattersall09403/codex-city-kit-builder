@@ -1,0 +1,174 @@
+{
+ "leave": "the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+ "study_sha": "5a3221a343df3775dc361c4156558d5c9864ea5472a714d4fd14bd21e2a80bb4",
+ "renders": [
+  "lantern-inn-3.jpg",
+  "lantern-inn-3-left.jpg",
+  "lantern-inn-3-right.jpg"
+ ],
+ "renders_sha": [
+  "29cdcef00850e2f3d7cf0f5532ec9329af0f56405ffcf2677736aa29aff99aa2",
+  "b9bfc83ac6a2d7540a0ad7bb4069179cbe442ee8390ab5fafb09eb0d73a3f9a8",
+  "646af9c6a9e3473b2ba94f0587e9a14eda0bc4225aef7f06e6c71b691afe1ff1"
+ ],
+ "whole": {
+  "score": 92,
+  "says": "Strong stitched hide, bound arch, boats and working deck. Study has deeper wet fringes on raft and pilings, stronger door ironwork and more varied wear across the approach."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Clouds and treetop",
+   "ours": null,
+   "render": 1,
+   "there": "No built subject",
+   "says": "Only sky and distant leaves.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Worn stepped left cap edge and sockets above hide",
+   "ours": [
+    3,
+    1,
+    5.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "Rolled brass lip with tied rim under it",
+   "says": "Comparable layered section and finer ties, slightly smoother metal.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Pitted lifting ring and collared neck on flared metal lid",
+   "ours": [
+    4.7,
+    0.9,
+    6.9,
+    3.4
+   ],
+   "render": 1,
+   "there": "Loop on tapered neck over shallow crown",
+   "says": "Study has finer collar shaping and wear. Two studs appear clear of our roof. Dark brass is intended.",
+   "score": 91
+  },
+  {
+   "square": "A4",
+   "shows": "Open sky with streaky cloud",
+   "ours": null,
+   "render": 1,
+   "there": "No built subject",
+   "says": "Only sky and clouds.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Wooded marsh bank and haze",
+   "ours": null,
+   "render": 1,
+   "there": "No built subject",
+   "says": "Far plants, water and haze only.",
+   "score": null
+  },
+  {
+   "square": "B2",
+   "shows": "Laced hide wall with fish and grain, tied ribs and bound arch",
+   "ours": [
+    6,
+    1,
+    10,
+    9.6
+   ],
+   "render": 2,
+   "there": "Bowed patched skins and tied ribs beside reed arch",
+   "says": "Bold irregular stitch edges and deep arch nearly equal the study. Fewer intermediate ties on vertical ribs.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "Curved stitched wall with fish shoal behind braced lamp and banner",
+   "ours": [
+    0,
+    1,
+    5.2,
+    9
+   ],
+   "render": 3,
+   "there": "Shoal painted over seams behind a caged lamp",
+   "says": "Strong grain and lacing plus a more elaborate hanger offset slightly softer pigment edges.",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Distant forest, tip of floating beacon and wicker trap",
+   "ours": [
+    6.5,
+    7,
+    8,
+    8.6
+   ],
+   "render": 3,
+   "there": "Buoy with faceted lamp on tied float",
+   "says": "The little beacon has full framing, suspension and float bindings.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Bound reed canoe with chevron mat and curled stem",
+   "ours": [
+    0,
+    6.6,
+    2.1,
+    10
+   ],
+   "render": 1,
+   "there": "Chevron seat and tied bundles ending in frayed curl",
+   "says": "Comparable strand detail with richer loose ends, slightly angular outer bend.",
+   "score": 96
+  },
+  {
+   "square": "C2",
+   "shows": "Worn damp approach boards with moss beside weed-covered piling",
+   "ours": [
+    2.4,
+    6.7,
+    5.1,
+    10
+   ],
+   "render": 1,
+   "there": "Weathered approach with some moss at edges",
+   "says": "Good grain and seams but little wet wear or growth trailing over the edge. Intact boards as planned.",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "Planked skiff with ribs, thwarts and oars under mossy raft",
+   "ours": [
+    5.1,
+    6.7,
+    7.7,
+    10
+   ],
+   "render": 1,
+   "there": "Curved ribbed skiff with oar and thwart",
+   "says": "Well built interior. Study has more pronounced overlapping hull strakes and worn edges.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "Weathered rope post with barnacles and vegetation beside tethered bow",
+   "ours": [
+    7.5,
+    6.7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Rope-wound upright with cut top and bare lower shaft",
+   "says": "Crisp cord twist but oversized even coils and smooth cut. Lacks clinging growth and rough crust below rope.",
+   "score": 79
+  }
+ ],
+ "whole_sha": "9712733892c45bacde4d48a026cad87e1076a04486face3cde8f00056e3a6871"
+}

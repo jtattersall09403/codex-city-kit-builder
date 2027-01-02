@@ -1,0 +1,171 @@
+{
+ "leave": "the thatched cone with a finial, and the lamps' paper shades; open doorways with a curtain: every house here has a door that shuts; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+ "study_sha": "bc64744dd599fd73bf949ed61bf4db3375482075c6d77e6812511085d033a5bc",
+ "renders": [
+  "reed-island-1.jpg",
+  "reed-island-4.jpg",
+  "reed-island-5.jpg",
+  "reed-island-9.jpg"
+ ],
+ "renders_sha": [
+  "63ddb5829b7d43c89b69ddec9f99056bdb06f132b138c516fc511bfe10897b90",
+  "3c58f4712d24af5fb5b28e24c8cf94973fecbeaf7aff75b34c9eb7e653b6576f",
+  "9904cf10517378eac3406165e1bd8bc2eb4a53c97bcb5b674264dd1a3af7dc0c",
+  "a4b4a846d6a0e75c7ad35095b3713eb17f0d26a689224fa2ad3b09f44212e33f"
+ ],
+ "whole": {
+  "says": "same village in kind with well made house, mast, boats and lamps; study clearly richer in laid decking, fine reed matting, drapery and uncrowded rafts",
+  "score": 82
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky and far trees",
+   "ours": null,
+   "render": 1,
+   "there": "none: sky and far trees",
+   "says": "only sky and far trees, not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "ritual mast: lashed crossbar, draped nets, strings of shells, stays",
+   "ours": [
+    3.8,
+    0,
+    6.5,
+    5
+   ],
+   "render": 4,
+   "there": "mast with yard, stays, nets, cloths and shell strings",
+   "says": "study richer in swagged drapery; ours is clear and well made, nets flat and cloths stiff",
+   "score": 89
+  },
+  {
+   "square": "A3",
+   "shows": "sky, trees and the top of the thatched cone with finial (left out)",
+   "ours": null,
+   "render": 1,
+   "there": "none: the thatched cone with finial",
+   "says": "left out on purpose by the builder notes",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "sky and trees",
+   "ours": null,
+   "render": 1,
+   "there": "none: sky and trees",
+   "says": "only sky and far trees, not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "deck edge with posts and ropes, moored reed boat, planter raft, floating lanterns, side of a domed house",
+   "ours": [
+    0,
+    5.3,
+    3.2,
+    7.4
+   ],
+   "render": 1,
+   "there": "raft tubes, rope fence and a floating lamp",
+   "says": "study richer: moored boat, planter, lamp rafts and house side; ours is plain repeated tubes and one dim lamp float",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "domed reed house with arched porch, lashed ribs, on a reed raft with posts, boats, plank bridge, mast foot",
+   "ours": [
+    8.4,
+    3.4,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "dome thatch house with patterned door, boats and racks",
+   "says": "house is well formed with deep thatch; study richer in close weave, lashed ribs, laid deck and plank bridge",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "barrel house gable with thick lashed arch, crossed horns, draped cords, deck of laid reed; cone house behind",
+   "ours": [
+    3.8,
+    2.4,
+    6.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "longhouse gable with crossed horns, door, nets and rope fence",
+   "says": "study richer in laid reed deck, draped swags and jars at the door; ours deck bare and gable dim",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "barrel house side: close reed matting held by a grid of ribs, ridge pole, raft edge",
+   "ours": [
+    2.6,
+    0.8,
+    7.4,
+    7.8
+   ],
+   "render": 2,
+   "there": "long thatched side with ribs and barred windows",
+   "says": "comparable richness: ours deeper thatch courses, study finer matting grid; ours hem edges ragged",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "water reeds and water",
+   "ours": null,
+   "render": 1,
+   "there": "none: water reeds and water",
+   "says": "only far plants and water, not counted",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "small reed canoe, corner of a thick reed raft with cut bundle ends, mooring post and rope",
+   "ours": [
+    3.5,
+    5.5,
+    6.3,
+    7.3
+   ],
+   "render": 1,
+   "there": "reed boat beside raft tubes",
+   "says": "study richer in cut bundle ends, laid reed deck edge and mooring rope; ours thick uniform tubes crowding each other",
+   "score": 82
+  },
+  {
+   "square": "C3",
+   "shows": "floating lantern on a little raft; planter frame of lashed reed bundles with soil and rows of shoots",
+   "ours": [
+    5.6,
+    6.4,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "planter frame of bound reed rolls with grass",
+   "says": "study richer: fine bundled frame, dark soil with set shoots, lantern float; ours roll ends are printed discs",
+   "score": 82
+  },
+  {
+   "square": "C4",
+   "shows": "two planter frames of lashed golden reed with soil and crops",
+   "ours": [
+    5.6,
+    6.2,
+    8.6,
+    8.8
+   ],
+   "render": 1,
+   "there": "planter frame with grass",
+   "says": "similar build; study finer reeds and soil with varied crops",
+   "score": 85
+  }
+ ],
+ "whole_sha": "9e9e6e25553030beba90f46251d7bb0537eeb9d2dd2d0de418bd6eb3ad54c247"
+}

@@ -1,0 +1,189 @@
+{
+ "leave": "the second fence in the foreground; holes in the shell dome that show its wattle: this one is kept up; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+ "study_sha": "21b3206687bf810f1f2fd412ed5ebafb6dffb7197f467321641158d0477d90dd",
+ "renders": [
+  "tower-and-shell-1.jpg",
+  "tower-and-shell-1-left.jpg",
+  "tower-and-shell-1-right.jpg"
+ ],
+ "renders_sha": [
+  "e98662c23aa6ce4abccbadf8dba8bd8d1e98546df9cc0d197a32f1af1200f53d",
+  "4f301e673ea436b23c6dc50190322dad2fc6220501917989a911bb1aaf1507f1",
+  "b3cbb5698870a246e6a142a2abbc67dcd35d56e1f75e4c957decefcb8edaad40"
+ ],
+ "whole": {
+  "says": "Detailed wicker silhouette, fringed tower courses and busy landing hold up. The shellwork loses relief and has tiles crossing the window. Thin growth along the floats and net and sparse detail beneath the stilt house leave the waterline less convincing.",
+  "score": 90
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "High gridded opening, wrapped round trim and wicker between ribs",
+   "ours": [
+    3,
+    0,
+    5.5,
+    3
+   ],
+   "render": 2,
+   "there": "Lashed rim and narrow bars set in deep wicker",
+   "says": "Comparable relief and extra knots at the crossing ribs. Study has a deeper reveal.",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "Bound spray above rounded basket with irregular slats and segmented ribs",
+   "ours": [
+    2,
+    1,
+    4,
+    3.4
+   ],
+   "render": 1,
+   "there": "Tied stalks above hooped basket roof",
+   "says": "Equally fine fraying at tip and interlacing. Study has more stray wicker ends.",
+   "score": 97
+  },
+  {
+   "square": "A3",
+   "shows": "Clouds and a sliver of railed tower walk",
+   "ours": [
+    8.3,
+    1,
+    10,
+    3.6
+   ],
+   "render": 2,
+   "there": "Double rail with uprights over projecting planks",
+   "says": "Clear joint spacing and wood thickness match the slender study railing.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "Shell dome crown, bound upright reeds over arched timbers",
+   "ours": [
+    5,
+    0,
+    8,
+    3
+   ],
+   "render": 3,
+   "there": "Twice bound crown on stepped shell courses beside bent rib",
+   "says": "Comparable tuft and timber grain. Some narrow pale slits interrupt upper tile laps.",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "Worn patched wicker belly over bound reed rolls",
+   "ours": [
+    3,
+    2.5,
+    6,
+    7.4
+   ],
+   "render": 2,
+   "there": "Chevron repair over bundled horizontal rib and two layers of float",
+   "says": "Deep lashings and varied strands, though a vertical rib disappears into the weave and the repair lacks the loose ends in the study.",
+   "score": 90
+  },
+  {
+   "square": "B2",
+   "shows": "Curved basket wall with barred porthole, tied base and supports",
+   "ours": [
+    6,
+    2.7,
+    9.2,
+    8.6
+   ],
+   "render": 2,
+   "there": "Tied round grille over reed bundles and braced posts",
+   "says": "Strong rim and tightly textured floats. Posts look cleaner and less laden than the study, with specks apparently hanging below beams.",
+   "score": 89
+  },
+  {
+   "square": "B3",
+   "shows": "Upturned bundled boat at a landing with posts and lamp",
+   "ours": [
+    1.5,
+    4.3,
+    4.3,
+    8.2
+   ],
+   "render": 3,
+   "there": "Lashed curling prow alongside rope-wound post and lit pier",
+   "says": "Rich fiber ends, algae on the post and depth to the boat and decking match or exceed study.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Overlapping ribbed shells around barred light behind timber arcs",
+   "ours": [
+    4.5,
+    2,
+    8,
+    6.5
+   ],
+   "render": 3,
+   "there": "Fluted shells over rounded roof with orange grille and lashed foreground ribs",
+   "says": "Full coverage allowed. Shells intrude through window and read flatter at the overlaps with less variation in ridges and wear.",
+   "score": 82
+  },
+  {
+   "square": "C1",
+   "shows": "Bent wattle and posts among reeds, fishing mesh and trap behind",
+   "ours": [
+    0,
+    6.7,
+    2.5,
+    9.2
+   ],
+   "render": 1,
+   "there": "Woven poles, corked net and creel among rushes",
+   "says": "Convincing layers and net detail. Upper rods bend in parallel with less variation and wear than study.",
+   "score": 93
+  },
+  {
+   "square": "C2",
+   "shows": "Uneven woven barrier with trailing green clumps and net",
+   "ours": [
+    2,
+    6.8,
+    4.1,
+    8.9
+   ],
+   "render": 1,
+   "there": "Wattle with mesh over top and thin strands below",
+   "says": "Study has much denser draping growth and slack netting. Ours has good separate floats but a sharply kinked upper stick.",
+   "score": 84
+  },
+  {
+   "square": "C3",
+   "shows": "Open-ended fence tips beyond last upright and net edge",
+   "ours": [
+    3.4,
+    6.5,
+    4.6,
+    8.4
+   ],
+   "render": 1,
+   "there": "Staggered stick ends and net beside tall pole",
+   "says": "Similar open spacing and protruding ends, fewer loose hanging strands.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Ridged shells down to bound raft edge encrusted with growth",
+   "ours": [
+    7.9,
+    6.7,
+    10,
+    8.7
+   ],
+   "render": 1,
+   "there": "Bound reed float and small shell stacks against diamond matting",
+   "says": "Good fibers and ties. Shells look uniformly soft and faceted at edges. Little of the dense growth spilling over the float remains.",
+   "score": 78
+  }
+ ],
+ "whole_sha": "b48e228066f5b3c90ef616a01119a41ba72852e38d34225bb0ecaf9c7ebf3332"
+}

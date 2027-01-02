@@ -1,0 +1,185 @@
+{
+ "leave": "pillows of cloth: they lay their heads on rolled mats; two-coloured rags for bedding: these people weave a bordered blanket; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "00320f7738159830cc04114e30cc057aceef18dcb788f7f70114088475259123",
+ "renders": [
+  "reed-island-8.jpg"
+ ],
+ "renders_sha": [
+  "d4d24f877979865fa9f6a1409e53a12866e2cb915bedd6a95f305b17fab99dbe"
+ ],
+ "whole": {
+  "says": "Level: ours is as full in goods, weave and colour; the study keeps finer floor litter and blanket folds.",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "reed-cane wall, lashed pole and post, cord with fish, lashed window frame top",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "hung fish, lavender bunch, ropes, roof and window head",
+   "says": "Ours is richer in hung goods; fish are smoother than the study's but modelled with fins and ties.",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "post, rails, herb bunches, net, reed sheaf top, shell hanging, faceted lamp",
+   "ours": [
+    3,
+    0,
+    5.4,
+    4
+   ],
+   "render": 1,
+   "there": "fish line, rope post binding, two hung cloths, reed sheaf top, net and lantern",
+   "says": "Level: as full, with cloths; the lantern and reeds are a little flatter than the study's.",
+   "score": 97
+  },
+  {
+   "square": "A3",
+   "shows": "lashed posts and beam, hung fish, herbs, dried sheaf, shelf candle",
+   "ours": [
+    4.9,
+    0,
+    7.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "lashed posts, rope line, three herb bunches, shelf with candle and dish",
+   "says": "Level: same joinery and fuller herbs; the study has a little more rope and lashing.",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "lashed rail, herb bunches, lashed oval window frame",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.6
+   ],
+   "render": 1,
+   "there": "lashed rail, herb bunches and the oval window head",
+   "says": "Ours is as rich or richer in herbs with equal window lashing.",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "window sill frame, rail, pegged pole with hung woven case, bed corner with blankets, sooted wall foot",
+   "ours": [
+    0.3,
+    3,
+    3,
+    6.4
+   ],
+   "render": 1,
+   "there": "window sill frame, rails, rope coil, slung mat, red blanket bed corner",
+   "says": "Level: equal frame, rails and slung goods; study has a sooted wall foot.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "hung net, reed sheaf, jars, lidded basket, coal bowl, bed with pillow and mat roll",
+   "ours": [
+    2.8,
+    3,
+    5.2,
+    6.4
+   ],
+   "render": 1,
+   "there": "net, gourd, reed bundle posts, netted chest, low bed with mat roll and pelt",
+   "says": "Study a little richer: its net drapes in folds and jars, basket and coal bowl have more form; ours net hangs as a flat grid.",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "rope-hung shelf with cups and candle, small bed with cloths, tub, posts, mat roll",
+   "ours": [
+    4.1,
+    2.2,
+    7.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "low bed with pelt, banded clay pots, jar, hung bag, mat rolls, rope post",
+   "says": "Level: ours pots and pelt match the study's shelf, tub and cloths in variety and form.",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "lashed window frame, pegged pole with hung case, bed with mat roll",
+   "ours": [
+    7,
+    2.6,
+    10,
+    6.4
+   ],
+   "render": 1,
+   "there": "lashed window, rail, slung rolled mats, jar",
+   "says": "Ours is as rich: heavier window rim and two woven rolls against the study's pegged pole and case.",
+   "score": 99
+  },
+  {
+   "square": "C1",
+   "shows": "bed with rolled mat, patterned top, blue and red cloth, loose reeds on woven floor",
+   "ours": [
+    0,
+    5.6,
+    3.6,
+    10
+   ],
+   "render": 1,
+   "there": "rolled mat, slatted bed, red striped blanket over woven floor",
+   "says": "Study richer: frayed blanket edges and straw litter; ours floor is one even repeating weave.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "layered floor mats with fringes, low round table with lashed rim",
+   "ours": [
+    2.4,
+    6.4,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "woven floor mats, low lashed table with bread and mugs",
+   "says": "Study richer in layered frayed matting and loose straw; ours floor is flat and evenly tiled.",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "layered fringed mats, table edge with cups and bowls, bed foot",
+   "ours": [
+    4,
+    6.4,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "table edge with mugs, fringed floor mats, striped bed foot",
+   "says": "Study richer: overlapping ragged mats with real fringe and litter; ours mats have a bead edge and one straw fringe.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "bed with draped blankets, cushion, leg joinery, loose reeds",
+   "ours": [
+    6.8,
+    5.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "striped blanket over the right bed, woven floor below",
+   "says": "Study richer: creased blankets with frayed hems and bare bed joinery; ours is one smooth faceted lump hiding the frame.",
+   "score": 89
+  }
+ ],
+ "whole_sha": "ad97a675e1b2f0ff66b365e764c0a623e5fce949d37bf3e9d91152db468c8064"
+}

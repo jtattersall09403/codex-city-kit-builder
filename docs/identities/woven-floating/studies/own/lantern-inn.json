@@ -1,0 +1,613 @@
+{
+ "renders": [
+  "lantern-inn-1.jpg",
+  "lantern-inn-2.jpg",
+  "lantern-inn-3.jpg",
+  "lantern-inn-4.jpg",
+  "lantern-inn-3-left.jpg",
+  "lantern-inn-3-right.jpg"
+ ],
+ "renders_sha": [
+  "67e94deb53ad09b5e6bd41b695de5521c844b7ac636385b582f00a6ca2ed1c63",
+  "253af5b7257d4a3a02b9a5c0866fa841cefa28a50049fac7f802e0bd7241db0d",
+  "29cdcef00850e2f3d7cf0f5532ec9329af0f56405ffcf2677736aa29aff99aa2",
+  "2bda56630ad5f5aae9627c7f8371bb982f5df416a02b1a115b1f3a0a0aa06ceb",
+  "b9bfc83ac6a2d7540a0ad7bb4069179cbe442ee8390ab5fafb09eb0d73a3f9a8",
+  "646af9c6a9e3473b2ba94f0587e9a14eda0bc4225aef7f06e6c71b691afe1ff1"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 94,
+   "says": "Hide grain and stitch detail carry around the back. Raft lacks deep hanging water growth and wet lower bundles."
+  },
+  {
+   "render": 2,
+   "score": 90,
+   "says": "Full working shore with layered shelter and racks, but repeated log seams and angular rope stand out."
+  },
+  {
+   "render": 3,
+   "score": 92,
+   "says": "Strong silhouette and skin patchwork. Door straps are hair-thin, posts and waterline show little encrustation."
+  },
+  {
+   "render": 4,
+   "score": 90,
+   "says": "Wall and raft read well from side. Banner distortion and plain rail joints stand out."
+  },
+  {
+   "render": 5,
+   "score": 91,
+   "says": "Rich bindings and grain on hide and reed, stepped door gaps and barely visible hardware."
+  },
+  {
+   "render": 6,
+   "score": 92,
+   "says": "Fine lamp and hide detailing. Detached stud, stiff sign and thin exposed waterline strip weaken close view."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Pink clouds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Turned cap lip and tucked hide ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Brass lifting loop and cone over patched panels",
+   "wrong": [],
+   "small": [
+    "Tiny isolated studs appear above roof"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Treeline in sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Net, drying rack, boat and stall across channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Boat motif, stitched skins, jars and tied raft rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Three fish and lashed belt on bowed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Mooring line tied to offshore stake",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Buoy lantern among rushes and pads",
+   "wrong": [],
+   "small": [
+    "Repeated straight reed elbows"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Lily pads beneath mooring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Tasselled raft edge over lily flowers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Rush clumps in water",
+   "wrong": [],
+   "small": [
+    "Repetitive angles in stalks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Mast and stays against trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Loop and raised centre on seamed brass cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Roof edge above trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Cloud and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Bundled arch shelter under patterned yard",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Glowing patched panels, drying frame, goods by entry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Door arch, lamps and approach bridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Braced lamp above hanging net",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Cot inside shelter and bank with logs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Reed bow beyond tied logs",
+   "wrong": [
+    "Abrupt transverse grain breaks repeat down logs"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Pier and lashed logs",
+   "wrong": [
+    "Rope stands up in a polygonal bridge over top log and bark has repeated hard seams"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Chest on dock beside lamp foot and woodpile",
+   "wrong": [],
+   "small": [
+    "Small wood disk barely visible in sand"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Sky above tree",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Rim and neck of loop",
+   "wrong": [],
+   "small": [
+    "Small stud clear of rim silhouette"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Loop and rolled metal eave",
+   "wrong": [],
+   "small": [
+    "Stud appears detached above cap"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sky over trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Wooded islet across water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Fringed bundle and rack against fish wall, tied door arch",
+   "wrong": [],
+   "small": [
+    "Dark triangular gaps above stepped door planks"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Lamp beside painted wall and narrow sign",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Islet, reeds and marker lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Curving bundled bow and woven seat",
+   "wrong": [],
+   "small": [
+    "Abrupt bends at tip of prow"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Sacks on mossy planking leading to door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Ribbed skiff against rope post and raft fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Boat stem, tied posts and lily pads",
+   "wrong": [],
+   "small": [
+    "Very flat cuts on post tops"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Cloud and treetop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Sun and left eave",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Finial and roof edge",
+   "wrong": [],
+   "small": [
+    "Small studs silhouetted clear of cap"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Corner of metal lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Arched shelter beyond landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Two overlapping lamp arms, buoy and bridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Heron banner in front of painted wall",
+   "wrong": [
+    "Heron visibly stretched sideways on rigid rectangular sheet compared with wall bird"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Mooring and pots on right deck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Fish trap, lashed support and dock gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Boat behind rail end and wrapped pile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Rail in front of raft",
+   "wrong": [
+    "Crossbar passes straight through post with no visible joinery"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Rail below raft rim",
+   "wrong": [],
+   "small": [
+    "Diagonal texture break on rail"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Mast tip and patterned sail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Sky with pink clouds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Laced hide tucked below brass rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Stitches and ribs above grain emblem",
+   "wrong": [
+    "Stud sits clear of roof"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Rolled sail and stays against trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Hazy hills and lake",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Straw fringe and bucket on tied arm",
+   "wrong": [],
+   "small": [
+    "Horizontal break in fringe halfway down"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Bound arch and grain emblem",
+   "wrong": [
+    "Stepped square board ends leave triangular holes below arch"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Reeds in front of mast",
+   "wrong": [],
+   "small": [
+    "Straight repeated elbows in reeds"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Frayed prow opposite raft",
+   "wrong": [],
+   "small": [
+    "Thin separate strip follows waterline outside bundles"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Drying frame, pots and mooring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Bound jamb, plank door and ring",
+   "wrong": [
+    "Straps are thin lines without clear hinge ends or fasteners"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Rim above stitched hides",
+   "wrong": [
+    "Right stud hangs clear of roof edge"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Lashings under eave and shoal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Sky above leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Clouds edged by leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Braced lamp and arch",
+   "wrong": [
+    "Square plank ends leave holes under arch"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Shoal and top of sign",
+   "wrong": [],
+   "small": [
+    "Gap under sign crossbar without visible suspension"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Sign edge and distant trunks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Hazy trees and open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Door pull beside post and paddles",
+   "wrong": [
+    "Wire-thin straps across door lose definition against grain"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Heron sign over cargo and rope",
+   "wrong": [],
+   "small": [
+    "Very stiff flat sign face"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Trap, buoy and raft edge",
+   "wrong": [
+    "Narrow strip arcs away from raft with open water showing through"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Wrapped bollard before reed bed",
+   "wrong": [],
+   "small": [
+    "Top rope layer looks flattened into one below"
+   ]
+  }
+ ],
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
+}

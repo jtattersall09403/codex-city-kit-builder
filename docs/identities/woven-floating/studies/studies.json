@@ -1,0 +1,230 @@
+[
+ {
+  "of": [
+   "reed-island"
+  ],
+  "picture": "floating-village.jpg",
+  "price": 0,
+  "take": "houses of reed on rafts with boats, lamps on floats and a hung mast; low sun on still water",
+  "leave": "the thatched cone with a finial, and the lamps' paper shades; open doorways with a curtain: every house here has a door that shuts; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+  "against": "docs/identities/woven-floating/studies/close/reed-island.jpg",
+  "verdict": "short",
+  "says": "B1 at 80: study richer: moored boat, planter, lamp rafts and house side; ours is plain repeated tubes and one dim lamp float B3 at 80: study richer in laid reed deck, draped swags and jars at the door; ours deck bare and gable dim C2 at 82: study richer in cut bundle ends, laid reed deck edge and mooring rope; ours thick uniform tubes crowding each other C3 at 82: study richer: fine bundled frame, dark soil with set shoots, lantern float; ours roll ends are printed discs the whole at 82: same village in kind with well made house, mast, boats and lamps; study clearly richer in laid decking, fine reed matting, drapery and uncrowded rafts C4 at 85: similar build; study finer reeds and soil with varied crops B2 at 88: house is well formed with deep thatch; study richer in close weave, lashed ribs, laid deck and plank bridge A2 at 89: study richer in swagged drapery; ours is clear and well made, nets flat and cloths stiff B4 at 94: comparable richness: ours deeper thatch courses, study finer matting grid; ours hem edges ragged",
+  "close": "close/reed-island.json"
+ },
+ {
+  "of": [
+   "MootRoom"
+  ],
+  "picture": "moot-longhouse.jpg",
+  "price": 0,
+  "take": "arches of bound reed as thick as a body, a lattice end wall with the day behind it, bundles for seats, a well with a rolled rim",
+  "leave": "the bare floor boards; ferns and standing water on the floor: this hall is lived in and dry; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/MootRoom.jpg",
+  "verdict": "equal",
+  "says": "as rich overhead and on the walls, fuller in places; floor bedding thinner and bolsters plainer",
+  "close": "close/MootRoom.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "book-bells"
+  ],
+  "picture": "book-bells.jpg",
+  "price": 0.054,
+  "take": "hides sewn and patched, mud splashed up the foot, lines from roof to roof, growth in front and behind",
+  "leave": "the weeping willows, and the haze, which is the hour's and not the kit's; plank slats on the right tower; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+  "against": "docs/identities/woven-floating/studies/close/book-bells.jpg",
+  "verdict": "equal",
+  "says": "built parts level in form and texture; study richer in crisp painted pattern and stitched seams on the centre tower, ours darker and muddier there",
+  "close": "close/book-bells.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "TowerRoom"
+  ],
+  "picture": "tower-room.jpg",
+  "price": 0.048,
+  "take": "the high shelf, the drying sheets, scrolls and pots at the desk's foot, paint walked into the mat",
+  "leave": "the ladder standing up out of the hatch: the hatch is a door of ours; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/TowerRoom.jpg",
+  "verdict": "equal",
+  "says": "the same room, as full in walls, windows, screen, mat and hides; study richer only in the laden shelf and desk",
+  "close": "close/TowerRoom.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "BellRoom"
+  ],
+  "picture": "bell-room.jpg",
+  "price": 0.073,
+  "take": "coils, the border between two ribs of clay, the second mouth",
+  "leave": "the open stair in the mouth: the place says that this way is lashed shut, so ours is; daylight or a lit stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/BellRoom.jpg",
+  "verdict": "equal",
+  "says": "the same room, as rich in frieze, hatch, lanterns, shelves, mat and cracked clay",
+  "close": "close/BellRoom.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "RiderRoom"
+  ],
+  "picture": "rider-room.jpg",
+  "price": 0.057,
+  "take": "rafts of peeling plank with reed between, masks, the trestle and its pots, bedding",
+  "leave": "the ring of round stones about the fire; the bed under the stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/RiderRoom.jpg",
+  "verdict": "equal",
+  "says": "the same hall, as full or fuller in boards, masks, bells, stair and loft; study a little richer at floor level, work table and paint splashes",
+  "close": "close/RiderRoom.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "leviathan-camp"
+  ],
+  "picture": "leviathan-camp.jpg",
+  "price": 0.06,
+  "take": "skull, neck, outer ribs, patched hides on wall and end, worked mud",
+  "leave": "puddles, which the game's own ground gives; the exact skull: ours is a crocodile-snouted leviathan; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+  "against": "docs/identities/woven-floating/studies/close/leviathan-camp.jpg",
+  "verdict": "short",
+  "says": "B4 at 72: Convincing fur but several top and left cords visibly stop in air before reaching it. Study shows continuous tension at the edges. A2 at 76: Study has raised overlaps and bindings. Here isolated bone ends cut through plain skin without contact detail. C3 at 76: Study has a separate tied bottom rail and worn lower edge. Here battens read as continuous with wall and flat striped stitches crowd one another. B2 at 80: Excellent reed strands, but the hide lacks hanging edges, the stitch marks lack relief and spurs disappear into the wall. B3 at 80: Study has deep seam shadows, lifted edges, complex skeletal pendants and tied brace ends. Ours has flat hatch marks and simpler suspended sticks. C2 at 83: Strong fine fibres but less wear and stain at ground contact. Bundle disappears into bank and isolated coils beside trap look unsupported. C1 at 84: Substantial tooth roots and cracked bone, but streaked surface under the snout and teeth, blunt chin contact and crowding against pelt reduce definition. the whole at 85: Detailed reed binding, strong vertebral crest and full racks. The central hide reads as a single printed sheet, with little relief at patch edges or wear at its buried base. Projecting spurs, disconnected pelt ties and stretched bone texture weaken close inspection. C4 at 92: Full varied placement, but tight overlaps by trap obscure contents and scattered long bone has plain flat ends. A1 at 93: Strong twisted bindings and grain, less fine hanging detail along the top silhouette.",
+  "close": "close/leviathan-camp.json"
+ },
+ {
+  "of": [
+   "HuntersHutRoom"
+  ],
+  "picture": "hunters-hut.jpg",
+  "price": 0.056,
+  "take": "the rail of gear, the hung catch, pelts on the beds, the little frame, the litter",
+  "leave": "bow and quiver, which are the game's own things and lie as goods; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/HuntersHutRoom.jpg",
+  "verdict": "equal",
+  "says": "The room sustains detail from roof joints and hanging stores down to the nets, hide frame and layered floor coverings. Both beds leave space around the central table. Regular leaf tiers, parallel hide ties and long straight straw lose some of the natural variation of the study.",
+  "close": "close/HuntersHutRoom.json"
+ },
+ {
+  "of": [
+   "lantern-inn"
+  ],
+  "picture": "lantern-inn.jpg",
+  "price": 0.056,
+  "take": "sewn panels, darker edges, gear on the raft, growth about it",
+  "leave": "the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+  "against": "docs/identities/woven-floating/studies/close/lantern-inn.jpg",
+  "verdict": "short",
+  "says": "C4 at 79: Crisp cord twist but oversized even coils and smooth cut. Lacks clinging growth and rough crust below rope. C2 at 88: Good grain and seams but little wet wear or growth trailing over the edge. Intact boards as planned. A3 at 91: Study has finer collar shaping and wear. Two studs appear clear of our roof. Dark brass is intended. C3 at 92: Well built interior. Study has more pronounced overlapping hull strakes and worn edges. the whole at 92: Strong stitched hide, bound arch, boats and working deck. Study has deeper wet fringes on raft and pilings, stronger door ironwork and more varied wear across the approach.",
+  "close": "close/lantern-inn.json"
+ },
+ {
+  "of": [
+   "LanternRoom"
+  ],
+  "picture": "lantern-room.jpg",
+  "price": 0.049,
+  "take": "bedding, hides between sleepers, drum seats, washing on the rail, gourds over the counter",
+  "leave": "the soup pot on the lamp's own foot; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/LanternRoom.jpg",
+  "verdict": "short",
+  "says": "A4 at 75: study richer in leather colour and knotted seams; ours washed out and blurred, cord ending in air A3 at 76: study richer: crisp plant and fish shadows, stitched seams, hung net; ours soft blurred patches A1 at 79: study far richer in material: raised knotted stitching, mottled leather and a crisp bird-and-plant shadow; ours smooth pale blurred hide with faint seams A2 at 79: roof is level; study richer in stitched patchwork hide and painted shadow B2 at 80: study richer: a fitted reed counter and a shelf crowded with bottles, keg and gourds; ours a plainer bench with three jugs C1 at 80: study richer: two benches with fur, bedrolls and cups in plain sight; ours box is mostly post, net and mat B4 at 83: stair is comparable; study has coiled ropes and stores under it and a sharper wall; ours posts hang below the stringer and the painting is speckled B3 at 84: lamp is level; study richer behind it in net, fish shadows, stitching and shelf goods B1 at 85: ours has more hung goods and beds; study richer in the hide, stitching and fish shadow behind the whole at 86: close in layout, lamp, furnishing and stair; the study is clearly richer in the hide walls (stitching, leather, crisp shadows) and in the shelved counter and fur benches C2 at 88: near level in hearth and stools; study mat bolder, counter behind and a better dressed table; ours white roll reads wrong C3 at 93: level in quantity and form; study mat and hearth clay more worn",
+  "close": "close/LanternRoom.json"
+ },
+ {
+  "of": [
+   "HullStore"
+  ],
+  "picture": "hull-store.jpg",
+  "price": 0.06,
+  "take": "strakes, a loose floor over black water, hides cut as hides, rolls, coils, oars overhead",
+  "leave": "the ladder in the middle: the way up is the door at the end; an open hatch over the middle; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/HullStore.jpg",
+  "verdict": "equal",
+  "says": "The bent frame, loaded side bays, overhead gear and creased end panel sustain the same depth and density. The foreground deck and lower sides carry less history in the wood. Ladder, hatch and portable object finishes excluded.",
+  "close": "close/HullStore.json"
+ },
+ {
+  "of": [
+   "tower-and-shell"
+  ],
+  "picture": "tower-and-shell.jpg",
+  "price": 0.054,
+  "take": "courses of cane in relief, the patch, weed on the shell, nets and creels",
+  "leave": "the second fence in the foreground; holes in the shell dome that show its wattle: this one is kept up; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
+  "against": "docs/identities/woven-floating/studies/close/tower-and-shell.jpg",
+  "verdict": "short",
+  "says": "C4 at 78: Good fibers and ties. Shells look uniformly soft and faceted at edges. Little of the dense growth spilling over the float remains. B4 at 82: Full coverage allowed. Shells intrude through window and read flatter at the overlaps with less variation in ridges and wear. C2 at 84: Study has much denser draping growth and slack netting. Ours has good separate floats but a sharply kinked upper stick. B2 at 89: Strong rim and tightly textured floats. Posts look cleaner and less laden than the study, with specks apparently hanging below beams. B1 at 90: Deep lashings and varied strands, though a vertical rib disappears into the weave and the repair lacks the loose ends in the study. the whole at 90: Detailed wicker silhouette, fringed tower courses and busy landing hold up. The shellwork loses relief and has tiles crossing the window. Thin growth along the floats and net and sparse detail beneath the stilt house leave the waterline less convincing. C1 at 93: Convincing layers and net detail. Upper rods bend in parallel with less variation and wear than study.",
+  "close": "close/tower-and-shell.json"
+ },
+ {
+  "of": [
+   "TowerHall"
+  ],
+  "picture": "tower-hall.jpg",
+  "price": 0.055,
+  "take": "the flood line, blankets and tokens, sheaves, the hung boat, ladders",
+  "leave": "the third shelf ring near the floor, which would leave no way round; bunks on the floor: the families sleep on the shelves above the flood; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/TowerHall.jpg",
+  "verdict": "short",
+  "says": "B4 at 70: Study has overlap bands, scattered broken ends, discoloration and exposed cross fibers. Here those surface changes largely disappear. A2 at 80: Study has distinct rounded bundles and multiple cross ties. Ours reads as one sharply folded striped surface. A3 at 88: Study has a clearer raised bound lip and more articulated bracing. Ours has long stretches of flush grain. the whole at 91: The netting, ladder, bedding, charms and storage have convincing layers and handwork. Across much of the tall room, wall reeds run in even uninterrupted stripes. The overhead hull and upper rim also have less visible separate bundling and binding. Excluded low beds and loose goods carry no penalty.",
+  "close": "close/TowerHall.json"
+ },
+ {
+  "of": [
+   "BasketRoom"
+  ],
+  "picture": "basket-room.jpg",
+  "price": 0.049,
+  "take": "nets, smoker, hide, blankets, light in the well",
+  "leave": "boots on the table, which are goods; patchwork covers; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/BasketRoom.jpg",
+  "verdict": "short",
+  "says": "B2 at 87: Ours fills the corner well but the rack is crowded enough for the bed fur to obscure one fish and a stick projects through the fire bowl. The study gives the fire clear space. A2 at 89: Ours has convincing individual tufts. The study has stronger variation in the contour and clearer separation from surrounding fittings. The rail appears to end inside the fur. A1 at 93: Strong fullness and finer mesh in ours. The study has more readable floats and a heavier hem that stands away from the wicker. C2 at 93: The mat is finely worked. The study has more convincing seams, ties and wear where the straw changes direction. C4 at 93: Bed placement leaves room for access. The exposed floor in the study has more crossing stems, scratches and variation in wear. the whole at 93: Rich bound frames, complex nets, herb bundles and a deep lashed hatch hold up well. The study has more convincing floor construction and clearer spacing at the fire and storage area. The rail crossing the hide and the pot through the basket behind the ladder weaken the sense of solid contact.",
+  "close": "close/BasketRoom.json"
+ },
+ {
+  "of": [
+   "ShellRoom"
+  ],
+  "picture": "shell-room.jpg",
+  "price": 0.056,
+  "take": "the pearl band, the lit bed, baskets, ladder, shell heaps",
+  "leave": "the shelf of jars at the left, where the door is; planks laid over the reed; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/ShellRoom.jpg",
+  "verdict": "short",
+  "says": "C2 at 74: Strong rope detail but flat green backing and sparse detached strips lack the study’s layered growth and staining. C3 at 76: Basket slings are clear, but lining lacks mottling and rooted trailing growth. Repeated angular stalks look rigid. C4 at 88: Strong fibre detail, but no damp transition or wear at pool lip. Planks excluded. B4 at 89: Full work area, but the study has legible bead supports and more irregular nacre inlays. the whole at 89: The walls, lashings and work areas are finely layered. The pool occupies much of the foreground and loses depth to its plain lining and stiff suspended weeds. Mats and rim lack wear. Furniture and loose goods judged for placement only. C1 at 90: Fine pattern, less broken fringe and little variation from wet or worn fibres. A4 at 93: Comparable depth and ties, but inlay intrudes through opening. B2 at 93: Clear fibres and deep rope turns, less wear and variation across mats. B1 at 94: Good use of space. Shells are more uniform, angular and shallow than the worn scattered valves.",
+  "close": "close/ShellRoom.json"
+ },
+ {
+  "of": [
+   "HomeRoom"
+  ],
+  "picture": "home-room.jpg",
+  "price": 0.055,
+  "take": "bedding, shelf, lines, pegs, the new sheaf, litter",
+  "leave": "pillows of cloth: they lay their heads on rolled mats; two-coloured rags for bedding: these people weave a bordered blanket; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/HomeRoom.jpg",
+  "verdict": "equal",
+  "says": "Level: ours is as full in goods, weave and colour; the study keeps finer floor litter and blanket folds.",
+  "close": "close/HomeRoom.json",
+  "passed": "2027-01-01"
+ },
+ {
+  "of": [
+   "RibHall"
+  ],
+  "picture": "rib-hall.jpg",
+  "price": 0,
+  "take": "how a hunters' room is finished: furs that fall over their beds, hides in frames, gear on pegs, herbs under the roof, a lamp that lights it all",
+  "leave": "its walls and roof of reed: here hides are stretched over the beast's own ribs, and a wall of sewn hide is held against a wall of reed for quality alone; its size: ours is a long hall; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+  "against": "docs/identities/woven-floating/studies/close/RibHall.jpg",
+  "verdict": "equal",
+  "says": "Ours is as rich or richer: bone ribs, hide roof, many hung stores and a modelled hearth.",
+  "close": "close/RibHall.json",
+  "passed": "2027-01-01"
+ }
+]

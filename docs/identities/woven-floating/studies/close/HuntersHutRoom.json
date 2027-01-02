@@ -1,0 +1,189 @@
+{
+ "leave": "bow and quiver, which are the game's own things and lie as goods; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "1d14d2db5807bb726cdea92401d3074881099630e85381fd452d567b0dfb2f9b",
+ "renders": [
+  "leviathan-camp-8.jpg",
+  "leviathan-camp-8-left.jpg",
+  "leviathan-camp-8-right.jpg"
+ ],
+ "renders_sha": [
+  "0ec2eb12f7c839e1c14944c07c7da95163b37ee07752866d9ee42316c695e234",
+  "f28a5d46fa60fbf1e4dd8bf13ddbc0dfca251af5a5618a949963a14608a08142",
+  "3caba0b420748774b4b73bcbbdc3ee817439b4dc3d5490360d14d8355c63e87e"
+ ],
+ "whole": {
+  "says": "The room sustains detail from roof joints and hanging stores down to the nets, hide frame and layered floor coverings. Both beds leave space around the central table. Regular leaf tiers, parallel hide ties and long straight straw lose some of the natural variation of the study.",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Curved roof courses and reed infill meeting a lashed timber post.",
+   "ours": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "render": 1,
+   "there": "Scratched post and multiple rails under the drying line.",
+   "says": "Worn grain and distinct turns of binding give the joint ample depth. The upper rails are slightly smooth.",
+   "score": 98
+  },
+  {
+   "square": "A2",
+   "shows": "Fish with fine skin markings hung from lines by a ribbed, paneled lamp.",
+   "ours": [
+    4,
+    0,
+    6,
+    4
+   ],
+   "render": 1,
+   "there": "Panelled lamp with stitched diagonal seam, wire ribs and top ring beside two tied fish.",
+   "says": "The lamp has comparably fine construction and convincing suspension. Its panels have less mottling and one small dark spot by the rib. Fish placement is plausible.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Slung seed heads and branching twigs under the tied roof ribs.",
+   "ours": [
+    5,
+    0,
+    7,
+    4
+   ],
+   "render": 1,
+   "there": "Three tied bunches of blooms, grain and greens on a twisted line.",
+   "says": "Full and finely divided but the repeating leaf tiers on the green bunch are stiffer than the branching sprays in the study.",
+   "score": 94
+  },
+  {
+   "square": "A4",
+   "shows": "Diagonal rafter at a notched post with heavy lashing over the window.",
+   "ours": [
+    8,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "Brace resting at a heavy rope wrap on a weathered upright.",
+   "says": "The separate turns of rope add depth, though the upper end of the wrapping is angular and the seat of the brace less clear.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Reed wall and cross rail at a bound post.",
+   "ours": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "render": 2,
+   "there": "Bound upright and double rail carrying a rolled mat against narrow reeds.",
+   "says": "The wall has richer reed variation and the double rail and binding give a clear sense of depth. The fringe is a little angular.",
+   "score": 99
+  },
+  {
+   "square": "B2",
+   "shows": "Wall rail with coiled cord beside the excluded bow and quiver, weathered reeds below.",
+   "ours": [
+    5,
+    0,
+    8,
+    5
+   ],
+   "render": 2,
+   "there": "Rope loop on the wall rail beside a draped net and the tooth string.",
+   "says": "Distinct twists and fine overlapping net strands add depth over the worn reed wall. Portable equipment is excluded.",
+   "score": 100
+  },
+  {
+   "square": "B3",
+   "shows": "Framed pelt stretched with radial ties below a worn flap bag by the window.",
+   "ours": [
+    2,
+    3,
+    6,
+    8
+   ],
+   "render": 3,
+   "there": "Furry hide stretched across a lashed frame below the stitched flap.",
+   "says": "Convincing pile and bound feet. The near rectangular hide leaves little room to see tension at the sides and the ties run in parallel rows.",
+   "score": 94
+  },
+  {
+   "square": "B4",
+   "shows": "Lattice sill with segmented wood rim, bindings and post against reed wall.",
+   "ours": [
+    6,
+    1,
+    10,
+    6
+   ],
+   "render": 3,
+   "there": "Slender lattice in a thick bound rim beside a wrapped post.",
+   "says": "Richer scratches and cord twist offset a sharp turn in grain where the rim bends.",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "Rolled mat on the left bed beneath the reed wall.",
+   "ours": [
+    0,
+    7,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Bed tucked along the wall with a roll at its end and an open strip of floor.",
+   "says": "The bolster sits on the mat and the blanket falls clear of the approach. The wall and straw around the bed are as detailed. Furniture judged on placement.",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "Overlapping frayed mats at the edge of the work table and scattered sticks.",
+   "ours": [
+    3,
+    7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "Patterned mat overlapped by a fine cloth rug and scattered straw beside the low table.",
+   "says": "Distinct weaves and convincing ground texture equal the study in density, with slightly tidier mat edges.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Loose reed ends, straw and worn earth between work table and right cot.",
+   "ours": [
+    5,
+    7,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "Long straw pieces over two fabric edges in the aisle.",
+   "says": "The study has a greater range of splinter lengths and ragged wear. Several long nearly straight stems dominate the finer weave here.",
+   "score": 94
+  },
+  {
+   "square": "C4",
+   "shows": "Fur on rumpled cloth against the base of the right wall.",
+   "ours": [
+    5,
+    6,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "Pelt over coarse blanket on the bed at the right post.",
+   "says": "The layers rest together convincingly and the fur has depth. The pile turns abruptly at the ridge and the outer edge has less variation.",
+   "score": 95
+  }
+ ],
+ "whole_sha": "6339d459a4f8fc965ddfb207b38665808b3612cc7b7130c0b2809490a1a49556"
+}

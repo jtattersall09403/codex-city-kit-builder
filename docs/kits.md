@@ -142,31 +142,31 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Argonian stilt and reed | dds, mesh, nif, shade, show | none | beast, chart, cloth, embers, fibre, field, glass, goods, hide, hung, masonry, metal, mire, net, plaster, roof, soil, strand, tide, weathered, weave, wild, wood | basketry, beasts, carving, cost, cover, craft, drape, fire, grown, hearth, hoist, hollow, ironwork, joinery, netting, parts, plants, sculpt, tideline, wares, works | cloth (1); fibre (1); glass (1); leaves (4); stone (5); tiles (2); timber (2); gear (3); openings (3); roofs (1); weather (3) |
-| Red-clay mound | collide, dds, inside, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, strand, wood | clay, cliff, climber, cost, cover, craft, fire, plants, rock, seat, wares, ways, weather, works | joinery (1); openings (1) |
-| Xanmeer stone: towns that are lived in | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | basketry, climber, cover, craft, drape, fire, grown, hearth, hollow, parts, plants, wares, water, works | cloth (1); noise (1); stone (1); timber (1); openings (1); weather (2) |
-| Kothringi stone | dds, inside, mesh, nif, shade, show | none | cliff, cloth, embers, fibre, field, glass, goods, hung, leaf, masonry, metal, moss, plaster, root, strand, weave, wood | basketry, carving, climber, cost, cover, craft, drape, fieldwall, fire, grown, hand, hearth, hoist, plants, reed, relief, rock, rockwall, sculpt, wares, works | cloth (1); leaves (1); stone (2); gear (1); openings (2) |
-| Lilmothiit den | collide, dds, inside, mesh, nif, shade, show | none | beast, cliff, cloth, fibre, field, glass, goods, hung, masonry, metal, plaster, sand, soil, wild, wood | beasts, cliff, cover, craft, faces, fire, hand, plants, strand, wares, works | cloth (1); glass (1); leaves (1); plaster (1); stone (1); tiles (1); gear (2); joinery (3); openings (2) |
-| Root and Sap (the Root-Roads) | dds, mesh, nif, shade | none | cloth, embers, fibre, field, goods, leaf, metal, moss, pelt, root, soil, stone, strand, weave, wood | cost, cover, craft, drape, grown, hearth, strand, wares, works | fibre (1); glass (1); leaves (1); stone (2); joinery (1); openings (5) |
-| Drowned Xanmeer | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | craft, fire, parts, plants, wares, water, works | cloth (1); stone (1); openings (1) |
-| Kothringi Deep | dds, inside, mesh, nif, shade, show | none | none | cost, cover, drape, fire, plants, rock, rockwall, wares, works | cloth (1); stone (1); openings (1) |
-| Imperial Workings | dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, moss, roof, wood | cliff, climber, cover, craft, faces, fire, hoist, hollow, ironwork, plants, rock, wares, weather, works | cloth (1); glass (1); timber (1); openings (2) |
+| Argonian stilt and reed | none | none | none | none | nothing |
+| Red-clay mound | none | none | none | none | nothing |
+| Xanmeer stone: towns that are lived in | mesh | none | cloth, embers, fibre, glass, goods, leaf, masonry, metal, trim, weave, wood | basketry, climber, cover, craft, drape, hearth, parts, wares, works | noise (1); timber (1); weather (2) |
+| Kothringi stone | none | none | none | none | nothing |
+| Lilmothiit den | none | none | none | none | nothing |
+| Root and Sap (the Root-Roads) | none | none | none | none | nothing |
+| Drowned Xanmeer | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | fire, parts, plants, wares, water, works | cloth (1); stone (1); openings (1) |
+| Kothringi Deep | none | none | none | none | nothing |
+| Imperial Workings | none | none | none | none | nothing |
 | Wild Deep | dds, mesh, nif, show | none | cliff, fibre, field, leaf, metal, moss, wood | cliff, cost, cover, craft, fire, hoist, hollow, ironwork, plants, sculpt, walked, wares, works | leaves (1); stone (1); tiles (1); timber (1); openings (1) |
-| Spore Tree | dds, mesh, nif, shade | none | root | cost, cover, craft, drape, hearth, strand, wares, works | glass (1); leaves (1); openings (2) |
+| Spore Tree | none | none | none | none | nothing |
 | Woven reed | collide, dds, inside, mesh, nif, shade, show | none | beast, cliff, cloth, embers, fibre, field, glass, goods, hide, hung, metal, moss, net, painted, pelt, plaster, root, soft, soil, strand, strewn, tide, vellum, weave, wild, wood | basketry, beasts, carving, cover, craft, drape, fire, hand, hearth, netting, plants, reed, sculpt, tideline, wares, weather, works | fibre (1); glass (1); stone (1); timber (1); joinery (1); openings (2); weather (1) |
-| Canopy and hung rooms | dds, mesh, nif, shade | none | none | cost, cover, craft, drape, hearth, strand, wares, works | glass (1); leaves (1); joinery (1); openings (2); roofs (1) |
+| Canopy and hung rooms | none | none | none | none | nothing |
 | Floating villages | collide, mesh | none | strewn | cover, craft, tideline, wares, works | nothing |
-| Wreck timber | dds, inside, mesh, nif, show | none | cloth, fibre, field, glass, masonry, metal, moss, net, sand, wood | cliff, cover, craft, fire, hull, plants, wares, works | glass (1); noise (1); timber (1); gear (1); joinery (1); openings (1); weather (1) |
+| Wreck timber | none | none | none | none | nothing |
 | Velothi stone | collide, dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, soil, wild, wood | cliff, climber, cost, cover, craft, faces, fire, grown, parts, readback, rooms, strand, walked, wares, works | cloth (1); glass (1); leaves (1); noise (1); stone (2); timber (1); gear (2); joinery (2); openings (2); weather (1) |
-| Ayleid white stone | collide, dds, mesh, nif, shade, show | none | cliff, cloth, embers, fibre, field, glass, leaf, masonry, metal, moss, plaster, roof, root, soil, stains, strewn, wood | cliff, climber, cost, cover, craft, faces, fire, grown, hearth, leaves, parts, plants, walked, wares, water, works | stone (2); tiles (1); openings (1) |
+| Ayleid white stone | none | none | none | none | nothing |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
 | Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, join, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
-| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms, shelved | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | collide, dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (3); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
-| Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
-| Teel-Fen | dds, inside, mesh, nif, shade, show | none | field, moss | cover, dressed, faces, plants, weather | leaves (1); joinery (1); roofs (1) |
+| Thorn, inside | none | none | none | none | nothing |
+| Ysan | none | none | none | none | nothing |
+| Highwater | none | none | none | none | nothing |
+| Teel-Fen | none | none | none | none | nothing |
 | Tsonac river and hill rock | collide | none | none | none | nothing |
 | Chixathe Mesa: chalk under a hard cap | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Mud banks of the mangroves and the bights | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
@@ -175,15 +175,15 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Root banks of the old jungle | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Red clay rises | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Grey ridges with tilted beds | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
-| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, cover, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen, walked | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
-| Coldbrine Mine | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field, glass, masonry, metal, wood | cover, craft, faces, fire, hoist, ironwork, leaves, rock, unseen, walked | fibre (1); leaves (1); stone (2); openings (2); weather (1) |
-| Marshgate Watch | none | none | cliff, field, leaf | cover | fibre (1); leaves (1); joinery (1) |
+| Fort Thornmoth | none | none | none | none | nothing |
+| Coldbrine Mine | none | none | none | none | nothing |
+| Marshgate Watch | none | none | none | none | nothing |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 | The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
 | Water that falls, runs and stands | dds, mesh, nif, shade | none | fibre, field, leaf, masonry, metal, moss, stone, trim, wood | cliff, water, water_own | nothing |
-| Thornmoth river bluff rock | collide | none | none | rock | nothing |
-| Imperial above ground | dds, mesh, nif, shade, show | none | cliff, cloth, embers, fibre, field, glass, leaf, masonry, metal, moss, net, plaster, roof, root, strand, weave, wood | basketry, cliff, climber, cover, craft, drape, fire, grown, hearth, hoist, hollow, joinery, netting, relief, rock, unseen, wares, weather, works | timber (1); gear (1); joinery (1); openings (1) |
-| Xanmeer ruin: wild and broken places | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | carving, cover, craft, fire, grown, hollow, parts, plants, sculpt, wares, water, works | cloth (1); stone (2); openings (1) |
+| Thornmoth river bluff rock | none | none | none | none | nothing |
+| Imperial above ground | none | none | none | none | nothing |
+| Xanmeer ruin: wild and broken places | mesh | none | trim | carving, craft, grown, sculpt, works | stone (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 

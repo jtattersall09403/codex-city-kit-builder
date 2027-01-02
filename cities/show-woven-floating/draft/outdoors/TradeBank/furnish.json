@@ -1,0 +1,10 @@
+{"room": "TradeBank", "kind": "store", "whose": "the bank's trader", "about": "a trader sells picks, rope and lamp oil, and buys what should not be seen", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "wares", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "the bank's trader", "amount": "full", "items": ["Skyrim.esm:0F2012", "King of the Murkmire.esp:0A3262", "Skyrim.esm:01397E", "Skyrim.esm:0B9BE0", "Here There Be Monsters - Curse of Cipactli.esp:64C0F6"], "why": "bottles of oil and of something else, a knife, a candle"},
+  {"id": "store1", "piece": "stack of small casks", "role": "store", "put": {"fills": "store1-spot"}, "why": "lamp oil", "pose": [1.7, -0.9, 0.0, 3.1416], "form": "ArgoniaOwn.esp:0F70B5"},
+  {"id": "store2", "piece": "tied sack", "role": "store", "put": {"fills": "store2-spot"}, "why": "salt", "pose": [2.0, -1.62, 0.0, 3.8416], "form": "ware:TiedSack"},
+  {"id": "store3", "piece": "rope coil", "role": "store", "put": {"fills": "store3-spot"}, "why": "mooring line, by the length", "pose": [-3.4, -1.5, 0.0, 4.5416], "form": "ware:RopeCoil"},
+  {"id": "store4", "piece": "crate", "role": "store", "put": {"fills": "store4-spot"}, "why": "not yet looked into", "pose": [0.7, -1.8, 0.0, 5.2416], "form": "ware:OpenCrate"},
+  {"id": "store5", "piece": "murk jar", "role": "store", "put": {"fills": "store5-spot"}, "why": "water", "pose": [0.85, -1.05, 0.0, 5.9416], "form": "King of the Murkmire.esp:0A3261"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way along the bank stays open"}]}

@@ -1,0 +1,123 @@
+{
+ "renders": [
+  "book-bells-5.jpg"
+ ],
+ "renders_sha": [
+  "d7d5b3bc94ea2f5d9be08919578b060da1efe62b56ffcef101023d82f5357587"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 94,
+   "says": "walls, windows, screen, mat, hides and lid are as rich; a little short in the sparse shelf, the blank white thing and no hung cloth on the wall"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "dried herb bunches before a latticed oval window, screen rail below",
+   "wrong": [],
+   "small": [
+    "herb leaves read as flat dotted cards",
+    "stand-in: herb bunches"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "reed wall with post, rail and a shelf hung on ropes holding jars, books and a white thing",
+   "wrong": [
+    "the white thing on the shelf is a blank pale shape nobody can name"
+   ],
+   "small": [
+    "stand-in: jars and books, and the shelf holds very little",
+    "the rail over the shelf stops short of the next post"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "reed wall, hung clay bells and an oval lattice window with rope and pouch below",
+   "wrong": [],
+   "small": [
+    "bells are plain faceted cones"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "written hides pegged on a cord before a post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "painted cloth screen in triangles laced to a pole",
+   "wrong": [],
+   "small": [
+    "cloth is dead flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "bench with rolled mat and folded blanket against the reed wall",
+   "wrong": [],
+   "small": [
+    "thin loose straw by the bench reads as wire scribble"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "post and rail, hung satchel, rope coil and tooth string above a round lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "roped post, rail and the end of a low table with cups",
+   "wrong": [],
+   "small": [
+    "stand-in: cups and pots"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "slanted pole and foot of the painted screen on the woven floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "woven twill floor mat under the screen and bench",
+   "wrong": [],
+   "small": [
+    "one floor weave repeats loudly over the whole room"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "round rush hatch lid with rope bindings and a bar across",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "low table with cups, lidded basket and a tub of rolled scrolls",
+   "wrong": [],
+   "small": [
+    "thin loose straw under the table reads as a tangle of black wire",
+    "stand-in: cups and lidded basket"
+   ]
+  }
+ ],
+ "enough": "a room three metres across, seen whole from its door"
+}

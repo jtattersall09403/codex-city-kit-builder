@@ -1,0 +1,314 @@
+{
+ "renders": [
+  "tower-and-shell-7.jpg",
+  "tower-and-shell-7-left.jpg",
+  "tower-and-shell-7-right.jpg"
+ ],
+ "renders_sha": [
+  "4d6524e1ba67d0cb052702efd50ead24761f79312830d1ba33f6968497b2da72",
+  "5ceb054795b6d8ce65afe47db1aa8f71446324df98dff0bb907440f1d1913db4",
+  "fcb8c7b05c3fc17c0bb0e451f92d0e8640f1f2e41e199cfb08a4def36bb22204"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 89,
+   "says": "Rich woven walls and furnished work areas, but the pool lining, sparse stiff growth and even deck lack the study’s damp wear."
+  },
+  {
+   "render": 2,
+   "score": 90,
+   "says": "Net, rope rack and bed are full of detail. Bead support and hanging growth are unconvincing, floor lacks wear."
+  },
+  {
+   "render": 3,
+   "score": 88,
+   "says": "Well dressed wall and work area, but the plain green pool lining, detached angular growth and window overlaps stand out."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Rope rack, bound post and amber lamp by lattice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Leather pouch, window beads and fine hanging net",
+   "wrong": [
+    "Bead loops arch above the sill without visible hooks"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Suspended shell basket and ornaments against woven diamonds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Bound round window, bead loops and shell border",
+   "wrong": [
+    "Some shell inlays project into the bright window opening"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Left bench, scattered shells and full basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Fringed mat, bed end and ladder head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Striped bedding and a stack of baskets by the workbench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Shell bench over a basket and floor scatter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Tipped basket and bound rim by dark floor",
+   "wrong": [],
+   "small": [
+    "Grain changes direction abruptly at floor seam"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Poles and trailing growth below reed curb",
+   "wrong": [
+    "Growth looks like angular wire against a featureless green lining"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Suspended baskets between pool piles",
+   "wrong": [
+    "Identical stark sticks of weed repeat between supports"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Peg pair, mat fringe and shells at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Coils over shell inlay and lashed upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Window sill, five beaded loops and white objects",
+   "wrong": [
+    "Beads arch up unsupported in front of window bars"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Stitched pouch and cracked band with shell inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fine net over wall diamonds and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Shell scatter below woven wall and table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Legs straddling basket and floor mats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Bolster, mat corner, rim lashings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Striped cover hangs over low bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Two baskets and loose sticks on deck",
+   "wrong": [],
+   "small": [
+    "Wood grain kinks sharply at sector boundary"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Twisted rope bands around fine reed bundle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Rope ladder beside pool poles and weeds",
+   "wrong": [
+    "Thin angular strips of weed hang in midair with visible space above them"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Suspended basket and poles",
+   "wrong": [
+    "Wall behind rails looks blank and weeds like folded strips"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Net with sagging hem over inlaid shells",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Inlaid shells and dangling shells above lidded hamper",
+   "wrong": [],
+   "small": [
+    "Some shells have sharply polygonal outlines"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Bead loops beside rope-bound upright",
+   "wrong": [
+    "Loops rise in arches without obvious supports"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Window binding, hanging shells and net",
+   "wrong": [
+    "White inlay shapes break through lower window opening"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Rolled bolster at head of bed and hanging blanket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Foot of bed and tipped basket on mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Baskets tucked beneath loaded bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Shell scatter and table end against weave",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Rope ladder, piles and weeds",
+   "wrong": [
+    "Weeds have blunt free ends above and below with no visible attachment"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Hanging basket, rails and pool lining",
+   "wrong": [
+    "Green lining lacks any visible grain, staining or wear, with bright angular grass suspended in front"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Two pegs and multiple heavy rope turns on straw",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Shell scatter beside mat on dark deck",
+   "wrong": [],
+   "small": [
+    "Grain takes a sharp unbroken turn along a radial seam"
+   ]
+  }
+ ],
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
+}

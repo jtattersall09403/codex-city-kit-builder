@@ -1,0 +1,240 @@
+{
+ "renders": [
+  "leviathan-camp-7.jpg",
+  "leviathan-camp-6.jpg"
+ ],
+ "renders_sha": [
+  "d07ad88e3ae032a8927e21e1afa54f0d3ad64920be421399180ea0cc01738fea",
+  "56afc2b754df98691c4108e58944860837d167e9287cde50819c871dedb4d5c2"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 97,
+   "says": "Richer than the study in hung stores, bone frame, woven walls and fire; plainer in some pots, bags and hides."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Level: as full as the study, but the curtain is stiff slats and the table goods are crude."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "rib post, woven wall, rail, hung herbs and fish",
+   "wrong": [],
+   "small": [
+    "herb leaves are flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "ribs, spine bone, hide roof on poles, hung fish and herbs",
+   "wrong": [],
+   "small": [
+    "fish are smooth repeated shapes"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "spine, lamp, hide roof, hung gourd, fish and herbs",
+   "wrong": [],
+   "small": [
+    "gourd is a smooth featureless pink shape"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "rib post, grain bunches, hide wall, woven wall, edge of a pegged pelt",
+   "wrong": [],
+   "small": [
+    "pelt edge is a thick stepped slab"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "hung bag, rope coil, rope-slung shelves with cups and a dish",
+   "wrong": [],
+   "small": [
+    "cups and dish are very plain",
+    "bag is faceted"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "curtain on a pole, bench with white lumps, jar, shelf end",
+   "wrong": [],
+   "small": [
+    "white lumps on the bench read as unidentifiable blobs"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "woven wall with pegged gear, window, beds, pots and baskets",
+   "wrong": [],
+   "small": [
+    "far gear on the pegs is thin and hard to read"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "pegged pelt on the wall, hung bag, frame, woven wall",
+   "wrong": [],
+   "small": [
+    "bag is a faceted block on two ropes",
+    "wall pelt has a hard centre crease"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "hide throws on a low bed against the woven wall, slat floor",
+   "wrong": [],
+   "small": [
+    "slat floor and wall weave repeat evenly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "low bench, floor mat, rope coil, tripod leg and fire bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "fire bowl with logs, cauldron, tripod, pot and bed",
+   "wrong": [],
+   "small": [
+    "cauldron is faceted and flat black"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "hide on a lashed frame before the woven wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "hide roof on poles, rib and woven wall",
+   "wrong": [],
+   "small": [
+    "painted stitch dashes on the hide look stuck on"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "hung herbs, gourd, fish line, ribs and lamps",
+   "wrong": [],
+   "small": [
+    "gourd is a smooth featureless shape"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "large lamp, spine, ribs, hung fish and herbs",
+   "wrong": [],
+   "small": [
+    "large lamp is very flat and bright beside the rest"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "herb bunches on a line before a rib and woven wall",
+   "wrong": [],
+   "small": [
+    "leaves are flat cards"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "net, rope coil and rolled mat on a peg rail",
+   "wrong": [],
+   "small": [
+    "net hangs as a flat grid sheet"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "windows, pegged pelt and frame, sacks, beds, fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "dark curtain of hanging cloth strips on a pole, fire beyond",
+   "wrong": [
+    "curtain hangs as separate stiff board-like strips with slits between and blunt ends, not as cloth"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "two rope coils on pegs on a rib post before woven wall",
+   "wrong": [],
+   "small": [
+    "wall weave repeats strongly"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "basket and pelt throws on a bed against the woven wall",
+   "wrong": [],
+   "small": [
+    "pelt edge stands out over the bed into air"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "large clay pot, bed with pelt, floor mats",
+   "wrong": [],
+   "small": [
+    "floor mat patches have a bead edge and repeat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "curtain hem, table legs, shelf with a large bone, floor",
+   "wrong": [],
+   "small": [
+    "curtain strips end as stiff blunt slats clear of the floor",
+    "bone is a smooth toy shape"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "jar and a bundle of flat leaves held on a thin upright strip on a slatted table",
+   "wrong": [
+    "leaf bundle is flat cut cards propped in the air on a thin bent strip, reads as a broken object"
+   ],
+   "small": [
+    "table top is one stretched stripe texture"
+   ]
+  }
+ ],
+ "enough": "these pictures show the whole of it"
+}

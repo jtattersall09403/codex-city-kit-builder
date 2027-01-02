@@ -1,0 +1,187 @@
+{
+ "leave": "its walls and roof of reed: here hides are stretched over the beast's own ribs, and a wall of sewn hide is held against a wall of reed for quality alone; its size: ours is a long hall; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "1d14d2db5807bb726cdea92401d3074881099630e85381fd452d567b0dfb2f9b",
+ "renders": [
+  "leviathan-camp-7.jpg",
+  "leviathan-camp-6.jpg"
+ ],
+ "renders_sha": [
+  "d07ad88e3ae032a8927e21e1afa54f0d3ad64920be421399180ea0cc01738fea",
+  "56afc2b754df98691c4108e58944860837d167e9287cde50819c871dedb4d5c2"
+ ],
+ "whole": {
+  "says": "Ours is as rich or richer: bone ribs, hide roof, many hung stores and a modelled hearth.",
+  "score": 100
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "reed roof on purlins and rafters, bound post head, reed wall, corner of a pinned pelt",
+   "ours": [
+    1.9,
+    0,
+    3.9,
+    3.0
+   ],
+   "render": 1,
+   "there": "rib arch, roof poles, hide panels, hung fish and herbs",
+   "says": "Ours is richer in depth and hung stores than the bare reed roof and post.",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "two modelled fish, herb sprigs on a cord, banded riveted lamp, peg rails with gear",
+   "ours": [
+    2.3,
+    0,
+    5.9,
+    3.2
+   ],
+   "render": 2,
+   "there": "lamps, ribs, spine, poles, fish, herbs and gourd",
+   "says": "Ours is richer in form; only the gourd and near lamp are smoother than the study's.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "lamp, dried stalk bundles on a cord, rafters, bound post, top of the bound window",
+   "ours": [
+    5.3,
+    0.3,
+    7.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "rib, roof poles, hide roof, fish and herb line",
+   "says": "Level: as full, with ribs and lashed line; hide surface is more blurred than the study's reed.",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "bound reed window frame, forked post head with wrap, rafters and purlins",
+   "ours": [
+    6.8,
+    0,
+    9.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "rib post, rail, fish and grain bunches, hide and woven wall",
+   "says": "Ours is as rich or richer in bunches and wall weave.",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "reed wall, lashed post with rope wrap and rail, laced pelt, mud at the foot",
+   "ours": [
+    8.0,
+    2.2,
+    10,
+    5.6
+   ],
+   "render": 1,
+   "there": "large pegged hide on the woven wall beside a post, rail",
+   "says": "Ours is richer than the study's plain reed wall and rail.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "pegged bow, quiver and coils, clay jars, bed end with pelt, mud banked at the wall",
+   "ours": [
+    0,
+    4.3,
+    3.0,
+    8.0
+   ],
+   "render": 2,
+   "there": "net, rope coil, rolled mat, post, basket and sticks",
+   "says": "Ours matches the study in variety and depth: coil, net, basket, mat.",
+   "score": 98
+  },
+  {
+   "square": "B3",
+   "shows": "buckled leather bag, tooth string, hide laced in a frame, arrow basket, rolled mat",
+   "ours": [
+    7.8,
+    4.2,
+    10,
+    9.4
+   ],
+   "render": 1,
+   "there": "hide laced on a frame, hung bag, wall hide, woven wall",
+   "says": "Study richer: buckled bag, taut laced hide, arrow basket and rolled mat against our faceted bag and plain frame.",
+   "score": 89
+  },
+  {
+   "square": "B4",
+   "shows": "window frame lashings, curved post with rope wrap, rail and reed wall",
+   "ours": [
+    6.5,
+    3.4,
+    8.4,
+    6.0
+   ],
+   "render": 1,
+   "there": "lashed arched window, peg rail, rolled mat, post, sewn hide wall",
+   "says": "Level: window rim and lashings as good; the painted sewn hide is flatter than the study's reed.",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "bed of patterned weave with tight rolled mat and folded burlap over straw",
+   "ours": [
+    0,
+    6.5,
+    3.4,
+    10
+   ],
+   "render": 2,
+   "there": "low bed with pelt throw, basket, net and mat roll",
+   "says": "Level to richer in objects; the study's bed joinery shows more clearly.",
+   "score": 97
+  },
+  {
+   "square": "C2",
+   "shows": "bed edge with pelt, burlap and split-cane floor matting, mud, low lashed table",
+   "ours": [
+    2.3,
+    6.0,
+    5.0,
+    9.4
+   ],
+   "render": 1,
+   "there": "low bench, floor mats, tripod leg, fire bowl, jar",
+   "says": "Level: fire and bench add form; floor has less fray and litter than the study's.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "low table, burlap and cane matting with straw litter, bed with burlap",
+   "ours": [
+    5.7,
+    5.8,
+    8.0,
+    8.8
+   ],
+   "render": 1,
+   "there": "bed with pelt, pot, floor mats, fire bowl edge",
+   "says": "Study richer in the floor, with frayed cloth and straw litter; ours floor is flat even weave and stripes.",
+   "score": 91
+  },
+  {
+   "square": "C4",
+   "shows": "shaded ragged pelt over folded burlap on a patterned weave bed",
+   "ours": [
+    2.4,
+    6.2,
+    4.2,
+    8.0
+   ],
+   "render": 2,
+   "there": "pelts, rolled mat on bed, large clay pot",
+   "says": "Level: ours has mat, pot and joinery; the pelts are one pale colour beside the study's two-tone fur.",
+   "score": 95
+  }
+ ],
+ "whole_sha": "8150730eb207606a48aafd7ca222096e0ae8e8e5417340480fd06770a8daa2b9"
+}

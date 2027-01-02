@@ -1,0 +1,178 @@
+{
+ "shell": "TradeBank",
+ "title": "The trader's bank",
+ "outdoors": true,
+ "world": [
+  28462.0,
+  -1428.0,
+  48.7
+ ],
+ "turn": 0,
+ "operator": "the bank's trader",
+ "about": "a trader sells picks, rope and lamp oil, and buys what should not be seen",
+ "arrival": [
+  -5.0,
+  -0.6,
+  0.0,
+  -1.451
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -5.0,
+    -0.6,
+    0.0,
+    -1.451
+   ],
+   "arrival": [
+    -5.0,
+    -0.6,
+    0.0,
+    -1.451
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    -1.0,
+    0.0,
+    0.9,
+    3.292
+   ],
+   "extent": [
+    2.1,
+    0.52,
+    0.7
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "store",
+   "id": "store1-spot",
+   "position": [
+    1.7,
+    -0.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.133,
+    0.38,
+    0.73
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store2-spot",
+   "position": [
+    2.0,
+    -1.62,
+    0.0,
+    0.7
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store3-spot",
+   "position": [
+    -3.4,
+    -1.5,
+    0.0,
+    1.4
+   ],
+   "extent": [
+    0.493,
+    0.467,
+    0.165
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store4-spot",
+   "position": [
+    0.7,
+    -1.8,
+    0.0,
+    2.1
+   ],
+   "extent": [
+    0.669,
+    0.466,
+    0.336
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store5-spot",
+   "position": [
+    0.85,
+    -1.05,
+    0.0,
+    2.8
+   ],
+   "extent": [
+    0.312,
+    0.312,
+    0.389
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.6,
+    -2.0,
+    0.0
+   ],
+   "hi": [
+    3.6,
+    2.0,
+    3.4
+   ],
+   "floor": 28.8,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the bank's trader",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "service",
+   "what": "sells lockpicks, rope and lamp oil, and buys stolen things",
+   "new": true
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

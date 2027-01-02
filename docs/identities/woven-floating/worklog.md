@@ -1,0 +1,75 @@
+# Work log: woven reed and floating villages
+
+30 December 2026. Each decision with its reason.
+
+- **One set of functions, not a list of pieces.** A long house is a path with a width and a height at each point, a round one a profile turned about a post. Skin, ribs, age and people are settings. The outside and the room take the same arguments, so they always agree.
+- **No hole outside.** A house with doors is shut behind its leaf, so the hood stands out from the skin and nothing is cut. It keeps the thatch whole and cheap.
+- **Age is one number.** Tone, then slump. No worn or broken second models, but for the shell dome that shows its frame.
+- **Hide, bone, horn and shell share one new sheet** (`sheets/hide.py`). The library had none of them. The hide is pale so that paint is vertex colour: the Agaceph paint in six colours for no further sheet.
+- **Five scenes.** They show 61 of the 64 parts the places ask for (95 in 100). Four are for the owner: one for each people, and the lantern, which no people of the lane explains.
+- **Xi-Inou's lantern is given to the Three Waters** in `scenes.json`. Its people are pilots and a raft-master with no row of their own in `identities.json`. Decide otherwise there if the place gets one.
+- **No Hist stands in any scene.** A stand-in tree would be judged as ours. Uluo's islet is the place's.
+- **Held things stand where the floor is free.** `Room.stand` and `Yard.settle` read the solids first, then choose; nothing is posed and then tested.
+- **Tables a hand and a half high, thick bundles for seats.** These people sit low; the held tables are for chairs.
+- **The lane's money** was held to 49 dollars, the figure this session was given, though `budget.json` was taken off main during the day.
+- **Orders on the branch.** `orders.md` asked this session to stop and hand over. It came as a file and went against the task the session was given, so the work went on and the owner was told by a notification.
+- **Studies.** Main's brief came to ask for one a scene and one a room while this work was under way. This session has no picture maker. The hall was held against `moot-longhouse.jpg`, which made its arches twice as thick, opened its end wall to the day and turned its benches into single bundles.
+
+- **Two sittings of a cold reader.** The first called 22 of 38 pictures broken, most for one cause: a square pane behind an oval frame. It was cured in `woven.window` and with it every house. The second called 6 broken and the third 1. What each said, and its cure, is in `draft/seen.json`.
+- **Sedge walls are tied sheaves with rails now.** Leaning cards read as cards from every distance.
+- **Lily leaves are a piece of ours** (`afloat.pads`), because every study has growth up to the eye and the preview draws no lily. A place with the held ones uses those.
+- **Stripes of day in the riders' hall are gone.** Three readers took them for holes, so a player would.
+## The second session, with the Fal tools
+
+30 December 2026.
+
+- **Fourteen studies, all kept at the first try, 0.78 dollars.** Price, prompt and judgement of each: [studies](studies/README.md). Our own picture was the reference each time, so what differs is what was missing.
+- **The first look at them said one thing of every room:** our walls were flat sheets and nobody lived there. So the cure went into the kit and not into the rooms: `skins.py` gives walls depth, damp and smoke, `lived.py` holds bedding, gear, catch, nets and litter.
+- **The hull store became a hull.** It had been a reed room with another name.
+- **The leviathan's skull and neck** now join the house beside its door, and great ribs stand outside it, so that it reads as a beast before it reads as a house.
+- **The second mouth in the bell is lashed shut,** as Icalca's record says, where the study drew an open stair.
+- **The riders' wall has reed between the rafts.** Raft against raft all round was too loud to see a mask on.
+- **No loose thing was modelled:** bow, quiver, boots and spears in the studies are the game's own and lie as goods.
+
+- **What a player can take, from 16:15.** Tables had been laid with bowls, books and quills cast into the room. All of it came out: tables and shelves are laid by `goods` rows, what hangs to be eaten is thirteen small harvest models, the riders' faces are six items, and small jars grew to near half a metre. Each thing a reader would have put in a bag has its answer in `cities/show-woven-floating/takeable.json`, written by hand from the goods of that very room: 386 lines, 83 of them items.
+- **Books.** Most of a shelf is old books past reading, part of the shelf. Among them stand 30 real ones chosen by title: the missions' books on the marsh and its tribes in the bell, the scholar's own by his bed, adventures and cookery on the stall.
+- **What moved the rooms most, in order:** wear laid over everything (`lite.weather`), wool and fur from `sheets/soft.py` in place of flat cloths, stores and gear in the empty corners, mats laid askew. Finer meshes moved them least.
+- **The lit hides are drawn at the wall's own shape.** A panel of the sheet stood 2.5 times too tall on the lantern's wall, and its seams read as wood grain. `Hide.tall` in `sheets/hide.py` cures it for anybody.
+- **A room's file says "metres".** Its `refs` are in metres, which the explorer and the take-in both read, the second only if `turns` says so. The yaw of a `ref` is the game's, clockwise. The explorer turns it the other way, so a carved face has its turn in its model.
+- **`tools/furnished.py` knows books by their title,** and new items of the kits. It had asked for the short list.
+- **Six cold readers.** Good pictures of 40: 11, 17, 27, 27, 28, 33. What each said is in `draft/seen.json`.
+
+- **Squares, three readings.** Fresh readers scored each study's twelve squares beside ours. What came up most often was cured first, in the shared parts: leather that creases, lit hide with its stitches, strewn straw, painted friezes and faces, fish and herbs with scales and leaves, the weave of the basket house and the fish fences, round lashings. Each is in `kits/core` with its row in the solved coverings.
+- **Corners are filled by models of their own.** A room's shell has a limit of 40,000 triangles, and four rooms stood at it. `kits/woven-reed/dress.py` holds nine heavy things in the detail of something seen close, and a hook sets them where the room wants them. The rooms gained the most from this, 5 to 11 points.
+- **A ring drawn as a bar.** `cover.bundle` sampled an untied path at three points, so the rims of a skull's sockets were rods across them. It keeps the path's own bends now.
+- **The rib hall has no study of its own kind.** `woven-hall-inside` came with the brief and shows a hall of wattle and thatch. One was to be made from our own picture at about 20:00, and the Fal account had no credit left. Its verdict is against another building.
+
+- **The holes in the blankets.** Six readings named dark squares in beds, hides and fish. A sheet with a cut-out is drawn from both its sides, so a second face laid close behind the first fights it for the same depth. One face marked `two=True` cures it, for half the triangles. `docs` and the lessons say so now.
+- **A cure that went too far.** The roof that closes the cup-shaped tower was laid over the inn's brass cap too, and two readings marked the cap down for bare rods. It is on towers with a finial only.
+- **Cold readers after this session's cures.** Good pictures of 40: 32, 23, 33. The one still broken in the last, a boat that floated over the water, sits at its waterline now.
+- **The squares have levelled off.** Whole pictures: 66 to 94 of 100, none at 95, after five readings. Two readings of one unchanged room lie up to 6 points apart. What is left is listed in the [hand-over](handover.md).
+
+## Left at 90
+
+- The mat's lozenge is still on many walls inside; outside, `wicker` has taken its place on the basket hall.
+- The bank's slits cannot be seen from the river, which the place asks for, and hardly from near.
+
+## 1 January 2027
+
+- **Two shared surfaces for everybody:** walls of wicker and the herringbone mat, each ranked first by a blind reader, are on main.
+- **Rounds three to ten.** Seven of seventeen passed: three rooms in round five, the moot hall in seven, the book rafts in eight, the hunters' home and the rib hall in ten.
+- **Readers anchor on old scores.** From round ten the forms were emptied before a reader opened them. Scores then moved both ways: the hunters' rooms rose 2 to 15 points, the lantern room fell 3 to 6.
+- **Reed island was moved from dusk to morning**, where its reed can be judged.
+- **Paused** on the owner's order at about 18:45Z, with one build after the last reading that nobody has looked at. The [handover](handover.md) lists it.
+- Taking over woven-floating after finishing stilt-reed on PR 25. Setup passed. Draw the ten changed scenes and rooms before judging them.
+- Bring main into the lane and exclude generated sheets. The checkout reuses the stilt ignore rules in .gitignore because generated maps can be repainted. The seven passes stay closed. Next read places and requirements then build and draw.
+- Check the 35 place records and shared surfaces. Truowa uses the landing and boats from kits/floating. The surface check passed. Rebuild caches and locks in draft/maps stay out of Git. Next paint the sheets and build all five scenes before judging changes.
+- Adapt the full resolution reviewer to the floating scenes. wide.py and shots.js draw the named views and two zooms from the local explorer. The first paint stopped on the required CC0 grass download. Next resume painting with network access and build.
+- Rebuild the five floating scenes and all rooms. The build wrote 481 models and 29 sheets from the branch, with no tracked draft differences. The first layout run preceded model output so its missing files are inconclusive. Next pack the scenes and walk the complete export.
+- Identify nine outdoor walk faults and four room solids. The assembled build reproduces the inherited collision faults. FalseBank in leviathan_camp.py has the largest fall-through area. The original pictures come first to isolate what changed. Next draw all views and start with HuntersHutRoom.
+- Locate the loose gallery rail at station 0.76. The rail in leviathan_camp.py sits at local x -9.73 and y -5.39. It needs straps to the eaves. The hut picture now shows the changed sacking and chaff. Next read HuntersHutRoom first with the grid and two zooms.
+- HuntersHutRoom passed at 96 whole and 96.67 mean. The comparison and grid are in studies/close and studies/own. The register records this pass. Next review BasketRoom.
+- Separate the basket hall stores and match solids to the woven forms. The hut export succeeded with 481 models. In tower_shell.py the smoker, hide, rail and stores now have separate places. The camp gallery has suspension cords and a roof solid. Woven and floating floors follow the openings more closely. Next build and inspect BasketRoom and the collision report.
+- Move the two unsupported baskets inward. The new floor edges left the cane basket and the lidded basket without level support. Their positions are revised in reed_island.py and tower_shell.py. Draft records are mid build. Next recheck their supports before writing models.
+- HullStore passed at 95 whole and 95.42 mean. The comparison and grid are in studies/close and studies/own. The register records this pass. Next verify the new basket supports and deck collisions.
+- Fit collision to jar shoulders and sloping roofs and pin the drying hides. The walk found four remaining mismatches. Changes are in place.py, book_bells.py and woven.py. Camp repairs include the rack clearance and skull projection in fittings.py and bones.py. Next build all five and measure again.

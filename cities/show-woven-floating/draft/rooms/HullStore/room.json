@@ -1,0 +1,557 @@
+{
+ "shell": "HullStore",
+ "slot": "lantern-inn/HullStore",
+ "title": "The store in the hull",
+ "turn": 0,
+ "about": "spare hides hang here, and something is hidden behind a painted panel",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
+ "ambient": {
+  "up": [
+   0.085,
+   0.076,
+   0.064
+  ],
+  "down": [
+   0.065,
+   0.058,
+   0.05
+  ],
+  "sides": [
+   0.078,
+   0.069,
+   0.058
+  ]
+ },
+ "built": {
+  "for": "the pilot's widow",
+  "by": "Argonian",
+  "holder": "the pilot's widow",
+  "sleeps": 0
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "smugglers' silver and moon sugar behind the painted heron",
+   "new": true
+  }
+ ],
+ "operator": "the pilot's widow",
+ "arrival": [
+  -3.0,
+  -0.0,
+  0.0,
+  4.712
+ ],
+ "doors": [
+  {
+   "slot": "store-ladder",
+   "base": "ARGWfLeafAmber",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "inn-hatch",
+   "position": [
+    -4.1,
+    0.0,
+    0.0,
+    4.712
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "up the ladder to the inn",
+   "arrival": [
+    -3.0,
+    -0.0,
+    0.0,
+    4.712
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.275,
+   -2.461,
+   -0.11
+  ],
+  "hi": [
+   4.212,
+   2.522,
+   2.542
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.9,
+    -1.9,
+    0.0
+   ],
+   "hi": [
+    3.9,
+    1.9,
+    2.4
+   ],
+   "floor": 25.2,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "shelf1",
+   "position": [
+    -1.4,
+    1.35,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.6
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "shelf2",
+   "position": [
+    0.6,
+    1.35,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.6
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "store",
+   "id": "store1-spot",
+   "position": [
+    -2.9,
+    1.908,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.133,
+    0.38,
+    0.73
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store2-spot",
+   "position": [
+    2.55,
+    0.927,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.24,
+    0.7020000000000001,
+    0.963
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store3-spot",
+   "position": [
+    -2.9,
+    -0.875,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store4-spot",
+   "position": [
+    3.0,
+    0.028,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.968,
+    0.336,
+    0.777
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store5-spot",
+   "position": [
+    -2.05,
+    -0.834,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.48500000000000004,
+    0.48700000000000004,
+    0.555
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store6-spot",
+   "position": [
+    1.95,
+    -0.447,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.669,
+    0.466,
+    0.336
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    -0.55,
+    1.05,
+    1.696
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    3.0,
+    -0.35,
+    1.636
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.75,
+    -1.55,
+    1.26
+   ],
+   "light": true,
+   "id": "lamp3",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/7f029ce6fee667f1",
+   "mesh": "ARGWfHullStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore"
+  },
+  {
+   "id": "show-woven-floating/147e49b58538f926",
+   "mesh": "ARGWfLeafAmber",
+   "type": "DOOR",
+   "slot": "store-ladder",
+   "position": [
+    -4.1,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore"
+  },
+  {
+   "id": "show-woven-floating/77dff0fe8abe160a",
+   "mesh": "ARGWfDressHullstorehunghide000",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/7d5f9980e689350e",
+   "mesh": "ARGWfDressHullstorehunghide100",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/558e0f281f94b5eb",
+   "mesh": "ARGWfDressHullstorehunghide200",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/297c184d9354a870",
+   "mesh": "ARGWfDressHullstorehunghide300",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/9bf45d9e2ff9d22f",
+   "mesh": "ARGWfDressHullstorehunghide400",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/bc9a06b0753eeb01",
+   "mesh": "ARGWfDressHullstorerollsa00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    -1.32,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/fca46b3dfc2da500",
+   "mesh": "ARGWfDressHullstorerollsb00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2,
+    -1.42,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/135982c6d9acdb13",
+   "mesh": "ARGWfDressCrate18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.95,
+    -1.92,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/c2829d88234daa62",
+   "mesh": "ARGWfDressCrate18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.22,
+    -1.97,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/741a0508940289c7",
+   "mesh": "ARGWfDressCrate00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.05,
+    2.02,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/0f6eb613a293dcb2",
+   "mesh": "ARGWfDressSacks18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    -1.97,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/ce278be777e13832",
+   "mesh": "ARGWfDressCoils00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    2.1,
+    1.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/369f0dedcb26f88f",
+   "mesh": "ARGWfDressCoils18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.6,
+    -2.12,
+    1.62
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/1f497f19a54d8b2e",
+   "mesh": "ARGWfDressNetting00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.75,
+    2.1,
+    1.85
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/3181d65f5ef1e39e",
+   "mesh": "ARGWfDressHullstoresacking00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/1eceedc8163dad8a",
+   "mesh": "ARGWfDressHullstorestraw00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  }
+ ],
+ "cost": {
+  "triangles": 33008,
+  "draws": 9,
+  "placed": 18,
+  "models": 2,
+  "solids": 83
+ }
+}

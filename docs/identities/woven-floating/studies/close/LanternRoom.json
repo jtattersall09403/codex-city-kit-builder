@@ -1,0 +1,187 @@
+{
+ "leave": "the soup pot on the lamp's own foot; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "9693c8ea40945a3ce93e6e10f051bdcf94456eeb2a6e63ddc6db0fa879c6b787",
+ "renders": [
+  "lantern-inn-5.jpg",
+  "lantern-inn-6.jpg"
+ ],
+ "renders_sha": [
+  "e26a239e3e2c04a385eeb7ae243fad896012ccc1a941960a8de1a86b10750945",
+  "72917f063b0b6d0749e05dbb4246d94bb3432a407acc5be7fdbc26142f28d21f"
+ ],
+ "whole": {
+  "says": "close in layout, lamp, furnishing and stair; the study is clearly richer in the hide walls (stitching, leather, crisp shadows) and in the shelved counter and fur benches",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "stitched hide wall with painted shadows, posts, rails, bamboo gallery edge with lashings, hung cloths",
+   "ours": [
+    1.9,
+    0.6,
+    4.2,
+    3.9
+   ],
+   "render": 1,
+   "there": "hide wall, posts, gallery rail with red cloth and bedding",
+   "says": "study far richer in material: raised knotted stitching, mottled leather and a crisp bird-and-plant shadow; ours smooth pale blurred hide with faint seams",
+   "score": 79
+  },
+  {
+   "square": "A2",
+   "shows": "thatch/plank roof with rafters, stitched hide wall, posts, rail with hung cloths",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3.3
+   ],
+   "render": 1,
+   "there": "thatch roof, posts, hide wall, rail with cloths",
+   "says": "roof is level; study richer in stitched patchwork hide and painted shadow",
+   "score": 79
+  },
+  {
+   "square": "A3",
+   "shows": "roof rafters, hide wall with plant and fish shadows, rail, hung net",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "thatch underside, posts, hide wall, rail with cloths",
+   "says": "study richer: crisp plant and fish shadows, stitched seams, hung net; ours soft blurred patches",
+   "score": 76
+  },
+  {
+   "square": "A4",
+   "shows": "hide wall with stitching, posts, big timber post in front",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "lit hide wall, curved posts, a lone cord with a knot",
+   "says": "study richer in leather colour and knotted seams; ours washed out and blurred, cord ending in air",
+   "score": 75
+  },
+  {
+   "square": "B1",
+   "shows": "gallery underside with bamboo beam, posts, hide wall with stitched seams, fish shadow",
+   "ours": [
+    1.9,
+    3.6,
+    4.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "gallery underside, peg rails with flasks, coil and bag, bunk below",
+   "says": "ours has more hung goods and beds; study richer in the hide, stitching and fish shadow behind",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "bar counter of reeds with bottles and keg, wall shelf, hung gourds, cords",
+   "ours": [
+    6.3,
+    2.4,
+    8.9,
+    7.4
+   ],
+   "render": 2,
+   "there": "log-legged bench with jugs under hung herbs, coils and net",
+   "says": "study richer: a fitted reed counter and a shelf crowded with bottles, keg and gourds; ours a plainer bench with three jugs",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "lamp cage and shade, gallery beam, hung net, shelf, coiled rope, fish shadows",
+   "ours": [
+    5,
+    3.3,
+    7,
+    6.7
+   ],
+   "render": 1,
+   "there": "lamp cap and cage, fire, gallery beam, peg rail with flasks and rope",
+   "says": "lamp is level; study richer behind it in net, fish shadows, stitching and shelf goods",
+   "score": 84
+  },
+  {
+   "square": "B4",
+   "shows": "open stair with treads, shelf with pots, rope coils, big post",
+   "ours": [
+    7,
+    3.3,
+    10,
+    6.7
+   ],
+   "render": 1,
+   "there": "open stair with rope rail, shelf with cups, painted hide",
+   "says": "stair is comparable; study has coiled ropes and stores under it and a sharper wall; ours posts hang below the stringer and the painting is speckled",
+   "score": 83
+  },
+  {
+   "square": "C1",
+   "shows": "low benches with hide and bedroll, cushions, woven floor mat, plank floor",
+   "ours": [
+    0,
+    6.6,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "net, reed bundle, big post, bunk with blanket, woven mats",
+   "says": "study richer: two benches with fur, bedrolls and cups in plain sight; ours box is mostly post, net and mat",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "woven stool, round reed table, clay hearth ring, pot, patterned mat",
+   "ours": [
+    3.2,
+    6.5,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "low table, woven stools, clay hearth ring and fire, bunk behind",
+   "says": "near level in hearth and stools; study mat bolder, counter behind and a better dressed table; ours white roll reads wrong",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "hearth ring and bowl, round table, stools, jars, patterned mat",
+   "ours": [
+    5,
+    6.2,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, round table with bread, pot, jars, chest, stools on mats",
+   "says": "level in quantity and form; study mat and hearth clay more worn",
+   "score": 93
+  },
+  {
+   "square": "C4",
+   "shows": "bench with hide and bedroll, woven stool, mat, big post",
+   "ours": [
+    1.8,
+    6.3,
+    3.4,
+    8.0
+   ],
+   "render": 1,
+   "there": "bunk with sacking blanket and hide, bedroll, post, mat",
+   "says": "ours is a full, well made bed, level with the study; study mat patterned bolder",
+   "score": 95
+  }
+ ],
+ "whole_sha": "4af4eebb395076cb360d08ebb1c12a14e4a9e7873990604a702c3a228d2b1215"
+}

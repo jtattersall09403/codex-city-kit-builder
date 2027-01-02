@@ -1,0 +1,127 @@
+{
+ "renders": [
+  "reed-island-8.jpg"
+ ],
+ "renders_sha": [
+  "d4d24f877979865fa9f6a1409e53a12866e2cb915bedd6a95f305b17fab99dbe"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Level: weave on beds and floor, lashed windows, pots and hung stores give as much as the study; floor lacks its straw litter and blankets their frayed edges."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "row of hung fish on a rope, a lavender bunch, roof and lit window",
+   "wrong": [],
+   "small": [
+    "fish are smooth repeated shapes with painted marks and flat tail ties",
+    "herb bunch passes in front of and into the fish"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "four fish on a line, two hung cloths, reed bundle, rope post binding and the lantern",
+   "wrong": [],
+   "small": [
+    "fish are smooth near-identical shapes with painted marks",
+    "hung cloths are flat stiff sheets"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "shelf with a lit candle and a pink dish, three herb bunches, roof",
+   "wrong": [],
+   "small": [
+    "pink dish with a white disc reads as an odd blank shape"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "two large herb bunches on a rope before roof and window",
+   "wrong": [],
+   "small": [
+    "herb leaves are flat cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "window frame, rails, cane wall, post and bed corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "coil, net, gourd, chest draped in net, slung mat, low bed",
+   "wrong": [],
+   "small": [
+    "nets hang as flat stiff grids"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "pelt bed, banded clay pots, pale jar, hung bag and shells, rolled mats",
+   "wrong": [],
+   "small": [
+    "pots stand hard against one another and the post"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "window, rail and a rolled fringed mat slung under it",
+   "wrong": [],
+   "small": [
+    "mat fringe is a row of flat spiky cards"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "slatted bed end with rolled mat and burlap over woven floor mats",
+   "wrong": [],
+   "small": [
+    "floor weave repeats at one scale over a wide area"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "floor matting, low round table with a flat bread and a mug",
+   "wrong": [],
+   "small": [
+    "flat bread is a smooth featureless disc",
+    "floor matting shows a repeating tile"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "two mugs on the table, overlapping fringed floor mats, pot bases",
+   "wrong": [],
+   "small": [
+    "mat edges are a thick scalloped bead"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "striped blanket over the right bed",
+   "wrong": [],
+   "small": [
+    "blanket is a smooth faceted lump with no frayed edge"
+   ]
+  }
+ ],
+ "enough": "these pictures show the whole of it"
+}

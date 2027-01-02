@@ -1,0 +1,193 @@
+{
+ "spaces": [
+  {
+   "id": "ReedYard",
+   "name": "The moot island's yard",
+   "use": "yard",
+   "for": "fish is dried, nets are mended and boats are loaded here; the dart-maker sells from her counter",
+   "holder": "the raft-masters",
+   "ground": 43.4,
+   "outline": [
+    [
+     63.0,
+     -588.0
+    ],
+    [
+     581.0,
+     -588.0
+    ],
+    [
+     581.0,
+     0.0
+    ],
+    [
+     63.0,
+     0.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      672.0,
+      84.0,
+      43.4
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       672.0,
+       84.0,
+       43.4
+      ],
+      [
+       322.0,
+       -294.0,
+       43.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  },
+  {
+   "id": "BookRaft",
+   "name": "The scholar's counter",
+   "use": "market",
+   "for": "a scholar sells books that he has finished with",
+   "holder": "the scholar of the first tower",
+   "ground": 32.2,
+   "outline": [
+    [
+     13475.0,
+     -462.0
+    ],
+    [
+     13741.0,
+     -462.0
+    ],
+    [
+     13741.0,
+     -252.0
+    ],
+    [
+     13475.0,
+     -252.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      13559.0,
+      -497.0,
+      32.2
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       13559.0,
+       -497.0,
+       32.2
+      ],
+      [
+       13608.0,
+       -357.0,
+       32.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  },
+  {
+   "id": "TradeBank",
+   "name": "The trader's bank",
+   "use": "market",
+   "for": "a trader sells picks, rope and lamp oil, and buys what should not be seen",
+   "holder": "the bank's trader",
+   "ground": 48.7,
+   "outline": [
+    [
+     28210.0,
+     -1568.0
+    ],
+    [
+     28714.0,
+     -1568.0
+    ],
+    [
+     28714.0,
+     -1288.0
+    ],
+    [
+     28210.0,
+     -1288.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      28112.0,
+      -1470.0,
+      48.7
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       28112.0,
+       -1470.0,
+       48.7
+      ],
+      [
+       28462.0,
+       -1428.0,
+       48.7
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  }
+ ]
+}

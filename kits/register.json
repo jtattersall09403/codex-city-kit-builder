@@ -1031,24 +1031,22 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 91.6,
-    "passed": 7,
+    "is": 92.2,
+    "passed": 9,
     "of": 17,
     "unread": [],
     "short": {
      "reed-island": 82,
      "LanternRoom": 83.1,
-     "TowerHall": 86,
-     "ShellRoom": 86,
-     "HullStore": 86.8,
-     "lantern-inn": 89.6,
-     "tower-and-shell": 91,
-     "leviathan-camp": 92.6,
-     "BasketRoom": 93,
-     "HuntersHutRoom": 94.9
+     "leviathan-camp": 85,
+     "ShellRoom": 89,
+     "tower-and-shell": 90,
+     "TowerHall": 91,
+     "lantern-inn": 92,
+     "BasketRoom": 93
     },
     "from": "cities/show-woven-floating",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    }
   },
   {
@@ -1173,24 +1171,22 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 91.6,
-    "passed": 7,
+    "is": 92.2,
+    "passed": 9,
     "of": 17,
     "unread": [],
     "short": {
      "reed-island": 82,
      "LanternRoom": 83.1,
-     "TowerHall": 86,
-     "ShellRoom": 86,
-     "HullStore": 86.8,
-     "lantern-inn": 89.6,
-     "tower-and-shell": 91,
-     "leviathan-camp": 92.6,
-     "BasketRoom": 93,
-     "HuntersHutRoom": 94.9
+     "leviathan-camp": 85,
+     "ShellRoom": 89,
+     "tower-and-shell": 90,
+     "TowerHall": 91,
+     "lantern-inn": 92,
+     "BasketRoom": 93
     },
     "from": "cities/show-woven-floating",
-    "at": "2027-01-01"
+    "at": "2027-01-02"
    }
   },
   {

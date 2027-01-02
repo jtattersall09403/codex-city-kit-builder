@@ -1,0 +1,189 @@
+{
+ "leave": "the third shelf ring near the floor, which would leave no way round; bunks on the floor: the families sleep on the shelves above the flood; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "6633b984ecfaa7eeee070ed59a6354940ec1d6b31e0eb628051b0bbded71d64a",
+ "renders": [
+  "tower-and-shell-5.jpg",
+  "tower-and-shell-5-left.jpg",
+  "tower-and-shell-5-right.jpg"
+ ],
+ "renders_sha": [
+  "ccd8e31e3645a4cc079ec2e6c4112fc310a97a831f925b9e7b95a5da9500b937",
+  "476b195424c52ba09ab29fca628d98cacecd161c0ea7ea9e89db0114d241c3a9",
+  "466b3ab2d84d957418726b5551a1c780e60ca07379241ca7900b0b41c51273db"
+ ],
+ "whole": {
+  "score": 91,
+  "says": "The netting, ladder, bedding, charms and storage have convincing layers and handwork. Across much of the tall room, wall reeds run in even uninterrupted stripes. The overhead hull and upper rim also have less visible separate bundling and binding. Excluded low beds and loose goods carry no penalty."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Broadly lashed post joint under reed deck with crossed grain",
+   "ours": [
+    0,
+    3,
+    3,
+    7
+   ],
+   "render": 2,
+   "there": "Post under tied straw rim and joists",
+   "says": "Extra fringe depth balances thinner ties, though some stems bend sharply.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Slung reed boat with transverse bands and double rope suspension",
+   "ours": [
+    1,
+    0,
+    5,
+    3
+   ],
+   "render": 1,
+   "there": "Upturned reed hull with rope at tip",
+   "says": "Study has distinct rounded bundles and multiple cross ties. Ours reads as one sharply folded striped surface.",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "Braced upper ring with narrow reed lining, wrapped lip and drying herbs",
+   "ours": [
+    4,
+    0,
+    7,
+    2
+   ],
+   "render": 1,
+   "there": "Reed ring on radial timbers above herbs",
+   "says": "Study has a clearer raised bound lip and more articulated bracing. Ours has long stretches of flush grain.",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "Drying leafy sprays and wispy stems suspended under a timber frame",
+   "ours": [
+    4,
+    0,
+    8,
+    2
+   ],
+   "render": 2,
+   "there": "Purple, green and wheat sprays in several layers",
+   "says": "Comparable fineness and varied leaf shapes, though the bunch outlines repeat.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Underdeck posts, dangling clusters and suspended bags on fine lines",
+   "ours": [
+    1,
+    5,
+    4,
+    10
+   ],
+   "render": 2,
+   "there": "Lamp cage and shell strands beside scarred post and net",
+   "says": "Similar layering and convincing individual hanger lines, with additional mesh depth.",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "Tied shelf front with twin guard ropes, stores and cross bracing",
+   "ours": [
+    3,
+    2,
+    8,
+    7
+   ],
+   "render": 2,
+   "there": "Double rail above tied edge, coils, bedding and net",
+   "says": "Distinct strands and bindings, several kinds of stored material and broken edge give ample depth.",
+   "score": 98
+  },
+  {
+   "square": "B3",
+   "shows": "Open stairs reaching a landing over a framed grille",
+   "ours": [
+    2,
+    3,
+    7,
+    8
+   ],
+   "render": 3,
+   "there": "Stair head on log beams with framed lattice below",
+   "says": "Detailed end grain and window ties balance small bright seams beneath the joist.",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "Reed wall behind handrail with ragged overlapping ends and dark courses",
+   "ours": [
+    6,
+    1,
+    10,
+    7
+   ],
+   "render": 3,
+   "there": "Full height fine stripes between posts behind handrail",
+   "says": "Study has overlap bands, scattered broken ends, discoloration and exposed cross fibers. Here those surface changes largely disappear.",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "Raised sleeping shelf with blanket, cushion and storage between poles",
+   "ours": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "render": 1,
+   "there": "Striped cover, cushion and roll on elevated straw deck",
+   "says": "Bed is appropriately raised under the stated exclusions. Weave, changing profile and spiral end compare well.",
+   "score": 96
+  },
+  {
+   "square": "C2",
+   "shows": "Ladder with irregular bound rungs next to post and low storage",
+   "ours": [
+    2,
+    5,
+    4,
+    10
+   ],
+   "render": 1,
+   "there": "Lashed ladder against store bench with hanging shells",
+   "says": "Strong individual ties, uneven rungs and worn grain. Excluded low shelf does not enter the comparison.",
+   "score": 98
+  },
+  {
+   "square": "C3",
+   "shows": "Foreground timber with tripod binding and descending pot line beside it",
+   "ours": [
+    4,
+    6,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "Tripod top with crossed timber, layered bindings and line",
+   "says": "Fine rope turns and darkened timber compare well on the visible head. Pot falls below this crop.",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "Lower stair treads and sloping supports against cracked clay",
+   "ours": [
+    7,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Open treads with chamfered ends over cracked clay",
+   "says": "Comparable stair depth and wood variation with some repeated end splits. Clay cracking extends across a varied edge.",
+   "score": 95
+  }
+ ],
+ "whole_sha": "82b8a92808902288a64052b75ec570f835c02d7552a93ab37a6bddbeb53cff3d"
+}

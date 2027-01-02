@@ -1,0 +1,405 @@
+{
+ "renders": [
+  "tower-and-shell-5.jpg",
+  "tower-and-shell-8.jpg",
+  "tower-and-shell-5-left.jpg",
+  "tower-and-shell-5-right.jpg"
+ ],
+ "renders_sha": [
+  "ccd8e31e3645a4cc079ec2e6c4112fc310a97a831f925b9e7b95a5da9500b937",
+  "3ccb806710ff302ac35018fed5b7aa3581d24b741bdda30fd89e442c9ff0f811",
+  "476b195424c52ba09ab29fca628d98cacecd161c0ea7ea9e89db0114d241c3a9",
+  "466b3ab2d84d957418726b5551a1c780e60ca07379241ca7900b0b41c51273db"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 91,
+   "says": "Fine knots, net folds and hanging collections carry the left half. The tall wall and exposed hull lack the layered reeds and bindings of the study."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "The worn clay rim, ash, split logs, individually bound seats and several weaves make the lower room comparably rich."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Deep net folds, coils, ornaments, bedding and ragged straw give this bay comparable depth. Ladder clearance needs attention."
+  },
+  {
+   "render": 4,
+   "score": 86,
+   "says": "Treads and rope have depth but a large share of this view is evenly striped wall with little visible damage, binding or overlap."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Rail, pegged net and dark reed courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Suspended reed hull above yellow and green bunches",
+   "wrong": [
+    "Hull bend looks sharply folded and its long flank lacks visible cross ties"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Roof rim, hanging bunches, bare radial ends and upright wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Two hanging sheaves and a basket on poles against the wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Twine over loose straw, jars and a lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Ladder top, blankets and rope coils",
+   "wrong": [
+    "The lower guard rope runs across the ladder opening close above the deck, leaving a high step over it"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Plank landing over lattice and first stair treads",
+   "wrong": [],
+   "small": [
+    "Bright slivers along underside of the landing beam"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Handrail and uninterrupted vertical reeds",
+   "wrong": [
+    "Broad strips behind stairs read as repeated flat stripes without broken ends or woven seams"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Net, shell strands, sacks against cracked clay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Lashed rungs by shelves of cups and jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Tripod head, rope coil, clay skirt and shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Tread ends above clay wall",
+   "wrong": [],
+   "small": [
+    "Several tread ends show a very similar dark split"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Foreground rung and suspended light under reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Climb to rolled mats behind rope railing",
+   "wrong": [
+    "Low rope obstructs the exit from the ladder"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Window, landing, steps and hanging coil",
+   "wrong": [],
+   "small": [
+    "Thin bright lines under beam"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Near post screening the stair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Ladder lashings in front of a net and sacks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Ladder feet, bound seat and store bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Pot on hook, mat rolls and shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Nearby timber and projecting treads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Rungs above bundles and woven floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Fine diamond weave around cracked clay hearth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Charred logs, ash, tripod and hearth lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Floor edge with stray straw under stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Rail running into upright over pottery",
+   "wrong": [],
+   "small": [
+    "No visible knot or hole where line enters pole"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Net gathered in folds behind rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Four drying bunches over pegged coils",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Tall post and lines against wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Jars behind tied deck front",
+   "wrong": [],
+   "small": [
+    "Stray straw has sharp elbow bends"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Net, bedding and ladder at deck front",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Blanket and rolled mat behind low rail",
+   "wrong": [
+    "Continuous rope runs right across the ladder exit"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "End grain and ties on landing",
+   "wrong": [],
+   "small": [
+    "Pinstripes of light through deck"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Net loops on pins beside lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Fan shells and lamp by ladder",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Bone ornaments in front of hanging rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Lattice edge, shelf mug and tripod head",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Coils behind railing under herbs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Wall rails between upright ropes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Reed wall with horizontal spar and tied post",
+   "wrong": [
+    "Same narrow stripe pattern over a broad uninterrupted surface"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Hanging woven roll under twin poles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Bedding over tied reed edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Landing underside and round joist ends",
+   "wrong": [],
+   "small": [
+    "Bright dotted seams and streaks underneath"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Rope and stair upright before reed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Repeated wall strips behind sagging handrail",
+   "wrong": [
+    "No relief or broken courses in the broad wall between structural poles"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Pegs, rope loops, teeth and shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Lattice below landing above shell charm and jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Treads crossing long rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Tread ends in front of tied upright",
+   "wrong": [],
+   "small": [
+    "Similar marks recur on end grain"
+   ]
+  }
+ ],
+ "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."
+}

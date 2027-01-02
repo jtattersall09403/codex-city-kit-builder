@@ -1,0 +1,185 @@
+{
+ "leave": "the open stair in the mouth: the place says that this way is lashed shut, so ours is; daylight or a lit stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "48f99adcbc616811e9b3f12e482618f9ad982eaef06c21ed8fa7eabf59f801d0",
+ "renders": [
+  "book-bells-6.jpg"
+ ],
+ "renders_sha": [
+  "f24206d6f58c6e68e47006a32670ed555628766bc8d5308058bb4682232b8b8a"
+ ],
+ "whole": {
+  "says": "the same room, as rich in frieze, hatch, lanterns, shelves, mat and cracked clay",
+  "score": 97
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "painted frieze with figures, flaked and cracked, clay roll mouldings, cracked clay wall",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.0
+   ],
+   "render": 1,
+   "there": "painted frieze of boats and birds between two round rails, cracked clay",
+   "says": "frieze richer in figures; study has more relief damage and wear; ours rail edge is ragged and stair-stepped over the paint",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "cracked dome plaster, frieze, faceted hide lantern with cord lashing, mouldings",
+   "ours": [
+    3.0,
+    0,
+    5.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "faceted hide lantern before the frieze and cracked dome",
+   "says": "lantern as made; study dome cracks and shading richer; ours rail edge is ragged and stair-stepped over the paint",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "two lanterns, cracked plaster, frieze, mouldings",
+   "ours": [
+    5.4,
+    0,
+    8.2,
+    2.9
+   ],
+   "render": 1,
+   "there": "frieze, lantern on rope, rails",
+   "says": "level in drawing; study's broken plaster gives more depth; ours rail edge is ragged and stair-stepped over the paint",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "lantern on twisted rope, frieze with beetle, mouldings, shelf posts",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.0
+   ],
+   "render": 1,
+   "there": "lantern on twisted rope, frieze, shelf tops",
+   "says": "level; ours rail edge is ragged and stair-stepped over the paint",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "the second mouth: thick wet clay rim, wicker-lined throat, stair",
+   "ours": [
+    1.1,
+    2.9,
+    3.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "round reed-ringed hatch door with roped spokes and matting",
+   "says": "level or richer: a fully made door; study mouth is wetter in sheen",
+   "score": 98
+  },
+  {
+   "square": "B2",
+   "shows": "cane shelf unit with lashed joints, books, pots; cracked stained clay wall",
+   "ours": [
+    0,
+    2.4,
+    1.5,
+    8.2
+   ],
+   "render": 1,
+   "there": "lashed pole shelf with books on the cracked wall",
+   "says": "built shelf level; study goods are the game's own",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "back shelf, writing desk and chair, cracked wall, right shelf unit",
+   "ours": [
+    4.2,
+    2.8,
+    7.0,
+    7.8
+   ],
+   "render": 1,
+   "there": "back shelf, chair, writing table with candle, cracked wall",
+   "says": "level: shelving, chair and table are as made",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "cane shelves with lashed joints, books behind cords",
+   "ours": [
+    7.0,
+    2.2,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "right pole shelves with lashings and books behind cords",
+   "says": "level in shelf and lashing; cords end short of posts",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "clay floor with cracks, rim foot, fringed chevron mat",
+   "ours": [
+    0.8,
+    6.4,
+    3.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "clay floor, mat edge and shelf foot",
+   "says": "study richer: long loose mat fringe; ours a short hairline fringe",
+   "score": 95
+  },
+  {
+   "square": "C2",
+   "shows": "fringed diamond mat, chair leg, shelf foot",
+   "ours": [
+    2.8,
+    6.7,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "fringed diamond mat and chair leg",
+   "says": "level in weave; study fringe clearer",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "chair, mat, clay floor",
+   "ours": [
+    4.6,
+    6.4,
+    7.2,
+    10
+   ],
+   "render": 1,
+   "there": "chair and mat",
+   "says": "level: chair and mat are as made",
+   "score": 99
+  },
+  {
+   "square": "C4",
+   "shows": "shelf foot with sealed box, papers, books; mat fringe",
+   "ours": [
+    7.2,
+    6.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "shelf foot and mat edge",
+   "says": "shelves level; study mat fringe is richer",
+   "score": 96
+  }
+ ],
+ "whole_sha": "ea5031f320988d2cbc7571d2dfe3f1713b802b83aed2d99b2b146103c277124c"
+}

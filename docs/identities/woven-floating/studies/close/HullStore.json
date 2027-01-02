@@ -1,0 +1,189 @@
+{
+ "leave": "the ladder in the middle: the way up is the door at the end; an open hatch over the middle; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "5f56b1419154c8bec1027bc9cb518d620ec6022590c4977f5218060c3d5f0f2a",
+ "renders": [
+  "lantern-inn-7.jpg",
+  "lantern-inn-7-left.jpg",
+  "lantern-inn-7-right.jpg"
+ ],
+ "renders_sha": [
+  "ed13aa1ee54aff2a81a6673382902d866599d0725cb9b10e7c7fc28d1ec17ec6",
+  "d4993ef1ea3dc5e73a1e3625b2c4ed286f419a0ed1052adf91d7bdad37c39db7",
+  "414d50bece30c416d8bfee169b2baf970a29a8e53713395af83993fdc26a9730"
+ ],
+ "whole": {
+  "says": "The bent frame, loaded side bays, overhead gear and creased end panel sustain the same depth and density. The foreground deck and lower sides carry less history in the wood. Ladder, hatch and portable object finishes excluded.",
+  "score": 95
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Patched curving deck with scuffed planks under arched ribs",
+   "ours": [
+    7,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "Scarred curved beams framing crossed laths and suspension block",
+   "says": "Distinct strips and broken edges add depth. Less surface abrasion on planks.",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "Roof crossbeam and chained cage lantern beside omitted ladder",
+   "ours": [
+    4,
+    0,
+    6,
+    4
+   ],
+   "render": 2,
+   "there": "Caged lantern with twisted hanger under crossing rack and arch",
+   "says": "As much detail in ties and cage, slightly simpler cage profile. Ladder and hatch excluded.",
+   "score": 99
+  },
+  {
+   "square": "A3",
+   "shows": "Ribs under deck with drying rail and exposed pole end",
+   "ours": [
+    5,
+    0,
+    8,
+    4
+   ],
+   "render": 1,
+   "there": "Raised beams, scarf lines and exposed end grain on rail over skins",
+   "says": "Convincing joint depth and grain direction, a little less mottled.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Overhead slings supporting poles and paddle",
+   "ours": [
+    1,
+    0,
+    4.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "Bent cradles holding spars with broad blades and projecting hook",
+   "says": "Multiple fitted supports and distinct edges match the complexity, sharper bends.",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "Ribs, stringer and frayed square weave on stained hull",
+   "ours": [
+    5.5,
+    1,
+    7.5,
+    6
+   ],
+   "render": 3,
+   "there": "Two arched ribs with a brace crossing two ragged lath patches",
+   "says": "Strong layering, but fewer fine strands and less evidence of damp streaks below brace.",
+   "score": 94
+  },
+  {
+   "square": "B2",
+   "shows": "Framed ink design on creased panel behind the barrel",
+   "ours": [
+    6,
+    1.5,
+    9,
+    7.5
+   ],
+   "render": 2,
+   "there": "Ink silhouette on wrinkled sheet within timber frame",
+   "says": "Fine puckering and paper grain give extra relief to the painted surface.",
+   "score": 100
+  },
+  {
+   "square": "B3",
+   "shows": "Stitched hides folded across rail, irregular pointed hems",
+   "ours": [
+    2,
+    0,
+    5.5,
+    9
+   ],
+   "render": 3,
+   "there": "Overlapping split hides with stitches, folds and long tips",
+   "says": "Dense and deeply layered with distinctive lacing, slightly sharp at the top folds.",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "Coils on pegs below mesh with thick rope attachments",
+   "ours": [
+    7,
+    3,
+    10,
+    7.5
+   ],
+   "render": 3,
+   "there": "Three full coils on pegs by lath repair and light",
+   "says": "Extra turns and free tails give depth, twist changes direction abruptly down one coil.",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "Green damp low planking and rib behind crowded pot bench",
+   "ours": [
+    0,
+    5,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Grained lower boards and rib by bench under fine draped mesh",
+   "says": "Mesh gives depth but lower planks lack the localized damp bloom and tide marks behind the pot.",
+   "score": 91
+  },
+  {
+   "square": "C2",
+   "shows": "Scuffed deck boards with exposed gaps and broken ends",
+   "ours": [
+    3,
+    7,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "Parallel aisle boards on crosspieces, even butt joints",
+   "says": "Strong grain and actual gaps, much less split wood, chipped end variation and staining along the transverse seam.",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "Floor beside tightly rolled and bound skins with layered ends",
+   "ours": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "render": 1,
+   "there": "Jointed deck beside bound rolls under hanging skins",
+   "says": "Full storage and legible gaps, deck ends are cleaner and straighter with fewer worn corners.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "Net folded over crate edge beside clustered stores",
+   "ours": [
+    8,
+    8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Fine diamond mesh turning over crate corner under grain bin",
+   "says": "Mesh follows the corner and varies in tension, thinner and less knot definition than study.",
+   "score": 96
+  }
+ ],
+ "whole_sha": "40002ae6b15d7d0f24b7cb3724dafd1ddf244034f46e502684d178bc8dc7b2df"
+}

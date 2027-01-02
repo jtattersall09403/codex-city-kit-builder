@@ -1,0 +1,771 @@
+{
+ "kit": "woven-floating",
+ "scenes": [
+  {
+   "id": "reed-island",
+   "title": "A village on cut reed",
+   "peoples": [
+    "three-waters"
+   ],
+   "review": true,
+   "line": "Raft families of the Three Waters live on islands they cut from the reed bed. The player finds a moot hall with a well through its floor, a family's house and an open cook-house.",
+   "centre": [
+    4,
+    0
+   ],
+   "radius": 48,
+   "rooms": [
+    "MootRoom",
+    "HomeRoom"
+   ],
+   "start": [
+    2.0,
+    -8.6,
+    0.62,
+    340
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the water",
+     "eye": [
+      -9,
+      -24,
+      1.7
+     ],
+     "look": [
+      3,
+      0,
+      2.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the north",
+     "eye": [
+      -8,
+      26,
+      2.0
+     ],
+     "look": [
+      4,
+      0,
+      2.0
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the east",
+     "eye": [
+      36,
+      8,
+      2.0
+     ],
+     "look": [
+      8,
+      1,
+      2.0
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the yard",
+     "eye": [
+      8.6,
+      -5.4,
+      2.3
+     ],
+     "look": [
+      -2,
+      2.4,
+      2.2
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the cook-house",
+     "eye": [
+      11.9,
+      4.9,
+      2.15
+     ],
+     "look": [
+      13.0,
+      11.2,
+      1.35
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the moot hall from its door",
+     "room": "MootRoom",
+     "eye": [
+      0.5,
+      -5.2,
+      1.7
+     ],
+     "look": [
+      -0.1,
+      3,
+      1.3
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the moot hall from the far end",
+     "room": "MootRoom",
+     "eye": [
+      0.5,
+      3.9,
+      1.75
+     ],
+     "look": [
+      -0.4,
+      -4,
+      1.2
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the reed house",
+     "room": "HomeRoom",
+     "eye": [
+      0.2,
+      -1.6,
+      1.65
+     ],
+     "look": [
+      0,
+      1.4,
+      0.8
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the mast the island is steered by",
+     "eye": [
+      11.4,
+      -5.6,
+      2.1
+     ],
+     "look": [
+      7.2,
+      3.6,
+      5.6
+     ],
+     "lens": 30
+    }
+   ],
+   "stands_for": [
+    "uluo",
+    "luntoc",
+    "siluo",
+    "tapauo",
+    "outpost-7-m69"
+   ],
+   "covers": [
+    "R"
+   ]
+  },
+  {
+   "id": "book-bells",
+   "title": "Books under the lake",
+   "peoples": [
+    "agaceph"
+   ],
+   "review": true,
+   "line": "The Agaceph live among books and paint, out of sight. The player finds painted towers on rafts, a hall made of dead riders' rafts, and a dry clay bell full of books far under the water.",
+   "centre": [
+    200,
+    2
+   ],
+   "radius": 45,
+   "rooms": [
+    "TowerRoom",
+    "BellRoom",
+    "RiderRoom"
+   ],
+   "start": [
+    193.8,
+    -6.4,
+    0.46,
+    335
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "across the lake",
+     "eye": [
+      224,
+      -22,
+      1.7
+     ],
+     "look": [
+      199,
+      1,
+      3.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the west",
+     "eye": [
+      176,
+      -10,
+      1.7
+     ],
+     "look": [
+      200,
+      2,
+      3.4
+     ],
+     "lens": 26
+    },
+    {
+     "name": "on the reader's raft",
+     "eye": [
+      198.2,
+      -9.2,
+      2.3
+     ],
+     "look": [
+      193.2,
+      -2.2,
+      2.6
+     ],
+     "lens": 19
+    },
+    {
+     "name": "at the riders' door",
+     "eye": [
+      194.6,
+      0.6,
+      2.2
+     ],
+     "look": [
+      199,
+      9,
+      3.6
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the reader's tower",
+     "room": "TowerRoom",
+     "eye": [
+      -0.55,
+      -1.55,
+      1.7
+     ],
+     "look": [
+      0.18,
+      0.75,
+      0.95
+     ],
+     "lens": 14
+    },
+    {
+     "name": "the bell of books",
+     "room": "BellRoom",
+     "eye": [
+      0.35,
+      -1.45,
+      1.6
+     ],
+     "look": [
+      -0.15,
+      1.2,
+      1.05
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the riders' hall",
+     "room": "RiderRoom",
+     "eye": [
+      0.4,
+      -2.9,
+      1.7
+     ],
+     "look": [
+      -0.2,
+      1.6,
+      2.5
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the riders' hall from the loft",
+     "room": "RiderRoom",
+     "eye": [
+      -1.9,
+      0.7,
+      4.75
+     ],
+     "look": [
+      1.2,
+      -0.6,
+      0.6
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "icalca",
+    "xibcan",
+    "yina",
+    "outpost-m23-m80",
+    "tei-kur"
+   ],
+   "covers": [
+    "B"
+   ]
+  },
+  {
+   "id": "leviathan-camp",
+   "title": "The camp in the beast",
+   "peoples": [
+    "tumnatu"
+   ],
+   "review": true,
+   "line": "Eight Tumnatu hunters live inside a dead leviathan behind a river bank they wove themselves. The player finds a herb-wife who sells a grease that hides a hunter's smell.",
+   "centre": [
+    0,
+    200
+   ],
+   "radius": 45,
+   "rooms": [
+    "RibHall",
+    "HuntersHutRoom"
+   ],
+   "start": [
+    -14.5,
+    198.5,
+    0.7,
+    80
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the lake",
+     "eye": [
+      -20,
+      180,
+      1.7
+     ],
+     "look": [
+      -1,
+      197,
+      2.0
+     ],
+     "lens": 26
+    },
+    {
+     "name": "behind the beast",
+     "eye": [
+      21,
+      216,
+      1.7
+     ],
+     "look": [
+      2,
+      201,
+      2.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "in the camp",
+     "eye": [
+      -14.7,
+      198.5,
+      2.3
+     ],
+     "look": [
+      -5,
+      201.2,
+      1.75
+     ],
+     "lens": 20
+    },
+    {
+     "name": "by the fire",
+     "eye": [
+      -6.4,
+      195.4,
+      2.2
+     ],
+     "look": [
+      2.2,
+      201.4,
+      1.6
+     ],
+     "lens": 21
+    },
+    {
+     "name": "the gallery behind the bank",
+     "eye": [
+      -10.2,
+      192.6,
+      2.2
+     ],
+     "look": [
+      -2,
+      190.3,
+      1.7
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the long house",
+     "room": "RibHall",
+     "eye": [
+      -7.2,
+      -1.55,
+      1.55
+     ],
+     "look": [
+      -1.5,
+      0.35,
+      1.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the long house from the far end",
+     "room": "RibHall",
+     "eye": [
+      1.75,
+      0.55,
+      1.7
+     ],
+     "look": [
+      -4,
+      -0.5,
+      1.25
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the hunters' hut",
+     "room": "HuntersHutRoom",
+     "eye": [
+      0.2,
+      -1.35,
+      1.6
+     ],
+     "look": [
+      -0.1,
+      1.2,
+      0.8
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "tribal-camp-m16-m82",
+    "tribal-camp-4-m91",
+    "inoio",
+    "farm-28-m89",
+    "outpost-m18-m84"
+   ],
+   "covers": [
+    "L"
+   ]
+  },
+  {
+   "id": "lantern-inn",
+   "title": "The inn in the lantern",
+   "peoples": [
+    "three-waters"
+   ],
+   "review": true,
+   "line": "River pilots steer by one great lantern of painted hide, and a pilot's widow keeps an inn inside it. The player finds a bunk by the lamp, a trader on the bank and a store in the hull.",
+   "centre": [
+    400,
+    -6
+   ],
+   "radius": 45,
+   "rooms": [
+    "LanternRoom",
+    "HullStore"
+   ],
+   "start": [
+    400,
+    -18.5,
+    0.62,
+    0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the channel",
+     "eye": [
+      417,
+      16,
+      1.7
+     ],
+     "look": [
+      399,
+      -3,
+      2.8
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the bank",
+     "eye": [
+      391.5,
+      -23.5,
+      2.7
+     ],
+     "look": [
+      401,
+      -3,
+      2.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "on the landing",
+     "eye": [
+      401.3,
+      -17.6,
+      2.3
+     ],
+     "look": [
+      399.8,
+      0,
+      3.4
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the ferry",
+     "eye": [
+      412.6,
+      -14.6,
+      2.1
+     ],
+     "look": [
+      398,
+      -3.5,
+      2.8
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the inn from its door",
+     "room": "LanternRoom",
+     "eye": [
+      0.15,
+      -4.05,
+      1.7
+     ],
+     "look": [
+      -0.3,
+      1.6,
+      1.9
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the inn from the gallery",
+     "room": "LanternRoom",
+     "eye": [
+      -2.6,
+      2.9,
+      4.3
+     ],
+     "look": [
+      0.9,
+      -1.2,
+      0.7
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the store in the hull",
+     "room": "HullStore",
+     "eye": [
+      -3.6,
+      0.1,
+      1.65
+     ],
+     "look": [
+      2,
+      -0.1,
+      1.1
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "xi-inou",
+    "nemeon",
+    "lujei-ferry",
+    "inoio",
+    "truowa",
+    "hixinoag"
+   ],
+   "covers": [
+    "N"
+   ]
+  },
+  {
+   "id": "tower-and-shell",
+   "title": "The straw tower and the shell dome",
+   "peoples": [
+    "three-waters"
+   ],
+   "review": false,
+   "line": "A straw tower keeps five families dry in the flood, a basket hall stands over its own fish trap, and a jeweller works in a dome of shell that she enters from under the water.",
+   "centre": [
+    200,
+    200
+   ],
+   "radius": 45,
+   "rooms": [
+    "TowerHall",
+    "BasketRoom",
+    "ShellRoom"
+   ],
+   "start": [
+    196.6,
+    199.4,
+    0.55,
+    315
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the lagoon",
+     "eye": [
+      222,
+      184,
+      1.7
+     ],
+     "look": [
+      202,
+      200,
+      2.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the west",
+     "eye": [
+      173,
+      186,
+      1.9
+     ],
+     "look": [
+      195,
+      202,
+      3.0
+     ],
+     "lens": 26
+    },
+    {
+     "name": "under the tower",
+     "eye": [
+      199.6,
+      197.4,
+      2.2
+     ],
+     "look": [
+      191,
+      205.6,
+      3.8
+     ],
+     "lens": 20
+    },
+    {
+     "name": "in the sedge",
+     "eye": [
+      181.7,
+      198.2,
+      2.2
+     ],
+     "look": [
+      187,
+      203,
+      1.5
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the straw tower",
+     "room": "TowerHall",
+     "eye": [
+      -0.6,
+      -1.65,
+      1.7
+     ],
+     "look": [
+      0.35,
+      1.7,
+      2.55
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the basket hall",
+     "room": "BasketRoom",
+     "eye": [
+      0.3,
+      -2.1,
+      1.65
+     ],
+     "look": [
+      -0.2,
+      1.5,
+      1.0
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the jeweller's dome",
+     "room": "ShellRoom",
+     "eye": [
+      0.4,
+      -2.2,
+      1.65
+     ],
+     "look": [
+      -0.2,
+      1.4,
+      0.4
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the straw tower, its hearth",
+     "room": "TowerHall",
+     "eye": [
+      -0.9,
+      -2.0,
+      1.75
+     ],
+     "look": [
+      0.5,
+      1.6,
+      0.5
+     ],
+     "lens": 15
+    }
+   ],
+   "stands_for": [
+    "surkina",
+    "sal-axan",
+    "outpost-m22-m98",
+    "outpost-m3-m60",
+    "outpost-m14-m89",
+    "shalaia"
+   ],
+   "covers": [
+    "T"
+   ]
+  }
+ ]
+}
