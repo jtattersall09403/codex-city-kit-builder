@@ -61,3 +61,4 @@
 - **Readers anchor on old scores.** From round ten the forms were emptied before a reader opened them. Scores then moved both ways: the hunters' rooms rose 2 to 15 points, the lantern room fell 3 to 6.
 - **Reed island was moved from dusk to morning**, where its reed can be judged.
 - **Paused** on the owner's order at about 18:45Z, with one build after the last reading that nobody has looked at. The [handover](handover.md) lists it.
+- Taking over woven-floating after finishing stilt-reed on PR 25. Setup passed. Draw the ten changed scenes and rooms before judging them.

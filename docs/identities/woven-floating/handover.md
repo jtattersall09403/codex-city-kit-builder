@@ -1,6 +1,12 @@
 # Handover: woven reed and floating villages
 
-1 January 2027. **Paused on the owner's order. The kit is built, furnished and exported. It is not finished: 7 of its 17 scenes and rooms have reached 95 per cent of their study.** It is not merged into main. Start again only on a newer order in [orders.md](orders.md).
+2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
+
+In hand, setup and the handover review in docs/identities/woven-floating. Next read the lane instructions and build all views.
+
+## For the lead
+
+Intake details are under Owed by others below.
 
 ## Where each stands
 
