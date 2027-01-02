@@ -192,3 +192,4 @@
 - Measure relief directly on a continuous surface with panel backs for collision. The default four courses take twelve separate faces at 5512 triangles each and share a seamless depth function.
 - Moss in long strips read as turf. Return both side walls into the bird panel with paired serpents instead and cut the bird over a field of reeds and distant birds.
 - The round lamp floor had overshooting and short rectangles. Use its own boundary as the hull. Seat broken roof caps on sound posts. Lay a jointed wet skirt under the pit along the full perimeter and vary the stone piles and cuts at the yard.
+- The continuous field kept the relief intact, but pale stone on pale stone still lost the limbs from above. Leave aged green pigment in the low cuts, burnish the high branches. Repeat the water emblems at the submerged foot.

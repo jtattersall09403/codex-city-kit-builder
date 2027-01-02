@@ -206,6 +206,12 @@ def well():
         P.put(wells.ribbon,(s*3.7+.44,4.96,2*H-.88),PI,L=.88)
     for z,y in ((H-.41,10.35),(2*H-.41,5.06)):
         P.put(wells.ribbon,(-3.28 if y>6 else 3.28,y,z),0 if y>6 else PI,L=6.56)
+    for j in range(3):
+        P.put(pictures.tablet,((j-1)*2.14,15.08,.12),subject=('fish','sprout','fish')[j],
+              mirror=j==0,w=2.06,h=2.66,t=.33,wet=False)
+    P.put(halls.architrave,(-3.55,15.05,2.74),L=7.1,h=.48)
+    for s in (-1,1):
+        P.put(outside.pier,(s*3.52,14.91,-1.84),h=5.06,w=.58,core=True)
     # The two stair flights do not share the same projection.
     for x,y,z,yaw in ((-6.,5.,0.,0.),(6.,10.4,H,PI)):
         P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H,seed=2 if x>0 else 7)

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Exterior repairs in lamp.py, pit.py and outside.py await build and fresh pictures. Current air well and WellStair renders running. Inspect results and recheck the complete walk after build.
+**In hand** — GateRoom square readings 95, 96, 95, 97, 95. WellStair needs clearer carving. New deep green cut ground and warm raised wood in mural.py, lower gallery reliefs in reservoir.py. Both rooms furnish. Review well, build and walk.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

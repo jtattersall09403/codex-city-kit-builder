@@ -74,13 +74,21 @@ def panel(row=0,column=0,rows=4,columns=3,w=6.7,h=6.83,seed=4,field=grove):
     P = np.stack((x,0*x,z),-1)
     n = noise(P.reshape(-1,3),2.35,seed).reshape(X.shape)
     k = noise(P.reshape(-1,3),.43,seed+2).reshape(X.shape)
-    D += .012*n+.005*k
+    # Leave verdigris in the low field and burnish the raised work.
+    # Use the height before weathering so stains never break a thin twig.
+    leaf = np.clip((D-.013)*19.,0,1)[...,None]
+    light = (.91+.14*n+.05*k)[...,None]*np.array([1.05,.86,.55])
+    dark = (.94+.17*n+.14*k)[...,None]*np.array([.115,.265,.205])
+    finish = dark+(light-dark)*leaf
+    D *= 1.21
+    D += .009*n+.004*k
     D *= np.clip((edge-.023)/.094,0,1)
     D += .034*np.clip(1-abs(edge-.08)/.039,0,1)
     D += .047*np.clip(edge/.045,0,1)
     P[...,1] = .009-D
-    tone = np.clip(.46+2.5*D+.18*n+.12*k,.22,1.08)
-    m.grid(SLAB,P,P[...,[0,2]]/2.,tone[...,None]*np.array([1.,.95,.81]))
+    finish[edge<.11] = (.86,.41,.21)
+    finish[edge<.05] = (.28,.16,.09)
+    m.grid(SLAB,P,P[...,[0,2]]/2.,finish)
     return m
 
 

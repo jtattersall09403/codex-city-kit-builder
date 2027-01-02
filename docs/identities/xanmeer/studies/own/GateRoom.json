@@ -7,7 +7,7 @@
   "GateRoom-the-throat.jpg"
  ],
  "renders_sha": [
-  "bd396653a085a9fd48213fad773c22daaa1540fea5f176e7569d8c9645e09db5",
+  "82731e810bc8cbc2c52d762528a99306228b2cef2f58146efbf2d02e82a89bc2",
   "3159649977cf2d6b78deb1af47e5284f952a4d45e63ccdc6a156c9b21eca6e79",
   "23e45aae1b47b8410a769dcc4a936ab634a9fca6ac7da661b1ca23443c90b68b",
   "a7afea25559ae10069a6e30f80921ad1a0b145b63dd127b901c9549d556ee26e",
@@ -16,8 +16,8 @@
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "The gauges, roots and inscribed lintel frame the bird well. Both long moss strips look cut and smeared. The bird has less edge wear and fewer layers of carving than the study relief."
+   "score": 95,
+   "says": "The projecting jaws, layered waves, painted wing and paired gauges fill three walls at different depths. Fine roots and glyphs carry detail across the lintel. The reeds and bright bird have cleaner, more regular edges and less pigment loss than the study relief."
   },
   {
    "render": 2,
@@ -44,71 +44,73 @@
   {
    "render": 1,
    "square": "A1",
-   "shows": "Stepped painted cornice and pitted left wall above a green ledge",
+   "shows": "Open jaws, round eye and stepped neck of the serpent below a painted cornice",
    "wrong": [],
-   "small": []
+   "small": [
+    "Blunt cut across the end of the lower jaw."
+   ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Layered inscribed lintel, hanging roots and left gauge head",
+   "shows": "Jointed pillar under stepped glyph bands, roots trailing past the upper hand mark",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Centre joint of the lintel, branching roots above right hand mark",
+   "shows": "Roots fork over a carved lintel above orange points and the right hand mark",
    "wrong": [],
    "small": [
-    "Some root tips break into dots against the pale pier."
+    "Finest hanging strands break into dashes over the pale stone."
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Right cornice, irregular joints and top of green ledge",
+   "shows": "Right serpent neck in three raised layers with a row of short fins",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Turquoise and orange courses with moss on the left wall",
-   "wrong": [
-    "The moss has a ruler-straight top and bright square patches trailing into horizontal streaks over the orange band. It reads as a strip of turf stuck to the wall."
-   ],
-   "small": []
+   "shows": "Pointed reeds above two raised wave rows at the foot of the left serpent",
+   "wrong": [],
+   "small": [
+    "Grain runs in stripes across a few wave crests."
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Fish and foot gauge beside the bird wing and sloping stone foot",
+   "shows": "Left foot and fish gauge, painted wing feathers and sloped end of the low sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Bird head and eye, right gauge, low grille and stone foot",
+   "shows": "Long beak and eye over zigzag border, paired gauge and right end of sill",
    "wrong": [],
    "small": [
-    "The bird has very clean pointed edges and little wear compared with the surround."
+    "The beak tip is unusually sharp beside the rounded stone sill."
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Moss over two painted courses and scarred right wall",
-   "wrong": [
-    "The moss has a ruler-straight top and bright square patches trailing into horizontal streaks over the orange band. It reads as a strip of turf stuck to the wall."
-   ],
-   "small": []
+   "shows": "Right column next to the serpent tail, pairs of reeds and two rows of waves",
+   "wrong": [],
+   "small": [
+    "Reed sides have very straight, matching cuts."
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Water with a sliver of left wall",
+   "shows": "Lower edge of relief and stone footing above the pool",
    "wrong": [],
    "small": []
   },
@@ -122,14 +124,14 @@
   {
    "render": 1,
    "square": "C3",
-   "shows": "Water and edge of sloped footing",
+   "shows": "Open pool under the tip of the right sill support",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Water at base of right wall",
+   "shows": "Waterline below the stone base and the last wave crests",
    "wrong": [],
    "small": []
   },
