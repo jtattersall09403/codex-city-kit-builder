@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The plaster scored 96 and the knees 84. Both reviews found square elbows. In lake.py the roots now bow and twist independently and thin toward their ends. Next check model budgets and the bank picture.
+In hand, The full build made 3649712 triangles. Registry and cost checks passed and all 49 tests passed. Records are in draft and kits/register.json. Next review only the changed bank roots.
 
 ## For the lead
 
