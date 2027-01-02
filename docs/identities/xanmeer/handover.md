@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Latest construction requirements checked again. marks.py and alternates.py write 69 model variants. Exterior clear at 95, 97, 97. New gallery and gate square checks then whole reading. Rebuild R11 in progress.
+**In hand** — All 534 large placements covered. Read the handover pictures, keep the improved gallery, compare all three spaces again and check the packed door walk. R11 built 1690 models.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
