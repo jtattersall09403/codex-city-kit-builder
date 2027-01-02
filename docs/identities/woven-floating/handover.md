@@ -2,7 +2,7 @@
 
 2 January 2027. Seven scenes and rooms passed. Ten changed after their readings. The owner has resumed this lane.
 
-In hand, The assembled build reproduces the inherited collision faults. FalseBank in leviathan_camp.py has the largest fall-through area. The original pictures come first to isolate what changed. Next draw all views and start with HuntersHutRoom.
+In hand, The rail in leviathan_camp.py sits at local x -9.73 and y -5.39. It needs straps to the eaves. The hut picture now shows the changed sacking and chaff. Next read HuntersHutRoom first with the grid and two zooms.
 
 ## For the lead
 
