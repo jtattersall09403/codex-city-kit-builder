@@ -73,7 +73,16 @@ def bearing(reach=.68):
 def pulley(r=.33):
     """One grooved sheave at the axle centre. Pair with bearing."""
     m = wheel(r,6,False)
-    for s in (-1,1): ring(m,(0,s*.06,0),r+.034,.042,24)
+    # Raised flanges straddle the chain. Keep the burnished lips
+    # distinct from the dark groove and the boss at the centre.
+    for s in (-1,1):
+        ring(m,(0,s*.092,0),r+.046,.036,24,col=1.13 if s<0 else .62)
+        ring(m,(0,s*.102,0),r-.007,.018,24,col=.44)
+    ring(m,(0,-.105,0),r*.45,.031,18,col=.72)
+    axle(m,np.array([0,-.116,0]),.087,.164,1.06)
+    for j in range(6):
+        a = j*math.pi/3
+        axle(m,np.array([r*.77*math.sin(a),-.059,r*.77*math.cos(a)]),.023,.123,sides=6)
     return m
 
 

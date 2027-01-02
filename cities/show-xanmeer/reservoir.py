@@ -157,6 +157,19 @@ def outdoors():
         P.put(wells.revetment,(-2.27,-35.+3*j,-.62),PI/2,L=3.,h=1.18,seed=31+j,tide=.97)
         P.put(ruins.moss_skin,(-2.134,-34.89+3*j,.578),PI/2,L=2.69,
               way=((.31,0),(.01,0),(-.05,-.57)),much=.41,ragged=True)
+    # Break the long beds along the shore into alternating niches.
+    for s in (-1,1):
+        for j in range(2):
+            x = s*(10.4-j*2.47)
+            y,z = -10.22+2.74*j,1.22+2.55*j
+            for k in (-1,1):
+                P.put(outside.pier,(x+k*1.26,y,z),w=.58,h=2.43,core=True,seed=4+j+k)
+            P.put(halls.architrave,(x-1.68,y-.38,z+2.08),L=3.36,h=.42)
+            P.put(apron,(x,y,z+2.32),w=2.47,h=2.32,d=2.29)
+            P.put(pictures.tablet,(x,y-.05,z+.12),w=1.79,h=1.99,
+                  subject=('bird','fish','hand','sprout')[j+(2 if s>0 else 0)],wet=False)
+            P.put(ruins.coping_roots,(x+s*.95,y+.04,z+2.48),
+                  width=.82,height=.18,spread=.71,drop=1.41+j*.63,seed=14+j+s)
     P.views = {'by the boat':((-4.93,-33.96,2.19),(-.2,-12.,3.48),21),
                'up the steps':((-.96,-19.5,1.63),(0,-13.36,4.72),16),
                'through the eye':((-.73,-15.15,6.51),(.15,-11.86,6.22),15)}

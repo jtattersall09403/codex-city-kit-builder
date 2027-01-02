@@ -66,10 +66,13 @@ def grove(x,z,seed,sprays=None):
                     if j==3 and direction<0: continue
                     z2 = z1+direction*rng.uniform(3.,6.)
                     x2 = a+rng.uniform(-4.,3.)
-                    bough([p(a,z1),p(x2,z2),p(x2+2,z2+direction)],1.47,.8,.105)
+                    # Start in the wood even where the limb turns sharply up.
+                    start = z1+1 if i==1 else z1
+                    bough([p(a,start),p((a+x2)/2,start+direction*1.3),
+                           p(x2,z2),p(x2+2,z2+direction)],1.73,.93,.148)
                     for sign in (-1,1):
                         angle = direction*math.pi/2+sign*rng.uniform(.44,1.16)
-                        leaf(*p(x2,z2),angle,rng.uniform(5.3,8.35))
+                        leaf(*p(x2,z2),angle,rng.uniform(4.8,7.82))
         leaf(50,89,math.pi/2+s*.55,9.)
     return level,inlay
 
@@ -123,10 +126,13 @@ def foliage(group=0,groups=8,w=6.7,h=6.83,seed=4):
         deep = .187+.011*(i%4)
         def point(u,v,d):
             return ((a+length*(u*c-v*s)-50)*w/100,-d,(b+length*(v*c+u*s))*h/100)
+        # The two halves descend into the same tapered stalk, which
+        # runs back to the fork and penetrates the supporting relief.
+        block(m,point(.04,0,.114),(.127,.169,.092),ch=.026,tone=(.87,.71,.42))
         for side in (-1,1):
             prev = None
             for t in (0,.16,.32,.34,.36,.51,.53,.55,.69,.71,.73,.88,1.):
-                width = (.21+.014*(i%6))*math.sin(math.pi*(t*.94+.03))**.78
+                width = (.18+.015*(i%7))*math.sin(math.pi*(t*.94+.03))**.78
                 cut = .036 if t in (.34,.53,.71) else 0.
                 path = [(0.,.155),(.13,deep+.026),(.76,deep-.007),(1.,deep-.048),(1.,.042)]
                 edge = [point(t+f*width*.49,f*width*side,d-cut) for f,d in path]

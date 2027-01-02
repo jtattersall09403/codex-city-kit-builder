@@ -78,8 +78,8 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
         for z in (.008,h-.192):
             for half in (-1,0,1):
                 u = v+half/(3*n)
-                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/3+.012,.294,.215),
-                      A,rng.uniform(.025,.053),R=rng,rough=.12,tone=rng.uniform(.57,1.08))
+                block(m,(L*u,0,rise*u+z),(math.hypot(L,rise)/n/3+.027,.307,.21),
+                      A,rng.uniform(.025,.053),R=rng,rough=.062,tone=rng.uniform(.60,1.03))
         for j in range(1,5):
             x = L*(i+j/5)/n
             block(m,(x,0,x*rise/L+.139),(.14,.175,h-.294),ch=.023)
@@ -89,21 +89,50 @@ def rail(L=5.4,rise=0.,h=.84,seed=2):
 
 def stair(w=2.4,h=3.66,run=5.4,seed=1):
     """Free-standing flight. Its foot is (0,0,0), its head (0,run,h)."""
-    import outside
-    n = round(h/.203)
-    flight = outside.flight(w=w,h=h,going=run/n,cheeks=0,dish=.034,cracked=True,seed=seed)
     m = Mesh()
-    m.add(flight,(0,run,0))
+    n = round(h/.203)
+    rise,going = h/n,run/n
     rng = random.Random(seed)
     for i in range(n):
+        y,z = going*i,rise*(i+1)
+        m.box(SLAB,(0,y+going*.66,-.014),(w-.012,going*.82,z-.064),col=.39)
+        joints = [-.5,rng.uniform(-.34,-.09),rng.uniform(.04,.33),.5]
+        for l,r in zip(joints,joints[1:]):
+            # Split lips, not the bed under them. A spall takes a chunk out
+            # of one corner and the polished surface turns down into it.
+            a,b = l*w+.006,r*w-.006
+            t = rng.uniform(.67,1.1)
+            o = rng.random()
+            chip = rng.choice([0,1,2,4,5,6])
+            loss = rng.uniform(.012,.106)
+            rows,tones = [],[]
+            for k,f in enumerate((0,.055,.21,.5,.79,.945,1)):
+                x = a+(b-a)*f
+                joint = k==0 or k==6
+                c = loss*max(0,1-abs(k-chip)*.72)
+                dip = .021*math.exp(-((x/w)/.24)**2)+rng.uniform(.001,.011)
+                top = z-dip-(.018 if joint else 0)
+                edge = y+c*.56+rng.uniform(-.014,.008)
+                front = top-c*.55
+                rows.append([(x,y+going+.017,top),(x,y+.202,top),(x,edge+.056,front),
+                             (x,edge+.011,front-.019),(x,edge,front-.053),
+                             (x,y,z-rise-.043)])
+                tones.append(np.array([.64,1.,1.13,.92,.74,.41])*t*(.54 if joint else 1.))
+            P = np.array(rows).transpose(1,0,2)
+            uv = np.stack((P[...,0],P[...,1]+P[...,2]),axis=-1)/1.39+o
+            m.grid(SLAB,P,uv,np.array(tones).T,back=True,smooth=False)
+            for side in (0,-1):
+                end = P[:,side]
+                m.poly(SLAB,[tuple(q) for q in (end if side else end[::-1])],None,.41)
         for side in (-1,1):
-            if side != (1 if i%3 else -1): continue
-            x = side*(w/2-.15)
-            broken(m,(x,(i+.5)*run/n-.012,h*(i+.03)/n),(.35,run/n+.028,h/n),
-                   R=rng,worn=.13,snaps=2,tone=rng.uniform(.63,1.03))
-    m.steps = [(x,y+run,z,a,b,c,r) for x,y,z,a,b,c,r in flight.steps]
-    return m
-
+            x = side*w*.5
+            face = [(x,y,-.013),(x,y+going,-.013),(x,y+going,z-.025),(x,y,z-.044)]
+            m.quad(SLAB,*(face if side>0 else face[::-1]),None,.64)
+    m.quad(SLAB,(w/2,run,0),(-w/2,run,0),(-w/2,run,h), (w/2,run,h),None,.62)
+    m.steps = [(0,(i+.5)*going,(i+1)*rise-.3,w,going,.6,0.) for i in range(n)]
+    m.hull([(x,y,z) for x in (-w/2,w/2) for y,z in
+            ((run+.3,h),(run-going*.5,h),(-going*.5,0),(run+.3,0))])
+    return weather(m,damp=.4,green=.22)
 
 def lining(r=1.62,d=1.1,n=22):
     """A second ring of individually cut voussoirs inside an iris."""

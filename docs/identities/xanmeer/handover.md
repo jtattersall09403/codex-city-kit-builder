@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R12 combined 94. Replace the WellStair tread faces in wells.py, join twigs in mural.py, split the chain track in engines.py and deepen terrace breaks in reservoir.py. Return the ground and water views.
+**In hand** — R14 in wells.py, engines.py, mural.py and reservoir.py. Full-width stair profile and exterior niches built as meshes. Check each view, records and budget before the next comparison.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

@@ -214,3 +214,4 @@
 - Quick shading gave the handover reader a black void in place of water. Use normal see.py with the existing material and the identical camera to make the submerged floor visible. No lighting or viewer edits.
 - Corrected the quay and quarry surfaces at 240 more triangles. No change to the study cameras or room geometry. All 534 large references still covered.
 - R12 whole 95, 94, 94. Keep 94 with mean 94.67, the lower of the two at 94. All three note uniform stairs. The split ends on the outside of the rail are hidden from above. Change method to jointed battered full-width nosings.
+- The next pass uses a dark joint under three independently chipped blocks per tread. Give leaves an inset stalk and bring each fork into the branch. The sheave now has distinct rims, axle and track. Separate four terrace bays with supported lintels. R12 main check passed both stages.
