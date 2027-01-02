@@ -193,3 +193,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Record the clear cold reading for the bank. All 55 pictures have readings in draft/seen.json. The only new note is matching shutter angles on the upper floor. Next verify collision, layout and handover.
 - Divide the bearing at a shared ring into five to seven roots. The bank view scored 92 because the feet were fused. In lake.py each sector now follows its own curved path from the trunk to the mud. The four versions have 2272 to 2464 triangles. Next check the forks in the packed bank view.
 - Register the forked bank at 3649900 triangles across the kit. Draft model bounds and costs are current. Register, cost and 49 tests passed. Next check the forked roots in the new picture.
+- Publish the divided trunks in the back channel. The new picture and previous reading are in progress/views and draft/seen.json. Next fresh picture and closeup readings.

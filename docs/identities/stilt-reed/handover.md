@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, Draft model bounds and costs are current. Register, cost and 49 tests passed. Next check the forked roots in the new picture.
+In hand, The new picture and previous reading are in progress/views and draft/seen.json. Next fresh picture and closeup readings.
 
 ## For the lead
 
