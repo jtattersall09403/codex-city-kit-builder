@@ -4,14 +4,16 @@
   "GateRoom-from-the-scales.jpg",
   "GateRoom-the-cistern.jpg",
   "GateRoom-the-measuring-gate.jpg",
-  "GateRoom-the-throat.jpg"
+  "GateRoom-the-throat.jpg",
+  "GateRoom-above-the-gauge.jpg"
  ],
  "renders_sha": [
   "cd0448100c9583175713e3e50dbd9d88828f5c0425e91f77ebe341d0ce14c4a9",
-  "67245cc2e1b88d0b5b15a9f5027011e12a7e5ab43f6d3c14f330afc77ab56a62",
+  "001bb5b03c7d4a468338affffa75c3202e9fd3b3588b7154ffca2a33d381efbc",
   "b1eef4c939a6441eed5c6e51433f84d5719801a13bc5e189521ece3d2d8a1460",
-  "9f88e28d2049a8d29c957472a358f9c489858a8436f44c9b47f9aa8863062f63",
-  "9c51aeed5e4be47b27852340a1c3a3ef26205af7023121ff0e99195919ad81dd"
+  "7aaf411794e7be0d9d465df5beef2403eed833223499f18c2c3353eca795fc5f",
+  "8e6e3eb8dedbf3e67daf9cb2de3d802184375e290674a03917a6bf0486bd2b3d",
+  "75b653597cf2dd88f8ea4ef1cf28dd435f65ef631737172aae7db32b9680dd52"
  ],
  "levels": [
   {
@@ -31,13 +33,18 @@
   },
   {
    "render": 4,
-   "score": 97,
-   "says": "The layered serpent, individually fixed spokes, chain wheels, weights and scales fill the wall at several depths. The metal rim has slightly less surface variation than the study."
+   "score": 95,
+   "says": "The wheel and braced gate sit clearly between the two gauges. Staggered weights leave the left opening legible. Carved waves, bolted pulleys, chain loops and patterned stonework match the study in depth and fullness. The tooth edges and wheel finish show less wear."
   },
   {
    "render": 5,
    "score": 95,
    "says": "The succession of carved openings, projecting panels, mottled paving and stair cheeks carry detail into the distance. The serpent panels repeat exactly but the stone surfaces vary well."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "The built-up pulley, gauge symbols, dressed weight and overlapping relief fill the wall as richly as the study. The raised pigment edges are cleaner and sharper, with less local wear."
   }
  ],
  "squares": [
@@ -316,44 +323,48 @@
   {
    "render": 4,
    "square": "A1",
-   "shows": "Layered pier capital and ceiling beam",
+   "shows": "Coursed pier with stepped capital beneath a patterned beam and striped corner wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Left chain wheel and wall bracket beside the striped serpent tail",
+   "shows": "Left pulley and bolted wall plate beside the painted tail and crest",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Toothed snout, seed heads and right pulley fixing",
+   "shows": "Open toothed jaws, reed heads and right pulley bracket below ceiling beams",
    "wrong": [],
-   "small": []
+   "small": [
+    "The teeth have unusually crisp, even edges for weathered stone."
+   ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Right pulley below carved beam",
+   "shows": "Chain drops beside a striped wall return, carved beam and right pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Raised weight beside a marked scale above the stepped side entrance",
+   "shows": "Raised weight beside animal marks on the gauge above a narrow lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Riveted spokes in front of relief waves and the raised weight",
+   "shows": "Jointed wheel spokes, layered wave relief and collar on the pipe through the left opening",
    "wrong": [],
-   "small": []
+   "small": [
+    "The wheel hub shows faint horizontal streaks."
+   ]
   },
   {
    "render": 4,
@@ -490,7 +501,101 @@
    "shows": "Low curb under right wall",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Pitted projecting stone courses, moss along their bevels.",
+   "wrong": [],
+   "small": [
+    "Grain streaks across the nearest bevel."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Ceiling bay and narrow border over the wall return.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Long stained ceiling slabs between supporting ribs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Deep rib with a recessed joint and patchy discoloration.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "End of the pale masonry over the striped wall and gauge top.",
+   "wrong": [],
+   "small": [
+    "A fine slit between pale stones shows the stripe behind."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Spoked pulley, shaft, fasteners and chain above a two-tone wall course.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Second chain passing beside a ledge with hanging growth and raised green reeds.",
+   "wrong": [],
+   "small": [
+    "Links look angular at this distance."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Red crest and gold trim projecting from the serpent panel below the roof.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Stone gauge with projecting ticks and two colored figures.",
+   "wrong": [],
+   "small": [
+    "The small figures have very thin projecting tips."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Shadow of the suspended chains on blockwork beside the banded weight.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Incised band and metal edging on the weight beside overlapping reeds and waves.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Carved waves and scrolls below the serpent with two ochre points.",
+   "wrong": [],
+   "small": [
+    "The points have very sharp corners compared with the wear on nearby stone."
+   ]
   }
  ],
- "enough": "The gate and return walk cover the wheel, weights, tipping stone, raised doors and bridge. Follow the channel into the throat and air well, then look across the tank."
+ "enough": "The gate and return walk cover the wheel, weights, tipping stone, raised doors and bridge. Follow the channel into the throat and air well, then look across the tank. A closer view below the gauge shows the chain track and rims."
 }

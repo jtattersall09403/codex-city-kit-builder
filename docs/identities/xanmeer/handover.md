@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R14 stair detail at 91. Cure the diagonal planes in wells.py and read again with the full stair, then review the exterior. R14 handover check short only on the reservoir study.
+**In hand** — Six gate views pass including the chain track. Building R15, redrawing the stair and exterior to check the nosings. Then compare with the full study.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
