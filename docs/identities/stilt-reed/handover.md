@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, kits/register.json counts 3649328 triangles including the through sills and stepped wall. The four stilt test files passed together across two runs. Next complete the final full model build and verify the two pictures.
+In hand, The first complete build wrote 1345 near and 130 far models. Records are in draft/bases.json, cost.json and lod/lod.json. Next refresh the bank records after lowering the root starts and draw the two changes.
 
 ## For the lead
 

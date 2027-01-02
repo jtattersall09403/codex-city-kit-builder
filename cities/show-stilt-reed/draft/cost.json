@@ -10118,11 +10118,11 @@
 "SrWood"
 ],
 "middle": [
-5.8,
--8.0,
+0.8,
+-11.6,
 85.7
 ],
-"radius": 328.8
+"radius": 356.1
 },
 "ARGSrdLakeLeg60x1": {
 "triangles": 2124,
@@ -10146,11 +10146,11 @@
 "SrWood"
 ],
 "middle": [
--5.3,
--4.5,
+-8.4,
+-4.3,
 85.7
 ],
-"radius": 333.9
+"radius": 355.7
 },
 "ARGSrdLakeLeg60x2": {
 "triangles": 2156,
@@ -10174,11 +10174,11 @@
 "SrWood"
 ],
 "middle": [
-3.4,
--4.2,
+16.7,
+-15.0,
 85.7
 ],
-"radius": 336.8
+"radius": 354.9
 },
 "ARGSrdLakeLeg60x3": {
 "triangles": 2124,
@@ -10202,11 +10202,11 @@
 "SrWood"
 ],
 "middle": [
-8.7,
--1.3,
+13.6,
+-11.7,
 85.7
 ],
-"radius": 329.4
+"radius": 358.3
 },
 "ARGSrdLakeLift": {
 "triangles": 4792,
@@ -13954,7 +13954,7 @@
 "radius": 106.8
 },
 "ARGSrdVilla": {
-"triangles": 17102,
+"triangles": 17366,
 "sheets": [
 "SrBrick",
 "SrClay",
@@ -13983,7 +13983,7 @@
 "radius": 433.2
 },
 "ARGSrdVillaDry": {
-"triangles": 21204,
+"triangles": 21483,
 "sheets": [
 "SrBrick",
 "SrClay",
