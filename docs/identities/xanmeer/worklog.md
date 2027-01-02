@@ -206,3 +206,4 @@
 - Switch to individual knife-cut leaves with midribs because grid samples blur at the forks. Reset tablet returns by distance round the contour, give the long serpent teeth, curls and reeds. Bed rail joints on continuous stone, scar the nosings, face the quay, guide the lifted gate. Set braziers 9.24 m apart. Only the main build stage has reported so far.
 - Stagger snapped stones at alternate sides of the flights to keep the largest at 5,120 triangles. A crossing in a reed outline stopped the cutter. Keep the leaf edges apart. The whole river panel takes 5,270.
 - The loggia moulding only returned 12 cm under a coping projecting 26 cm. Close the gap. Separate the hewn quarry beds by a dark chisel split that stops before breaking the joint above and below.
+- Seven handover findings concern the measured game items, tree placeholders or appearance of water. Keep those readings with answers under README, What the study is held against. Cure all joins and surfaces.

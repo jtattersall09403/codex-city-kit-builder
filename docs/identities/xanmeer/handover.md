@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R12 room records clear. Redrawing roof, pit, landing and three reservoir spaces. Rebuild after outside.py seal and quarry work, then check cost, layout and closeups.
+**In hand** — Build R12 from show-xanmeer/build.py in progress. Read the three views of the island first, then the gate and stair. Return the fixed handover views for a new reading.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
