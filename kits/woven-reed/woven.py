@@ -324,13 +324,19 @@ def mouth(P, deep=1.2, w=DOOR_W, h=DOOR_H, skin="thatch", age=.2, seed=0, hood=T
 SET = .30
 
 
-def window(P, w=.95, h=.80, seed=0, glow=True):
+def window(P, w=.95, h=.80, seed=0, glow=True, reveal=0.):
     """A window of open cane: a bound frame proud of the skin, canes across a warm pane. It looks along -y, its middle on 0. For either side of a wall."""
     m = Mesh()
     a = np.linspace(0, TAU, 17)
     k = lambda q: math.copysign(abs(q)**.62, q)
     ring = [V(k(math.cos(q))*w/2, 0, k(math.sin(q))*h/2) for q in a]
     cover.bundle(m, ring, .055, P.fibre, tie=.36, sides=6, seed=seed, col=P.age(.2), rope=.010)
+    if reveal:
+        # Woven return from the projecting frame into the curved skin.
+        rows = np.array([[point+V(0,y,0) for point in ring] for y in (0.,reveal)])
+        uv = np.array([[(q*.21,P.fibre.v("reed",v)) for q in a] for v in (.04,.93)])
+        m.grid(P.fibre.mat,rows,uv,P.age(.45)*.64,flip=True)
+        m.grid(P.fibre.mat,rows,uv,P.age(.45)*.42,flip=True,back=True)
     if glow:
         m.poly(P.pane, [V(p[0]*.99, .018, p[2]*.99) for p in ring[:-1]], [(.21+p[0]/w*.38, .495+p[2]/h*.022) for p in ring[:-1]], 1.)
     else:
@@ -879,7 +885,7 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         hood = mouth(P, d+.3+_hood_clearance(skin), skin=skin, age=age, seed=seed+40+i)
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
-        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .39 if skin == "thatch" else .32 if skin=="shell" else .09)
+        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i, reveal=.40 if skin in ("thatch","shell") else 0.), snap(a, d0, bays), z, .39 if skin == "thatch" else .32 if skin=="shell" else .09)
     if kind == "quill" and cut >= 1:                       # the lip: a rolled hoop the hides are drawn over and tied down to
         # A continuous return of dark hide behind the flare. Faceted sails
         # can otherwise cut inside the circular hoop and show sky below it.

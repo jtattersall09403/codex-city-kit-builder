@@ -106,7 +106,7 @@ def build():
     k = np.array([19.4, -5.2, 0])
     sc.put("ShellBroken", broken(P), k, .7, "a dome begun or fallen: its frame, and shell half way up", big=True)
     a = d+spin(ld) @ np.array([3.9, 0, 0])
-    sc.put("ShellPlank", works.jetty([tuple(a[:2]), (3.6, 4.0)], 1.0, P.wood, P.fibre, z=DECK, water=0., foot=-2.2, start=True, end=False, seed=8), (0, 0, 0), 0., "a narrow plank out to the dome", big=True)
+    sc.put("ShellPlank", works.jetty([tuple(a[:2]), (3.6, 4.0)], 1.65, P.wood, P.fibre, z=DECK, water=0., foot=-2.2, start=True, end=False, seed=8), (0, 0, 0), 0., "a narrow plank out to the dome", big=True)
     # ---- lanes in the sedge
     S = [[(-22, -3.2), (-17.4, -3.8), (-13.6, -3.2)], [(-11.4, -2.9), (-8.6, -2.7), (-6.8, -1.2)], [(-13.6, -3.0), (-13.9, .2), (-15.2, 3.0)], [(-19.4, 0.4), (-20.2, 5.0), (-18.6, 9.8), (-15.4, 13.4)]]
     for i, q in enumerate(S):
