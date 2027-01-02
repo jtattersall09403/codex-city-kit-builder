@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next verify the window returns and shell jetty in the full layout and finish the cold review.
+In hand, All forty views in draft/seen.json now read good. Export at source 04ddf200 contains 484 models. Walk sampling moved with the new rushes and reports three areas along the bank and rafts. Next inspect the precise walked points and confirm the jetty and frames.
 
 ## For the lead
 
