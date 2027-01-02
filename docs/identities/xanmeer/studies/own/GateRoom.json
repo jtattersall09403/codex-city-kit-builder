@@ -8,9 +8,9 @@
  ],
  "renders_sha": [
   "82731e810bc8cbc2c52d762528a99306228b2cef2f58146efbf2d02e82a89bc2",
-  "3159649977cf2d6b78deb1af47e5284f952a4d45e63ccdc6a156c9b21eca6e79",
-  "23e45aae1b47b8410a769dcc4a936ab634a9fca6ac7da661b1ca23443c90b68b",
-  "a7afea25559ae10069a6e30f80921ad1a0b145b63dd127b901c9549d556ee26e",
+  "1d35d8534abff4ef20cdc3647c514849f9a6f572ec77620c569ef814d36c1500",
+  "5757d15f7e6f9f1c2e69e067c6da213022515c1b1c16424cc90766893daf77be",
+  "ebd018017f336b91077cc6b368554b024251987533edcb0c8f2ccb5934264a22",
   "99f45be4747a4bcfb459b44baa07b0754032e89b1cf9cafa191abee913dfd80f"
  ],
  "levels": [
@@ -31,8 +31,8 @@
   },
   {
    "render": 4,
-   "score": 97,
-   "says": "The stepped gate, bolted wheel, chained weights, layered relief and side passage match the density and depth of the study. Some relief tips and metalwork are cleaner."
+   "score": 95,
+   "says": "The bolted wheel, paired chains and scales, carved piers and open side passage give the gate the same depth and fullness as the study. The raised serpent and wheel show less wear, especially along painted edges."
   },
   {
    "render": 5,
@@ -344,16 +344,18 @@
   {
    "render": 4,
    "square": "B1",
-   "shows": "High weight beside gauge over small passage",
+   "shows": "Raised weight beside a marked scale above the stepped side entrance",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Spokes and hub over inscribed gate head and side passage",
+   "shows": "Pinned wheel spokes and carved lintel beside a banded pipe",
    "wrong": [],
-   "small": []
+   "small": [
+    "The wheel has a few abrupt changes of colour across the rim."
+   ]
   },
   {
    "render": 4,
@@ -372,18 +374,20 @@
   {
    "render": 4,
    "square": "C1",
-   "shows": "Left fire bowl on carved pedestal",
+   "shows": "Left brazier on a carved pedestal, serpent plaques and open paving",
    "wrong": [],
    "small": [
-    "A hairline bright seam between bowl and support."
+    "A dotted gap shows at the seat of the bowl."
    ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Gate straps and serpent pier beside hand slab",
+   "shows": "Serpent pier beside the braced gate, channel lip and painted hand",
    "wrong": [],
-   "small": []
+   "small": [
+    "The fingers of the hand have unusually sharp thin edges."
+   ]
   },
   {
    "render": 4,
