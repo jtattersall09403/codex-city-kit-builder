@@ -2,7 +2,7 @@
 
 All 25 studies passed before cold review. The follow-up reader passed the roof at 96 and found the awning rail at 92. The guard bedding at 90, rear roots at 91 and shop chart at 88 have new work for review.
 
-In hand, The revised guard quilts, awning, chart and rear roots are written in draft with 130 distant models. Only the added rear root variants still need picture coverage. Next draw four changed views, update lake camera coverage and get fresh readings.
+In hand, All large pieces are covered at the six original lake cameras. Six replacement views remain for the cold check. The adjusted geometry is in the full build at 7b7e67b92. Next review the quilts, chart, roots and canopy and run handover.
 
 ## For the lead
 
