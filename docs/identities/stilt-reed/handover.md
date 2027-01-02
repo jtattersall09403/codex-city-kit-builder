@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, The full build refreshed draft/bases.json and cost.json. The housing and upper bearings remain unchanged. Next verify the masonry and roots in the new player pictures.
+In hand, Both views are in progress/views and the cost report passes with 473967 triangles in the heaviest view. Next independent closeups and cold readings.
 
 ## For the lead
 
