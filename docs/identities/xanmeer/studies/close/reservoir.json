@@ -1,0 +1,193 @@
+{
+ "leave": "Light, sky, standalone plants, fire and appearance of water are supplied by the game. The arch uses stepped courses. Furniture and loose goods are measured stand-ins.",
+ "study_sha": "3d711890575d786d5cb9579bb787bcf5ea79143863340496f5277d0c591eca95",
+ "renders": [
+  "reservoir-by-the-boat.jpg",
+  "WellStair-at-the-stairhead.jpg",
+  "GateRoom-the-measuring-gate.jpg",
+  "reservoir-up-the-steps.jpg",
+  "WellStair-from-the-upper-rail.jpg"
+ ],
+ "renders_sha": [
+  "5fadc45acf6bbc3ed06c98e6dfd9d813de601c49bee38ceb41a1c91e55b4847f",
+  "b94e5c393fa438cf5f19c793b0035d03fd583f3b2c6e457d8255d2fcfa5c6f8c",
+  "a7afea25559ae10069a6e30f80921ad1a0b145b63dd127b901c9549d556ee26e",
+  "777ef3fb17f0d8a9c37eaeeeef57360af7edf59746c05efcdd58c4f849279dbc",
+  "4ecd4d8b44d7bd908bbbb3a73db57126f98046413e0a301eea62427ba36990d6"
+ ],
+ "whole": {
+  "score": 90,
+  "says": "The eye and serpent doors, carved terrace bands and mooring make a strong exterior. The well and sluice carry the ornament indoors. The study shows more continuous layers below the gallery, clearer passage depth and finer wear and growth along exposed masonry."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Dock plinth with lichen, chipped coping, red fillet and deep turquoise fretwork beneath trailing growth.",
+   "ours": [
+    4.3,
+    7.3,
+    5.7,
+    9.2
+   ],
+   "render": 1,
+   "there": "Squat dock marker with beveled slab, framed stud ornament and green-stained foot.",
+   "says": "The study has stronger relief and edge damage, with growth rooted behind the coping and spilling over the carving. The cap here has conspicuous stretched streaks along its bevel.",
+   "score": 76
+  },
+  {
+   "square": "A2",
+   "shows": "Receding courses of sloped terraces with small deep openings, painted projecting cornices and growth over breaks.",
+   "ours": [
+    0,
+    3.5,
+    4,
+    6.2
+   ],
+   "render": 1,
+   "there": "Layered sloped walls with inset glyph bands, serpent posts, hanging plants and an open stair rail.",
+   "says": "The glyphs and stairs add depth comparable to the study's recesses. The coping has a little less variation in wear.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Eye portal with wedge masonry, layered side piers, carved paired serpents, bowl and broad steps.",
+   "ours": [
+    3.4,
+    2,
+    7,
+    7
+   ],
+   "render": 1,
+   "there": "Deep segmented eye, striped roof, fret balcony and paired relief doors with ring pulls flanked by carved piers.",
+   "says": "The layered doorway and real depth through the eye match the study's richness. The stone around the eye is more uniform.",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "Low battered outer terrace with individually stained stones, red stripe and mossy rim.",
+   "ours": [
+    6.6,
+    4.1,
+    9.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "End of stepped wall with pierced base, long fringe of greenery and relief panels.",
+   "says": "The extra cutouts and carvings balance the subtler variation of stain at the foot.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Upper gallery with stepped capitals, painted pillars, recessed doorway and pierced parapet.",
+   "ours": [
+    3,
+    0,
+    6,
+    6.9
+   ],
+   "render": 2,
+   "there": "Tall gallery columns with carved bases and small capitals, banded back wall, parapet and vines.",
+   "says": "The study has richer stepped transitions at the ceiling and a deep opening in the back wall. Long plain shafts and unbroken wall courses simplify this bay.",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "Tree panel under hanging growth, raised forks with varied clusters of veined leaves across joints.",
+   "ours": [
+    4.8,
+    0,
+    7.8,
+    4.6
+   ],
+   "render": 2,
+   "there": "Tree with ribbed limbs, repeated leaf groups, trunk markings and horizontal raised borders behind vines.",
+   "says": "The study's leaf veins and small branches are sharper and more varied. Here the edges soften together at the forks and many sprays repeat.",
+   "score": 89
+  },
+  {
+   "square": "B3",
+   "shows": "Ceiling brackets supporting a grooved hoist with twin chains and a slotted gauge beside the wall bands.",
+   "ours": [
+    1,
+    0,
+    3.3,
+    5.3
+   ],
+   "render": 3,
+   "there": "Spoked pulley on a projected axle, chains, carved weight band, gauge and overhanging beam.",
+   "says": "The chains and gauge emblems read well. The study has more distinct grooves, bracket layers and surface contrast on the hoist.",
+   "score": 92
+  },
+  {
+   "square": "B4",
+   "shows": "Serpent relief with teeth, layered waves and reeds, painted surround and right pulley.",
+   "ours": [
+    3.1,
+    1,
+    8.3,
+    4.6
+   ],
+   "render": 3,
+   "there": "Open jaw, teeth, raised crest and spine motifs over waves and cattails with overhanging growth.",
+   "says": "The layered relief and additional crest detail hold up against the study's more mottled paint and delicate reeds.",
+   "score": 96
+  },
+  {
+   "square": "C1",
+   "shows": "Broad stair and landing with chipped individual treads, block newels and pierced sloping rail.",
+   "ours": [
+    1.6,
+    3.3,
+    4.1,
+    6.7
+   ],
+   "render": 5,
+   "there": "Jointed flight with capped square posts, paired pierced rails and painted wall frieze.",
+   "says": "The study has more worn and individually broken tread noses and coping corners. The rail and treads here have regular straight edges and similar staining.",
+   "score": 89
+  },
+  {
+   "square": "C2",
+   "shows": "Root panel above a gallery turning toward the lower stair with lower wall courses and a doorway under it.",
+   "ours": [
+    2,
+    2.3,
+    8.6,
+    9
+   ],
+   "render": 5,
+   "there": "Root relief above tiled gallery and stair, with two slender supports visible below.",
+   "says": "The upper paving, carving and rails are full. Below the span only isolated piers can be seen, leaving the study's layered foundation, recess and lower landing unaccounted for.",
+   "score": 80
+  },
+  {
+   "square": "C3",
+   "shows": "Deep side passage beneath hanging striped weight, graduated gauge and block quay.",
+   "ours": [
+    1.3,
+    3,
+    4,
+    9.5
+   ],
+   "render": 3,
+   "there": "Carved stepped supports and decorated lintel beneath a hanging weight. A colored band crosses the opening midway.",
+   "says": "The study has clearer passage depth and separately worn quay blocks. The band appears to cut across the passage and the far end looks obstructed.",
+   "score": 84
+  },
+  {
+   "square": "C4",
+   "shows": "Strapped metal sluice, pier and wheel beside paved quay with carved brazier stand.",
+   "ours": [
+    4.6,
+    4,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "Riveted straps and spoked wheel, sculpted support, panelled weight and engraved brazier base.",
+   "says": "The mechanism and reliefs are comparably detailed. The paved edge and metal faces are less varied in weathering.",
+   "score": 95
+  }
+ ],
+ "whole_sha": "b5f716be1929ebd88b4d8d42f45d54458a86cb8a4fd83c38651b935e93283fe2"
+}

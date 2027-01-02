@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All twelve new views pass ownlook. Hold the whole reservoir, WellStair and GateRoom against reservoir.png with closeup. Full build R10 in progress. Cover the new spaces and walk all doors.
+**In hand** — First combined reading 90 / 89.58. Cure the dock corners, low gallery and crossband over a door in reservoir.py. R10 built 1635 models. Refresh coverage. Camp and yard pictures registered.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
