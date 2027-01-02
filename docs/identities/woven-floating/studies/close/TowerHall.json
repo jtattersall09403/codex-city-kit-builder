@@ -7,13 +7,13 @@
   "tower-and-shell-5-right.jpg"
  ],
  "renders_sha": [
-  "a32a17d4795d8598d6072175df5bdcff3e0ab42003b7f080fae24e20172dd5b9",
-  "89508312c90617dd55cd57fc565d8d3c493b4b8171ffc808c7d681d38bff06f6",
-  "78998c9fcbb520a87f4d1da909134a515c7c9ce2dbbe9d981a3650d4911b9c6d"
+  "c4ef9e74c04d055b996fc31e91d4291c0d33df3ee7ea63c8b58a5d0b0f492d5e",
+  "358578cb7e04c01d0524ec2cd32a0de759794d180fc5ba16872876a2c8787e56",
+  "ee447effab4a59248fb486ab896251a35ea44cdbae0be6c007288e7695e4250e"
  ],
  "whole": {
-  "says": "The sleeping ledge, mesh, shell strings and bound ladder hold up closely. The broad right wall lacks broken layers of reed ends, and the prominent hull has little visible cross binding. The change in floor layout and the loose item models are excluded.",
-  "score": 93
+  "score": 95,
+  "says": "Layered net, bindings, bed, drying plants and split timber give the hall comparable depth and use. Wall wear is more uniform and the boat bands are broken in silhouette against pale reeds."
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     7
    ],
    "render": 2,
-   "there": "Twisted lashing catches a thick reed rim at the post.",
-   "says": "Individual straw ends and bands carry as much relief, though the post tie is narrower.",
+   "there": "Lashing at post under fringe of projecting reeds",
+   "says": "Sharper broken reed tips and visible individual turns compensate for less prominent timber joint.",
    "score": 96
   },
   {
@@ -40,9 +40,9 @@
     3
    ],
    "render": 1,
-   "there": "Long striped hull with sharply returned prow and a loose loop beyond it.",
-   "says": "Study shows more construction in separate reed bundles and several tight transverse bindings. The visible belly here reads as one uninterrupted skin.",
-   "score": 82
+   "there": "Upturned boat end and banded straw belly",
+   "says": "The study has continuous tight loops. Three of ours disappear into the belly and resume further down, despite excellent braid and fine reed grain.",
+   "score": 85
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     2
    ],
    "render": 1,
-   "there": "Curving ring underside, heavy cord edge, radial braces and herb heads.",
-   "says": "Braces and lip have good relief. The study breaks the long surface more often with ties and visible ends.",
-   "score": 94
+   "there": "Ring lining with curled braid, poles and hanging plants",
+   "says": "Study braces have clearer crossing joints, ours has distinct braid texture and layered grain heads.",
+   "score": 95
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     2
    ],
    "render": 2,
-   "there": "Bundles of flowers, grain heads and overlapping green leaves.",
-   "says": "Fine sprays are abundant but the repeated neat fans look more groomed than the study's crooked stems.",
-   "score": 94
+   "there": "Wheat, leafy bunch and purple flowers",
+   "says": "Fuller individual seed heads and flowers in ours, somewhat more regular leaves.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     10
    ],
    "render": 2,
-   "there": "Timbers framing lamp, hanging shells and net.",
-   "says": "Individual cords, pleated shells and framed lamp make the space under the shelf comparably full.",
-   "score": 98
+   "there": "Scored posts with lantern, shell drops and mesh",
+   "says": "Depth of hanging cords, net and ribs matches the layered hangings in the study.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7
    ],
    "render": 2,
-   "there": "Two levels of rope above tied fringe, ladder and stores.",
-   "says": "Net folds, coiled rope, twisted ties and layered shelf edge give substantial depth.",
-   "score": 99
+   "there": "Roped ledge with ladder, herbs and rolled bedding",
+   "says": "Even richer edge fibers, draped net and separate coils behind paired lines.",
+   "score": 100
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8
    ],
    "render": 3,
-   "there": "Exposed beam ends, open steps and landing above gridded light.",
-   "says": "Substantial joints and grain, with a few conspicuous hairline streaks of light along the right beam.",
-   "score": 94
+   "there": "Tread heads beside projecting logs over grille",
+   "says": "Splits, end grain and window ties add detail despite small seam glints.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7
    ],
    "render": 3,
-   "there": "Vertical bundles held in courses by rope and timber.",
-   "says": "More regular than the study. Only occasional loose fibres break the courses, with little overlap or uneven darkening along seams.",
-   "score": 86
+   "there": "Reed panels under taut bindings with scattered straw tips",
+   "says": "Study has patchier weathering and overlapping stems. Ours has clearer projecting fringe and rope twist.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -138,8 +138,8 @@
     7
    ],
    "render": 2,
-   "there": "Striped cover with a raised fold beside a rolled mat on bound reeds.",
-   "says": "Spiral, woven surface and layered shelf edge give comparable richness.",
+   "there": "Raised sleeping place with striped cover by jars and reed sheaf",
+   "says": "Convincing volume and woven surface, with supplies grouped at the head and visible bindings.",
    "score": 97
   },
   {
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Pole ladder tied at each crossing against low shelf.",
-   "says": "Varied pole grain and projecting lashings make the joints equally legible.",
-   "score": 98
+   "there": "Slender ladder with bound rungs beside table",
+   "says": "Rung angles and individual wraps vary convincingly, though knots stand out more in study.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 2,
-   "there": "Tall worn timber carrying the end of the landing.",
-   "says": "Scratches, grain and a tied beam joint compensate for smoother sides.",
-   "score": 96
+   "there": "Tall post with grain checks, lashings and round beam end",
+   "says": "Distinct knots, cuts and exposed end grain give comparable texture across the height.",
+   "score": 97
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Sloping timbers and steps above a cracked clay skirt.",
-   "says": "End grain and clay fissures are convincing. Tread ends repeat a similar split and the plaster has less varied wear.",
-   "score": 94
+   "there": "Stepped boards along beams above clay",
+   "says": "Checks and rounded corners make for rich profiles, though some end grain is soft.",
+   "score": 96
   }
  ],
- "whole_sha": "a84932b114dbe84e71f51485205a5bdd93bf842f4828356872e605688b1ce9d7"
+ "whole_sha": "dae747f748387b2cc0ccd31cd5cab486055ec4489b12fc3ae665ec6414fdbe50"
 }

@@ -5,50 +5,46 @@
   "tower-and-shell-7-right.jpg"
  ],
  "renders_sha": [
-  "9bdcfdb5b3fed9fd90708683ba0bcbc97892ac6e1936e58470409aac974a0c20",
-  "4a88f5413b621ce3ca3a2773e12c721555b4a52c20e16a262dfb8fdc81088ae6",
-  "da324c908ee8c7e092f91318e4b98a8751384c6f0fffdff64119c18ed4f4147c"
+  "b735c3e1d1c330ebcf8db8f970c9ea80a24fa5e0fdaf7084c6de48d7a407eaa9",
+  "de3b7a493634ee711493e0e2551c285c77c1c23449792161b0400015582f4b79",
+  "d955da2e654de9758b4c6628220fcb796d132497dd022199266d9153e8438cdd"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "Fine wall weave, full shell workshop and layered bindings match the study. The ladder has no convincing anchor and the damp margin shows little wear."
+   "score": 97,
+   "says": "Layered coils, lamp fittings, suspended shell work and varied woven surfaces carry the room. The pool supports have less weathering."
   },
   {
    "render": 2,
-   "score": 93,
-   "says": "Excellent mesh, pouch stitching and fringed mats. Floating coil centers and ladder ends are conspicuous at this distance. The growth under the rim is angular."
+   "score": 95,
+   "says": "The lashings, loose floor scatter, shell trim and ladder joints read clearly. Mat wear and variation in damp growth lag behind."
   },
   {
    "render": 3,
    "score": 95,
-   "says": "Pearl loops, fine net and densely worked basket slings carry the detail through the room. The ladder head and overly clean pool margin are weaker."
+   "says": "Bed and baskets fit the work area well. Drooping mesh, beaded loops and slung baskets balance less convincing wet timber and stiff stems."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Coils on rail by lashed post and lit lattice",
-   "wrong": [
-    "The short turns in the middle of each hanging loop seem suspended in the open space inside it"
-   ],
+   "shows": "Bound upright and rope coils on rail by window",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Lantern, toggle pouch, spare coil and fine net",
+   "shows": "Lamp, stitched pouch and hanging net",
    "wrong": [],
-   "small": [
-    "Pouch top is ruler straight"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Shells in a suspended sling beside net and pendant shells",
+   "shows": "Basket sling above shell strings and patterned panels",
    "wrong": [],
    "small": []
   },
@@ -64,23 +60,23 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Worktop over filled basket beside shell scatter",
+   "shows": "Basket tucked under workbench at left post",
+   "wrong": [],
+   "small": [
+    "Low shell overlaps the edge of the post and trim"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Mats, ladder anchors and rolled bolster",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "B2",
-   "shows": "Table feet on mat, bedroll and ladder head",
-   "wrong": [
-    "Both ladder ropes end upright above the straw without visible ties"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
    "square": "B3",
-   "shows": "Striped cover, pots, baskets and reed stock near bed",
+   "shows": "Blanket, baskets and tall bin set against wall",
    "wrong": [],
    "small": []
   },
@@ -96,25 +92,25 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Tipped basket by mat and bound pool lip",
+   "shows": "Tipped basket, broken reeds and rim",
    "wrong": [],
    "small": [
-    "Floor grain abruptly changes direction"
+    "Wood grain bends sharply across deck"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Ladder feet, stakes and trailing growth over water",
+   "shows": "Ladder feet and growth among piles",
    "wrong": [],
    "small": [
-    "Some stalks kink sharply"
+    "Slender green strands bend at hard angles"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Twin suspended baskets against piles in pool",
+   "shows": "Two suspended shell baskets and trailing lines",
    "wrong": [],
    "small": []
   },
@@ -130,26 +126,26 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "Coiled lines above scallop trim",
-   "wrong": [
-    "Small central wraps visibly hang in the air inside each coil"
-   ],
-   "small": []
+   "shows": "Coils above shell band, cord tied around timber",
+   "wrong": [],
+   "small": [
+    "One shell sits below the rail beside upright"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Beaded loops over sill and upright goods on bench",
+   "shows": "Pearl strands on window, pale stock on table below",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Laced hide pouch with toggle and fan shells",
+   "shows": "Fastened bag, shell relief and post",
    "wrong": [],
    "small": [
-    "Flat straight top to pouch"
+    "Wood trim disappears into earthen strip"
    ]
   },
   {
@@ -176,14 +172,14 @@
   {
    "render": 2,
    "square": "B3",
-   "shows": "Bolster, mat corner, rim lashings",
+   "shows": "Rug edge beside bed leg, ladder pegs",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Striped cover hangs over low bed",
+   "shows": "Blanket falls over edge of low bed",
    "wrong": [],
    "small": []
   },
@@ -199,34 +195,30 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Four rope wraps over straw and trailing grass",
+   "shows": "Frayed mat, rope-bound reed and hanging stems",
    "wrong": [],
-   "small": [
-    "Several blades have sharp elbows"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C3",
-   "shows": "Three tied rungs below pool rim",
-   "wrong": [
-    "Right ladder rope appears as a cut stub above the straw with no anchoring turn"
-   ],
    "small": []
   },
   {
    "render": 2,
-   "square": "C4",
-   "shows": "Basket sling beside wrapped pool edge",
+   "square": "C3",
+   "shows": "Three lashed rungs between posts and green shoots",
    "wrong": [],
    "small": [
-    "Sharp kinks in thin grass"
+    "Horizontal rods behind ladder have angular bends"
    ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Basket on three cords under twisted rope binding",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Sagging fine mesh over shells and weave",
+   "shows": "Slack net against shell band",
    "wrong": [],
    "small": []
   },
@@ -256,7 +248,7 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Rolled bolster at head of bed and hanging blanket",
+   "shows": "Bolster and bed corner behind pegs",
    "wrong": [],
    "small": []
   },
@@ -284,27 +276,29 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Rope ladder by upright stakes",
-   "wrong": [
-    "Lines project straight up to cut ends above the rim with no visible support"
-   ],
-   "small": []
+   "shows": "Ladder from right, reed bundle and pool supports",
+   "wrong": [],
+   "small": [
+    "Right ladder line disappears behind reeds for a short span above top rung"
+   ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Filled basket in three-way sling and trailing reeds",
+   "shows": "Suspended basket among angular stems and piles",
    "wrong": [],
    "small": [
-    "Several blades bend at hard angles"
+    "Several hanging stems have abrupt elbows"
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Two deck pegs between heavy bindings and mat",
+   "shows": "Two upright pegs on bundled lip below mat",
    "wrong": [],
-   "small": []
+   "small": [
+    "Peg tops have polygon edges"
+   ]
   },
   {
    "render": 3,

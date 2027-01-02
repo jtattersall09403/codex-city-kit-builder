@@ -6,151 +6,153 @@
   "tower-and-shell-5-right.jpg"
  ],
  "renders_sha": [
-  "a32a17d4795d8598d6072175df5bdcff3e0ab42003b7f080fae24e20172dd5b9",
-  "a32f905899e6fcd3c424818b5b1b2a9454d26d68cd7bc45e0736cd437d44444c",
-  "89508312c90617dd55cd57fc565d8d3c493b4b8171ffc808c7d681d38bff06f6",
-  "78998c9fcbb520a87f4d1da909134a515c7c9ce2dbbe9d981a3650d4911b9c6d"
+  "c4ef9e74c04d055b996fc31e91d4291c0d33df3ee7ea63c8b58a5d0b0f492d5e",
+  "65e19f0d3099af1ed68f9d08beb63a436508668c90d7f6638d0e4ebf7fc2f58b",
+  "358578cb7e04c01d0524ec2cd32a0de759794d180fc5ba16872876a2c8787e56",
+  "ee447effab4a59248fb486ab896251a35ea44cdbae0be6c007288e7695e4250e"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "Dense storage, working ladder and shell drops. Upper boat lacks visible bands and right wall is combed into uniform courses."
+   "score": 95,
+   "says": "Layered stores, net, fraying and structural detail hold up overall despite the boat lashings."
   },
   {
    "render": 2,
-   "score": 97,
-   "says": "Worn plaster rim, ash, bound seats and patterned floor have distinct edges and convincing contacts."
+   "score": 98,
+   "says": "Crusted logs, cracked hearth, distinct mat weaves and tied rungs sustain detail to the floor."
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Bunched net, rolled bedding, ladder ties and lamp give convincing layers despite some straight straw tips."
+   "score": 97,
+   "says": "Fine mesh, fabric loft, bound shelving and peg details reward inspection."
   },
   {
    "render": 4,
-   "score": 91,
-   "says": "Even cane bands and little variation in step ends stand out near the sharply detailed coils and grille."
+   "score": 95,
+   "says": "Split tread ends, handline and ragged courses carry the simpler wall, though the reeds have more regular spacing."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Rope guard against curved reed lining and net corner",
+   "shows": "Guard lines across pole and net",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Upturned straw hull above drying plants",
-   "wrong": [],
-   "small": [
-    "Bow fibres turn in sharp chevrons"
-   ]
+   "shows": "Reed boat belly and herbs",
+   "wrong": [
+    "Three lashings break into separate strips across the light hull"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Underlip of high wooden ring with dangling herbs and braces",
+   "shows": "Ring supports and seed heads",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Herbs and laths crossing vertical cane",
+   "shows": "Flowers, rails and woven roll",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Lantern below bundled edge with patterned jars above",
+   "shows": "Frayed shelf edge, lamp and pots",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Ladder at striped bedding and rope storage",
+   "shows": "Ladder between jars and bedding",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Landing framing and light through window",
+   "shows": "Landing over grille",
    "wrong": [],
    "small": [
-    "Thin bright seams at right edge of landing"
+    "White flecks at right beam"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Stair rail crossing wall courses",
+   "shows": "Handline and stair post",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Fishing mesh beside shell strings and sacks",
+   "shows": "Net, shell strings and sacks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Ladder in front of low pottery and cup shelf",
+   "shows": "Rungs and table of jars",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Tripod knot and curved tiered storage",
+   "shows": "Cooking frame and shelving",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Open stair run against cracked plaster",
+   "shows": "Split treads over cracked clay",
    "wrong": [],
-   "small": [
-    "Similar cuts on successive treads"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Near ladder and lantern behind frayed deck edge",
+   "shows": "Ladder against hanging lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Upper ladder ties and striped bed",
+   "shows": "Ladder and bedding above coils",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Grilled window partly behind landing and upper stair",
+   "shows": "Stair head and window",
    "wrong": [],
-   "small": []
+   "small": [
+    "White glints along timber joints"
+   ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Thick near post screening stair",
+   "shows": "Dark post masking stair",
    "wrong": [],
-   "small": []
+   "small": [
+    "Soft grain at this distance"
+   ]
   },
   {
    "render": 2,
@@ -162,14 +164,14 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Ladder feet on mat beside bound reed bench",
+   "shows": "Ladder feet by reed bench",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Hanging pot over fire and two rolled mats",
+   "shows": "Pot and stacked mats",
    "wrong": [],
    "small": []
   },
@@ -190,14 +192,14 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Chevron mat and cracked hearth lip",
+   "shows": "Tripod foot, hearth and mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Charred firewood and tripod leg over mat",
+   "shows": "Charred logs in clay ring",
    "wrong": [],
    "small": []
   },
@@ -211,180 +213,176 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Guard rope meets post before reeds",
+   "shows": "Guard ropes and jar rim",
    "wrong": [],
-   "small": [
-    "Rope disappears into wood without visible tie"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Loose mesh below flower bunches",
+   "shows": "Knotted screen on rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Drying green and yellow herbs above coiled line",
+   "shows": "Herb sprays above coils",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Tall rail end in front of curved wall",
+   "shows": "Landing pole and hanging line",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Tied shelf rim with loose straw underneath",
+   "shows": "Reed trim by jar and post",
    "wrong": [],
    "small": [
-    "Some straw blades read as straight spikes"
+    "Sharp angular straw kinks"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Net behind mat roll and ladder joint",
+   "shows": "Mesh behind mat and shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Curved blanket by spiral roll and tied straw edge",
+   "shows": "Blanket beside tied reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Landing log end and shelf joint",
+   "shows": "Landing end grain and rope",
    "wrong": [],
    "small": [
-    "Bright pinstripes at landing end"
+    "Light specks through boards"
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Draped mesh behind post and lamp",
+   "shows": "Net on scalloped cord",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Shell garland before lantern and wooden rail",
+   "shows": "Lamp and hanging shells",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Pale pendants before coiled rope and pegs",
+   "shows": "Hooks, ropes and fang ornaments",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Hanging bar beneath grille beside post",
+   "shows": "Crossed sticks before shelves",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Rope storage and green bunch at wall",
+   "shows": "Coils below drying plants",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Tall posts before pale horizontal batten",
+   "shows": "Landing pole and long cords",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Frayed horizontal wall binding and start of handrail",
+   "shows": "Handline and wall batten",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Tied patterned roll hung beneath rod",
+   "shows": "Tied woven roll on pegs",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Striped bed inside bundled edge",
+   "shows": "Striped bedding behind reed lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Landing boards and exposed round beam ends",
+   "shows": "Landing ends on poles",
    "wrong": [],
    "small": [
-    "Fine white slivers around right junction"
+    "White hairlines at dark beam"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Handrail crossing upright by top tread",
+   "shows": "Handrail and upright",
    "wrong": [],
-   "small": [
-    "No visible securing turn at rail post"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Diagonal rope against dark cane wall",
+   "shows": "Sloping rail across reed wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Coils and pale pendants by cup",
+   "shows": "Coils before shelf and cup",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Shell bar and rope peg below window",
+   "shows": "Window above shell rack",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Steps seated on slanted beams",
+   "shows": "Split treads over stringer",
    "wrong": [],
    "small": [
-    "Tread ends carry similar dark splits"
+    "Soft end grain on near tread"
    ]
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Lower treads against wall ribs",
+   "shows": "Tread tops beneath straw skirt",
    "wrong": [],
    "small": []
   }

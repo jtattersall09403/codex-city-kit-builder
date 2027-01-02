@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Fourteen of seventeen passed. Forty handover pictures are in draft/pictures.
+2 January 2027. Fifteen of seventeen passed. The camp and TowerHall remain. Forty handover pictures are in draft/pictures.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next read TowerHall, ShellRoom and leviathan-camp and check the door crossings.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next lay the new boat ties around the full curve of the hull and recheck the camp.
 
 ## For the lead
 
@@ -29,8 +29,8 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | tower-and-shell | 96, 96.92 | see studies/close | passed |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |
-| TowerHall | 93, 94 | A2 82, B4 86 | short |
-| ShellRoom | 94, 95.25 | C2 82 | short |
+| TowerHall | 95, 95.75 | A2 85 | lashings intersect hull |
+| ShellRoom | 96, 95.33 | see studies/close | passed |
 | LanternRoom | 96, 96.17 | see studies/close | passed |
 | reed-island | 96, 95.38 | C4 83 | passed |
 
