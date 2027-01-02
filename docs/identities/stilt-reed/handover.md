@@ -2,7 +2,7 @@
 
 All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, The follow-up reader passed the overhang and log seats at 96. The valance at 92 now shares the sail edge. A roof at 83 now has separate rolls, lips and boards in old.py. Next write the new room and roof geometry and draw both again.
+In hand, The harbour review passed the vault at 95, the timber and slip at 97 and hull lines at 98. All changed lake views are in progress/views. Next read the shop displays and check current handover pictures.
 
 ## For the lead
 
