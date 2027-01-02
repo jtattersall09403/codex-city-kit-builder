@@ -38,7 +38,16 @@ def g_(sc, x, y): return float(sc.ground(x, y))
 
 def build():
     sc = Scene("leviathan-camp", (0, 200), shore=shore)
-    sc.put("LeafSkin", W.leaf(P, seed=3), (0, 0, -99), 0., "a door of hide in a pole frame", sig="DOOR")
+    leaf = W.leaf(P, seed=3)
+    # Replace the bottom strip when it rots. The hem is doubled and whipstitched.
+    for side in (-1,1):
+        hem = [np.array([x,.052*side,.24+.035*math.sin(8*x)+.02*x])
+               for x in np.linspace(-.53,.53,25)]
+        craft.rope(leaf,hem,.019,P.fibre,sides=6,col=.40,tail=False)
+        for v in hem[1:-1:2]:
+            craft.rope(leaf,[v+[-.013,-.042*side,-.048],v+[0,.019*side,0],
+                             v+[.013,-.042*side,.052]],.007,P.fibre,sides=4,col=.84,tail=False)
+    sc.put("LeafSkin", leaf, (0, 0, -99), 0., "a door of hide in a pole frame", sig="DOOR")
     sc.refs.clear()
     z0 = .60
     b = np.array([0, 2.2, z0])
@@ -67,9 +76,12 @@ def build():
     neck = mesh.Mesh()
     nape = sk+spin(sa) @ np.array([0, .10, .98])
     a0 = top[0]+b
-    k0 = np.array([*(a0[:2]*.55+nape[:2]*.45), 0])+spin(look) @ np.array([-2.6, -1.0, 0])
-    line_ = A._smooth([top[1]+b, a0+[0, 0, .05], k0*[1, 1, 0]+[0, 0, 2.55], nape-spin(look) @ np.array([.55, 0, 0])+[0, 0, .35], nape], 4)
-    O.spine(neck, P, line_, .21, 6, .40)
+    # The neck curves in front of the gable, then back to the skull.
+    # Leave clearance for the wings of each vertebra beside the hide.
+    bend = lambda x,y,z: a0*[1,1,0]+spin(look) @ np.array([x,y,z])
+    line_ = A._smooth([a0,bend(.66,-.28,a0[2]+.07),bend(.95,-1.65,3.65),
+                       bend(.68,-2.85,2.83),bend(-.17,-3.42,1.85),nape],4)
+    O.spine(neck, P, line_, .21, 6, .43)
     for p_, q_ in zip(line_[::3], line_[3::3]):
         neck.hull(np.array([v+e for v in (p_, q_) for e in np.vstack((np.eye(3), -np.eye(3)))*.22]))
     sc.put("Neck", neck, (0, 0, 0), 0., "the bones of its neck", big=True)

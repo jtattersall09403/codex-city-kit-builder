@@ -2,7 +2,7 @@
 
 2 January 2027. Fifteen of seventeen passed. The camp and TowerHall remain. Forty handover pictures are in draft/pictures.
 
-In hand, Six findings in draft/seen.json including a gap at the book tower rim. TowerHall has gone to a fresh reader. Next fix the neck in leviathan_camp.py and address the six views.
+In hand, leviathan_camp.py has the new spine path and lower door strip. Next test clearance and repair the six cold findings.
 
 ## For the lead
 
