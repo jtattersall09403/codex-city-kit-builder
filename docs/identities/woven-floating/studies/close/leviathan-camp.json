@@ -7,13 +7,13 @@
   "leviathan-camp-3-right.jpg"
  ],
  "renders_sha": [
-  "ea3a14b862d56b78bf0a0324742b03f11899eacfd09d3d43a556aaab4821d342",
-  "1eb7ed4798eece0905bb31cf42b6c2874e1dd320bcb47078640bec2eda0a7e76",
-  "56518cd1cd2b277af8831f037fe349527714af0c1b6e7c9d4356273b682ea632"
+  "3cee892263898240bf30c40e7549f69aab0b0c3a4c56ac8013bc68a7c39df9da",
+  "68e17047fd110cbc49414c088fe0546d8300c8b61d222e2c9c33227a64f3da93",
+  "571d69a1faf20bc1087aaaffa6571d356ad6e4fceabc2dea71c5f46a93d79bda"
  ],
  "whole": {
-  "score": 94,
-  "says": "Layered racks, cracked jaws, fine arch fibres and plentiful work gear rival the study. The exposed front hide loses the deep folded seams and worn base, and the left crest breaks into isolated points through the skin."
+  "score": 96,
+  "says": "The long exposed backbone, broken teeth, bound arches, working racks and strewn courtyard give comparable depth and fullness. Hide relief and charm detail are finer in the study."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Bound left trestles and cuts hung individually below the ridge",
-   "says": "Distinct cord turns, wood grain and netting give equivalent detail. A few cuts repeat.",
-   "score": 98
+   "there": "Triple wraps, grained poles, tied cuts and thin strips",
+   "says": "Distinct cords and strips fill the bar well. The study separates each hanging silhouette more.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "Smooth rib and isolated spurs between hide and rushes",
-   "says": "The study has continuous bone with visible ties and overlapping ragged hide. Here the spine appears to run inside unbroken leather.",
-   "score": 86
+   "there": "Pale rib, stitched hide, reed rim beneath spurs",
+   "says": "The study has deeper lifted flaps and more wear on the outer rib. Individual reeds are clearer here.",
+   "score": 94
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Pitted cut end with multiple spurs above dark tied rushes and a charm rail",
-   "says": "Comparable depth and fine fibres. The exposed bundle end has an overly neat radial cap.",
-   "score": 98
+   "there": "Spurs and joint grooves over layered bound rushes and suspended bones",
+   "says": "Extra ridges under the vertebrae and loose reed strands match the cut bone texture and dense ties.",
+   "score": 99
   },
   {
    "square": "A4",
@@ -68,22 +68,22 @@
     3
    ],
    "render": 3,
-   "there": "Crossed poles with coiled lashings above suspended cuts",
-   "says": "Individual rope tails, varied pole angles and wood grain are fully developed.",
-   "score": 100
+   "there": "Crossed poles, stacked rope coils and individually hung cuts",
+   "says": "Three distinct fork joints and grained timbers give as much construction detail. Less air between the cuts.",
+   "score": 98
   },
   {
    "square": "B1",
    "shows": "Tiered poles with varied pointed haunches, tied and darkening at edges",
    "ours": [
-    2.8,
+    1.9,
     1,
-    5.6,
-    5
+    4.1,
+    5.4
    ],
    "render": 2,
-   "there": "Three loaded rails with net bags, strips and round joints",
-   "says": "Fine net relief and dense layering offset repeated rounded outlines.",
+   "there": "Three rails of short cuts and elongated netted meat",
+   "says": "Nets and thin strips add fine relief. The study varies the lengths of the bare cuts more.",
    "score": 98
   },
   {
@@ -96,9 +96,9 @@
     5.2
    ],
    "render": 2,
-   "there": "Neck spurs and horn beside sewn patches and wrapped fibres",
-   "says": "More distinct reed strands here, but much less overlap and relief at the leather edges and less separation of spine from wall.",
-   "score": 92
+   "there": "Rope wound rib, horn, individual rushes and stitched hide",
+   "says": "Strands and twisted rope are richer here, overlapping hide edges stand out more in the study.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7
    ],
    "render": 3,
-   "there": "Reeded door with pull, multiple rails, sewn panels and tooth strings",
-   "says": "Good depth to the doubled arch and charms. Stitch rows read as flat dashes and the leather lacks puckering at crossings.",
-   "score": 93
+   "there": "Handled crossbars, patchwork door, tooth loop and pendant strings",
+   "says": "Study stitches cast stronger shadows over lifted edges and fish bones branch more densely. The arch bindings compare well.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     6.5
    ],
    "render": 3,
-   "there": "Part of a shaggy hide tensioned to a narrow rail frame behind the rib",
-   "says": "Fine surface nap, edge cords and pegged corners show comparable craft in the visible section. Most of the outline is obscured.",
+   "there": "Furry lobed edge laced to a wooden frame behind ribs",
+   "says": "Visible fur and separate cords compare well. Rib hides lower ties here, overall tension and frame visible in own view 1 B1.",
    "score": 95
   },
   {
@@ -138,9 +138,9 @@
     9
    ],
    "render": 1,
-   "there": "Cracked jaw and staggered fangs with rough roots",
-   "says": "Detailed grain, variable tooth depths and broken outline hold up close.",
-   "score": 99
+   "there": "Cracked jaw, uneven sockets, worn ridges and fangs",
+   "says": "Deep sockets and fracture lines match or exceed detail on the study snout.",
+   "score": 100
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.8
    ],
    "render": 3,
-   "there": "Bound rib beside rolled rushes and layered upright",
-   "says": "Detailed strands and coils. The clean abrupt bone end appears high over its shadow and lacks the stained taper of the study.",
-   "score": 92
+   "there": "Heavy rib coils, bound upright and rolled reeds at its foot",
+   "says": "Clear rope twist and many crossed stems. Study has more ground staining, and the roll here ends in a radial cap.",
+   "score": 94
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.4
    ],
    "render": 3,
-   "there": "Lower patchwork door and rail between wrapped posts",
-   "says": "Distinct fibre grain, but the lower hide lacks the raised stitches, deep creases and dark wear against soil.",
-   "score": 89
+   "there": "Stitched lower flap, rail and curved cord hem between bound jambs",
+   "says": "Raised cord and winding seams are distinct but the study has stronger grime and more dimensional stitch edges.",
+   "score": 94
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.5
    ],
    "render": 3,
-   "there": "Trap, pots, tipped basket and loose bone by shelter",
-   "says": "Full varied grouping with room to approach and scattered traces of work.",
+   "there": "Trap, pots, tipped basket, sprigs, bones and twig grouped beside rib",
+   "says": "Layering and spill onto the walking surface are equally full. Placement alone judged for loose goods.",
    "score": 100
   }
  ],
- "whole_sha": "8dcd679fe6de3e0a4ab33e1dea71448336b3d192fa4dbe4de20cc18c05a02512"
+ "whole_sha": "9ef66f587e895a0a871f571c36109be58051cd03cba63c528c06a7633dd826b7"
 }

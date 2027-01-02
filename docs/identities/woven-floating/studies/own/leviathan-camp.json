@@ -9,49 +9,49 @@
   "leviathan-camp-3-right.jpg"
  ],
  "renders_sha": [
-  "062866730754c4e4ad55db3c6d4c634d74515363f44a702741a404b2609be6c1",
-  "ae19186ad5f2020200b9d384fa46777064c29ed083002837fb6a6c827a09e1e8",
-  "ea3a14b862d56b78bf0a0324742b03f11899eacfd09d3d43a556aaab4821d342",
-  "35ab82d3a1e67cb123eba24c35154d807a7f6dc7221a3250e092a5e20b89ed52",
-  "4f88eb9b3c83b0d65a25ff996b8227061dfd0031adda022526d3cd8f4edf2da0",
-  "1eb7ed4798eece0905bb31cf42b6c2874e1dd320bcb47078640bec2eda0a7e76",
-  "56518cd1cd2b277af8831f037fe349527714af0c1b6e7c9d4356273b682ea632"
+  "85f4d62ec1e1c528f9a1c6caca6a56dec6ae7554396cc47b8ad9fde3223348c0",
+  "71e739ad77e957a202aa97c362f086a0845bff8411f10a61d7a6bf954cfdf846",
+  "3cee892263898240bf30c40e7549f69aab0b0c3a4c56ac8013bc68a7c39df9da",
+  "1df5d65764bccbb2eb5248f847edda31e33d118c1f933aa986d32a3bda66d998",
+  "e6c7738628a2d88e88a1e822660db46d8ba9d8369249a435cee43f12e9d74049",
+  "68e17047fd110cbc49414c088fe0546d8300c8b61d222e2c9c33227a64f3da93",
+  "571d69a1faf20bc1087aaaffa6571d356ad6e4fceabc2dea71c5f46a93d79bda"
  ],
  "levels": [
   {
    "render": 1,
    "score": 97,
-   "says": "Strong readable sequence of tapering vertebrae, separate stretched hide and loaded racks above the bank."
+   "says": "Articulated spine and pelt laces hold their outlines even across water."
   },
   {
    "render": 2,
-   "score": 97,
-   "says": "Tiered broken thatch edges, wicker and caged light complement the lashed spine and varied hanging rows."
+   "score": 96,
+   "says": "Layered eaves and framed shelter carry detail around the back."
   },
   {
    "render": 3,
-   "score": 94,
-   "says": "Deep cracked jaws and rich rush borders. The left spine appears to pass through the roof and the patch seams have little relief."
+   "score": 96,
+   "says": "Deep broken jaw, segmented spine and closely worked arch balance simpler hanging bones."
   },
   {
    "render": 4,
-   "score": 95,
-   "says": "Good rib breaks, individual rope twists, varied sewn panels and an occupied cook yard. The ribs are unusually clean near the ground."
+   "score": 96,
+   "says": "Split ribs, wound lashings and netted cuts match the density of the study."
   },
   {
    "render": 5,
-   "score": 96,
-   "says": "Woven pattern follows the bent rafters, with close cord and beam detail and stores clear of the aisle."
+   "score": 95,
+   "says": "Patterned weave and timber joints overhead, working space between bedding and hearth."
   },
   {
    "render": 6,
-   "score": 94,
-   "says": "Detailed jaw and netting. The spine disappears through the roof skin and the hide joins look printed beside the fibrous arch."
+   "score": 96,
+   "says": "Fine cracked bone, graduated sockets and crossed rushes hold up close."
   },
   {
    "render": 7,
    "score": 95,
-   "says": "Dense bindings, tooth strands and well placed supplies. Little erosion or dirt at the lower door and rib."
+   "says": "Detailed binding and stitched patches, though ornaments have fewer small branches and the reed ends simplify."
   }
  ],
  "squares": [
@@ -86,14 +86,14 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Tethered pelt beside drying rails",
+   "shows": "Pelt laced on poles by shore, skull behind reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Bone crest over hide on far bank",
+   "shows": "Ribs and knobbled backbone over hillside",
    "wrong": [],
    "small": []
   },
@@ -149,7 +149,7 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Three roof poles and bone tips",
+   "shows": "Fork tops and spine tips",
    "wrong": [],
    "small": []
   },
@@ -179,14 +179,14 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Tiered thatch and crossed poles",
+   "shows": "Layered thatch and narrow gap up to spine",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Awning beneath ribbed roof",
+   "shows": "Woven lean-to on posts beneath rib roof",
    "wrong": [],
    "small": []
   },
@@ -228,81 +228,79 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Lashed poles and hanging cuts",
+   "shows": "Top rail and red hanging cuts",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "End post beside spiked rib",
-   "wrong": [
-    "Between the left pale rib and the rush arch the diagonal spine vanishes into the leather, leaving a staircase of isolated spike tips through intact hide."
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A3",
-   "shows": "Spine end over bundled arch",
+   "shows": "Spurred neck segments over arched roof",
    "wrong": [],
    "small": [
-    "End grain of crest bundle converges to a single point"
+    "Several consecutive tall spurs have a similar taper and spacing."
    ]
   },
   {
    "render": 3,
+   "square": "A3",
+   "shows": "Last spurs and ridge lashings over charm rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "A4",
-   "shows": "Upper fork of second rack",
+   "shows": "Trees and crossed rack tips",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Fish rails beside cracked snout",
+   "shows": "Small drying rack and netted cuts behind snout",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Horn and bound rush jamb",
+   "shows": "Crown horns by rope bound rib and reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Hung teeth over patched door and pull",
+   "shows": "Patchwork door, bone strings and right rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Rack over baskets by awning",
+   "shows": "Rack and fish trap beside pots under awning",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Lower jaw and loose straw",
+   "shows": "Jaw tip and upward teeth in dirt",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Jaw hinge beside tied reeds and scraps",
+   "shows": "Jaw edge, reed roll and bone chips",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Bones and stones scattered before door",
+   "shows": "Bones and scattered stones at doorway",
    "wrong": [],
    "small": []
   },
@@ -316,28 +314,28 @@
   {
    "render": 4,
    "square": "A1",
-   "shows": "Stitched irregular patches behind rib",
+   "shows": "Stitched hide joins across rib gap",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Roof hide between bent ribs",
+   "shows": "Thinner ribs over patched wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Spine points above tent",
+   "shows": "Spurs running down the ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Tied fork with hanging meat",
+   "shows": "Pole lashings and meat loops",
    "wrong": [],
    "small": []
   },
@@ -351,23 +349,21 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "Splintered rib in front of wall",
+   "shows": "Split rib between slim poles and heavy lashings",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Cooking tripod under open ribs",
+   "shows": "Pot slung over fire between tripod legs",
    "wrong": [],
-   "small": [
-    "Coils around successive ribs are unusually uniform"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Netted haunches over rack feet",
+   "shows": "Netted meat over rack feet and tied reeds",
    "wrong": [],
    "small": []
   },
@@ -432,7 +428,7 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "Open view of cookfire and ribs",
+   "shows": "Tail arch, drying rack foot and herb jar",
    "wrong": [],
    "small": []
   },
@@ -499,25 +495,21 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "Curing cuts in nets and strips",
+   "shows": "Rack ties and red cuts behind neck",
    "wrong": [],
-   "small": [
-    "Several round cuts share the same silhouette"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Bone pegs beside rib",
-   "wrong": [
-    "Between the left pale rib and the rush arch the diagonal spine vanishes into the leather, leaving a staircase of isolated spike tips through intact hide."
-   ],
+   "shows": "Jagged spur tips against bent hide roof",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Crossed reed fibres and bone charms",
+   "shows": "Loose charm strings and bound arch",
    "wrong": [],
    "small": []
   },
@@ -531,23 +523,25 @@
   {
    "render": 6,
    "square": "B2",
-   "shows": "Horn spur against hanging meat",
+   "shows": "Neck root nested between skull prongs",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Horn tip and reed arch",
+   "shows": "Short horn beside bundled arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Scattered dark stitches and charm strand",
+   "shows": "Seam rows and crossbars against hide",
    "wrong": [],
-   "small": []
+   "small": [
+    "Stitches are very regular dashes in groups."
+   ]
   },
   {
    "render": 6,
@@ -559,28 +553,30 @@
   {
    "render": 6,
    "square": "C2",
-   "shows": "Fangs around open jaw",
+   "shows": "Tooth row and open jaw",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Jaw hinge next to reed roll",
+   "shows": "Jaw hinge obscuring end of reed roll",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Tied bundle and door edge",
+   "shows": "Left bundle and foot of door frame",
    "wrong": [],
-   "small": []
+   "small": [
+    "End grain of the tied reeds converges to a single point."
+   ]
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Hanging crossbones over tooth swag",
+   "shows": "Strung knuckles and teeth above arch",
    "wrong": [],
    "small": []
   },
@@ -594,7 +590,7 @@
   {
    "render": 7,
    "square": "A3",
-   "shows": "Tied forks and curing meat",
+   "shows": "Three lashed forks and rows of hung cuts",
    "wrong": [],
    "small": []
   },
@@ -608,7 +604,7 @@
   {
    "render": 7,
    "square": "B1",
-   "shows": "Arch ties and patch joins",
+   "shows": "Door patches, tooth strand and cane frame",
    "wrong": [],
    "small": []
   },
@@ -622,33 +618,31 @@
   {
    "render": 7,
    "square": "B3",
-   "shows": "Trap and pelt behind rib",
+   "shows": "Fur stretched behind rib, netted hams, trap",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Pots in front of woven lean-to",
+   "shows": "Lidded pots and hanging bag under awning",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Stitched hide and buried jamb",
+   "shows": "Rope hem above earthen sill",
    "wrong": [],
-   "small": [
-    "Stitch rows at the door base look flush with the leather."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Reed bundle against wall",
+   "shows": "Right bundle under cross rail",
    "wrong": [],
    "small": [
-    "Roll end has a conspicuously radial pattern"
+    "Fan of lines across bundle cap rather than individual reed ends."
    ]
   },
   {

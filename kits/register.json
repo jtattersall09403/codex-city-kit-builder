@@ -1029,15 +1029,13 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 16 of 17 studies equalled, docs/identities/woven-floating/handover.md",
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 17 of 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 95.7,
-    "passed": 16,
+    "is": 95.9,
+    "passed": 17,
     "of": 17,
     "unread": [],
-    "short": {
-     "leviathan-camp": 94
-    },
+    "short": {},
     "from": "cities/show-woven-floating",
     "at": "2027-01-02"
    }
@@ -1162,15 +1160,13 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 16 of 17 studies equalled, docs/identities/woven-floating/handover.md",
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; 17 of 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 95.7,
-    "passed": 16,
+    "is": 95.9,
+    "passed": 17,
     "of": 17,
     "unread": [],
-    "short": {
-     "leviathan-camp": 94
-    },
+    "short": {},
     "from": "cities/show-woven-floating",
     "at": "2027-01-02"
    }

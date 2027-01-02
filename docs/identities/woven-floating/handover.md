@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Sixteen of seventeen passed. The camp remains. Forty handover pictures are in draft/pictures.
+2 January 2027. All seventeen passed. Final layout and cold checks in progress. Forty handover pictures are in draft/pictures.
 
-In hand, The camp comparison is cut. The corrected views and old verdicts are in draft/pictures and draft/seen.json. Next review thirteen views independently and test the new window backing and walkway.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next verify the window returns and shell jetty in the full layout and finish the cold review.
 
 ## For the lead
 
@@ -25,7 +25,7 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
 | BasketRoom | 97, 97.33 | see studies/close | passed |
-| leviathan-camp | 94, 95 | neck under hide | short |
+| leviathan-camp | 96, 96.33 | see studies/close | passed |
 | tower-and-shell | 96, 96.92 | see studies/close | passed |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |

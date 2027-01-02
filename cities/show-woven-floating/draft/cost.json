@@ -3193,7 +3193,7 @@
 "big": true
 },
 "ARGWfFamilyHome": {
-"triangles": 16238,
+"triangles": 16366,
 "sheets": [
 "WrFibre",
 "WrPane"
@@ -3583,7 +3583,7 @@
 "radius": 45.7
 },
 "ARGWfHuntersHut": {
-"triangles": 12731,
+"triangles": 12795,
 "sheets": [
 "WrFibre",
 "WrPane",
@@ -5108,7 +5108,7 @@
 "big": true
 },
 "ARGWfShellDome": {
-"triangles": 16276,
+"triangles": 16404,
 "sheets": [
 "WrFibre",
 "WrPane",
@@ -5150,17 +5150,17 @@
 "radius": 99.1
 },
 "ARGWfShellPlank": {
-"triangles": 2548,
+"triangles": 2590,
 "sheets": [
 "WrFibre",
 "WrWood"
 ],
 "middle": [
-423.4,
+423.1,
 277.8,
 -18.3
 ],
-"radius": 230.1,
+"radius": 237.5,
 "big": true
 },
 "ARGWfShellRoom": {
@@ -5449,7 +5449,7 @@
 "radius": 59.9
 },
 "ARGWfStrawTower": {
-"triangles": 36219,
+"triangles": 36411,
 "sheets": [
 "WrFibre",
 "WrPane",
