@@ -13831,6 +13831,19 @@
   ],
   "piece": "reed_mat"
  },
+ "ARGXanRevetment1C9D": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetment1C9D.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   0,
+   210,
+   7,
+   84
+  ],
+  "piece": "revetment"
+ },
  "ARGXanRevetment20A2": {
   "model": "Argonia\\Xanmeer\\ARGXanRevetment20A2.nif",
   "sig": "STAT",
@@ -13909,19 +13922,6 @@
   ],
   "piece": "revetment"
  },
- "ARGXanRevetment60EA": {
-  "model": "Argonia\\Xanmeer\\ARGXanRevetment60EA.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -10,
-   -1,
-   210,
-   8,
-   83
-  ],
-  "piece": "revetment"
- },
  "ARGXanRevetment60F9": {
   "model": "Argonia\\Xanmeer\\ARGXanRevetment60F9.nif",
   "sig": "STAT",
@@ -13987,6 +13987,19 @@
   ],
   "piece": "revetment"
  },
+ "ARGXanRevetmentA20B": {
+  "model": "Argonia\\Xanmeer\\ARGXanRevetmentA20B.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -10,
+   -1,
+   210,
+   8,
+   84
+  ],
+  "piece": "revetment"
+ },
  "ARGXanRevetmentA611": {
   "model": "Argonia\\Xanmeer\\ARGXanRevetmentA611.nif",
   "sig": "STAT",
@@ -13997,19 +14010,6 @@
    419,
    7,
    59
-  ],
-  "piece": "revetment"
- },
- "ARGXanRevetmentA94A": {
-  "model": "Argonia\\Xanmeer\\ARGXanRevetmentA94A.nif",
-  "sig": "STAT",
-  "obnd": [
-   0,
-   -10,
-   0,
-   210,
-   7,
-   83
   ],
   "piece": "revetment"
  },

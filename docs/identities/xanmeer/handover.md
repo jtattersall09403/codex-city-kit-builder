@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All thirteen reservoir ownlook views pass. Do the nine-angle closeup. Redraw the lower gallery at the same camera with Cycles to show the submerged treads, plus the new quay and pit views.
+**In hand** — All 1,716 models rebuilt with quarry and tide fixes. Read new progress views, pack the revised scenes and keep the middle closeup in studies/close/reservoir.json.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
