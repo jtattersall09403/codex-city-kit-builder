@@ -1,12 +1,12 @@
 # Handover: xanmeer
 
-**In hand** — R14 in wells.py, engines.py, mural.py and reservoir.py. Full-width stair profile and exterior niches built as meshes. Check each view, records and budget before the next comparison.
+**In hand** — R14 records clear. Read the three repaired views from draft/seen.json, then review R14 stairs, island and mechanism. Full build still running.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
 The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
 
-The last full walk covered 11,834 exterior points and all nine rooms with no faults. Check again after the last mural changes.
+The last full walk covered 11,675 exterior points and all nine rooms with no faults. Check again after the stair changes.
 
 ## What there is
 
@@ -46,14 +46,17 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 - **middle-street** Both mats and the bed lip have goods. Staggered flags, dressed stalls and oven rebuilt. First revised walk cleared the hanging solids and invisible floor.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
 
-## What is left, worst first
+## The deep ruin
 
-**Deep ruin.** The list in requirements.md has working examples in reservoir.py. See mural.py, pictures.py, wells.py and engines.py in the ruin kit and hydraulics.py in the drowned kit. Run alternates.py in cities/show-xanmeer to test unplaced variants. The build writes their names in draft/alternates.json.
+`cities/show-xanmeer/reservoir.py` joins the island to WellStair and GateRoom. Approach from the boat, climb the side flight and enter through the pierced stone eye. Follow both stair flights to the grille at the foot. The channel beyond the control ledge passes under the gate to an air well. A side outlet leads to the round cistern.
 
-## Other things owed
+- `wells.py` supplies the platforms and iris. `mural.py`, `pictures.py` and `marks.py` make the reliefs and signs. `engines.py` supplies moving gear and fixed bearings. These five live in the ruin kit.
+- `hydraulics.py` in the drowned kit supplies the sluice, diversion trough, tank, short cut and screened openings.
+- `cities/show-xanmeer/alternates.py` supplies unplaced alternatives. The build writes 69 entries to `draft/alternates.json`. See the kit use pages for the pivots and paired states.
 
-- Refresh coverage and have the replacement camp, quarry and reservoir pictures read. Check whole export and explore the doors.
-- The lead holds the merge.
+## Remaining checks
+
+Keep the middle comparison, read the replacement views, check the export and finish the full walk.
 
 ## What failed, so do not try it again
 
@@ -105,8 +108,4 @@ python tools/handover.py check show-xanmeer
 - Merge only after review. The earlier pause and later restart conflicted. I followed the last dated instruction in orders.md and worked on the lane branch.
 - Keep the moving pieces separate. The demonstration shows one pose. Scripts, triggers, sound, damage and changes of water belong to the place. Kit coordinates and the working travel of each part are recorded in the two use pages.
 - An exposed axle needs a real shaft. craft.pin draws the ends because it is meant for a buried shank. I used engines.spindle for the free parts and left shared craft unchanged so nails in all the other kits do not acquire hidden geometry.
-- A warning in the IdolHall preview comes from kits/core/lite/inside.py:42 drawing a zero-area side on a measured furnishing stand-in. The hall meshes have finite coordinates. Skip degenerate sides in the shared preview when convenient.
-
-Merge is reserved for the lead. All original rows now pass.
-
-WaterHall review can warn of an invalid divide in `mesh.planar`. Running with `-Werror::RuntimeWarning` traces this to a degenerate side of a measurement block from `Inside.furnish` in kits/core/lite/inside.py. The preview drops zero-area triangles. The kit geometry checked finite. A shared fix could skip collapsed edges before computing UVs. Left the shared renderer unchanged because these preview blocks are outside the export.
+- The preview can report an invalid divide in `mesh.planar` on a zero-area side of a measured furnishing block in `kits/core/lite/inside.py`. The renderer drops the collapsed triangles. The kit geometry checked finite. I left this shared code unchanged. A shared fix could skip collapsed sides before computing UVs.

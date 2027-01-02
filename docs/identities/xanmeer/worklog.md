@@ -215,3 +215,4 @@
 - Corrected the quay and quarry surfaces at 240 more triangles. No change to the study cameras or room geometry. All 534 large references still covered.
 - R12 whole 95, 94, 94. Keep 94 with mean 94.67, the lower of the two at 94. All three note uniform stairs. The split ends on the outside of the rail are hidden from above. Change method to jointed battered full-width nosings.
 - The next pass uses a dark joint under three independently chipped blocks per tread. Give leaves an inset stalk and bring each fork into the branch. The sheave now has distinct rims, axle and track. Separate four terrace bays with supported lintels. R12 main check passed both stages.
+- The full Cycles view resolves the forepool floor, reflections and the ends of both cheeks without changing exposure, water level or any exported part. The quarry and quay now have distinct beds. Pack of all scenes completed cleanly.
