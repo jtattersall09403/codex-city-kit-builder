@@ -222,3 +222,4 @@
 - The full gate room and the close angle on its sheave each received 95. Record all six views together with their original reader rows and image hashes.
 - The changed rail touches the outside view as well. Its new reading clears all three approaches. The full build writes 1,730 models, 2,375,905 triangles and 1,289 exterior placements.
 - The lower stair detail now scores 98. The register check reports zero faults. Other checks confirm furnishings, takeable items, surface sources and no shared changes outstanding.
+- R15 readings 94, 95, 95. Keep 95 with the lower tied mean, 95.83. All fifteen own views at least 95. The last reading notes minor wear and block detail at the quay cap, gallery and outer stair flank. Four reservoir door transitions clear on the rebuilt pack.

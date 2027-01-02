@@ -10,192 +10,196 @@
   "reservoir-up-the-steps.jpg",
   "GateRoom-the-cistern.jpg",
   "GateRoom-the-throat.jpg",
-  "WellStair-from-the-upper-rail.jpg"
+  "WellStair-from-the-upper-rail.jpg",
+  "WellStair-at-the-lower-newel.jpg",
+  "GateRoom-above-the-gauge.jpg"
  ],
  "renders_sha": [
-  "0a41fe311c047a9f433773a1fc81e4d93503843a60a8bd900ed459cf25c4786a",
-  "30471c14dc3b35346800fd223216b65be01eb62ecab3527c4873394210342750",
-  "9f88e28d2049a8d29c957472a358f9c489858a8436f44c9b47f9aa8863062f63",
-  "b6d7d0f43826f9ee026c6f3fa3ba6157323a14b7aec4343215e5c9ac43d4e535",
-  "c32662177c28ec9ed286d21b362833f23b3d1ccf02ea471333985b1eff7b230a",
-  "e753785a56323cbbb356faf327769b3a9bfe0c9eb8bdd8e8246f4df3987a7f64",
+  "98148cca2c4e55c67da10a36cd41fe126480f48c2b7fd3709ed67edf2c089d85",
+  "ccdebf8c19e061d06ef6d775dffa87097982b28d61ec2a7d23495e5b3160a2b8",
+  "7aaf411794e7be0d9d465df5beef2403eed833223499f18c2c3353eca795fc5f",
+  "1d79ec5dec32ad7d115cac8719abf9c4a3fb4e25cb81f651dcf0901fff68fdb1",
+  "1b9d511683d87a75d6745f42a797fb0093c74e76fcee28f8d9c8884cadce3b41",
+  "dce4013433cca3b22acc8197b568ad57584b91eabdf48f502504f3b3fda8d8dd",
   "b1eef4c939a6441eed5c6e51433f84d5719801a13bc5e189521ece3d2d8a1460",
-  "9c51aeed5e4be47b27852340a1c3a3ef26205af7023121ff0e99195919ad81dd",
-  "77a61f5b51823a89425df798d805cc8a7749130c4e177fb36c9b6513411a8697"
+  "8e6e3eb8dedbf3e67daf9cb2de3d802184375e290674a03917a6bf0486bd2b3d",
+  "b885d7d4584c92400394eaa63e116b542e8df794646854122285c402b3b1473f",
+  "4038bc339b0d4d861c32631a1e98ef84e7c8739a521257f0df808b91810efdd6",
+  "75b653597cf2dd88f8ea4ef1cf28dd435f65ef631737172aae7db32b9680dd52"
  ],
  "whole": {
-  "score": 94,
-  "says": "The eye, landing, boat and tiers read clearly together. The interior reliefs and mechanism have substantial depth. Repeated masses of growth on the terraces, broad areas of uniform stone wear and the sparse branching of the tree leave less fine variation than the study."
+  "score": 95,
+  "says": "The three spaces carry comparable depth from quay to tower, down the stair and through the gate machinery. Carved door furniture, veined leaves and chain fittings are particularly rich. The long stair cheek and some gallery shafts lack the surrounding masonry detail, and paint loss and chipped edges are less varied at the quay."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Quay block with worn meander, red band and leafy tendril growing down the cap.",
+   "shows": "Quay end with a chipped slab cap, painted meander and vines spilling over the band.",
    "ours": [
     0,
-    6.2,
+    6,
     2,
     10
    ],
    "render": 1,
-   "there": "Raised turn of green stone under a striped cap with intertwined roots and fern strands.",
-   "says": "Ours has deep relief and convincing root crossings. The study has finer paint losses and more varied chips along the cap.",
-   "score": 93
+   "there": "Thick overhanging slab, raised green key and red stripe with woody roots looping down across the face.",
+   "says": "Ours has good root depth. The study has broken cap corners, much finer paint loss and trailing leaves of varied size where ours has a flattened mat.",
+   "score": 89
   },
   {
    "square": "A2",
-   "shows": "Left terraces with inset openings, successive projecting courses and growth in the cracks.",
+   "shows": "Terraced flank with recessed bays, painted courses, broken parapets and plants in joints.",
    "ours": [
     0,
-    3.6,
+    3,
     4,
-    6.3
+    7
    ],
    "render": 1,
-   "there": "Battered terraces with serpent piers, recessed glyph bands, a stair and thick planting along the ledges.",
-   "says": "Ours has more carved signs. Repeating clumps and long uninterrupted wall faces give less depth between the piers than the study.",
+   "there": "Setbacks with carved lintels, animal reliefs, planted piers and a long stair across one bay.",
+   "says": "Ours adds carving and deep recesses. The uninterrupted triangular stair cheek is conspicuously bare beside the study's varied block courses.",
    "score": 94
   },
   {
    "square": "A3",
-   "shows": "Entry with a deeply ringed eye, serpent relief doors, tiered piers and a bowl on top.",
+   "shows": "Entry tower with an eye framing a deep opening, carved paired doors, flared piers and layered caps.",
    "ours": [
-    1.3,
-    0.5,
-    8.4,
-    9.5
+    1,
+    0,
+    8,
+    10
    ],
    "render": 6,
-   "there": "Segmented eye above a pierced balcony, framed serpent plaques, paired raised beasts, waves and ring pulls.",
-   "says": "The study has more broken edges around the crown. Ours has exceptional depth in the opening and more layers of door hardware and carving.",
+   "there": "Segmented eye surround, deep soffit, fretted canopy and raised bird doors with ring pulls between serpent piers.",
+   "says": "Ours gives the portal equal depth and more layers of carving and hardware, with a little less erosion across the upper face.",
    "score": 98
   },
   {
    "square": "A4",
-   "shows": "Outer retaining wall with stepped corner, eroded coloured bands and growth down to its foot.",
+   "shows": "End of outer retaining wall, sloping split courses striped in red with ragged green edges.",
    "ours": [
-    6.6,
+    7,
     4,
-    9.4,
-    6.5
+    10,
+    7
    ],
    "render": 1,
-   "there": "Projecting corner piers with inset snakes, two patterned friezes and plants hanging over the bottom courses.",
-   "says": "Ours is richer in relief and setbacks. The study has more variation in how growth and staining meet the blocks.",
+   "there": "Low patterned foundation, hanging growth, projecting returns and sloped wall with glyphs.",
+   "says": "Ours has more relief and comparable density. Growth bunches along one level and the study has more distinct tide staining on the masonry.",
    "score": 96
   },
   {
    "square": "B1",
-   "shows": "High gallery with corbelled banded pillar, open rail and patterned masonry.",
+   "shows": "Gallery with deep door reveals, banded square columns, projecting capital courses and pierced stone rail.",
    "ours": [
-    2.5,
-    0.7,
-    5,
-    7.2
+    2,
+    0,
+    6,
+    7
    ],
    "render": 5,
-   "there": "Jointed shaft with stepped collars, carved base, striped beam, open rail and hanging roots.",
-   "says": "The study has more irregular wear and deeper corbels. The relief on two faces and the small signs along our beam bring comparable detail.",
-   "score": 95
-  },
-  {
-   "square": "B2",
-   "shows": "Tree crown carved across slabs, branching to individual clusters of veined leaves.",
-   "ours": [
-    4.3,
-    2.7,
-    7,
-    5.1
-   ],
-   "render": 5,
-   "there": "Thick forked limbs with clusters of deeply projecting leaves marked by dark veins across turquoise panels.",
-   "says": "The study has finer taper and small branching twigs connecting leaves. Several of ours appear suspended clear of the limbs, with similar leaf outlines repeated throughout.",
-   "score": 90
-  },
-  {
-   "square": "B3",
-   "shows": "Suspended pulley with heavy housing, separate wheel rims and linked chain under the beams.",
-   "ours": [
-    1.8,
-    1.3,
-    3.3,
-    4.2
-   ],
-   "render": 3,
-   "there": "A spoked pulley on a projecting shaft with bolted wall plate, paired chains and suspension eyes.",
-   "says": "Our individual links and fasteners read well. The study separates the chain track, rims and bracket more clearly and gives the metal more varied wear.",
+   "there": "Tall coursed pier, layered bands, relief base and open rail under a planted roof edge.",
+   "says": "The study varies the depth of the capitals and breaks up the pier and rail edges with pigment loss and moss. Our pale shaft and coping have longer uniform stretches.",
    "score": 92
   },
   {
-   "square": "B4",
-   "shows": "Raised open jaw with teeth and eye above curled water and flowering reeds.",
+   "square": "B2",
+   "shows": "Upper tree carving in separated stone registers with spreading twigs and clusters of individual leaves.",
    "ours": [
-    4.8,
-    1.3,
+    5,
+    0,
+    9,
+    4
+   ],
+   "render": 9,
+   "there": "Incised branches and strongly projecting leaves with individual veins across horizontal panel joints.",
+   "says": "Comparable carving detail. Ours has deeper leaf edges, the study has more independent fine branch tips.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "Ceiling pulley in stepped stonework, twin chains beside gauge and plants.",
+   "ours": [
+    2,
+    2,
     7,
-    4.2
+    8
+   ],
+   "render": 11,
+   "there": "Double rimmed pulley with a projecting axle, linked chains and a carved weight beneath a planted beam.",
+   "says": "Ours has individual fittings, rims and chain links at least as rich as the study. The beam seat is simpler.",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "Toothed serpent relief, striped with paint and bordered by wave curls and reed heads.",
+   "ours": [
+    3,
+    1,
+    7,
+    4
    ],
    "render": 3,
-   "there": "Layered jaw with pointed teeth, iris, applied scales, curled wave bands and raised reed heads.",
-   "says": "Ours has deeper overlapping forms and additional eye and scale details. The study has more abrasion across the coloured surfaces.",
+   "there": "Striped reptile, individual teeth, chevrons and several relief layers of reeds and rolling water.",
+   "says": "More individual modeled pieces in ours, with less abrasion along the bright paint edges.",
    "score": 98
   },
   {
    "square": "C1",
-   "shows": "Descending stair flight with jointed worn steps, stone posts and sloping balustrade.",
+   "shows": "Flight of worn slab stairs with soft chipped nosings, segmented rail and squared newels.",
    "ours": [
-    1.9,
-    3.4,
-    4,
-    6.5
+    0,
+    2,
+    10,
+    10
    ],
-   "render": 9,
-   "there": "Jointed treads flanked by square uprights, segmented rails and decorated cap posts.",
-   "says": "The study shows individually nicked and rounded nosings. Our steps have similar streaks and straight edges throughout, with abrupt offsets at the rail joints.",
-   "score": 91
+   "render": 10,
+   "there": "Uneven slab joints, bowed and rounded tread lips and open balustrades with mossed handrails.",
+   "says": "Strong wear and depth on each tread. The study has more small corner breaks on the rail caps.",
+   "score": 96
   },
   {
    "square": "C2",
-   "shows": "Gallery wrapping the well below carved roots, with open stone rails, stairs and a lower landing.",
+   "shows": "Root panel above an open gallery with a lower landing and stair returning toward the pool.",
    "ours": [
-    2.4,
-    2.5,
-    8.6,
+    2,
+    2,
+    9,
     9
    ],
    "render": 9,
-   "there": "Two paved levels with open rail, pillars, a side stair and relief roots ending above the landing.",
-   "says": "Comparable depth and richer carving on the gallery edge in ours. Less variation in the repeated paving stains.",
-   "score": 96
+   "there": "Relief roots above a stained flagged landing, patterned rail, stair and lower colonnade.",
+   "says": "Comparable layered depth and a richly cut root fan. Our gallery paving varies considerably across the joints.",
+   "score": 98
   },
   {
    "square": "C3",
-   "shows": "Striped counterweight above the framed side passage, with a graduated stone scale alongside.",
+   "shows": "Low side passage with heavy stone surround, recessed block lining and visible far exit.",
    "ours": [
-    1.4,
-    3.2,
-    3.6,
-    8.7
+    1,
+    1,
+    9,
+    10
    ],
-   "render": 3,
-   "there": "Weight with carved band and metal edging above a stepped lintel, scale with symbols and passage to a banded pipe.",
-   "says": "Our framing and scale add distinct layers and small details. The study has better chipped corners on the weight.",
-   "score": 97
+   "render": 8,
+   "there": "Stepped projecting blocks above serpent jambs, receding bays and a distant stair.",
+   "says": "Our extra jamb reliefs and successive openings give ample depth and the flags carry fine stains and wear.",
+   "score": 99
   },
   {
    "square": "C4",
-   "shows": "Riveted gate leaf, hub, metal straps, built-up stone side pier and paving at the edge.",
+   "shows": "Ribbed metal sluice leaf, crossbar, wheel boss and capped guide pier at walkway.",
    "ours": [
-    4.5,
-    4.1,
-    7,
-    9.4
+    4,
+    4,
+    8,
+    10
    ],
    "render": 3,
-   "there": "Wheel with bolted spokes and stepped hub over braced green panels beside a carved pier.",
-   "says": "Our fasteners and shaped pier have greater depth. The study has more variation in the patina and seams of the gate panels.",
-   "score": 96
+   "there": "Wheel with pinned spokes, bronze rails over green panels and a serpent plaque on the guide.",
+   "says": "Ours has finer spoke fastenings and relief. The study has more panel seams, oxidation variation and wear on the metal rims.",
+   "score": 95
   }
  ],
- "whole_sha": "b7b7351ba9457c223c936cb3a4b806c1e4882804ecf439ea01b2355d77e277b9"
+ "whole_sha": "cea0ce1d7f699b972467e8e11b3f3d500a9a04a90487ac2454652564d8e82027"
 }

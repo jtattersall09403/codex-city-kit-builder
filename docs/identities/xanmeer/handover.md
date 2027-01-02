@@ -1,8 +1,8 @@
 # Handover: xanmeer
 
-**In hand** — All fifteen views clear, including the lower newel at 98. Compare the eleven key angles against reservoir.png. Then keep the median, push the export on passing and run handover check.
+**In hand** — All rows pass. Exporting the reservoir and two rooms, then verify handover, main check and final export reference.
 
-Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
+Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. For the new work use `reservoir`, `WellStair` and `GateRoom` in place of `WaterHall`. Use the default Cycles render for seeing into water.
 
 The latest verified export is e40c1e7c. Restore with `python tools/export.py take show-xanmeer e40c1e7c` in a fresh checkout before editing. The branch continues past that export.
 
@@ -13,7 +13,7 @@ The last full walk covered 10,420 exterior points and all nine rooms with no fau
 - **Three kits on one set of parts**: `kits/xanmeer-stone` (towns that are lived in), `kits/xanmeer-ruin` (wild and broken), `kits/drowned-xanmeer` (halls under water). Each has a `USE.md` and a `furnish.json`.
 - **Five scenes** in `cities/show-xanmeer` with nine rooms and thirteen furnished open spaces.
 - **The sculpts** are written in code: `kits/xanmeer-ruin/sculpts.py`, baked into `made/` by `kits/core/lite/carving.py`.
-- **A study for every scene and room**: `studies/README.md`. The new deep ruin gets one original study.
+- **A study for every scene and room**: `studies/README.md`. One original triptych covers the island and both rooms.
 - **Water**: `water.json`, 24 spots.
 
 ## Every scene and room
@@ -34,8 +34,9 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | IdolHall | 95 / 95 | passed 1 January, middle of three (95, 95, 94) |
 | QuarryCave | 97 / 97.92 | passed 1 January, middle of three (96, 97, 97) |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
+| reservoir, WellStair, GateRoom | 95 / 95.83 | passed 2 January, middle of three (94, 95, 95) |
 
-`tools/scores.py` counts 11 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its independent reading is recorded above.
+All five scenes and nine rooms clear the bar. The three reservoir spaces share a single study. The middle street has its own reading within stair-street.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 
