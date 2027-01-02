@@ -191,3 +191,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Record the full continuous bark build. The register and draft record 3649772 triangles. Cost, register and 49 tests passed. Next draw the bank at full resolution.
 - Publish the continuous bark closeup. The new bank picture and the previous feedback are in progress/views and draft/seen.json. Next independent readings before handover.
 - Record the clear cold reading for the bank. All 55 pictures have readings in draft/seen.json. The only new note is matching shutter angles on the upper floor. Next verify collision, layout and handover.
+- Divide the bearing at a shared ring into five to seven roots. The bank view scored 92 because the feet were fused. In lake.py each sector now follows its own curved path from the trunk to the mud. The four versions have 2272 to 2464 triangles. Next check the forks in the packed bank view.

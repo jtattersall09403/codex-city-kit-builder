@@ -22,8 +22,6 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
     # splitting the buried part at the same interval as the visible bark.
     levels = np.unique(np.clip(np.r_[foot,-.53,-.18,.14,.47,.87,1.3,
                     np.linspace(1.78,top-.87,5),top-.64,top-.17,top],foot,top))
-    if buttressed and not down:
-        levels = np.unique(np.r_[levels, np.linspace(max(foot,-.24),min(top,2.34),14)])
     a,t = np.meshgrid(np.linspace(0,math.tau,sides+1),(levels-foot)/(top-foot))
     z = foot+(top-foot)*t
     b = a+.052*np.sin(z*1.3+seed)
@@ -70,8 +68,51 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
         colour *= 1-stain[...,None]*np.array([.25,-.23,.56])
         colour *= 1-(knee*(1-flutes))[...,None]*.53
         colour += (flutes*stain*(.5+.5*np.sin(18*a+z*17)))[...,None]*np.array([.19,.21,.025])
-    m.grid(BARK.mat,P,uv,colour)
-    for j in (0,-1):
+    if buttressed and not down:
+        # Split one ring into sectors. At the crotch neighbouring roots
+        # share the radial seam all the way to the centre of the trunk.
+        cut = int(np.argmin(abs(levels-1.30)))
+        m.grid(BARK.mat,P[cut:],uv[cut:],colour[cut:])
+        edges = np.rint(np.linspace(0,sides,count+1)).astype(int)
+        hub = V(0,0,levels[cut])
+        for i,(lo,hi) in enumerate(zip(edges,edges[1:])):
+            rim = P[cut,lo:hi+1]
+            cap = np.vstack([rim,(rim[-1]+hub)/2,hub,(rim[0]+hub)/2,rim[0]])
+            n = len(cap)
+            theta = (lo+hi)*math.pi/sides
+            u = V(math.cos(theta),math.sin(theta),0)
+            v = np.cross(Z,u)
+            phi = (np.arange(n)-(hi-lo)/2)*math.tau/(n-1)
+            reach = g.uniform(1.46,2.78)
+            bend = g.uniform(-.62,.62)
+            knee = g.uniform(-.14,.27)
+            width = g.uniform(.41,.61)
+            skin,tex,tone = [],[],[]
+            for f in np.linspace(1,0,12):
+                # Keep the outside facing the same way as the bark above.
+                h = levels[cut]*(1-f)-.38*f**4
+                C = u*r*(.68+(reach-.68)*f**1.46)+v*r*bend*np.sin(4*f)+Z*h
+                lobe = 1+.09*np.cos(3*phi+6*f)+.08*np.sin(2*phi-5*f)
+                size = r*width*(1-.43*f+.12*np.sin(7*f+i))*lobe
+                q = C+size[:,None]*(1.14*np.cos(phi)[:,None]*u+.87*np.sin(phi)[:,None]*v)
+                q[:,2] += (knee+.088*np.cos(phi))*math.sin(math.pi*f)
+                mix = min(1.,f*2.75)
+                mix = mix*mix*(3-2*mix)
+                skin.append(q*mix+(cap-Z*(levels[cut]-h))*(1-mix))
+                tex.append(np.stack([q[:,2]/BARK.metres+.21*seed,
+                              (np.arange(n)+lo)*2/sides+.113*seed],-1))
+                wet = np.exp(-((q[:,2]-.24+.17*np.cos(3*phi+seed))/.55)**2)
+                c = (.83+.24*np.cos(phi)+.13*np.sin(phi*4+f*3))[:,None]
+                tone.append(c*(1-wet[:,None]*np.array([.37,.03,.61])))
+            tex[-1][:len(rim)] = uv[cut,lo:hi+1]
+            tone[-1][:len(rim)] = colour[cut,lo:hi+1]
+            skin.insert(0,skin[0]+Z*(foot+.38))
+            tex.insert(0,tex[0]+np.array([(foot+.38)/BARK.metres,0]))
+            tone.insert(0,tone[0]*.46)
+            m.grid(BARK.mat,skin,tex,tone)
+    else:
+        m.grid(BARK.mat,P,uv,colour)
+    for j in ((-1,) if buttressed and not down else (0,-1)):
         hub = P[j,:-1].mean(0)
         for p,q in zip(P[j],P[j,1:]):
             m.tris(WOOD.mat,[hub,p,q] if j else [hub,q,p],
