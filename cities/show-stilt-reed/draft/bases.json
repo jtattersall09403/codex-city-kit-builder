@@ -191,6 +191,18 @@
    382
   ]
  },
+ "ARGSrdLakeLeg60x2Back": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x2Back.nif",
+  "sig": "STAT",
+  "obnd": [
+   -112,
+   -111,
+   -210,
+   97,
+   107,
+   382
+  ]
+ },
  "ARGSrdLakeLeg60x2": {
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x2.nif",
   "sig": "STAT",
@@ -200,6 +212,42 @@
    -211,
    97,
    107,
+   382
+  ]
+ },
+ "ARGSrdLakeLeg60x3Back": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x3Back.nif",
+  "sig": "STAT",
+  "obnd": [
+   -109,
+   -93,
+   -210,
+   109,
+   106,
+   382
+  ]
+ },
+ "ARGSrdLakeLeg60x0Back": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x0Back.nif",
+  "sig": "STAT",
+  "obnd": [
+   -103,
+   -102,
+   -210,
+   101,
+   110,
+   382
+  ]
+ },
+ "ARGSrdLakeLeg60x1Back": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x1Back.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -87,
+   -210,
+   111,
+   96,
    382
   ]
  },
@@ -11639,52 +11687,28 @@
    2
   ]
  },
- "ARGSrdDHutHighOverA": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighOverA.nif",
+ "ARGSrdDHutHighBlankA": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHutHighBlankA.nif",
   "sig": "STAT",
   "obnd": [
-   -25,
-   -43,
-   -34,
-   28,
-   35,
-   9
-  ]
- },
- "ARGSrdDHutHighThrownA": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighThrownA.nif",
-  "sig": "STAT",
-  "obnd": [
-   -16,
-   -23,
-   0,
-   16,
-   23,
-   7
+   -63,
+   -24,
+   27,
+   8,
+   24,
+   37
   ]
  },
  "ARGSrdDHutHighBlankB": {
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighBlankB.nif",
   "sig": "STAT",
   "obnd": [
-   -17,
-   -21,
-   0,
-   17,
-   21,
-   6
-  ]
- },
- "ARGSrdDHutHighBlankF": {
-  "model": "Argonia\\StiltReed\\ARGSrdDHutHighBlankF.nif",
-  "sig": "STAT",
-  "obnd": [
-   -20,
-   -17,
-   -1,
-   19,
-   17,
-   10
+   -63,
+   -24,
+   28,
+   34,
+   24,
+   37
   ]
  },
  "ARGSrdDHutHighSkin": {
@@ -15123,11 +15147,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDInkHouseChartBack.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
+   -52,
    -14,
    64,
-   43,
-   0,
+   52,
+   15,
    124
   ]
  },

@@ -2,7 +2,7 @@
 
 All 25 studies passed before cold review. The follow-up reader passed the roof at 96 and found the awning rail at 92. The guard bedding at 90, rear roots at 91 and shop chart at 88 have new work for review.
 
-In hand, Both tests in tests/test_stilt_reed.py pass. The second reader found no broken pictures on the repaired set. The two small remaining points are answered under Cold review. The isolated checker passed before the latest chart and bedding changes. Next check the cost and draw four final changes then rerun both gates.
+In hand, The revised guard quilts, awning, chart and rear roots are written in draft with 130 distant models. Only the added rear root variants still need picture coverage. Next draw four changed views, update lake camera coverage and get fresh readings.
 
 ## For the lead
 
