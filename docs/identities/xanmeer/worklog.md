@@ -213,3 +213,4 @@
 - Carry level ground one full game sample beyond the paved curb, so coarse terrain cannot poke through the flags. Give high water a dedicated pale joint over a dark course. The rough wall had no vertex at that height.
 - Quick shading gave the handover reader a black void in place of water. Use normal see.py with the existing material and the identical camera to make the submerged floor visible. No lighting or viewer edits.
 - Corrected the quay and quarry surfaces at 240 more triangles. No change to the study cameras or room geometry. All 534 large references still covered.
+- R12 whole 95, 94, 94. Keep 94 with mean 94.67, the lower of the two at 94. All three note uniform stairs. The split ends on the outside of the rail are hidden from above. Change method to jointed battered full-width nosings.

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All 1,716 models rebuilt with quarry and tide fixes. Read new progress views, pack the revised scenes and keep the middle closeup in studies/close/reservoir.json.
+**In hand** — R12 combined 94. Replace the WellStair tread faces in wells.py, join twigs in mural.py, split the chain track in engines.py and deepen terrace breaks in reservoir.py. Return the ground and water views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
