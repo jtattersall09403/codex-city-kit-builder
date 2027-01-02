@@ -849,11 +849,11 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     for i, a in enumerate(doors):
         reach = r-T.radius(min(DOOR_H+.36, h*.94))
         d = porch or max(.62, reach+.42)
-        s = spin(a)*(r+(.36 if reach < .5 else .25))
-        hood = mouth(P, d+.3, skin=skin, age=age, seed=seed+40+i)
+        s = spin(a)*(r+(.36 if reach < .5 else .25)+(.46 if skin == "thatch" else .22 if skin == "shell" else 0))
+        hood = mouth(P, d+.3+(.46 if skin == "thatch" else .22 if skin == "shell" else 0), skin=skin, age=age, seed=seed+40+i)
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
-        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
+        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .39 if skin == "thatch" else .32 if skin=="shell" else .09)
     if kind == "quill" and cut >= 1:                       # the lip: a rolled hoop the hides are drawn over and tied down to
         cover.bundle(m, [T.at(q, .84, lift+.02) for q in np.linspace(0, TAU, 41)], .15, P.fibre, tie=.34, sides=8, seed=seed+9, col=P.age(age+.1), rope=.014)
     if top and cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
@@ -878,11 +878,11 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     return m
 
 
-def door_at(r, h, kind, a, porch=None):
+def door_at(r, h, kind, a, porch=None, skin=None):
     """Where a round house's leaf stands: (x, y, 0), and the way it looks."""
     T = Turn(r, h, kind)
     reach = r-T.radius(min(DOOR_H+.36, h*.94))
-    return spin(a)*(r+(.36 if reach < .5 else .25)-SET), a
+    return spin(a)*(r+(.36 if reach < .5 else .25)-SET+(.46 if skin == "thatch" else .22 if skin == "shell" else 0)), a
 
 
 def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, windows=(), bays=None, ribs=None, floor="mat", hoops=3, wall=.24, hole=False, cut=1., lean=0., way=0., flood=0.):
@@ -902,7 +902,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     elif skin == "shell":
         cover.skin(m, S, P.fibre, "mat", inn, wide=.62, col=lambda u, t: np.array((.90, .88, .82))*(.95-.42*t)*(1-.5*max(0, 1-t/.16)), seed=seed)
     else:
-        K.bundled(m, S, inn, P, age, seed, *((.115, .034) if h > 6 else ()), flood=flood, row="reed", ragged=.26 if h > 6 else .12, bare=(2.9, 5.2) if h > 6 else (9, 9))          # a tower's is its own straw, tied as it came
+        K.bundled(m, S, inn, P, age, seed, *((.115, .034) if h > 6 else ()), flood=flood, row="reed", ragged=.26 if h > 6 else .12, bare=(9, 9))          # a tower's is its own straw, tied as it came
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):

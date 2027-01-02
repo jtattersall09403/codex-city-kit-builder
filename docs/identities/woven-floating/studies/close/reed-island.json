@@ -3,169 +3,167 @@
  "study_sha": "bc64744dd599fd73bf949ed61bf4db3375482075c6d77e6812511085d033a5bc",
  "renders": [
   "reed-island-1.jpg",
-  "reed-island-4.jpg",
-  "reed-island-5.jpg",
-  "reed-island-9.jpg"
+  "reed-island-1-left.jpg",
+  "reed-island-1-right.jpg"
  ],
  "renders_sha": [
-  "63ddb5829b7d43c89b69ddec9f99056bdb06f132b138c516fc511bfe10897b90",
-  "3c58f4712d24af5fb5b28e24c8cf94973fecbeaf7aff75b34c9eb7e653b6576f",
-  "9904cf10517378eac3406165e1bd8bc2eb4a53c97bcb5b674264dd1a3af7dc0c",
-  "a4b4a846d6a0e75c7ad35095b3713eb17f0d26a689224fa2ad3b09f44212e33f"
+  "cebf20c75e98cd42e32b379acde822ccf50d776cd73a072a622311b1caac1f50",
+  "8b4b7f3617c00ed3eb3f1822237bb927203a5526822d001eb1c951a29cadc9ee",
+  "eea99a4b0e702fb5056cfa711261d2f3ab45e8ad759a64526a526b4b0d62316b"
  ],
  "whole": {
-  "says": "same village in kind with well made house, mast, boats and lamps; study clearly richer in laid decking, fine reed matting, drapery and uncrowded rafts",
-  "score": 82
+  "score": 96,
+  "says": "Frayed roof layers, elaborate entrance, stocked stalls, lashed hulls and bridges give comparable depth and occupancy. The crop beds and some suspension details fall short."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "sky and far trees",
+   "shows": "Haze and distant palms",
    "ours": null,
    "render": 1,
-   "there": "none: sky and far trees",
-   "says": "only sky and far trees, not counted",
+   "there": "No built subject",
+   "says": "Distant vegetation and sky.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "ritual mast: lashed crossbar, draped nets, strings of shells, stays",
+   "shows": "Stayed mast with slung net and chains of shells on the crosspiece",
    "ours": [
-    3.8,
     0,
-    6.5,
-    5
+    0,
+    1.5,
+    2.6
    ],
-   "render": 4,
-   "there": "mast with yard, stays, nets, cloths and shell strings",
-   "says": "study richer in swagged drapery; ours is clear and well made, nets flat and cloths stiff",
-   "score": 89
+   "render": 3,
+   "there": "Shell strings over mesh and strips of cloth beneath a roped crosspiece",
+   "says": "The net and shells are rich but the study makes the suspension clear. Here the right small spar hangs without a visible tie.",
+   "score": 91
   },
   {
    "square": "A3",
-   "shows": "sky, trees and the top of the thatched cone with finial (left out)",
+   "shows": "High cone with bound tuft",
    "ours": null,
    "render": 1,
-   "there": "none: the thatched cone with finial",
-   "says": "left out on purpose by the builder notes",
+   "there": "No comparison needed",
+   "says": "Cone and finial excluded by the leave.",
    "score": null
   },
   {
    "square": "A4",
-   "shows": "sky and trees",
+   "shows": "Forested hillside",
    "ours": null,
    "render": 1,
-   "there": "none: sky and trees",
-   "says": "only sky and far trees, not counted",
+   "there": "No built subject",
+   "says": "Distant trees and sky.",
    "score": null
   },
   {
    "square": "B1",
-   "shows": "deck edge with posts and ropes, moored reed boat, planter raft, floating lanterns, side of a domed house",
+   "shows": "Slim reed canoe with hooked tips alongside the garden",
    "ours": [
-    0,
-    5.3,
-    3.2,
-    7.4
+    1.9,
+    5.8,
+    8,
+    9.7
    ],
-   "render": 1,
-   "there": "raft tubes, rope fence and a floating lamp",
-   "says": "study richer: moored boat, planter, lamp rafts and house side; ours is plain repeated tubes and one dim lamp float",
-   "score": 80
+   "render": 2,
+   "there": "Upturned ends, layered bundled hull with ties, poles and a lamp",
+   "says": "Individual frayed ends, thick bindings and a fitted interior give at least equal detail.",
+   "score": 100
   },
   {
    "square": "B2",
-   "shows": "domed reed house with arched porch, lashed ribs, on a reed raft with posts, boats, plank bridge, mast foot",
+   "shows": "Low vaulted hut with banded thatch, deep arch and pots on the apron",
    "ours": [
-    8.4,
-    3.4,
-    10,
-    6.6
+    2,
+    2.5,
+    5.8,
+    6.2
    ],
    "render": 1,
-   "there": "dome thatch house with patterned door, boats and racks",
-   "says": "house is well formed with deep thatch; study richer in close weave, lashed ribs, laid deck and plank bridge",
-   "score": 88
+   "there": "Vaulted thatch with a recessed woven door, projecting rim and drying net",
+   "says": "Full depth at the arch and more broken, overlapping straw edges than the study.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "barrel house gable with thick lashed arch, crossed horns, draped cords, deck of laid reed; cone house behind",
+   "shows": "Near gable with crossed sticks, net swags, hanging beads and thick tied surround",
    "ours": [
-    3.8,
-    2.4,
-    6.4,
-    6.6
+    4,
+    2.3,
+    5.9,
+    6.1
    ],
    "render": 1,
-   "there": "longhouse gable with crossed horns, door, nets and rope fence",
-   "says": "study richer in laid reed deck, draped swags and jars at the door; ours deck bare and gable dim",
-   "score": 80
+   "there": "Crossed ridge poles, suspended mesh and shell fringe above a patterned inset door",
+   "says": "Comparable craft in separate lashings and fine hanging strands, with the study swags slightly fuller.",
+   "score": 99
   },
   {
    "square": "B4",
-   "shows": "barrel house side: close reed matting held by a grid of ribs, ridge pole, raft edge",
+   "shows": "Arched house flank with long straw, overlapping ribs and raised spine",
    "ours": [
-    2.6,
-    0.8,
-    7.4,
-    7.8
+    4.5,
+    0.6,
+    9,
+    7
    ],
    "render": 2,
-   "there": "long thatched side with ribs and barred windows",
-   "says": "comparable richness: ours deeper thatch courses, study finer matting grid; ours hem edges ragged",
-   "score": 94
+   "there": "Shingled straw, strapped outer ribs, capped vent and net over window",
+   "says": "Feathered edges and uneven overlaps give as much relief as the study with extra detail in the grille.",
+   "score": 100
   },
   {
    "square": "C1",
-   "shows": "water reeds and water",
+   "shows": "Free standing marsh grass and lily pads",
    "ours": null,
    "render": 1,
-   "there": "none: water reeds and water",
-   "says": "only far plants and water, not counted",
+   "there": "No built subject",
+   "says": "Freestanding water plants with no contact with construction.",
    "score": null
   },
   {
    "square": "C2",
-   "shows": "small reed canoe, corner of a thick reed raft with cut bundle ends, mooring post and rope",
+   "shows": "Lashed raft corner, overhanging straw mat, mooring post and line",
    "ours": [
-    3.5,
-    5.5,
-    6.3,
-    7.3
+    6.6,
+    5.7,
+    10,
+    8.7
    ],
-   "render": 1,
-   "there": "reed boat beside raft tubes",
-   "says": "study richer in cut bundle ends, laid reed deck edge and mooring rope; ours thick uniform tubes crowding each other",
-   "score": 82
+   "render": 2,
+   "there": "Wrapped mooring post and slack line against two courses of tied straw",
+   "says": "Equal depth and visible rope twist. Study has more loose overhang and a clearer shore tie.",
+   "score": 96
   },
   {
    "square": "C3",
-   "shows": "floating lantern on a little raft; planter frame of lashed reed bundles with soil and rows of shoots",
+   "shows": "Float garden with individual cut stems bound together and dense young crop",
    "ours": [
-    5.6,
-    6.4,
+    5.8,
+    6.5,
     10,
-    9
+    9.3
    ],
    "render": 1,
-   "there": "planter frame of bound reed rolls with grass",
-   "says": "study richer: fine bundled frame, dark soil with set shoots, lantern float; ours roll ends are printed discs",
-   "score": 82
+   "there": "Tied frame with cut ends around soil and thin rows of shoots",
+   "says": "Convincing wrapping but coarser stem ends and much sparser, flatter shoots than the study.",
+   "score": 90
   },
   {
    "square": "C4",
-   "shows": "two planter frames of lashed golden reed with soil and crops",
+   "shows": "Second floating plot with broad leafy crop in dark earth behind bound rim",
    "ours": [
-    5.6,
-    6.2,
-    8.6,
-    8.8
+    3.5,
+    7.5,
+    9.6,
+    10
    ],
-   "render": 1,
-   "there": "planter frame with grass",
-   "says": "similar build; study finer reeds and soil with varied crops",
-   "score": 85
+   "render": 3,
+   "there": "Oblique bed behind rushes with narrow dark shoots and a lashed rim",
+   "says": "The rim has substance. The study has fuller overlapping leaf clusters and more variation across the planted surface.",
+   "score": 87
   }
  ],
- "whole_sha": "9e9e6e25553030beba90f46251d7bb0537eeb9d2dd2d0de418bd6eb3ad54c247"
+ "whole_sha": "c2665a78c094c2997d00fa1f5fbbbdd6f79978c340fd041d9e43603cefc86773"
 }

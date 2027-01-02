@@ -130,7 +130,7 @@ def on_wall(m, P, T, a, z, w=.8, l=1.1, tone=(.46, .32, .20), seed=0, off=-.10):
     pelt(m, P, at, w, l, tone, seed, way_)
     for x, y in ((-w*.50, l*.28), (w*.50, l*.28), (-w*.50, -l*.40), (w*.50, -l*.40), (0, l*.50)):          # a peg of bone at each corner of it
         p, o = np.asarray(at(x, y), float), way_(x, y)
-        works.pole(m, p-o*.10, p+o*.07, .013, P.wood, sides=5, seed=seed, col=.8)
+        works.pole(m, p-o*max(.10,abs(off)+.03), p+o*.07, .013, P.wood, sides=5, seed=seed, col=.8)
     for x, y in ((0, l*.49), (w*.42, l*.38), (-w*.42, l*.38), (w*.42, -l*.38), (-w*.42, -l*.38)):
         p, n = at(x, y), -T.out(a, T.height(z))
         works.pole(m, p, p+n*.05, .011, P.wood, sides=5)

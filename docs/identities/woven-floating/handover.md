@@ -2,7 +2,7 @@
 
 2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
 
-In hand, The walk found four remaining mismatches. Changes are in place.py, book_bells.py and woven.py. Camp repairs include the rack clearance and skull projection in fittings.py and bones.py. Next build all five and measure again.
+In hand, The last build stopped at BoneHeap over by 76 triangles. Reduced the pile, widened the rider stair, suspended the mast bars, set the hide off its rib and added rim growth and course ties in tower_shell.py. Details in studies/own. Next rebuild and check the jar spacing in LanternRoom.
 
 ## For the lead
 
@@ -22,15 +22,15 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | RibHall | 100, 96.2 | B3 89, C3 91 | passed, against the hunters' hut |
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
-| BasketRoom | 93, 95.08 | B2 87, A2 89 | changed since |
+| BasketRoom | 96, 95.58 | A2 76 | hide moved, draw again |
 | leviathan-camp | 85, 85.33 | skull, ties, bone tips | changed since |
-| tower-and-shell | 91, 91.3 | C4 80, C2 85 | short, changed since |
-| lantern-inn | 90, 89.6 | C2 82, B2 87, C4 87 | short, changed since |
+| tower-and-shell | 90, 91.58 | door, panels | changed since |
+| lantern-inn | 92, 92.78 | sign, straps | short |
 | HullStore | 95, 95.42 | see studies/close | passed |
-| TowerHall | 86, 86.9 | C1 78, A1 84, C4 84 | short, changed since (read last in round nine) |
-| ShellRoom | 86, 87.5 | C2 68, C3 74 | short, changed since |
-| LanternRoom | 86, 83.1 | A4 75, A3 76 | short, changed since |
-| reed-island | 82, 85.0 | B1 80, B3 80 | short, changed since |
+| TowerHall | 91, 92.08 | B4 70 | changed since |
+| ShellRoom | 89, 91.08 | C2 74 | changed since |
+| LanternRoom | 96, 96.17 | B1 89 | verify stores then export |
+| reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
 
 - **The rib hall has no study of its own kind.** Its picture is the hunters' hut, the nearest study of a hunters' room, as the orders said. The two files are the same picture.
 - **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.
@@ -57,11 +57,11 @@ So the first work is to draw all pictures, look, take out what went wrong, then 
 | --- | --- | --- | --- |
 | LanternRoom walls | hides pale and soft | look at the new sheet first; then `power` and `smoke` in `stock.py` | seams modelled over the sheet: read as cracks, then as barbed wire |
 | ShellRoom pool | reads as a flat green sheet | weed on the shaft, light on the bed | a clearer colour: the explorer draws a room's water nearly solid |
-| reed-island | repeated tubes, bare deck, prows that cross | a laid deck of mats, fewer horns | brighter reed alone |
-| TowerHall | bare wall and clay under the stair, dark bands on the landing | bunks or baskets along C1, a mat on the landing | more hung goods: one string hung before the camera |
+| reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
+| TowerHall | 91, 92.08 | B4 70 | changed since |
 | HullStore | 95, 95.42 | see studies/close | passed |
-| lantern-inn | dry pier, clean posts | more growth by `things.tides` | a few moss cards |
-| tower-and-shell | shells, lilies, a stair that ends in the thatch | a landing and a door, or take the stair away | larger shells from `cover.scales` |
+| lantern-inn | 92, 92.78 | sign, straps | short |
+| tower-and-shell | 90, 91.58 | door, panels | changed since |
 | leviathan-camp | skull and door patches | paint the sockets in `carve.py` | the baked skull sheet: an edge at every island |
 
 ## Checks at the pause

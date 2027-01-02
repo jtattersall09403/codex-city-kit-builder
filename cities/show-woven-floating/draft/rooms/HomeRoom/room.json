@@ -235,10 +235,10 @@
    "role": "store",
    "id": "jar-spot",
    "position": [
-    0.577,
-    1.4,
+    0.672,
+    1.424,
     0.0,
-    2.751
+    2.701
    ],
    "extent": [
     0.312,
@@ -855,6 +855,6 @@
   "draws": 8,
   "placed": 34,
   "models": 2,
-  "solids": 46
+  "solids": 48
  }
 }

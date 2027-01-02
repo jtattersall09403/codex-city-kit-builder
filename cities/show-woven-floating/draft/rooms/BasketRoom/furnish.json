@@ -10,6 +10,6 @@
   {"id": "store3", "piece": "tied sack", "role": "store", "put": {"fills": "store3-spot"}, "why": "salt", "pose": [-1.259, -2.347, -0.0, 2.6494], "form": "ware:TiedSack"},
   {"id": "store4", "piece": "wicker basket", "role": "store", "put": {"fills": "store4-spot"}, "why": "fish skins, for boots", "pose": [2.375, -0.481, -0.004, 4.5126], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "store5", "piece": "small lidded basket", "role": "store", "put": {"fills": "store5-spot"}, "why": "hooks and gut", "pose": [2.485, -1.14, -0.005, 4.2826], "form": "ArgoniaOwn.esp:0F70D1"},
-  {"id": "store6", "piece": "rope coil", "role": "store", "put": {"fills": "store6-spot"}, "why": "the trap's lines", "pose": [0.567, 1.599, 0.0, 5.9426], "form": "ware:RopeCoil"}
+  {"id": "store6", "piece": "rope coil", "role": "store", "put": {"fills": "store6-spot"}, "why": "the trap's lines", "pose": [0.775, 1.643, 0.0, 5.8426], "form": "ware:RopeCoil"}
  ],
  "left_free": [{"id": "floor", "at": "zone:A", "why": "they climb out of the well here with a full creel"}]}

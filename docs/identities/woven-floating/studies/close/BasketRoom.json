@@ -7,13 +7,13 @@
   "tower-and-shell-6-right.jpg"
  ],
  "renders_sha": [
-  "15728956c4a1f131d2ad97e52a8bc741a5c14ab0563d83dc3d7146b4da3a1559",
-  "f703ea73d517d009a87faf2ea4344fcaabb0e2b5fe90da16da021dadf1f51fe9",
-  "c4547a8620d4c871878e25865c1fb643674b4b5309440d819b6f2061f00b2add"
+  "07d961665d8977c8984a4adeb8aa8ccff2362a7c052201bbc1fc8fe82b7a6cd4",
+  "9ebaa31a834fe5c096b92f11db40db30aaeb1bdf32fff9607f496a1d518924e2",
+  "d7ff9f8a3769174020b7c4180ea4cb7648ef43a8da9d9060f1e1b20fb7383cec"
  ],
  "whole": {
-  "says": "Rich bound frames, complex nets, herb bundles and a deep lashed hatch hold up well. The study has more convincing floor construction and clearer spacing at the fire and storage area. The rail crossing the hide and the pot through the basket behind the ladder weaken the sense of solid contact.",
-  "score": 93
+  "score": 96,
+  "says": "The layered nets, drying lines, tied frames, stocked bays and deep ladder well carry comparable detail. The wall hide intersects a rib and the exposed floor has fewer signs of wear."
  },
  "squares": [
   {
@@ -26,23 +26,23 @@
     2.5
    ],
    "render": 1,
-   "there": "A double sag of fine knotted mesh with small brown floats high on the right wall.",
-   "says": "Strong fullness and finer mesh in ours. The study has more readable floats and a heavier hem that stands away from the wicker.",
-   "score": 93
+   "there": "Fine mesh with floats along a bowed line under the lamp.",
+   "says": "Comparable sag and layered mesh. The study separates the cord from the wall more clearly.",
+   "score": 96
   },
   {
    "square": "A2",
    "shows": "Splayed, dark-backed hide with uneven tawny edges hanging between bound posts.",
    "ours": [
-    4,
+    3,
     0,
-    6,
+    5.5,
     4
    ],
    "render": 2,
-   "there": "A thick shaggy hide with mottled central stripe and a peg rail cutting across the right side.",
-   "says": "Ours has convincing individual tufts. The study has stronger variation in the contour and clearer separation from surrounding fittings. The rail appears to end inside the fur.",
-   "score": 89
+   "there": "Shaggy pinned hide with a structural rib visible through its left side.",
+   "says": "Fine fur but the rib breaks through in two places. The study keeps a clean outline with deeper folds.",
+   "score": 76
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     2
    ],
    "render": 1,
-   "there": "High lattice over a thick faceted frame with short loops around the sill.",
-   "says": "Equal depth and more distinct grain and rope ends in ours.",
+   "there": "Reed surround with tied corners and narrow lattice bars.",
+   "says": "Equivalent depth, convincing grain along bends and distinct loops on the rim.",
    "score": 100
   },
   {
@@ -68,9 +68,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Bent rib of bundled reeds crossing a thin hoop against the diamond wall.",
-   "says": "Individual strips vary in width and tone and the cord twists are legible. Comparable despite fewer distressed ends.",
-   "score": 98
+   "there": "Striped rib with braided bands passing in front of a hoop.",
+   "says": "Comparable fiber detail. The study has a more explicit tie at the crossing.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     5
    ],
    "render": 2,
-   "there": "Deep left opening with knotted surround, slim crossing bars and wall rail.",
-   "says": "Comparable relief around the frame, with richer strand variation and clear projecting tie ends.",
-   "score": 100
+   "there": "Bound projecting window lip over a narrow curved hoop.",
+   "says": "The frame depth and ridge detail match. Slight step in the rail below.",
+   "score": 99
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8
    ],
    "render": 2,
-   "there": "A drying rack straddles a fire bowl crowded against a tall basket and the fur on the left bed.",
-   "says": "Ours fills the corner well but the rack is crowded enough for the bed fur to obscure one fish and a stick projects through the fire bowl. The study gives the fire clear space.",
-   "score": 87
+   "there": "Loaded drying frame between cots over a firepot.",
+   "says": "Ample hanging space used and plausible supports. Less separation beneath the flame from the straw.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -110,8 +110,8 @@
     3.5
    ],
    "render": 3,
-   "there": "Two hanging boards with knotted cords carrying cups and bowls.",
-   "says": "The doubled shelf sits securely under the rail with distinct loops and stop knots. Goods are supported and reachable.",
+   "there": "Two stocked shelves slung from a pole with knotted cords.",
+   "says": "The additional tier uses the vertical space well. Rope paths and support points are clear.",
    "score": 100
   },
   {
@@ -124,9 +124,9 @@
     6.5
    ],
    "render": 3,
-   "there": "A dark striped rib passes in front of the wall hoop beside the right light.",
-   "says": "Ours resolves strand and cord detail well. The study adds a split patch at the joint that gives a stronger sense of age.",
-   "score": 96
+   "there": "Rib with raised cord bands and a slender backing hoop beside window.",
+   "says": "Good layered grain and wound ties. Lacks the study's splintered strip ends.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "A fine mat binding runs along loose straw below baskets and the bed.",
-   "says": "The plait is sharp and the border stands proud. Reed ends are less clearly bundled than in the study.",
-   "score": 95
+   "there": "Loose crossed straw by several baskets and edged rug.",
+   "says": "The varied storage and dense strands fill this strip as well as the study.",
+   "score": 99
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "Circular patterned mat with raised rim between straight straw and a patch of tangled stems.",
-   "says": "The mat is finely worked. The study has more convincing seams, ties and wear where the straw changes direction.",
-   "score": 93
+   "there": "Bound diamond mat beside straw laid in several directions.",
+   "says": "Fine weave and distinct edge match. The adjoining straw lacks some scuffing and cross ties.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -166,8 +166,8 @@
     10
    ],
    "render": 1,
-   "there": "Ladder drops inside a vertical reed lining under a ring bound in groups of heavy twisted cords.",
-   "says": "Ours has richer rope relief and equally clear shaft depth. Reeds bend more abruptly in the near curve.",
+   "there": "Deep lined shaft with multi-turn bindings and ladder rungs.",
+   "says": "Excellent depth and rope twist. Front bundle bends more abruptly between lashings.",
    "score": 97
   },
   {
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Right bed against the wall with a clear strip of straw beside the hatch.",
-   "says": "Bed placement leaves room for access. The exposed floor in the study has more crossing stems, scratches and variation in wear.",
-   "score": 93
+   "there": "Right bunk beside hatch over straight straw with a deep hanging cover.",
+   "says": "The bunk fits the bay and clears the hatch. Less visible under-bed storage and less wear on exposed flooring.",
+   "score": 95
   }
  ],
- "whole_sha": "cd94981e0d6852398aaf5a4a8cc11036885116d04b504ae5f4c6ac087a77cfbf"
+ "whole_sha": "4a54cbef7d3dc4d962f9ebdcd0d49f80a0bd18f3c8434b3724d2476f220cf61e"
 }

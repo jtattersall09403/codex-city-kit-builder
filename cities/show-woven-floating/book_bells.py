@@ -389,7 +389,7 @@ def rider_room():
     r.door("rider-hall", *ends[0], "LeafPaint", "out to the deck")
     zl = 3.30
     rl = T.radius(zl)
-    st, a1 = F.round_stair(P, 3.6, .85, zl, .10, 2.15, 2, radius=lambda z: T.radius(z)-.10)
+    st, a1 = F.round_stair(P, 3.6, 1.04, zl, .10, 2.15, 2, radius=lambda z: T.radius(z+1.65)-.13)
     m.add(st)
     r.add((F.ring_shelf(P, rl, zl, 1.15, a1+.02, a1+3.5, 5, posts=False, rail=.9), []), id="loft")
     r.add(F.hearth(P, .62, 5, stones=14), (0, .75, 0))

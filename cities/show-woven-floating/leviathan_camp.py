@@ -192,7 +192,7 @@ def build():
     h = np.array([10.6, 2.9, .48])
     ha = 3.5
     sc.put("HuntersHut", W.round_(P, 2.3, 2.9, "hump", doors=(0.,), age=.62, seed=5, hoops=2, windows=((2.5, 1.35),)), h, ha, "a hut of tied cattail", big=True)
-    sc.door("hunters-hut", type("q", (), dict(id="HuntersHutRoom")), h+spin(ha) @ W.door_at(2.3, 2.9, "hump", 0.)[0], ha, "LeafSkin", "HuntersHut", "the hunters' door")
+    sc.door("hunters-hut", type("q", (), dict(id="HuntersHutRoom")), h+spin(ha) @ W.door_at(2.3, 2.9, "hump", 0., skin="thatch")[0], ha, "LeafSkin", "HuntersHut", "the hunters' door")
     lean = np.array([8.6, 7.6, .42])
     sc.put("LeanTo", W.run(P, [(0, -2.4), (0, 2.4)], 4.2, 2.5, sec="slope", ends=(None, None), age=.6, seed=9, slope=True, bands=True, ridge=False), lean, 1.25, "a slope of thatch, open to the camp", big=True)
     sc.put("LeanPoles", poles(P), lean, 1.25, "the poles that hold it up")
@@ -454,7 +454,7 @@ def pit(P):
 
 def heap(P):
     m, g = mesh.Mesh(), np.random.default_rng(6)
-    for i in range(24):
+    for i in range(18):
         a, r = g.uniform(0, TAU), 1.1*math.sqrt(g.random())
         p = np.array([r*math.cos(a), r*math.sin(a), .10+.34*(1-r/1.1)*g.uniform(.5, 1.2)])
         d = W.spin(g.uniform(0, TAU))*g.uniform(.32, .60)+Z*g.uniform(-.06, .12)

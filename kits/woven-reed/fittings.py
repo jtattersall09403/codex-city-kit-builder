@@ -486,12 +486,21 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
     for i, x in enumerate((-1.35, 1.35)):
         craft.rope(m, craft.sag(V(0, 0, h-.3), V(x, .12, y+.05+.08*np.sign(x)), .1, 5), .014, P.fibre, sides=4)
         m.add(strings(P, 3, 2.1, .60, seed+i, size=2.3), (x*.80, .13, y-.10+.09*np.sign(x)))
+    def suspend(x, bottom):
+        top = y+.03+.26*x/3
+        craft.rope(m, [V(x,.14,bottom-.025),V(x,.12,top+.035)], .018, P.fibre, sides=6, tail=False)
+        craft.bind(m,V(x,.12,top),V(1,0,.087),.058,3,P.fibre,.012)
+    for x in (-1.35,1.35):
+        for dx in (-.25,.25):
+            suspend(x*.8+dx,y-.10+.09*np.sign(x))
     import lived as L_
     for i, (x0, x1, dz) in enumerate(((-1.35, -.12, 1.15), (.12, 1.35, .95))):          # old nets in swags, with their floats
         L_.swag(m, P, V(x0, .15, y-.06+.09*np.sign(x0)), V(x1, .15, y-.06+.09*np.sign(x1)), dz, .55, seed+i)
     for i, x in enumerate((-.95, -.45, .5, 1.0)):
+        suspend(x,y-.12)
         k = m.add(strings(P, 1, 1.5+.35*(i % 2), .02, seed+11+i), (x, .10, y-.12))
     for i, (x, w, l) in enumerate(((-.30, .34, 1.7), (.34, .30, 1.3))):
+        for dx in (-.4*w,.4*w): suspend(x+dx,y-.02)
         q = [V(x-w/2, .16, y-.02), V(x+w/2, .16, y-.02), V(x+w/2+.05, .22, y-l), V(x-w/2+.02, .20, y-l)]
         m.add(wares.cloth([q[3], q[2], q[1], q[0]], P.cloth, cloth_row if i else "red", sag=.05, hem="raw", torn=.3, seed=seed+i))
     cover.bundle(m, [V(0, 0, h-.4), V(0, 0, h+.35)], .16, P.fibre, tie=.4, sides=7, seed=seed, col=P.age(.05), brush=(True, True), rope=.016)

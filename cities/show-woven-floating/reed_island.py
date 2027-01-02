@@ -109,7 +109,7 @@ def build():
     look = 3.55
     hp = ho+[1.0, .5, DECK]
     sc.put("FamilyHome", W.round_(P, HOME["r"], HOME["h"], HOME["kind"], doors=(0.,), windows=((2.2, 1.5), (-2.0, 1.5)), age=.12, seed=7, hoops=3), hp, look, "a family's house: a dome of thatch", big=True)
-    at, _ = W.door_at(HOME["r"], HOME["h"], HOME["kind"], 0.)
+    at, _ = W.door_at(HOME["r"], HOME["h"], HOME["kind"], 0., skin="thatch")
     hd = spin(look) @ at+hp
     sc.put("RackHome", F.rack(P, 2.2, 1.6, 3, seed=9), ho+[-1.4, 4.2, DECK], 2.9, "a rack of split fish")
     sc.put("BenchShort", F.bench(P, 1.4, seed=5, near=False)[0], ho+[-2.2, 2.6, DECK], 1.4, "a bench of bundled reed")

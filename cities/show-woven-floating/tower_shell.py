@@ -39,7 +39,7 @@ def build():
     t = np.array([-9.0, 5.5, .58])
     look = -.95
     sc.put("StrawTower", tower(P), t, look, "a tower of straw, dry when the river is up", big=True)
-    sc.door("straw-tower", type("q", (), dict(id="TowerHall")), t+spin(look) @ W.door_at(TOWER["r"], TOWER["h"], "cone", 0.)[0], look, "LeafMat", "StrawTower", "the tower's door")
+    sc.door("straw-tower", type("q", (), dict(id="TowerHall")), t+spin(look) @ W.door_at(TOWER["r"], TOWER["h"], "cone", 0., skin="thatch")[0], look, "LeafMat", "StrawTower", "the tower's door")
     # ---- the basket hall on its legs, over the ford
     b = np.array([4.6, -9.0, 0])
     zb = 1.05
@@ -102,7 +102,7 @@ def build():
     TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
     sc.put("ShellSkirt", skirt(P, SHELL["r"], DECK+.05, -2.5), d, .3, "the dome's wall, going down under the water", big=True)
-    sc.door("shell-dome", type("q", (), dict(id="ShellRoom")), d+[0, 0, DECK]+spin(ld) @ W.door_at(SHELL["r"], SHELL["h"], "dome", 0.)[0], ld, "LeafMat", "ShellDome", "the small door strangers use")
+    sc.door("shell-dome", type("q", (), dict(id="ShellRoom")), d+[0, 0, DECK]+spin(ld) @ W.door_at(SHELL["r"], SHELL["h"], "dome", 0., skin="shell")[0], ld, "LeafMat", "ShellDome", "the small door strangers use")
     k = np.array([19.4, -5.2, 0])
     sc.put("ShellBroken", broken(P), k, .7, "a dome begun or fallen: its frame, and shell half way up", big=True)
     a = d+spin(ld) @ np.array([3.9, 0, 0])
@@ -331,8 +331,20 @@ def tower_hall():
         craft.bind(m, W.spin(a)*(ri+.06)+Z*(z1-.10), Z, .055, 4, P.fibre, .013)
     for h_ in (.45, .88):
         craft.rope(m, craft.sag(W.spin(L1-.02)*(ri+.06)+Z*(z1+h_), W.spin(a1+.52)*(T.radius(z1)-1.55)+Z*(z1+h_), .02, 4), .016, P.fibre, sides=4, tail=False)
+    # A tie under each new course of thatch. The worn lower ends fan over it.
+    for j,z in enumerate((.75,1.32,1.96,2.63,3.16,3.82,4.38,5.05,5.86,6.65,7.4)):
+        gap = .29 if z<2.5 else 0.
+        path = [T.at(a,T.height(z+.035*math.sin(5*a+j)),-.046)
+                for a in np.linspace(-TAU/4+gap,3*TAU/4-gap,55)]
+        craft.rope(m,path,.022,P.fibre,sides=5,tail=False,col=.72)
+        if j in (3,5,7,9):
+            A.tufts(m,P,path,[-W.spin(a) for a in np.linspace(-TAU/4,3*TAU/4,55)],
+                    .16,(.06,.18),3,j+21,(.57,.41,.23),.015)
     a2 = a1+4.25                                            # the high ring holds seed rice alone: under this roof nobody could stand on it, so no stair goes up
     m.add(F.ring_shelf(P, T.radius(z2), z2, .95, a2+.02, a2+4.3, 7, posts=False, rail=.45, bays=7, brace=.42))
+    for dz in (-.11,-.04):
+        craft.rope(m,[W.spin(q)*(T.radius(z2)-.95)+Z*(z2+dz)
+                      for q in np.linspace(a2+.02,a2+4.3,36)],.045,P.fibre,sides=7,tail=False)
     for i in range(5):                                      # one shelf's length to each family
         a = a1+.86+i*.58 if i < 4 else a1+3.72
         r.add(F.berth(P, 1.45, .70, .16, i), W.spin(a)*(T.radius(z1)-.62)+Z*z1, a-TAU/4, id=f"shelf-bed{i+1}")
@@ -437,7 +449,7 @@ def basket_room():
     m.add(L_.smoker(P, 3), W.spin(2.18)*2.45, 2.18-TAU/4)
     r.fires.append(dict(id="smoker-fire", kind="cook", at=r3((W.spin(2.18)*2.45+[0, 0, .16]).tolist()), width=.22, light=True, fixture="built in"))
     r.smoke("smoker", (W.spin(2.18)*2.45+[0, 0, .3]).tolist())
-    L_.on_wall(m, P, T, 2.44, 1.80, .94, 1.30, (.62, .44, .28), 3, -.12)
+    L_.on_wall(m, P, T, 2.44, 1.80, .94, 1.30, (.62, .44, .28), 3, -.29)
     for i, (a, what) in enumerate(((3.66, ("gourd", "coil", "bag")), (3.22, ("coil", "net", "shell")))):
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
     m.add(L_.pegs(P, 1.1, ("shell", "gourd", "teeth"), 12), *L_.wall(T, 1.91, 2.28, .20))
@@ -479,7 +491,7 @@ def shell_room():
     R, w = SHELL["r"]-.24, 1.45
     m.add(F.ledge(P, R, w, 0., 3))
     # what is under the ledge: the wall going down, and the bed with its clams in rows
-    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=22, col=(.20, .66, .52))
+    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=42, col=(.34, .49, .35))
     low = m.parts[P.earth][-1]
     m.parts[P.earth][-1] = tuple(q[:, ::-1]*(-1 if j == 3 else 1) for j, q in enumerate(low))
     n = 26                                                  # its bed, with the light that the ripples throw on it
@@ -498,11 +510,14 @@ def shell_room():
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
     import dress
-    dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 5, n=66)
-    dress.DRESS["PearlBandB"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.13, 1.44, 9, n=54, clay=False)
+    dress.DRESS["PearlBand"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.04, 1.26, 5, n=66)
+    dress.DRESS["PearlBandB"] = lambda P: L_.pearled(mesh.Mesh(), P, W.Turn(R, SHELL["h"]-.24, "dome"), 1.04, 1.26, 9, n=54, clay=False)
     TH.hang(m, "DressPearlBand", (0, 0, 0), 0.), TH.hang(m, "DressPearlBandB", (0, 0, 0), 0.)
     for i, a_ in enumerate((2.62, .74)):                    # what is strung and waits for a buyer, over each bench
         p_, t_ = L_.wall(T, a_, 1.50, .10)
+        for s in (-1,1):
+            start = p_+spin(t_) @ np.array([.38*s,.015,0])
+            works.pole(m,start-W.spin(a_)*.035,start+W.spin(a_)*.21,.024,P.wood,seed=i)
         r.apart(f"Pearls{i}", lambda i=i: L_.strands(P, 5, .85, 3+i), p_, t_)
     for i, (q, y_, w_, d_) in enumerate(((2.45, .3, 1.2, .8), (1.15, 1.2, 1.0, .7), (3.75, .9, 1.1, .7), (-.35, .2, .9, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.85), q+y_, w_, d_, .014+.002*i, 71+i, (.85, .65, .75, .6)[i])
@@ -510,13 +525,16 @@ def shell_room():
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .024, 51+i, (.8, .6)[i])
     for i in range(26):                                     # the pool's own wall: stakes driven side by side into the clay with withies through them, open on the lagoon's side for whoever swims in
         q_ = -1.05+i*(TAU-1.0)/25
-        works.pole(m, W.spin(q_)*(w+.16)-Z*2.66, W.spin(q_)*(w+.13)-Z*.14, .052+.012*math.sin(i*2.), P.wood, seed=i, sides=6, col=np.array((.22, .36, .29)))
+        works.pole(m, W.spin(q_)*(w+.16)-Z*2.66, W.spin(q_)*(w+.13)-Z*.14, .052+.012*math.sin(i*2.), P.wood, seed=i, sides=6, col=np.array((.32, .31, .21))*(.64+.35*math.sin(i*3.71)))
     for j in range(11):
         A_ = np.linspace(-1.08, TAU-2.02, 40)
-        TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.13, .24, .19))*(.75+.3*(j % 3)/2), sides=3)
-    for i in range(8):
-        q_ = -.9+i*.66
-        for z_ in (.28, .46): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.05)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
+        TH.rod(m, P, [W.spin(a_)*(w+.15+.055*(-1)**(k_+j))-Z*(.30+.21*j+.02*math.sin(a_*3+j)) for k_, a_ in enumerate(A_)], .030, np.array((.22, .27, .16))*(.75+.3*(j % 3)/2), sides=3)
+    # The tide stains the stake heads and collects weed along the lower binding.
+    rim = [W.spin(q)*(w+.025)-Z*.08 for q in np.linspace(-1.08,TAU-2.02,55)]
+    TH.moss_on(m,P,rim,33,42,(.11,.36),(.09,.20),.87)
+    for i in range(18):
+        q_ = -.96+i*.30
+        for z_ in (.08, .30): TH.lock(m, P, W.spin(q_+z_*.2)*(w+.10)-Z*z_, W.spin(q_+TAU/4), -W.spin(q_), .12, .55, TH.WEED*float(g.uniform(.7, 1.5)), g)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         r.dress("Clams", W.spin(a)*(w-.14)+Z*-.16, a)
     r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))

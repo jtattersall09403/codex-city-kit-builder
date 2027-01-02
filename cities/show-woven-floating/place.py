@@ -329,8 +329,12 @@ class Room:
         from furnish_solids import boxed
         if not hasattr(self, "free") or self.free[0] != (self.mesh.count, len(self.mesh.boxes), z):
             q = [(d["at"][0]-math.cos(d["looks"])*f, d["at"][1]-math.sin(d["looks"])*f, .66) for d in self.doors for f in (.1, .7, 1.3)]
-            old = self.free[1].keep if hasattr(self, "free") and self.free[0][2] == z else q+[tuple(c) for c in keep]
+            # Returning from the loft must preserve ground-floor reservations.
+            if not hasattr(self, "reserved"):
+                self.reserved = {}
+            old = self.reserved.get(z, q+[tuple(c) for c in keep])
             self.free = ((self.mesh.count, len(self.mesh.boxes), z), Free(boxed(self.mesh), old))
+            self.reserved[z] = self.free[1].keep
         d = table()[piece]["size"][1]
         C = [((R-d/2-t)*math.cos(angle+e*g), (R-d/2-t)*math.sin(angle+e*g), angle+e*g+math.pi/2, t*1.5+e*1.0) for t in np.arange(0, R-inner, .06) for e in np.arange(0, 1.6, .05) for g in (1, -1)]
         got = self.free[1].take(piece, [c[:3] for c in sorted(C, key=lambda c: c[3])], z)
