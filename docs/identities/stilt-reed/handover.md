@@ -2,7 +2,7 @@
 
 All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, The harbour review passed the vault at 95, the timber and slip at 97 and hull lines at 98. All changed lake views are in progress/views. Next read the shop displays and check current handover pictures.
+In hand, The complete 3647163 triangle build includes the guard bedding, raised skin roof collision, joined canopy and villa tile courses. draft/cost.json passes. Next review the four replacement views and close the remaining cold readings.
 
 ## For the lead
 
