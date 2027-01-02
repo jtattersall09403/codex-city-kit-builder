@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, No outdoor collision faults remain. New root and shelter pictures are in progress/views and their previous findings are in draft/seen.json. Next fresh readers and handover checks.
+In hand, lake.py brings every root out from inside the trunk to prevent exposed ends. In old.py the occupied ruin now has through sills and a stepped east wall. Next build and check these two views again.
 
 ## For the lead
 

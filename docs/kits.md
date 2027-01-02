@@ -23,11 +23,11 @@ The latest score of each, written into its row by the tool that made the reading
 | Kit | Score | Passed | Read | Poorest |
 | --- | --- | --- | --- | --- |
 | Tsonac, outside | 97 | Tsonac's own figures, the lower one: outside 97 | 2026-12-26 |  |
+| Argonian stilt and reed | 96.2 | 25 of 25 | 2027-01-01 |  |
 | Velothi stone | 95.4 | 17 of 17 | 2027-01-01 |  |
 | Tsonac, inside | 95 | Tsonac's own figures, the lower one: rooms 95 | 2026-12-26 |  |
 | Ayleid white stone | 95.4, not all passed | 9 of 12 | 2027-01-01 | gemin 91.8, arches 94 |
 | Thorn, outside | 94, under the bar | Thorn's own figures, the lower one: outside 94 | 2026-12-28 |  |
-| Argonian stilt and reed | 93.4, under the bar | 8 of 17 | 2027-01-01 | bone-post 87.9, SkullRoom 88, HullHouse 89.1, WeirHouse 90.3 |
 | Thorn, inside | 93, under the bar | Thorn's own figures, the lower one: rooms 93 | 2026-12-28 |  |
 | Xanmeer stone: towns that are lived in | 92.4, under the bar | 7 of 11 | 2027-01-01 | WaterHall 83.7, QuarryCave 84, drowned-temple 89, IdolHall 89 |
 | Drowned Xanmeer | 92.4, under the bar | 7 of 11 | 2027-01-01 | WaterHall 83.7, QuarryCave 84, drowned-temple 89, IdolHall 89 |
@@ -142,7 +142,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Argonian stilt and reed | dds, mesh, nif, shade, show | none | beast, chart, cloth, embers, fibre, field, glass, goods, hide, hung, masonry, metal, mire, net, plaster, roof, soil, strand, tide, weathered, weave, wild, wood | basketry, beasts, carving, cost, cover, craft, drape, fire, grown, hearth, hoist, hollow, ironwork, joinery, netting, parts, plants, sculpt, tideline, wares, works | cloth (1); fibre (1); glass (1); leaves (4); stone (5); tiles (2); timber (2); gear (3); openings (3); roofs (1); weather (3) |
+| Argonian stilt and reed | dds, mesh, nif, shade, show | none | beast, chart, cloth, embers, fibre, field, glass, goods, hide, hung, masonry, metal, mire, net, plaster, roof, root, soil, strand, tide, weathered, weave, wild, wood | basketry, beasts, carving, cost, cover, craft, drape, fire, grown, hearth, hoist, hollow, ironwork, joinery, netting, parts, plants, sculpt, tideline, wares, works | cloth (1); fibre (1); glass (1); leaves (4); stone (5); tiles (2); timber (2); gear (3); openings (4); roofs (1); weather (3) |
 | Red-clay mound | collide, dds, inside, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, strand, wood | clay, cliff, climber, cost, cover, craft, fire, plants, rock, seat, wares, ways, weather, works | joinery (1); openings (1) |
 | Xanmeer stone: towns that are lived in | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | basketry, climber, cover, craft, drape, fire, grown, hearth, hollow, parts, plants, wares, water, works | cloth (1); noise (1); stone (1); timber (1); openings (1); weather (2) |
 | Kothringi stone | dds, inside, mesh, nif, shade, show | none | cliff, cloth, embers, fibre, field, glass, goods, hung, leaf, masonry, metal, moss, plaster, root, strand, weave, wood | basketry, carving, climber, cost, cover, craft, drape, fieldwall, fire, grown, hand, hearth, hoist, plants, reed, relief, rock, rockwall, sculpt, wares, works | cloth (1); leaves (1); stone (2); gear (1); openings (2) |

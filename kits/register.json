@@ -97,7 +97,7 @@
    "id": "argonian-stilt-reed",
    "name": "Argonian stilt and reed",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights",
    "own": [
     "a town that is never on the ground"
@@ -189,7 +189,7 @@
     "yulca"
    ],
    "by": "Stilt-reed cloud session, pull request 25",
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "evidence": "docs/design/kits-audit.md section 3",
    "repo": "kits",
    "branch": "kits/id-stilt-reed",

@@ -17,7 +17,7 @@ def green(P, tide, c=1.):
     return np.array([.40, .46, .34])*(1-k)*c+np.array([1., 1., 1.])*k*c
 
 
-def thick(m, a, b, z0, tops, holes=(), mat=PLASTER, core=BRICK, w=.42, tide=0., seed=0, ends=(True, True), inner=True, sills=True, out=True):
+def thick(m, a, b, z0, tops, holes=(), mat=PLASTER, core=BRICK, w=.42, tide=0., seed=0, ends=(True, True), inner=True, sills=True, out=True, stepped=False):
     """A thick wall from a to b (its outside on the right), z0 up to a broken head: tops = [(share of the way, height over z0), ...]. holes: (s0, s1, h0, h1) through it, metres along
     and over z0, each lined and with a stone sill; a hole that reaches the top is a gap."""
     a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
@@ -32,6 +32,14 @@ def thick(m, a, b, z0, tops, holes=(), mat=PLASTER, core=BRICK, w=.42, tide=0., 
             t = i/k
             T += [(s0+(s1-s0)*t, h0+(h1-h0)*t+(R.uniform(-.16, .16) if i < k else 0))]
     T = [(s*L, h) for s, h in T]
+    if stepped:
+        # A short bevel between courses catches the worn end of each brick.
+        stairs = [T[0]]
+        for (x,h),(y,k) in zip(T,T[1:]):
+            if abs(h-k)>.045:
+                stairs.extend([((x+y)/2-.027,h),((x+y)/2+.027,k)])
+            stairs.append((y,k))
+        T = stairs
     H = max(h for _, h in T)+.02
     g = Polygon([(0, 0), (L, 0), *[(s, h) for s, h in reversed(T)]])
     for s0, s1, h0, h1 in holes:
@@ -154,7 +162,7 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
         L = math.dist(a, b)
         H = [(e[1]-e[3]/2, e[1]+e[3]/2, e[2]-foot, e[2]-foot+e[4]) for e in (*doors, *wins) if e[0] == i]
         bite = R.uniform(.35, .65)
-        T = thick(m, a, b, foot, [(0, h0), (bite, (h0+h1)/2-R.uniform(.2, 1.0)*(roof is None)), (1, h1)], H, mat if coats is None else BRICK, tide=tide, seed=seed*5+i, sills=coats is None)
+        T = thick(m, a, b, foot, [(0, h0), (bite, (h0+h1)/2-R.uniform(.2, 1.0)*(roof is None)), (1, h1)], H, mat if coats is None else BRICK, tide=tide, seed=seed*5+i, sills=coats is None or floor is not None, stepped=floor is not None and i==1)
         if coats is not None:
             _dress(m, a, b, foot, T, H, coats, tide, seed*5+i)
         for k in range(int(min(h0, 7.)/.42)):          # the corner's own stones, long and short by turns

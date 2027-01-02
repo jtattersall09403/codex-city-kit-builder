@@ -38,7 +38,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
         flutes = (.5+.5*np.cos(turn*count))**1.65
         knee = np.maximum(0.,1-np.maximum(0,z)/(1.59+.50*np.sin(3*a+seed)))**1.65
         ridge_height = (.64+.26*np.cos(2*a-seed))*(1+.25*(seed%3))
-        flare = (.33+flutes*1.52)*ridge_height
+        flare = (.12+flutes*.58)*ridge_height
         radius += r*knee*flare*np.clip((z-foot)/1.7,0,1)
         stain = np.exp(-((z-.15-.22*np.sin(4*a+seed)-.14*np.cos(7*a))/.44)**2)
     bore = np.zeros_like(t)
@@ -85,12 +85,12 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
                 theta = i*math.tau/count-.84*seed+g.uniform(-.19,.19)
                 u = V(math.cos(theta),math.sin(theta),0)
                 side = np.cross(Z,u)*g.uniform(-.53,.53)
-                width = g.uniform(.80,1.18)
-                height = g.uniform(1.38,2.08)
-                path = [u*r*(.65+width*1.94*f**1.65) + side*math.sin(f*4.1)*f +
-                        Z*(height*(1-f)**2-.17*f**5) for f in np.linspace(0,1,11)]
-                grown.root(m,path,r*g.uniform(.49,.72),.06,BARK,row="bark",moss=1.2,
-                           flare=.31,sides=6,col=(.74,.82,.61),seed=seed+i)
+                width = g.uniform(.90,1.21)
+                height = g.uniform(1.59,2.64)
+                path = [u*r*(.05+width*3.48*f**1.24) + side*math.sin(f*4.1)*f +
+                        Z*(height*(1-f)**1.55+.18*math.sin(f*math.pi)-.33*f**6) for f in np.linspace(0,1,11)]
+                grown.root(m,path,r*g.uniform(.38,.50),.06,BARK,row="bark",moss=1.2,
+                           flare=.0,sides=6,col=(.74,.82,.61),seed=seed+i)
                 if i%2:
                     fork = [path[j]+(j-5)*(.083*np.cross(Z,u)-.013*Z) for j in range(5,11)]
                     grown.root(m,fork,.149,.035,BARK,row="bark",moss=1.,sides=5,seed=31+i)
