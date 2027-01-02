@@ -2,7 +2,7 @@
 
 2 January 2027. Fifteen of seventeen passed. The camp and TowerHall remain. Forty handover pictures are in draft/pictures.
 
-In hand, TowerHall cleared its numerical scores but the reader found broken wraps. tower_shell.py now cuts the complete hull across each binding and lays rope around the outer reeds. ShellRoom exported from 72fdeb0f. Next build the tower again, then inspect its boat from the stair.
+In hand, TowerHall rebuilt with fitted wraps. The walk and pickup check passed across all scenes. Camp is at 94 with the neck still under hide. Cold reading found blunt sedge cards on the fishing stall. Next draw the new tower room, move the neck forward and break the sedge ends into individual stems.
 
 ## For the lead
 
@@ -25,7 +25,7 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
 | BasketRoom | 97, 97.33 | see studies/close | passed |
-| leviathan-camp | 92, 92.42 | bone tips, placement | short |
+| leviathan-camp | 94, 95 | neck under hide | short |
 | tower-and-shell | 96, 96.92 | see studies/close | passed |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |

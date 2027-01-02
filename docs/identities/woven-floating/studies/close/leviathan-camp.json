@@ -7,13 +7,13 @@
   "leviathan-camp-3-right.jpg"
  ],
  "renders_sha": [
-  "ff74823a753e10b05c938ae3c3b563db06dd0c9ae0c6677f9e9d7c8e012e15ac",
-  "fb8a43e499188c780857642c367652d93b37dcbf003a6ca7c4f2600482561295",
-  "e50ab37629aa93e9840771b2ebdf691afe6d85c8a62e4c83552a25deec485880"
+  "ea3a14b862d56b78bf0a0324742b03f11899eacfd09d3d43a556aaab4821d342",
+  "1eb7ed4798eece0905bb31cf42b6c2874e1dd320bcb47078640bec2eda0a7e76",
+  "56518cd1cd2b277af8831f037fe349527714af0c1b6e7c9d4356273b682ea632"
  ],
  "whole": {
-  "score": 92,
-  "says": "Crest, racks, and bound rushes sustain study detail. Hide joins have less relief, the snout reads as cutting into fur, and lower edges lack ground wear."
+  "score": 94,
+  "says": "Layered racks, cracked jaws, fine arch fibres and plentiful work gear rival the study. The exposed front hide loses the deep folded seams and worn base, and the left crest breaks into isolated points through the skin."
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.7
    ],
    "render": 1,
-   "there": "Wrapped upper forks over hanging cuts",
-   "says": "Convincing timber and layered ties. Slightly sparser use of the upper space.",
+   "there": "Bound left trestles and cuts hung individually below the ridge",
+   "says": "Distinct cord turns, wood grain and netting give equivalent detail. A few cuts repeat.",
    "score": 98
   },
   {
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "Pale ridge rib and projecting bone tips beside rush arch",
-   "says": "Study has worn joints and clear overlap. Here isolated spikes emerge straight through uninterrupted skin.",
-   "score": 82
+   "there": "Smooth rib and isolated spurs between hide and rushes",
+   "says": "The study has continuous bone with visible ties and overlapping ragged hide. Here the spine appears to run inside unbroken leather.",
+   "score": 86
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Spurred spine with broken face over bundled rim and suspended cords",
-   "says": "Pitted bone ends and individual crossing stems fully match the study.",
-   "score": 100
+   "there": "Pitted cut end with multiple spurs above dark tied rushes and a charm rail",
+   "says": "Comparable depth and fine fibres. The exposed bundle end has an overly neat radial cap.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3
    ],
    "render": 3,
-   "there": "Lashed tripods and hanging cuts on lower bar",
-   "says": "Tight windings and separate rails give equal construction depth with slightly more empty space.",
-   "score": 98
+   "there": "Crossed poles with coiled lashings above suspended cuts",
+   "says": "Individual rope tails, varied pole angles and wood grain are fully developed.",
+   "score": 100
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     5
    ],
    "render": 2,
-   "there": "Three loaded rails with hanging cords",
-   "says": "Varied spacing, lengths and suspension across three tiers fill the frame as convincingly.",
-   "score": 100
+   "there": "Three loaded rails with net bags, strips and round joints",
+   "says": "Fine net relief and dense layering offset repeated rounded outlines.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     5.2
    ],
    "render": 2,
-   "there": "Neck spurs beside horn, hide and bound rush jamb",
-   "says": "Excellent reed texture, but the neck disappears into the hide and the skin edges lack the study’s lifted flaps.",
-   "score": 88
+   "there": "Neck spurs and horn beside sewn patches and wrapped fibres",
+   "says": "More distinct reed strands here, but much less overlap and relief at the leather edges and less separation of spine from wall.",
+   "score": 92
   },
   {
    "square": "B3",
@@ -110,23 +110,23 @@
     7
    ],
    "render": 3,
-   "there": "Framed door, slim pull, crossbones and tooth swag",
-   "says": "Study stitches bridge raised folds. Ours read as flat hatch marks and the hanging bones carry less fine detail.",
-   "score": 90
+   "there": "Reeded door with pull, multiple rails, sewn panels and tooth strings",
+   "says": "Good depth to the doubled arch and charms. Stitch rows read as flat dashes and the leather lacks puckering at crossings.",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "Stretched scalloped pelt tethered around four edges of a timber frame",
    "ours": [
-    0,
-    0.2,
-    3.4,
-    10
+    5.35,
+    3.8,
+    6.65,
+    6.5
    ],
-   "render": 2,
-   "there": "Fur under tension on heavy cords behind upper jaw",
-   "says": "Strong fibres and folds, but the jaw cuts across the pelt and the radial ties lack visible post knots.",
-   "score": 91
+   "render": 3,
+   "there": "Part of a shaggy hide tensioned to a narrow rail frame behind the rib",
+   "says": "Fine surface nap, edge cords and pegged corners show comparable craft in the visible section. Most of the outline is obscured.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9
    ],
    "render": 1,
-   "there": "Open jaws with weathered fangs beside fur",
-   "says": "Rich fissures and varied teeth, though the upper snout ends abruptly against fur.",
-   "score": 94
+   "there": "Cracked jaw and staggered fangs with rough roots",
+   "says": "Detailed grain, variable tooth depths and broken outline hold up close.",
+   "score": 99
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.8
    ],
    "render": 3,
-   "there": "Wrapped rib, reed post and half buried rush roll",
-   "says": "Fine fibres but less dirt staining, with much of the roll lost in soil.",
-   "score": 85
+   "there": "Bound rib beside rolled rushes and layered upright",
+   "says": "Detailed strands and coils. The clean abrupt bone end appears high over its shadow and lacks the stained taper of the study.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.4
    ],
    "render": 3,
-   "there": "Braced lower door with contrasting patches",
-   "says": "Study has a clear worn sill and muddy seam relief. Here clean leather runs straight into the bank.",
-   "score": 87
+   "there": "Lower patchwork door and rail between wrapped posts",
+   "says": "Distinct fibre grain, but the lower hide lacks the raised stitches, deep creases and dark wear against soil.",
+   "score": 89
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.5
    ],
    "render": 3,
-   "there": "Trap and grouped containers, scattered bone and twig",
-   "says": "Fuller grouping with credible placement. The bone has an abrupt polygonal cut.",
-   "score": 96
+   "there": "Trap, pots, tipped basket and loose bone by shelter",
+   "says": "Full varied grouping with room to approach and scattered traces of work.",
+   "score": 100
   }
  ],
- "whole_sha": "7e2ffd540d3917b6430cc9f618f667fca6cea3b62d5e15eddd8a0e38e4ade391"
+ "whole_sha": "8dcd679fe6de3e0a4ab33e1dea71448336b3d192fa4dbe4de20cc18c05a02512"
 }

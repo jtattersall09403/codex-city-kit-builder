@@ -40,7 +40,7 @@ room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windo
 ## How they join
 
 - Bays are 2.4 m. Widths 2.4, 3.6, 4.8, 6.0; heights 2.6, 3.6, 4.8. Foot radii 1.6, 2.2, 3.0, 4.2. Anything between works; these leave no odd bay.
-- Every door is 1.16 wide and 2.12 high. `W.door_at(r, h, kind, angle)` says where a round house's leaf stands outside, and `round_inside` gives it back for the room.
+- Every door is 1.16 wide and 2.12 high. `W.door_at(r, h, kind, angle, skin=skin)` says where a round house's leaf stands outside, and `round_inside` gives it back for the room.
 - Everything stands on z = 0: on a raft, on reed ground, on stakes, on another lane's plinth.
 - **Age is one number**, 0 new to 1 rotten: tone, and past .7 also a slump. Do not make a second model of an old house.
 - A people is `folk.Folk`: stocks, tones, colours, a top, a rib, a door. A new people is a new function there.
