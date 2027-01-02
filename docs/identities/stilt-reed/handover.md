@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The full build made 3649712 triangles. Registry and cost checks passed and all 49 tests passed. Records are in draft and kits/register.json. Next review only the changed bank roots.
+In hand, The bank picture in progress/views now shows the continuous curves. Next check the root profiles and final cold reading.
 
 ## For the lead
 

@@ -186,3 +186,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - Publish the bank view with forked roots. The revised bank picture is in progress/views/lake-table-6.jpg with its coverage in draft/seen.json. Next fresh readers for the one remaining view.
 - Replace angular elbows with tapered root curves. The plaster scored 96 and the knees 84. Both reviews found square elbows. In lake.py the roots now bow and twist independently and thin toward their ends. Next check model budgets and the bank picture.
 - Update measured cost and distant meshes for the bank. The full build made 3649712 triangles. Registry and cost checks passed and all 49 tests passed. Records are in draft and kits/register.json. Next review only the changed bank roots.
+- Publish the bank with smoothly tapering roots. The bank picture in progress/views now shows the continuous curves. Next check the root profiles and final cold reading.
