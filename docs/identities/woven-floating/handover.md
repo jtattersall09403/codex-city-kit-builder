@@ -2,7 +2,7 @@
 
 2 January 2027. All seventeen passed at 95.9 across the show. Forty handover pictures are in draft/pictures.
 
-In hand, Both register checks, studied, solved, loose and furnished pass. No shared changes owed. docs/kits.md includes the latest published scores. Next complete the layout and crossing checks, then verify the final export and isolated main check.
+In hand, The tower crossing passed and the updated lagoon view covers the moved boat. Layout caught the end of the new turf backing at the eastern approach. Stop it one bay short in leviathan_camp.py. Next verify that the gallery stays accessible and read the new lagoon view.
 
 ## For the lead
 
