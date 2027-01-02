@@ -22,6 +22,8 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
     # splitting the buried part at the same interval as the visible bark.
     levels = np.unique(np.clip(np.r_[foot,-.53,-.18,.14,.47,.87,1.3,
                     np.linspace(1.78,top-.87,5),top-.64,top-.17,top],foot,top))
+    if buttressed and not down:
+        levels = np.unique(np.r_[levels, np.linspace(max(foot,-.24),min(top,2.34),14)])
     a,t = np.meshgrid(np.linspace(0,math.tau,sides+1),(levels-foot)/(top-foot))
     z = foot+(top-foot)*t
     b = a+.052*np.sin(z*1.3+seed)
@@ -32,15 +34,19 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
         # Each fin is continuous with the bark from the water to its
         # shoulder. Vary the twist, the high-water stain and the lengths
         # of the flutes independently of the dressed bearing.
-        count = (4,6,5,6)[seed%4]
-        phase = .84*seed+.19*np.sin(3*a+seed)
-        turn = a+phase+.28*np.sin(z*1.86+seed)
-        flutes = (.5+.5*np.cos(turn*count))**1.65
-        knee = np.maximum(0.,1-np.maximum(0,z)/(1.59+.50*np.sin(3*a+seed)))**1.65
-        ridge_height = (.64+.26*np.cos(2*a-seed))*(1+.25*(seed%3))
-        flare = (.12+flutes*.58)*ridge_height
-        radius += r*knee*flare*np.clip((z-foot)/1.7,0,1)
-        stain = np.exp(-((z-.15-.22*np.sin(4*a+seed)-.14*np.cos(7*a))/.44)**2)
+        count = (6,5,7,6)[seed%4]
+        phase = count*a+.74*seed+.48*np.sin(3*a+seed)
+        # Roll a broad shoulder over each
+        # projecting rib, pinching the hollow between neighbouring toes.
+        flutes = (.5+.5*np.cos(phase))**.64
+        height = 1.84+.36*np.sin(3*a+seed)+.21*np.cos(2*a-seed)
+        knee = np.clip(1-(z+.17)/height,0.,1.)
+        knee = knee*knee*(3-2*knee)*np.clip((z-foot)/1.8,0,1)
+        reach = 1.55+.39*np.sin(2*a+seed)+.23*np.cos(3*a-2*seed)
+        radius += r*knee*(reach*flutes-.43)
+        # Twist the whole section, so no bark strip ends on a root.
+        orient = a+knee*(.19*np.sin(2*a+seed)+.059*np.sin(phase)) + .12*np.sin(knee*4+seed)*knee
+        stain = np.exp(-((z-.38-.26*np.sin(4*a+seed)-.18*np.cos(7*a))/.64)**2)
     bore = np.zeros_like(t)
     if state != "sound":
         for _ in range(25):
@@ -53,15 +59,17 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
         radius = radius*blend+r*.93*(1-blend)
     if down:
         z += (t**14-(1-t)**14)*(.28*np.sin(11*a)+.13*np.cos(19*a))
-    x,y = radius*np.cos(a),radius*np.sin(a)
+    angle = orient if buttressed and not down else a
+    x,y = radius*np.cos(angle),radius*np.sin(angle)
     P = np.stack((z-foot,y,-x) if down else (x,y,z),-1)
     row = a/math.pi+.113*seed
     uv = np.stack((z/BARK.metres+.21*seed,row),-1)
     col = (1+ridge*2)*(1.17-.9*bore)*np.clip(.86+.22*z,.5,1.)
     colour = col[...,None]*(1-root[...,None]*np.array([.31,.04,.37]))
     if buttressed and not down:
-        colour *= 1-stain[...,None]*np.array([.48,.09,.62])
-        colour *= 1-(knee*(1-flutes))[...,None]*.39
+        colour *= 1-stain[...,None]*np.array([.25,-.23,.56])
+        colour *= 1-(knee*(1-flutes))[...,None]*.53
+        colour += (flutes*stain*(.5+.5*np.sin(18*a+z*17)))[...,None]*np.array([.19,.21,.025])
     m.grid(BARK.mat,P,uv,colour)
     for j in (0,-1):
         hub = P[j,:-1].mean(0)
@@ -70,43 +78,13 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
                    [[0,WOOD.v("end",.5)],[.18,WOOD.v("end",.15)],[.18,WOOD.v("end",.85)]],.69)
     m.hull(P[[0,-1],:-1:4].reshape(-1,3)*( (1.,.94,.94) if down else (.94,.94,1.)))
     if not down:
-        for i in range(7):
+        for i in range(0 if buttressed else 7):
             theta = (i*math.tau-seed)/7+g.uniform(-.1,.1)
             u = V(math.cos(theta),math.sin(theta),0)
             splay = g.uniform(.74,1.28)*(.86+.10*(seed%4))
             knee = g.uniform(.60,1.22)*(.71+.20*(seed%4))
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
-            if buttressed:
-                if i>=count:
-                    continue
-                # A winding buttress, thick where the trunk divides.
-                # Its taper is visible before it vanishes into the mud.
-                theta = i*math.tau/count-.84*seed+g.uniform(-.19,.19)
-                u = V(math.cos(theta),math.sin(theta),0)
-                side = np.cross(Z,u)*(-1 if i%2 else 1)
-                # Follow a smooth cambium line from a buried shoulder.
-                # Sideways drift and the outward bow peak independently.
-                reach = g.uniform(1.08,2.05)
-                height = g.uniform(1.51,2.17)
-                bow = g.uniform(-.26,.34)
-                wave = g.uniform(.16,.45)
-                turn = g.uniform(.51,1.13)
-                arch = g.uniform(-.20,.31)
-                def curve(f):
-                    x = reach*(.12+.92*f**1.47)+bow*math.sin(math.pi*f)**2
-                    y = wave*math.sin(math.tau*f*turn)*math.sin(math.pi*f*.81)
-                    z = height*(1-f)**1.34+arch*math.sin(math.pi*f)**2-.32*f**6
-                    return u*x + side*y + Z*z
-                path = [curve(f) for f in np.linspace(0,1,13)]
-                grown.root(m,path,r*g.uniform(.53,.65),.037,BARK,row="bark",moss=1.2,
-                           sides=6,col=(.90,.96,.82),seed=seed+i)
-                if i%2:
-                    spread = g.uniform(.42,.82)
-                    fork = [curve(.39+.57*f)+side*spread*f**1.3-Z*.17*f
-                            for f in np.linspace(0,1,6)]
-                    grown.root(m,fork,.145,.029,BARK,row="bark",moss=1.,sides=5,seed=31+i)
-                continue
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
             if (i+seed)%2==0:

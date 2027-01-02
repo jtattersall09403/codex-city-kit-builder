@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The bank picture in progress/views now shows the continuous curves. Next check the root profiles and final cold reading.
+In hand, The cold reading passed but the study reader scored the root joins 84. In lake.py the bank trunks now divide into rounded mossy lobes with continuous bark and no crossing root tubes. Next build and inspect the unified bark.
 
 ## For the lead
 
