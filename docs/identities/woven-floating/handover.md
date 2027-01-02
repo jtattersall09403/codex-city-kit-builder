@@ -2,15 +2,17 @@
 
 2 January 2027. Twelve of seventeen passed. The inn export succeeded at 598ac05e. BasketRoom passed both reviews.
 
-In hand, BasketRoom exported at f5477bf8. Camp bones and sill now meet the mud in leviathan_camp.py, the sedge and shell supports are revised in tower_shell.py and fields.py. Recheck the five walked contacts. Next build, inspect cost and walk and repeat three short views.
+In hand, The root bootstrap and README match stilt-reed so a checkout can start from either kit without pulling the export archives. Handover now records the new commands. The five rebuilt scenes are still in progress. Next verify costs, stair and walk. Refresh the comparison views.
 
 ## For the lead
 
-Intake details are under Owed by others below.
+Merge remains with the owner. The intake needs the harvests and six carved faces in kits/woven-reed/items.json. Water follows water.json. Portable goods in the explorer are proxies and the reviews judge their placement.
+
+Keep the same root clone_lane.sh and README.md as the stilt-reed branch. Neither branch drops history. Floating also ignores local map locks and arrays. A compressed scene cache is local to each worktree, one file per scene. It can always be regenerated from the source.
 
 ## Where each stands
 
-The whole picture, and the mean of its squares, of 100. The bar is 95 for both. These are the last readings that were kept (round ten; round eight for book-bells, seven for MootRoom, five for the other three that passed).
+Whole picture and grid mean are out of 100. Both must reach 95, and every own view must clear 95 without a visible fault.
 
 | Scene or room | Whole, mean | Poorest squares | State |
 | --- | --- | --- | --- |
@@ -36,41 +38,7 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 - **Passed rooms share parts that were changed later:** the floor mats, the thinner litter, the lashings and the weed. TowerRoom, BellRoom, RiderRoom, MootRoom and book-bells have not been looked at since their reading. HomeRoom and RibHall were read with most of it.
 - Readers of one unchanged picture differ by up to 6 points.
 
-**The export** on `export/show-woven-floating` is `d9fbf83c`, made at `9a83def4`. Main was merged once after it: the tree still builds inside its limits, and its models were not written again.
-
-## Built but not read, and not looked at by anybody
-
-The last build came after round ten. Nobody has seen a picture of these:
-
-- **reed-island:** planters with rice in rows and cut ends of true reeds; straw hanging over the deck's edge; three boats moved; cheaper outer islands.
-- **lantern-inn and LanternRoom:** the lit hides painted darker with smaller stitches; weed on the pier.
-- **HullStore:** pennants of sewn hide in place of furs; open sacking; crooked brackets for the poles; darker planks.
-- **tower-and-shell and ShellRoom:** the broken dome's shells set one by one; greener weed; the pool's water lower, its wall lashed stakes; strung pearls.
-- **BasketRoom:** the net above the shelf; a fire in the smoker. **TowerHall:** fringe and shells under the gallery, the landing clear.
-- **leviathan-camp and HuntersHutRoom:** darker sockets in the skull; a sill, leant ribs and teeth over the door; sacking and chaff on the hut's floor.
-
-So the first work is to draw all pictures, look, take out what went wrong, then read.
-
-## What is left, worst first
-
-| Where | What is short | Cure to try | What has failed |
-| --- | --- | --- | --- |
-| LanternRoom walls | hides pale and soft | look at the new sheet first; then `power` and `smoke` in `stock.py` | seams modelled over the sheet: read as cracks, then as barbed wire |
-| ShellRoom pool | reads as a flat green sheet | weed on the shaft, light on the bed | a clearer colour: the explorer draws a room's water nearly solid |
-| reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
-| TowerHall | 91, 92.08 | B4 70 | changed since |
-| HullStore | 95, 95.42 | see studies/close | passed |
-| lantern-inn | 95, 95.11 | see studies/close | passed |
-| tower-and-shell | 93, 94.42 | C4 83 | short |
-| leviathan-camp | 92, 92.42 | bone tips, placement | short |
-
-## Checks at the pause
-
-- **Pass:** `solved.py check`, `register.py check`, and the tests of sheets, surfaces, solved materials and the register (63).
-- **Layout:** one finding. A rail two metres long in the camp's false bank hangs 11 cm from the nearest thing. Two shifts of it did not cure it: find the part with its bounds first.
-- **Walk:** nine lines outdoors and four rooms to look at. A foot falls through at the false bank, the lean-to and one spot of the inn's raft. Solids hang lower than what is drawn at the trunk racks, the hunters' hut and the riders' hall. Floors nobody can see: two islands at their edge, and the basket room, lantern room, moot hall and rib hall.
-- **`handover.py check` does not pass.** Besides the above it names ten pictures short of their study, new models that no picture shows, and nine cold readings marked basic. Those readings, in `draft/seen.json`, are of 30 December's pictures: the cold reading was not taken again.
-- **Cost:** the heaviest view is the reed island's and stands close to its limit of 404,000. Anything added there has to be paid for.
+The last clean export is f5477bf8 on the source branch, with 398 near models, 84 distant models and 62 other files. Check all three counts after each replacement.
 
 ## Where things are
 
@@ -93,14 +61,12 @@ python paint.py                      # the sheets that are missing; name one to 
 python try.py reed-island            # one scene: counts and limits, about a minute; a room over 40,000 stops the build
 python build.py                      # writes only the models that changed
 cd ../..
-python tools/explore.py show-woven-floating --all --pictures --walk
+python tools/explore.py show-woven-floating --all
+python cities/show-woven-floating/wide.py --all
+python cities/show-woven-floating/hand.py
+python tools/explore.py show-woven-floating --drawn --walk
 python kits/core/lite/layout.py cities/show-woven-floating
 python tools/export.py push show-woven-floating
 ```
 
 A fresh reader, never the builder, then does `tools/ownlook.py` and `tools/closeup.py` for each name that has not passed, as their headers say. Empty the scores in the form first: readers otherwise keep the old ones.
-
-## Owed by others
-
-- The intake: `kits/woven-reed/items.json` asks for harvest models and six carved faces as items. Water is the rows of `water.json`.
-- The explorer's stand-ins for goods are plain white shapes, and readers mark them.
