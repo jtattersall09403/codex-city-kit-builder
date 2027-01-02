@@ -7,13 +7,13 @@
   "tower-and-shell-1-right.jpg"
  ],
  "renders_sha": [
-  "e126ea001e54afb3708becaf99fd4d7578d99a00ea1e6eaa3908939f52c62d49",
-  "e6bae91ab613187640fa549c3676d038757b63978ef00d9fdc25eee56a828911",
-  "6d4ffaf62c8afe61c393b45dac2371c15ae0152b30f52365720e5938e68dbea4"
+  "124a4812bac97ca977f7e00669b81a7c4c04fa2de532ee3070b20a633bae31c0",
+  "87dc2faeabe314373898c730f48eab65ea78ce7eddaba1dfa92c6594fc00f31d",
+  "cf75cdd5dce71e5366b50c5a554bc47ec8b8459d76b98393e101fe2fa02368a6"
  ],
  "whole": {
-  "score": 93,
-  "says": "The tower fringe, boat fittings and full drying rack match the study. Basket panels have a more repetitive weave. The foreground raft and pen lack the dense irregular growth, weathering and overlapping textures at the waterline."
+  "score": 96,
+  "says": "Distinct woven repairs, splintered thatch fringes, working fishing gear and a layered landing hold up across the scene. The near raft has less shell relief and the structures show lighter growth around the waterline."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 2,
-   "there": "Gridded high opening with a tied wooden rim and cane panels",
-   "says": "Comparable thickness and joint detail in the surround, with an extra cross hoop.",
-   "score": 99
+   "there": "Tied ring over fine wicker with inset square grid",
+   "says": "The ring grain, short bindings and actual depth of the bars fully match the small opening.",
+   "score": 100
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Splayed reed tuft, bound stem, ribs and hoops over curved weave",
-   "says": "Excellent separate stalks and ties, though fewer stray ends in the weave.",
-   "score": 96
+   "there": "Splayed reed finial above a web of bent staves",
+   "says": "Similar taper and strand separation, with extra crossbands. The weave is slightly more even.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.6
    ],
    "render": 2,
-   "there": "Two rails over a supported walk",
-   "says": "As fully built as the small visible rail corner, including separate uprights.",
+   "there": "Double rail with tall posts and angled supports below",
+   "says": "The small visible curve in the study is fully resolved here with a joint at every change of direction.",
    "score": 100
   },
   {
@@ -68,8 +68,8 @@
     3
    ],
    "render": 3,
-   "there": "Double-bound sheaf crowning the shell roof beside curved beams",
-   "says": "Equally full tips and fine fibers, with readable rope turns.",
+   "there": "Twice bound tuft on scalloped crown and arc with wooden peg",
+   "says": "Fine loose tips and rough grain carry the same detail. The shell courses compress rather evenly near the top.",
    "score": 99
   },
   {
@@ -82,9 +82,9 @@
     7.4
    ],
    "render": 2,
-   "there": "Raised zigzag repair over woven wall and bound base",
-   "says": "Detailed relief but the patch runs over a hoop without clear ties and a rib fades into the regular weave.",
-   "score": 91
+   "there": "Lighter interlacing over darker wicker and tied pontoon",
+   "says": "Relief of repair strands and rough fibers in the bundles compare well. The study has more stray repair ends.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.6
    ],
    "render": 2,
-   "there": "Barred opening above double reed roll with braced piles",
-   "says": "Rich rim and framing. The study has more variation in individual withes and clustered buildup on supports.",
-   "score": 92
+   "there": "Gridded opening in bowed weave above bound rolls and braced piles",
+   "says": "Comparable layering down to the supports. More mottled wear and encrustation on study piles.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -110,8 +110,8 @@
     8.2
    ],
    "render": 3,
-   "there": "Upturned reed stem, strapped hull, plank landing, mooring and lantern",
-   "says": "At least equal in the separated bundles, loose tips, rope turns and landing fittings.",
+   "there": "Curving bundled bow, individual lashings, rope coils and lamp at landing",
+   "says": "Extra wound rope and timber detail on the landing equal or exceed the study at this scale.",
    "score": 100
   },
   {
@@ -124,9 +124,9 @@
     6.5
    ],
    "render": 3,
-   "there": "Coursed fluted shells surrounding a gridded light behind pegged arcs",
-   "says": "Convincing overlap and frame grain. The study has more surface mottling and deeper shell edges.",
-   "score": 94
+   "there": "Ridged shell courses behind pegged timbers around a framed grille",
+   "says": "Clearly overlapping fans, varied tones and substantial grained ribs. Study has a little more surface mottling within each fan.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.2
    ],
    "render": 1,
-   "there": "Bent poles and woven fence with floats, trap and fine mesh",
-   "says": "Comparable layering, though the net has less slack and top wands kink more sharply.",
-   "score": 95
+   "there": "Interleaved rods, buoyed mesh and trap neck",
+   "says": "The net has distinct knots and floats, with a second depth of weaving behind. The study rods are a little rougher.",
+   "score": 97
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.9
    ],
    "render": 1,
-   "there": "Net with floats over angular fence, thin greenery at base",
-   "says": "Good mesh detail but the study has heavier trailing tufts catching over the top and more irregular sag in net and wands.",
-   "score": 87
+   "there": "Woven rods rising and dipping below floats with fine net and waterline tufts",
+   "says": "Fine mesh and stacked bent branches carry much of the detail. Growth is thinner and clustered low compared with the heavy drapes in the study.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.4
    ],
    "render": 1,
-   "there": "End post with uneven projecting rods, net and small attached growth",
-   "says": "Good separation of ends and ample mesh detail, slightly cleaner cuts.",
-   "score": 97
+   "there": "Wattle ends splay past the post with net and small clumps below",
+   "says": "Individual protrusions and gaps compare closely, with slightly cleaner cut ends.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     8.7
    ],
    "render": 1,
-   "there": "Bound straw float with patterned wicker, separated shell stacks and scattered growth",
-   "says": "Detailed bindings and woven backing, but sparse, smoother shell faces and very little clumped weed or crust draping across the rim.",
-   "score": 83
+   "there": "Tied straw rolls, diamond mat and small ranks of rounded shells",
+   "says": "The mat and loose straw are rich. The study has much deeper fluting, overlapping shell lips and dense growth spilling across the raft edge. Here the shells line up in separated columns with little variation within each shell.",
+   "score": 87
   }
  ],
- "whole_sha": "8946278dd30a1d4dce887cec6f593227a9dd1823c09482576633a13d67e937c5"
+ "whole_sha": "2e452868fafa0e3a2a77658a3a1f5e5af3752d3a9cfa5e2d7d295cb43f46b2e6"
 }

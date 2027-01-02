@@ -8,43 +8,43 @@
   "tower-and-shell-1-right.jpg"
  ],
  "renders_sha": [
-  "e126ea001e54afb3708becaf99fd4d7578d99a00ea1e6eaa3908939f52c62d49",
-  "9ad959c376f24c6ca4fcfbc86736a6ef8489766bfbd41153b924e0cb51ea6411",
-  "fc7df7439ab54cf6c5c57b8ab87106310e4ee88cad4328331878fda4bdf0800a",
-  "20b057e45c2d8a37d7ee6b993a5fd738f4bf02abc289d18926115efe176c7e9e",
-  "e6bae91ab613187640fa549c3676d038757b63978ef00d9fdc25eee56a828911",
-  "6d4ffaf62c8afe61c393b45dac2371c15ae0152b30f52365720e5938e68dbea4"
+  "124a4812bac97ca977f7e00669b81a7c4c04fa2de532ee3070b20a633bae31c0",
+  "327f114ecea0003a95dbfa46ae5d56b15eaf34bf7489516378aa93e900c9672b",
+  "f45961b4bb7c9bbc4093e4d4c84c551cfb5a3267b80b56efcc2d3c952e9fd68b",
+  "c7925e374054e82662c4ebff0123246574042af51f911123656b03141b234802",
+  "87dc2faeabe314373898c730f48eab65ea78ce7eddaba1dfa92c6594fc00f31d",
+  "cf75cdd5dce71e5366b50c5a554bc47ec8b8459d76b98393e101fe2fa02368a6"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "Rich layered tower, rack and boat. Less growth and encrustation on fence and raft, and a more uniform basket skin."
+   "score": 96,
+   "says": "Interwoven rods, distinct repairs and an inhabited landing carry the view. Less growth hangs from the front structures."
   },
   {
    "render": 2,
-   "score": 92,
-   "says": "Convincing landing and tower silhouette, but the flat light strips break the illusion of bundled stems in front."
+   "score": 96,
+   "says": "The splayed bundles vary in height, held by individually tied rails. Fine straw edges and deck supports survive at distance."
   },
   {
    "render": 3,
-   "score": 96,
-   "says": "Fraying overhangs, thick bound entry, fitted door and stair timbers give detail even at foot level."
+   "score": 98,
+   "says": "Deep ragged courses, nested bindings at the arch, winding treads and a stocked drying rack match the study in workmanship."
   },
   {
    "render": 4,
-   "score": 86,
-   "says": "Convincing woven canopy and individual poles, but cut straw strips and stiff rope are prominent at eye level."
+   "score": 95,
+   "says": "Visible cord twists and joints, canopy hem, hanging nets and packed corner give depth. The pale reed strips have occasional abrupt ends."
   },
   {
    "render": 5,
-   "score": 92,
-   "says": "Well-developed net, hoops and repairs, but more mechanical weave and scattered isolated growth below the platform."
+   "score": 97,
+   "says": "Repair strands, bound round opening and a second layer of working gear under the raft reward the closer look."
   },
   {
    "render": 6,
-   "score": 93,
-   "says": "Good wood grain, pegs and bound boat with full rack. Shell faces lack mottling and the raft has little buildup at water level."
+   "score": 95,
+   "says": "Individual domed tiles, pegs, lashings, drying fish and curled prow hold up. Sparse shells at the near raft leave a broad uninterrupted mat."
   }
  ],
  "squares": [
@@ -79,44 +79,42 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Wicker patch and bound base behind reeds",
+   "shows": "Patched basket side over raft and net",
    "wrong": [],
-   "small": [
-    "Patch crosses a hoop with little sign of attachment"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Patched woven wall, round grille and bound platform",
+   "shows": "Round grille, tied raft and tower beyond",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Drying rack and reed boat tied alongside landing",
+   "shows": "Fish rack, boat, dock lamp and stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Pale fan shells and grille behind curved frame",
+   "shows": "Shell courses and timber hoops across a window",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Creel behind crooked woven fence",
+   "shows": "Reed bed, trap and woven fish fence",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Netted stakes, fence and lily pads",
+   "shows": "Netted fence end above lily pads",
    "wrong": [],
    "small": []
   },
@@ -139,18 +137,16 @@
   {
    "render": 2,
    "square": "A1",
-   "shows": "Tree and end of handrail",
+   "shows": "Sky and tree crown",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Tower tuft, ragged layers and raised walk",
+   "shows": "Ragged tapering straw cap and railed walk",
    "wrong": [],
-   "small": [
-    "Handrail stops just before deck rail"
-   ]
+   "small": []
   },
   {
    "render": 2,
@@ -169,67 +165,63 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Straw palisade by sandy lane",
+   "shows": "Splayed sheaves inside tied rails",
    "wrong": [],
-   "small": [
-    "Loose cut tips look pixelated"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Sheaves and pole fence under stairs",
-   "wrong": [
-    "Rectangular pale straw swatches with a straight dark line through them stand out below the tower light."
-   ],
+   "shows": "High reed wall across tower and stairs",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Reed screen ends by shell house and dock",
+   "shows": "Shelled hut and arched door off jetty",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Basket house over water and floating lamp",
+   "shows": "Wicker house and floating lantern",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Fence bottom behind rushes",
+   "shows": "Wet reeds at screen foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Close rushes across fence",
+   "shows": "Rushes obscure lower rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Reeds and flowering pads",
+   "shows": "Water lilies between stems",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Planted floating bed among reeds",
+   "shows": "Bound roll at water level and distant light",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Reed tips and lantern cap",
+   "shows": "Tips of reed screen and lamp post",
    "wrong": [],
    "small": []
   },
@@ -259,152 +251,146 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Amber hanging lamp on braced post",
+   "shows": "Braced lantern and lashed fence",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Thick tied arch below ragged thatch and hoops",
+   "shows": "Roped arch, woven door and thatch fringes",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Thatched skirt and stair rail",
+   "shows": "Tiers of thatch and winding open stairs",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Tied fish rack, sheaves and trees",
+   "shows": "Rack end and tied sheaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Post feet and fence",
+   "shows": "Post bases and edge of path",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Diamond door with strap and handle over scatter of straw",
+   "shows": "Woven door and spilled straw",
    "wrong": [],
    "small": [
-    "A smeared patch in the yellow scatter."
+    "Straw at threshold has a smooth stretched streak."
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Bottom stair and flared trap mouth",
+   "shows": "Stair feet beside trap",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Stacked fish traps, hanging catch and tied straw",
+   "shows": "Traps, dried fish and sheaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Canopy lip and lashed pole",
+   "shows": "Canopy rim with bindings",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Awning corner and fence",
+   "shows": "Patterned canopy underside, corner joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Diamond weave and bound crossrail",
+   "shows": "Back rail under cloth edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Roof edge beside pale straw",
-   "wrong": [
-    "Blunt rectangular edges of the pale straw sheets stand out behind the post."
-   ],
-   "small": []
+   "shows": "Post and rail in front of reed bundles",
+   "wrong": [],
+   "small": [
+    "A few pale stalk edges break into square flecks at the top."
+   ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Bag and net on rack",
+   "shows": "Net and pouch suspended from beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Hanging flask and fence ropes",
-   "wrong": [
-    "Ropes rise and fall in stiff angles without supports between posts."
-   ],
+   "shows": "Hanging vessel beside upright",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Pole, lashings and sheaves",
-   "wrong": [
-    "Light straw strips terminate in straight cuts across the dark bundles."
-   ],
-   "small": []
+   "shows": "Pot under lashed rail",
+   "wrong": [],
+   "small": [
+    "Several light straw strips end in straight cuts halfway up the screen."
+   ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Crossrail, posts and straw",
-   "wrong": [
-    "Abrupt vertical and horizontal straw texture cuts show at eye level."
-   ],
+   "shows": "Paired posts at reed wall",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Hanging gear above grass",
+   "shows": "Bottom of pouch and hanging mesh",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Patterned mat, upright and basket of stems",
+   "shows": "Gathered bundles beside baskets",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Striped basket, crossed poles and corner of bench",
-   "wrong": [
-    "A horizontal spray of straw appears to pierce the side of the striped basket."
-   ],
+   "shows": "Space between bench and stacked wares",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Paired poles and rope against straw, bench end",
+   "shows": "Bench corner and canopy foot",
    "wrong": [],
    "small": []
   },
@@ -448,10 +434,10 @@
   {
    "render": 5,
    "square": "B2",
-   "shows": "Raised repair and pronounced belly of basket",
+   "shows": "Lighter woven patch bridging bands",
    "wrong": [],
    "small": [
-    "The vertical rib partly disappears into the weave below the hoop."
+    "Repair has a very straight boundary where the horizontal rib disappears."
    ]
   },
   {
@@ -466,7 +452,7 @@
   {
    "render": 5,
    "square": "B4",
-   "shows": "Lower grilled window and row of traps beyond",
+   "shows": "Framed light with tower behind",
    "wrong": [],
    "small": []
   },
@@ -480,27 +466,23 @@
   {
    "render": 5,
    "square": "C2",
-   "shows": "Trap neck, reeds and loose hanging mesh beneath platform",
+   "shows": "Trap and sagging net among posts",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Bound rolls above braces and trap",
-   "wrong": [
-    "Clusters of tiny ring-shaped growth appear detached from the timbers over open water."
-   ],
+   "shows": "Tied floats, brace, trap and net",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Post and loose wand tips below braced base and net",
+   "shows": "Pilings behind irregular wattle ends",
    "wrong": [],
-   "small": [
-    "A few stray specks at the brace end."
-   ]
+   "small": []
   },
   {
    "render": 6,
@@ -512,84 +494,82 @@
   {
    "render": 6,
    "square": "A2",
-   "shows": "Leaves and sliver of shell",
+   "shows": "Sky and leaves at dome edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Tied reed finial on tiled crown",
+   "shows": "Bound spray rising from shell cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Bent timbers meet over crossbars",
+   "shows": "Open rib crown and pegged crossbars",
    "wrong": [],
    "small": [
-    "A small gap at the rear rib tip."
+    "Small wedge of sky between tips of the back and front ribs."
    ]
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Drying rack laden with fish, stair and lamp",
+   "shows": "Fish hanging on rack beside lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Thatch edging and shell courses behind dock piles",
+   "shows": "Thatched porch and edge of shells",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Shell courses and grated window behind open frame",
+   "shows": "Recessed grille among fan shells",
    "wrong": [],
-   "small": [
-    "Scallops share very similar clean radial stripes."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Pegged curved uprights and bound rails",
+   "shows": "Pegged ribs with tied rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Reed float carrying caged lantern by prow",
+   "shows": "Lamp on floating ring below prow",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Mooring wraps, reed hull, base of shell wall",
+   "shows": "Rope wound round dock post and bundled gunwale",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Woven panels in open frame with loose shells along raft",
+   "shows": "Low patterned mat under arch with shells",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Diamond weave behind stacked shell fans",
+   "shows": "Shell clusters against folded diamond weave",
    "wrong": [],
    "small": [
-    "Several shells balance edge to edge in vertical pairs."
+    "Several shell columns line up tip to edge with little variation."
    ]
   }
  ],

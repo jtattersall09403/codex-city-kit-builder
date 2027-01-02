@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Thirteen of seventeen passed. The lighter bank and all room revisions built and 17 tests passed.
+2 January 2027. Fourteen of seventeen passed. Forty handover pictures are in draft/pictures.
 
-In hand, All 159 large pieces are in view. Repacked the camp before using the single-frame renderer and checked the corrected lake approach. The new draft/seen.json awaits cold readings. Next compare the four short ones, take two cold readings and check the pickup list.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next read TowerHall, ShellRoom and leviathan-camp and check the door crossings.
 
 ## For the lead
 
@@ -26,7 +26,7 @@ Whole picture and grid mean are out of 100. Both must reach 95, and every own vi
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
 | BasketRoom | 97, 97.33 | see studies/close | passed |
 | leviathan-camp | 92, 92.42 | bone tips, placement | short |
-| tower-and-shell | 93, 94.42 | C4 83 | short |
+| tower-and-shell | 96, 96.92 | see studies/close | passed |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |
 | TowerHall | 93, 94 | A2 82, B4 86 | short |
