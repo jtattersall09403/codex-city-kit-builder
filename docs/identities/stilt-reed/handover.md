@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, Full model bounds and costs in draft are current. All 49 tests passed together and the total remains 3649328 triangles. Next draw the bank and inspect its knees and wear.
+In hand, The revised bank picture is in progress/views/lake-table-6.jpg with its coverage in draft/seen.json. Next fresh readers for the one remaining view.
 
 ## For the lead
 
