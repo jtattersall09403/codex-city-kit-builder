@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Six gate views pass including the chain track. Building R15, redrawing the stair and exterior to check the nosings. Then compare with the full study.
+**In hand** — R15 built and inside budget. Exterior passes. Read the six stair angles, then the combined closeup with details of the gear and nosing. Rerun main and the kit checks.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

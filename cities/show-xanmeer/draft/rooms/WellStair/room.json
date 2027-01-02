@@ -246,10 +246,10 @@
 {"id":"xanmeer/10ace24e037e3afd","mesh":"ARGXanChainRunCC6F","type":"STAT","slot":null,"position":[-0.48,0.135,4.91],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
 {"id":"xanmeer/9ebaa81bf9aececb","mesh":"ARGXanGuideF502","type":"STAT","slot":null,"position":[0.784,0.124,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
 {"id":"xanmeer/216a462f5267b0ba","mesh":"ARGXanChainRunCC6F","type":"STAT","slot":null,"position":[0.48,0.135,4.91],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/8e28f1ff20968548","mesh":"ARGXanGrit6562","type":"STAT","slot":null,"position":[7.04,5.15,7.322],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/c3749808b2cf63bb","mesh":"ARGXanGrit1F3C","type":"STAT","slot":null,"position":[4.89,6.05,6.712],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/5c196aa49d18e55d","mesh":"ARGXanGrit4A9D","type":"STAT","slot":null,"position":[7.04,6.35,6.5087],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/579e871f7c7420fd","mesh":"ARGXanGrit55EF","type":"STAT","slot":null,"position":[4.89,7.25,5.8987],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/d4522471070d9079","mesh":"ARGXanGrit4AA7","type":"STAT","slot":null,"position":[4.89,8.45,5.0853],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/b00408978f305c3d","mesh":"ARGXanGrit4689","type":"STAT","slot":null,"position":[7.04,9.35,4.4753],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
-{"id":"xanmeer/1e01e96a6530aa7e","mesh":"ARGXanGrit0D0B","type":"STAT","slot":null,"position":[7.04,9.95,4.0687],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":322370,"draws":349,"placed":218,"models":148,"lights":9},"ref_frame":"metres-ccw"}
+{"id":"xanmeer/8e28f1ff20968548","mesh":"ARGXanGrit6562","type":"STAT","slot":null,"position":[7.04,5.15,7.303],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/c3749808b2cf63bb","mesh":"ARGXanGrit1F3C","type":"STAT","slot":null,"position":[4.89,6.05,6.693],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/5c196aa49d18e55d","mesh":"ARGXanGrit4A9D","type":"STAT","slot":null,"position":[7.04,6.35,6.4897],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/579e871f7c7420fd","mesh":"ARGXanGrit55EF","type":"STAT","slot":null,"position":[4.89,7.25,5.8797],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/d4522471070d9079","mesh":"ARGXanGrit4AA7","type":"STAT","slot":null,"position":[4.89,8.45,5.0663],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/b00408978f305c3d","mesh":"ARGXanGrit4689","type":"STAT","slot":null,"position":[7.04,9.35,4.4563],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"},
+{"id":"xanmeer/1e01e96a6530aa7e","mesh":"ARGXanGrit0D0B","type":"STAT","slot":null,"position":[7.04,9.95,4.0497],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/WellStair"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":323882,"draws":349,"placed":218,"models":148,"lights":9},"ref_frame":"metres-ccw"}

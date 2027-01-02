@@ -220,3 +220,4 @@
 - All 534 large placements still visible. Fresh readers found no wrong squares at the stair or the island. Closest details before comparison are at the lower newel and above the gauge.
 - The new lower newel perspective shows broad triangular shadows where the riser runs up to the broken nose. Return to the vertical 66 mm below the lip, use common normals at the rounded edge and narrow the joints in the handrail. Bed grit in the hollowed tread. Stair now 4,718 triangles.
 - The full gate room and the close angle on its sheave each received 95. Record all six views together with their original reader rows and image hashes.
+- The changed rail touches the outside view as well. Its new reading clears all three approaches. The full build writes 1,730 models, 2,375,905 triangles and 1,289 exterior placements.

@@ -5,15 +5,15 @@
   "reservoir-up-the-steps.jpg"
  ],
  "renders_sha": [
-  "2f0bdd2d0e4530585a8ea8c41bfb13d39333ae580175b2f4a456211b22a8c6ae",
-  "2545fac6c6c7558d8cb269939671692eb99594d63e8cc855efbd8259db1fb783",
-  "5c5db4cb57565e8759d3688bc4b65244e4ca621b08ead5824959773ef24c3b51"
+  "98148cca2c4e55c67da10a36cd41fe126480f48c2b7fd3709ed67edf2c089d85",
+  "539a3780857cad6ea0bff302e6b569acc3a9e7ce0f59b015c6f53f98b009f7ef",
+  "dce4013433cca3b22acc8197b568ad57584b91eabdf48f502504f3b3fda8d8dd"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The reliefs, layered terraces, worn quay, scattered rubble and fully tied boat give the scene comparable fullness. The broad stair flank and even growth along the lower ledge have less local variation than the study’s masonry and trailing vegetation."
+   "says": "The mooring, cracked paving and rooted coping fill the near bank. Deep carved bays and planted piers carry the detail out along both wings. The stair flank is quieter and the planted caps more uniform than in the study."
   },
   {
    "render": 2,
@@ -22,8 +22,8 @@
   },
   {
    "render": 3,
-   "score": 97,
-   "says": "Deep layered door ornaments, pivots, ring pulls, inset parapet and stained capitals hold up close. The repeated serpent tablets have shallower edges than the surrounding carvings."
+   "score": 96,
+   "says": "The layered capitals, recessed balcony pattern, thick segmented eye and raised door ornaments retain depth up close. The painted edges are cleaner and more regular than the worn bands in the study."
   }
  ],
  "squares": [
@@ -58,17 +58,19 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Two planted tiers of serpent piers, inset glyphs and stained stonework behind a leafy quay edge",
+   "shows": "Two receding terraces with planted serpent piers, a run of carved signs, a recessed wing and the foot of the stair rail.",
    "wrong": [],
-   "small": []
+   "small": [
+    "The two planted pier caps have very similar leafy outlines."
+   ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Railed stair above a mottled triangular wall, fish relief behind, brazier and two flights down to the water",
+   "shows": "A jointed sloping rail and capped posts above a streaked brown stair flank, with a carved recess behind and a brazier beside the entrance.",
    "wrong": [],
    "small": [
-    "The brown stair flank has little variation across its broad middle beyond surface staining."
+    "The broad triangle under the rail has stains but little relief or edge wear near the landing."
    ]
   },
   {
@@ -206,7 +208,7 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "Leaves spill over a striped ledge above the end of the parapet",
+   "shows": "The stair rail meets a pierced balcony below a leafy ledge banded in red and green.",
    "wrong": [],
    "small": []
   },
@@ -234,9 +236,11 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Jointed rail climbs behind a stepped glyph capital and streaked pier",
+   "shows": "The rail and its short supports beside a mottled stair wall and the stepped glyph capital of the left pier.",
    "wrong": [],
-   "small": []
+   "small": [
+    "The horizontal joint opens a little on the shaded return of the pier."
+   ]
   },
   {
    "render": 3,
