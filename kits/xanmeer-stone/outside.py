@@ -256,10 +256,10 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
             q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20
             A = rot(math.atan2(u[1],u[0]))
             # Dress the bearing surface even on an otherwise broken post.
-            broken = state == 'broken'
+            is_broken = state == 'broken'
             block(m, (*q, z+.24), (.52,.52,parapet+.12), A, .04, 'd', R=R,
-                  rough=.046 if broken else rough)
-            block(m, (*q,z+.24+parapet+(.06 if broken else .12)), (.34,.34,.16),
+                  rough=.046 if is_broken else rough)
+            block(m, (*q,z+.24+parapet+(.06 if is_broken else .12)), (.34,.34,.16),
                   A,.04,'d',R=R,rough=rough)
     for i in range(k if roof else 0): a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); nn = np.array([u[1], -u[0]]); q = [(*(a-nn*.09), z-.12), (*(e-nn*.09), z-.12), (*(e-nn*.09), z+.34), (*(a-nn*.09), z+.34)]; m.quad('XanRock', *q, None, .34); m.quad('XanRock', (*(a-nn*.30), z+.235), (*(e-nn*.30), z+.235), (*(e+nn*.20), z+.235), (*(a+nn*.20), z+.235), None, .30); m.quad('XanRock', (*(a+nn*.20), z+.012), (*(e+nn*.20), z+.012), (*(e-nn*.30), z+.012), (*(a-nn*.30), z+.012), None, .30)
     flat, roof = roof, z+.22
