@@ -312,7 +312,7 @@ def well():
                   [[0,2,2*H],[6,2,2*H],[6,5,2*H],[6,10.4,H],[6,12,H],
                    [-6,12,H],[-6,10.4,H],[-6,5,0],[-6,2,0],[0,2,0]])
     for i in range(8):
-        P.put(mural.foliage,(0,15.19,H+.12),row=i)
+        P.put(mural.foliage,(0,15.19,H+.12),group=i)
     for side in (-1,1):
         P.put(water.guide,(side*.784,.124,0),h=4.09)
         P.put(engines.chain_run,(side*.48,.135,4.91),length=1.02)

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — R12 island ownlook 95, 97, 96. GateRoom and WellStair redraws and full build running. Next review those rooms and compare the nine angles together.
+**In hand** — GateRoom and island ownlook pass. R12 rebuild after cap collision and leaf group fixes in wells.py and mural.py. Next read WellStair and return eight cured pictures.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

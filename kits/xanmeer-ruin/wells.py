@@ -167,6 +167,7 @@ def mooring_plinth(w=.94,h=1.,seed=1):
             block(m,A@((x+u)*w*.5,-.474*w,min(z,v)*h-.043),
                   (a,.12,b),A,.013,R=rng,rough=.142,tone=(.31,.76,.62) if rng.random()>.3 else (.57,.55,.39))
     m.solid((0,0,.5*h),(w,w,h))
+    m.solid((0,0,.93*h),(1.19*w,1.19*w,.17*h))
     return weather(m,damp=.44,green=.39)
 
 

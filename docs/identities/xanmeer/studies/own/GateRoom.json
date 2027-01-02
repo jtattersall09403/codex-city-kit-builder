@@ -7,22 +7,22 @@
   "GateRoom-the-throat.jpg"
  ],
  "renders_sha": [
-  "82731e810bc8cbc2c52d762528a99306228b2cef2f58146efbf2d02e82a89bc2",
-  "1d35d8534abff4ef20cdc3647c514849f9a6f572ec77620c569ef814d36c1500",
-  "5757d15f7e6f9f1c2e69e067c6da213022515c1b1c16424cc90766893daf77be",
-  "ebd018017f336b91077cc6b368554b024251987533edcb0c8f2ccb5934264a22",
-  "99f45be4747a4bcfb459b44baa07b0754032e89b1cf9cafa191abee913dfd80f"
+  "cd0448100c9583175713e3e50dbd9d88828f5c0425e91f77ebe341d0ce14c4a9",
+  "67245cc2e1b88d0b5b15a9f5027011e12a7e5ab43f6d3c14f330afc77ab56a62",
+  "b1eef4c939a6441eed5c6e51433f84d5719801a13bc5e189521ece3d2d8a1460",
+  "9f88e28d2049a8d29c957472a358f9c489858a8436f44c9b47f9aa8863062f63",
+  "9c51aeed5e4be47b27852340a1c3a3ef26205af7023121ff0e99195919ad81dd"
  ],
  "levels": [
   {
    "render": 1,
    "score": 95,
-   "says": "The projecting jaws, layered waves, painted wing and paired gauges fill three walls at different depths. Fine roots and glyphs carry detail across the lintel. The reeds and bright bird have cleaner, more regular edges and less pigment loss than the study relief."
+   "says": "Deep paired wall carvings frame the bird panel. Wave courses, gauges, overhead ornament and roots carry detail all around the well. The blunt teeth show less wear than the study."
   },
   {
    "render": 2,
-   "score": 96,
-   "says": "The articulated gallery, readable pulls, ladder, stored goods and marked crossing give depth and purpose to the open aisles. Slightly less wear on the paving."
+   "score": 95,
+   "says": "The ringed panels, ladder and floor signs form a readable sequence. Supplies sit in sheltered corners and leave the pool approach clear. Pier plaques repeat more uniformly than the study."
   },
   {
    "render": 3,
@@ -31,8 +31,8 @@
   },
   {
    "render": 4,
-   "score": 95,
-   "says": "The bolted wheel, paired chains and scales, carved piers and open side passage give the gate the same depth and fullness as the study. The raised serpent and wheel show less wear, especially along painted edges."
+   "score": 97,
+   "says": "The layered serpent, individually fixed spokes, chain wheels, weights and scales fill the wall at several depths. The metal rim has slightly less surface variation than the study."
   },
   {
    "render": 5,
@@ -44,18 +44,20 @@
   {
    "render": 1,
    "square": "A1",
-   "shows": "Open jaws, round eye and stepped neck of the serpent below a painted cornice",
+   "shows": "Open jaws and ringed eye under the patterned cornice",
    "wrong": [],
    "small": [
-    "Blunt cut across the end of the lower jaw."
+    "The three teeth end in blunt square faces."
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Jointed pillar under stepped glyph bands, roots trailing past the upper hand mark",
+   "shows": "Layered cornice and branching roots beside the hand mark",
    "wrong": [],
-   "small": []
+   "small": [
+    "The narrowest roots have angular bends."
+   ]
   },
   {
    "render": 1,
@@ -69,18 +71,16 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "Right serpent neck in three raised layers with a row of short fins",
+   "shows": "Right pier and stepped crest on a carved neck",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Pointed reeds above two raised wave rows at the foot of the left serpent",
+   "shows": "Forked stalks and paired wave bands beneath the left neck",
    "wrong": [],
-   "small": [
-    "Grain runs in stripes across a few wave crests."
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -101,16 +101,16 @@
   {
    "render": 1,
    "square": "B4",
-   "shows": "Right column next to the serpent tail, pairs of reeds and two rows of waves",
+   "shows": "Reeds and waves jutting out beside the right pier",
    "wrong": [],
    "small": [
-    "Reed sides have very straight, matching cuts."
+    "Fine stone streaks run across the sides of the stalks."
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Lower edge of relief and stone footing above the pool",
+   "shows": "Left sill and wave tip at pool edge",
    "wrong": [],
    "small": []
   },
@@ -131,7 +131,7 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "Waterline below the stone base and the last wave crests",
+   "shows": "Right sill below the rounded ends of the wave bands",
    "wrong": [],
    "small": []
   },
@@ -145,7 +145,7 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Carved beam above pier and first figure",
+   "shows": "Tall coursed pier between striped wall and ringed figure panel",
    "wrong": [],
    "small": []
   },
@@ -173,9 +173,11 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Clear aisle to ladder and provision alcove",
+   "shows": "Snake plaques, corner supplies, ladder foot and clear path along the pool",
    "wrong": [],
-   "small": []
+   "small": [
+    "The same pale snake plaque repeats across adjacent pier faces."
+   ]
   },
   {
    "render": 2,
@@ -321,18 +323,16 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "Hanging leaves, pulley and serpent tail",
+   "shows": "Left chain wheel and wall bracket beside the striped serpent tail",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Serpent head, teeth and shoots under greenery",
+   "shows": "Toothed snout, seed heads and right pulley fixing",
    "wrong": [],
-   "small": [
-    "Much sharper tips and less edge wear on the shoots than on the stone behind them."
-   ]
+   "small": []
   },
   {
    "render": 4,
@@ -351,18 +351,18 @@
   {
    "render": 4,
    "square": "B2",
-   "shows": "Pinned wheel spokes and carved lintel beside a banded pipe",
+   "shows": "Riveted spokes in front of relief waves and the raised weight",
    "wrong": [],
-   "small": [
-    "The wheel has a few abrupt changes of colour across the rim."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Rim fittings, waves and right gate post",
+   "shows": "Clamped spokes beside carved lintel and hanging chain",
    "wrong": [],
-   "small": []
+   "small": [
+    "The wheel rim has faint regular bands across its surface."
+   ]
   },
   {
    "render": 4,

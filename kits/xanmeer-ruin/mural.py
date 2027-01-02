@@ -112,13 +112,13 @@ def backing(w=6.7,h=1.7075,t=.19):
     return m
 
 
-def foliage(row=0,rows=8,w=6.7,h=6.83,seed=4):
+def foliage(group=0,groups=8,w=6.7,h=6.83,seed=4):
     '''Leaves are separate knife cuts. A sunken midrib and veins divide each blade.'''
     m = Mesh()
     leaves = []
     grove(np.zeros(1),np.zeros(1),seed,leaves)
     for i,(a,b,angle,length) in enumerate(leaves):
-        if int(b*rows/100)!=row: continue
+        if i%groups!=group: continue
         c,s = math.cos(angle),math.sin(angle)
         deep = .187+.011*(i%4)
         def point(u,v,d):
