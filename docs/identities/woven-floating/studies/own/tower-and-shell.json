@@ -3,34 +3,48 @@
   "tower-and-shell-1.jpg",
   "tower-and-shell-2.jpg",
   "tower-and-shell-3.jpg",
-  "tower-and-shell-4.jpg"
+  "tower-and-shell-4.jpg",
+  "tower-and-shell-1-left.jpg",
+  "tower-and-shell-1-right.jpg"
  ],
  "renders_sha": [
-  "e98662c23aa6ce4abccbadf8dba8bd8d1e98546df9cc0d197a32f1af1200f53d",
-  "2bfdcf35066f3a96997e41c4a02bf4cde47f38f185700e0efdc552280e8575fd",
-  "4792911996a237c5ef74c9fac97e98ee13e3455d18cca80e07007d9e5f733870",
-  "d4ff202de203cd3a0f6a94018b3964566f1bae4774ccea092db9f237cc75582e"
+  "e126ea001e54afb3708becaf99fd4d7578d99a00ea1e6eaa3908939f52c62d49",
+  "9ad959c376f24c6ca4fcfbc86736a6ef8489766bfbd41153b924e0cb51ea6411",
+  "fc7df7439ab54cf6c5c57b8ab87106310e4ee88cad4328331878fda4bdf0800a",
+  "20b057e45c2d8a37d7ee6b993a5fd738f4bf02abc289d18926115efe176c7e9e",
+  "e6bae91ab613187640fa549c3676d038757b63978ef00d9fdc25eee56a828911",
+  "6d4ffaf62c8afe61c393b45dac2371c15ae0152b30f52365720e5938e68dbea4"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "Strong woven relief and deep thatch. The near shell work has sparse coverage, the fence and raft lack much of the trailing growth and the stilt base looks thinly furnished."
+   "score": 93,
+   "says": "Rich layered tower, rack and boat. Less growth and encrustation on fence and raft, and a more uniform basket skin."
   },
   {
    "render": 2,
-   "score": 91,
-   "says": "Credible tower profile, open stairs and detailed dock. The raw backing and repeated straw faces stand out at this distance."
+   "score": 92,
+   "says": "Convincing landing and tower silhouette, but the flat light strips break the illusion of bundled stems in front."
   },
   {
    "render": 3,
-   "score": 86,
-   "says": "Deeply layered thatch and a convincing working yard, but the blocked doorway and broken threshold mat dominate the approach."
+   "score": 96,
+   "says": "Fraying overhangs, thick bound entry, fitted door and stair timbers give detail even at foot level."
   },
   {
    "render": 4,
-   "score": 83,
-   "says": "Well stocked and lashed. At this distance the abrupt straw cards, angular rope spans and basket intersection undo the detail."
+   "score": 86,
+   "says": "Convincing woven canopy and individual poles, but cut straw strips and stiff rope are prominent at eye level."
+  },
+  {
+   "render": 5,
+   "score": 92,
+   "says": "Well-developed net, hoops and repairs, but more mechanical weave and scattered isolated growth below the platform."
+  },
+  {
+   "render": 6,
+   "score": 93,
+   "says": "Good wood grain, pegs and bound boat with full rack. Shell faces lack mottling and the raft has little buildup at water level."
   }
  ],
  "squares": [
@@ -74,28 +88,22 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "Lower woven bulb, opening, tower and net",
-   "wrong": [
-    "The zoom shows thatch across the tower light behind a brace, and small spots of encrustation suspended below the low cross timbers over water."
-   ],
-   "small": [
-    "Pane looks evenly filled behind bars"
-   ]
+   "shows": "Patched woven wall, round grille and bound platform",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Fish lines, steps, lantern and moored boat",
+   "shows": "Drying rack and reed boat tied alongside landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Shell dome behind curved screen frame",
-   "wrong": [
-    "Several scallop tiles interrupt the orange window behind the grille, clear in the right zoom."
-   ],
+   "shows": "Pale fan shells and grille behind curved frame",
+   "wrong": [],
    "small": []
   },
   {
@@ -170,16 +178,16 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Sheaves and rails under stair",
+   "shows": "Sheaves and pole fence under stairs",
    "wrong": [
-    "Straight rectangular backing sticks up between bundles near center."
+    "Rectangular pale straw swatches with a straight dark line through them stand out below the tower light."
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Dome entrance at short landing",
+   "shows": "Reed screen ends by shell house and dock",
    "wrong": [],
    "small": []
   },
@@ -235,10 +243,10 @@
   {
    "render": 3,
    "square": "A3",
-   "shows": "Window under balcony",
+   "shows": "Balcony over round barred light",
    "wrong": [],
    "small": [
-    "Brace runs across the window from here"
+    "Brace visually crosses the left side of the window."
    ]
   },
   {
@@ -258,18 +266,16 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "Layered arch, rings and thatch",
+   "shows": "Thick tied arch below ragged thatch and hoops",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Fringed thatch beside open stairs",
+   "shows": "Thatched skirt and stair rail",
    "wrong": [],
-   "small": [
-    "Angular kink in hoop on silhouette"
-   ]
+   "small": []
   },
   {
    "render": 3,
@@ -288,16 +294,16 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "Woven door and straw at threshold",
-   "wrong": [
-    "Thatch covers the lower third of the door. Straw mat is buried in patches with stretched streaks at center."
-   ],
-   "small": []
+   "shows": "Diamond door with strap and handle over scatter of straw",
+   "wrong": [],
+   "small": [
+    "A smeared patch in the yellow scatter."
+   ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Stair foot and traps",
+   "shows": "Bottom stair and flared trap mouth",
    "wrong": [],
    "small": []
   },
@@ -382,25 +388,209 @@
   {
    "render": 4,
    "square": "C2",
-   "shows": "Basket of stalks beside low woven platform",
+   "shows": "Patterned mat, upright and basket of stems",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Lidded basket, loose poles and bench",
+   "shows": "Striped basket, crossed poles and corner of bench",
    "wrong": [
-    "A flat spray of straw cuts through the striped basket and projects into the air."
+    "A horizontal spray of straw appears to pierce the side of the striped basket."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Canopy leg beside bench and fence",
+   "shows": "Paired poles and rope against straw, bench end",
    "wrong": [],
    "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Sky with branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Framed high grille and cane bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Patch across hoop, curved wicker panels",
+   "wrong": [],
+   "small": [
+    "Patch anchorage hard to see."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Tower walk beyond right shoulder of basket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Distant bank and trap tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Raised repair and pronounced belly of basket",
+   "wrong": [],
+   "small": [
+    "The vertical rib partly disappears into the weave below the hoop."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Broad woven panel narrowing to base",
+   "wrong": [],
+   "small": [
+    "The weave repeats very evenly across this large area."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Lower grilled window and row of traps beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Two lengths of woven fish pen with net floats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Trap neck, reeds and loose hanging mesh beneath platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Bound rolls above braces and trap",
+   "wrong": [
+    "Clusters of tiny ring-shaped growth appear detached from the timbers over open water."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Post and loose wand tips below braced base and net",
+   "wrong": [],
+   "small": [
+    "A few stray specks at the brace end."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Sky and tree tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Leaves and sliver of shell",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Tied reed finial on tiled crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Bent timbers meet over crossbars",
+   "wrong": [],
+   "small": [
+    "A small gap at the rear rib tip."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Drying rack laden with fish, stair and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Thatch edging and shell courses behind dock piles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Shell courses and grated window behind open frame",
+   "wrong": [],
+   "small": [
+    "Scallops share very similar clean radial stripes."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Pegged curved uprights and bound rails",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Reed float carrying caged lantern by prow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Mooring wraps, reed hull, base of shell wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Woven panels in open frame with loose shells along raft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Diamond weave behind stacked shell fans",
+   "wrong": [],
+   "small": [
+    "Several shells balance edge to edge in vertical pairs."
+   ]
   }
  ],
  "enough": "The named views show the full occupied space. Two longer lenses cover the working surfaces, joints and wear."

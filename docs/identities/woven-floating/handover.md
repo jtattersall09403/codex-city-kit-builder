@@ -1,8 +1,8 @@
 # Handover: woven reed and floating villages
 
-2 January 2027. Eleven of seventeen passed. LanternRoom export succeeded at db0c8f74. Lantern inn now clears both reviews.
+2 January 2027. Twelve of seventeen passed. The inn export succeeded at 598ac05e. BasketRoom passed both reviews.
 
-In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next correct the bone tips, join the roof seams and give the loft a landing.
+In hand, The comparison and grid are in studies/close and studies/own. The register records this pass. Next land the riders stair and fasten the shell ladder and uphill bank.
 
 ## For the lead
 
@@ -22,13 +22,13 @@ The whole picture, and the mean of its squares, of 100. The bar is 95 for both. 
 | RibHall | 100, 96.2 | B3 89, C3 91 | passed, against the hunters' hut |
 | HomeRoom | 96, 95.2 | C4 89, C2 90 | passed |
 | HuntersHutRoom | 96, 96.67 | see studies/close | passed |
-| BasketRoom | 96, 95.58 | A2 76 | hide moved, draw again |
+| BasketRoom | 97, 97.33 | see studies/close | passed |
 | leviathan-camp | 92, 92.42 | bone tips, placement | short |
-| tower-and-shell | 90, 91.58 | door, panels | changed since |
+| tower-and-shell | 93, 94.42 | C4 83 | short |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
 | HullStore | 95, 95.42 | see studies/close | passed |
 | TowerHall | 91, 92.08 | B4 70 | changed since |
-| ShellRoom | 89, 91.08 | C2 74 | changed since |
+| ShellRoom | 94, 95.25 | C2 82 | short |
 | LanternRoom | 96, 96.17 | see studies/close | passed |
 | reed-island | 96, 95.38 | own 6 and 8 | mast and threshold changed |
 
@@ -61,7 +61,7 @@ So the first work is to draw all pictures, look, take out what went wrong, then 
 | TowerHall | 91, 92.08 | B4 70 | changed since |
 | HullStore | 95, 95.42 | see studies/close | passed |
 | lantern-inn | 95, 95.11 | see studies/close | passed |
-| tower-and-shell | 90, 91.58 | door, panels | changed since |
+| tower-and-shell | 93, 94.42 | C4 83 | short |
 | leviathan-camp | 92, 92.42 | bone tips, placement | short |
 
 ## Checks at the pause

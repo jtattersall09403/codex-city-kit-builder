@@ -1031,15 +1031,15 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 94.5,
+    "is": 95.1,
     "passed": 13,
     "of": 17,
     "unread": [],
     "short": {
-     "ShellRoom": 89,
-     "tower-and-shell": 90,
      "TowerHall": 91,
-     "leviathan-camp": 92
+     "leviathan-camp": 92,
+     "tower-and-shell": 93,
+     "ShellRoom": 94
     },
     "from": "cities/show-woven-floating",
     "at": "2027-01-02"
@@ -1167,15 +1167,15 @@
    ],
    "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; paused with 7 of its 17 studies equalled, docs/identities/woven-floating/handover.md",
    "score": {
-    "is": 94.5,
+    "is": 95.1,
     "passed": 13,
     "of": 17,
     "unread": [],
     "short": {
-     "ShellRoom": 89,
-     "tower-and-shell": 90,
      "TowerHall": 91,
-     "leviathan-camp": 92
+     "leviathan-camp": 92,
+     "tower-and-shell": 93,
+     "ShellRoom": 94
     },
     "from": "cities/show-woven-floating",
     "at": "2027-01-02"

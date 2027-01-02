@@ -7,13 +7,13 @@
   "tower-and-shell-7-right.jpg"
  ],
  "renders_sha": [
-  "4d6524e1ba67d0cb052702efd50ead24761f79312830d1ba33f6968497b2da72",
-  "5ceb054795b6d8ce65afe47db1aa8f71446324df98dff0bb907440f1d1913db4",
-  "fcb8c7b05c3fc17c0bb0e451f92d0e8640f1f2e41e199cfb08a4def36bb22204"
+  "9bdcfdb5b3fed9fd90708683ba0bcbc97892ac6e1936e58470409aac974a0c20",
+  "4a88f5413b621ce3ca3a2773e12c721555b4a52c20e16a262dfb8fdc81088ae6",
+  "da324c908ee8c7e092f91318e4b98a8751384c6f0fffdff64119c18ed4f4147c"
  ],
  "whole": {
-  "score": 89,
-  "says": "The walls, lashings and work areas are finely layered. The pool occupies much of the foreground and loses depth to its plain lining and stiff suspended weeds. Mats and rim lack wear. Furniture and loose goods judged for placement only."
+  "score": 94,
+  "says": "Woven walls, bound openings, hanging gear and occupied work areas equal the study in detail. The ladder appears unsupported at the rim, a few coils have floating centers, and the pool margin has less convincing wear and growth."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 1,
-   "there": "Lashed grainy post, coiled ropes, lantern and lattice",
-   "says": "Equally legible weave and binding with added depth from coils.",
-   "score": 100
+   "there": "Bound timber and crossrail against diamond reeds, with coiled line below",
+   "says": "Individual strips and grain are clearer here, though the central turns of the coils look unsupported.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -40,8 +40,8 @@
     3
    ],
    "render": 1,
-   "there": "Bound post and amber lantern before lattice, net at right",
-   "says": "Luminous panels, fine knots, layered mesh and weave equal the study.",
+   "there": "Suspended faceted lantern against grid and reed diamonds",
+   "says": "The looped hanger, fine ribs, panel seams and varied reeds equal the study in depth and finish.",
    "score": 100
   },
   {
@@ -54,9 +54,9 @@
     3
    ],
    "render": 1,
-   "there": "Shell basket in slings, suspended shells and broad net",
-   "says": "Full layered load, braided suspension and fine hanging mesh match the intricacy.",
-   "score": 98
+   "there": "Full rope sling beside draped fine mesh with suspended shells",
+   "says": "Two distinct sizes of mesh, a weighted belly and detailed ties equal the hanging gear in the study.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4
    ],
    "render": 1,
-   "there": "Bound lattice with white shell tips inside bottom edge",
-   "says": "Comparable depth and ties, but inlay intrudes through opening.",
-   "score": 93
+   "there": "Lashed window with slender crossing bars and strings of pearls",
+   "says": "The binding and strand detail are equally rich, with slightly sharper bends in the frame.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "Bench with basket beneath, shell trail at feet and inlay above",
-   "says": "Good use of space. Shells are more uniform, angular and shallow than the worn scattered valves.",
-   "score": 94
+   "there": "Stocked bench backed by shell trim, basket and scattered shells beneath",
+   "says": "The clustered stock and spill feel used. The work surface has more clear space between groups than in the study.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8
    ],
    "render": 2,
-   "there": "Fringed diamond mats, bolster and heavy lashings around ladder",
-   "says": "Clear fibres and deep rope turns, less wear and variation across mats.",
-   "score": 93
+   "there": "Offset fringed mats between work and sleep spaces, straw rim with multiple wraps",
+   "says": "The open weave and heavy turns give depth equal to the study, though the mats have less traffic wear.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7
    ],
    "render": 3,
-   "there": "Bedding, hamper and smaller baskets gathered by bed foot",
-   "says": "Full, accessible work storage, varied woven surfaces and natural bedding placement.",
-   "score": 98
+   "there": "Bed close to grouped bins and tipped basket on a small mat",
+   "says": "The dense storage corner with open and closed baskets is at least as convincing as the study and leaves walking space.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7
    ],
    "render": 3,
-   "there": "Worktable, strung beads, shells and storage baskets",
-   "says": "Full work area, but the study has legible bead supports and more irregular nacre inlays.",
-   "score": 89
+   "there": "Beads over a shell band with grouped goods on and below the table",
+   "says": "Detailed individual loops and a well stocked bench carry the scene. Slightly less variation in the shell inlay.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8
    ],
    "render": 2,
-   "there": "Patterned mat, fringe and scattered shells by bound rim",
-   "says": "Fine pattern, less broken fringe and little variation from wet or worn fibres.",
-   "score": 90
+   "there": "Diamond mat with bound side and uneven fringe by two sets of lashings",
+   "says": "The edge and pattern are intricate, but there is less wear across the center than in the study.",
+   "score": 94
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 2,
-   "there": "Lashed ladder between green poles and angular stems",
-   "says": "Strong rope detail but flat green backing and sparse detached strips lack the study’s layered growth and staining.",
-   "score": 74
+   "there": "Three lashed rungs beside trailing blades and timber piles",
+   "says": "The ladder ropes have blunt upright ends without anchoring turns. The growth makes sharp elbows and the piles show less staining.",
+   "score": 82
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 3,
-   "there": "Full hanging baskets, rails and isolated bright weed clusters",
-   "says": "Basket slings are clear, but lining lacks mottling and rooted trailing growth. Repeated angular stalks look rigid.",
-   "score": 76
+   "there": "Two full slings tied to the curb between reed tufts and piles",
+   "says": "The basket rims and rope forks are clear and detailed. Growth is sparse and stiff compared with the layered vegetation in the study.",
+   "score": 93
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "Paired stakes, tight coils, woven fringe and dark floor",
-   "says": "Strong fibre detail, but no damp transition or wear at pool lip. Planks excluded.",
-   "score": 88
+   "there": "Pegs and heavy bindings beside a fringed mat and shell scatter",
+   "says": "The worked fibers and fringe hold up. The surface at the pool lacks splash stains and the grain abruptly turns at a seam.",
+   "score": 92
   }
  ],
- "whole_sha": "bd878393ade3106e6bb3009099b1d72272eed4ba6755bbc082248e9910169bb3"
+ "whole_sha": "6b5b4e2a25e63e70131911f2c706c96d72c47cffe01db5b4bac6d3fd4632898f"
 }

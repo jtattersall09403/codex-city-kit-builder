@@ -5,50 +5,50 @@
   "tower-and-shell-6-right.jpg"
  ],
  "renders_sha": [
-  "07d961665d8977c8984a4adeb8aa8ccff2362a7c052201bbc1fc8fe82b7a6cd4",
-  "9ebaa31a834fe5c096b92f11db40db30aaeb1bdf32fff9607f496a1d518924e2",
-  "d7ff9f8a3769174020b7c4180ea4cb7648ef43a8da9d9060f1e1b20fb7383cec"
+  "13439f6d3d530b6db8b0daff5fb63740776fecf26c006af07de1ae872dc73a4e",
+  "60c93fb8e45675daa49791e3b0ebd8b092b5dc0502f9d2091deb3d7d4553a539",
+  "46efdb1137756f3742984773e026a436de41e8a36d96e261645422cb88ce3f13"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 96,
-   "says": "Comparable density of plaiting, lashings, hanging gear and filled sleeping bays. A rib breaks through the wall pelt and the floor shows less wear."
+   "score": 97,
+   "says": "Deep wrapped hatch, several kinds of plait and layered hanging equipment fill the room as fully as the study. The floor has fewer worn paths."
   },
   {
    "render": 2,
-   "score": 92,
-   "says": "Convincing weave and full drying rack, but the support clearly intersects the pelt and the straw beneath the fire is very clean."
+   "score": 96,
+   "says": "Frayed pelt and individual straw ends carry the closer view. The rib joints and floor seams are cleaner than in the study."
   },
   {
    "render": 3,
-   "score": 97,
-   "says": "Layered knotted shelves, stocked sleeping bays and tightly woven walls match the study closely. Rib crossings lack some binding detail."
+   "score": 96,
+   "says": "Shelf knots, rolled bedding and distinct cord twists hold up close. The long wall ribs have less chipped outer fibre."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Peg line, dark hanging article, green sprigs and upper left window",
+   "shows": "Pegged line with herbs and a dark hanging strip above left window",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Amber lantern above the pelt by a banded rib",
-   "wrong": [
-    "A tie peeks through the top left of the pelt."
-   ],
+   "shows": "Framed amber lantern and top of hide between bound ribs",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Gridded high window, drying bundles, sagging net and upper shelf",
+   "shows": "High grille beside a slack net over flowers and herbs",
    "wrong": [],
-   "small": []
+   "small": [
+    "Fine net strands blend into the patterned wall."
+   ]
   },
   {
    "render": 1,
@@ -60,23 +60,23 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "Window bottom, curved rail, stick tips and bedroll",
+   "shows": "Lower grille with tied rim above the left bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Lower hide above left bunk and smoking rack between beds",
-   "wrong": [
-    "The rib cuts through the lower left of the pelt."
-   ],
-   "small": []
+   "shows": "Drying pole and small fire between two cots below the hide",
+   "wrong": [],
+   "small": [
+    "Longest strip comes very close to the flame from this angle."
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Red bunk, jars behind the ladder top and suspended cups",
+   "shows": "Jars clustered behind ladder below hanging shelves",
    "wrong": [],
    "small": []
   },
@@ -90,32 +90,30 @@
   {
    "render": 1,
    "square": "C1",
-   "shows": "Tipped basket by produce and tall stick basket at rug edge",
+   "shows": "Reed store and tipped basket by cot end and low table",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Plaited table over bordered mat at meeting of straw panels",
+   "shows": "Bound table and round mat beside two directions of straw",
    "wrong": [],
-   "small": [
-    "Sharp diagonal transition between straw directions."
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Dark ladder in a reed shaft with wide wraps",
+   "shows": "Rope cinches around shaft and ladder disappearing down lining",
    "wrong": [],
    "small": [
-    "Reed stripes kink sharply at front of ring."
+    "Straight stretches of bundled reeds meet in conspicuous bends between bindings."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Green hanging cover and rumpled fur on right bunk",
+   "shows": "Fringed skin on green cover above straw beside shaft",
    "wrong": [],
    "small": []
   },
@@ -129,16 +127,16 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "Wall pelt edged with rough fur and small pins",
-   "wrong": [
-    "The rib and its bindings visibly pierce the hide at upper left and in a long stepped strip from the lower edge."
-   ],
-   "small": []
+   "shows": "Mottled hide with raised middle and rough outline beside window",
+   "wrong": [],
+   "small": [
+    "The central fur whorl is almost mirrored."
+   ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Bulbs and a long necked flask on a narrow bar",
+   "shows": "Bulbs and flask hanging by the rib under a wooden bar",
    "wrong": [],
    "small": []
   },
@@ -161,14 +159,14 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "Bound support behind fur on ochre blanket",
+   "shows": "Corded upright and hoop behind left blanket",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Fish hanging by tails among long strips over the flame",
+   "shows": "Rack carrying fish and strips by the rolled bolster",
    "wrong": [],
    "small": []
   },
@@ -189,30 +187,30 @@
   {
    "render": 2,
    "square": "C2",
-   "shows": "Rumpled blanket above dish and edge of table",
+   "shows": "Brown blanket and hide overhanging the edge behind table",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Firepot between bed legs at straw panel join",
+   "shows": "Fire vessel between bed legs on joined straw sections",
    "wrong": [],
    "small": [
-    "Firepot sits directly on straw without a visible pad."
+    "The joint between loose and combed straw is unusually straight."
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Bound oval mat under the edge of red bed",
+   "shows": "Red striped cover behind small dark mat",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Flask in sling beside purple and green plant bunches",
+   "shows": "Flower and leaf bundles near a brown flask",
    "wrong": [],
    "small": []
   },
@@ -240,7 +238,7 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "Bedroll beside drying rack and support",
+   "shows": "Rib and hoop above the bedroll beside rack end",
    "wrong": [],
    "small": []
   },
@@ -268,21 +266,21 @@
   {
    "render": 3,
    "square": "C1",
-   "shows": "Bed foot, rack foot and rounded mat on crossed straw",
+   "shows": "Laced bed corner by rack feet and loose straw",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Ladder joints, rope coil and a small jar",
+   "shows": "Ladder top in front of coil and small lidded jar",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Rope harness, raised bed and sliver of hatch binding",
+   "shows": "Hatch rope and right cot with jar behind and exposed floor beneath",
    "wrong": [],
    "small": []
   },
