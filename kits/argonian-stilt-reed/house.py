@@ -296,8 +296,12 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
             f = mesh.Face(x,y,x+Z*(high+low),y+Z*(high+low))
             f.u0 = ((h.seed+7*i+31*floor)*1.37)%4 + (0 if inside else (h.seed%5)*.81+floor*.66)
             cuts = holes if sign==1 else [[(L-j,k) for j,k in hole] for hole in holes]
+            lay = parts.Lay(f,mat,ground=floor==0,crest=floor==h.floors-1)
+            if i==2 and not inside:
+                # Adjacent narrow houses stagger worn patches along the rear channel.
+                lay.u0 = lay.k*((h.seed*.381966+floor*.29)%1)
             parts.walled(m,f,mat,cuts,tint=lambda P:np.ones((len(P),3))*wash,
-                         lay=parts.Lay(f,mat,ground=floor==0,crest=floor==h.floors-1))
+                         lay=lay)
     else:
         at = 0.
         for k, o in enumerate(O):

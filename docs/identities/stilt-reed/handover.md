@@ -2,7 +2,7 @@
 
 All six outdoor scenes and nineteen interiors passed their studies. The quilt repairs scored 95 and 96, the chart 96, the awning 98 and the shade sail 96. The two latest changes are in lake.py and old.py.
 
-In hand, The latest handover lists all 25 passes. Cold feedback on the new wall and bank views goes in draft/seen.json. Next walk all 19 rooms and the six outdoor scenes.
+In hand, The villa scored 96. Both readers found straight struts at the bank, scoring 82 in closeup. In lake.py the thicker roots now bend in two planes and fork earlier. In house.py rear plaster offsets follow sheet width. Next rebuild the lake and check the rear view.
 
 ## For the lead
 

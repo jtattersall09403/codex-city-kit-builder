@@ -84,16 +84,26 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0, buttressed=False):
                 # Its taper is visible before it vanishes into the mud.
                 theta = i*math.tau/count-.84*seed+g.uniform(-.19,.19)
                 u = V(math.cos(theta),math.sin(theta),0)
-                side = np.cross(Z,u)*g.uniform(-.53,.53)
-                width = g.uniform(.90,1.21)
-                height = g.uniform(1.59,2.25)
-                path = [u*r*(.05+width*3.48*f**1.24) + side*math.sin(f*4.1)*f +
-                        Z*(height*(1-f)**1.55+.18*math.sin(f*math.pi)-.33*f**6) for f in np.linspace(0,1,11)]
-                grown.root(m,path,r*g.uniform(.38,.50),.06,BARK,row="bark",moss=1.2,
-                           flare=.0,sides=6,col=(.74,.82,.61),seed=seed+i)
+                side = np.cross(Z,u)*(-1 if i%2 else 1)
+                reach = g.uniform(1.24,1.91)
+                height = g.uniform(1.48,2.19)
+                # A high shoulder divides around a knee. The heel curls
+                # back under the knee before both toes enter the water.
+                high = (.38,.68,.19,.51)[(seed+i)%4]
+                skew = g.uniform(.10,.42)
+                path = [u*x*reach + side*y*skew + Z*z for x,y,z in [
+                    (0,0,height),(.23,.06,.89*height),(.32,.35,.68*height),
+                    (.38,.93,.53*height),(.53,1.08,.39*height),
+                    (.69,.61,.24+high*.57),(.84,.11,.16+high*.69),
+                    (.92,-.52,.13+high*.42),(.93,-.89,.11),(.94,-.84,-.09),
+                    (1.,-.55,-.42)]]
+                grown.root(m,path,r*g.uniform(.59,.70),.13,BARK,row="bark",moss=1.2,
+                           sides=6,col=(.80,.89,.69),seed=seed+i)
                 if i%2:
-                    fork = [path[j]+(j-5)*(.083*np.cross(Z,u)-.013*Z) for j in range(5,11)]
-                    grown.root(m,fork,.149,.035,BARK,row="bark",moss=1.,sides=5,seed=31+i)
+                    fork = [path[3],path[4],path[5]+side*.24-Z*.08,
+                            path[6]+side*.49-Z*.17,path[7]+side*.68-Z*.36,
+                            path[8]+side*.77-Z*.51]
+                    grown.root(m,fork,.191,.072,BARK,row="bark",moss=1.,sides=5,seed=31+i)
                 continue
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
                        moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
