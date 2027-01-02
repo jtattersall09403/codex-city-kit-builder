@@ -2,7 +2,7 @@
 
 The quilts scored 95 and 96, the chart and market awning 96. Two follow-ups remain, the bank roots at 82 and the old sail over the villa pallet. The next build includes new repairs.
 
-In hand, Both rooms and market awning passed their changed-area checks. The bank knees at 82 were still angular. lake.py carries flutes directly in the shaft and lakefront.py rotates the rear trees. The cold reader found the near sail pole in the hearth. steps.py moves it out and adds a hem with underside stitching to both awnings. Next build and reread the two shelters and shoreline.
+In hand, The 3648785 triangle rebuild is written, full cost is inside limits. The preceding revision passed main_check and the current root and quilt tests pass. Next read the three replacement views and verify all gates.
 
 ## For the lead
 

@@ -195,11 +195,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x2Back.nif",
   "sig": "STAT",
   "obnd": [
-   -112,
-   -111,
+   -107,
+   -123,
    -210,
-   97,
-   107,
+   114,
+   114,
    382
   ]
  },
@@ -219,10 +219,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x3Back.nif",
   "sig": "STAT",
   "obnd": [
-   -109,
-   -93,
+   -90,
+   -108,
    -210,
-   109,
+   108,
    106,
    382
   ]
@@ -231,11 +231,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x0Back.nif",
   "sig": "STAT",
   "obnd": [
-   -103,
    -102,
+   -104,
    -210,
-   101,
-   110,
+   113,
+   88,
    382
   ]
  },
@@ -243,11 +243,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x1Back.nif",
   "sig": "STAT",
   "obnd": [
-   -93,
-   -87,
+   -125,
+   -104,
    -210,
-   111,
-   96,
+   114,
+   95,
    382
   ]
  },
@@ -5367,12 +5367,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdSailLean.nif",
   "sig": "STAT",
   "obnd": [
-   -108,
-   -81,
-   0,
-   129,
-   95,
-   158
+   -103,
+   -90,
+   -2,
+   105,
+   89,
+   166
   ]
  },
  "ARGSrdCol0": {
