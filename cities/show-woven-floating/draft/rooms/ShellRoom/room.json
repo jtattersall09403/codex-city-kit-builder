@@ -571,7 +571,22 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/4324e1b32234e4ea",
+   "id": "show-woven-floating/07185006bddd9e76",
+   "mesh": "ARGWfDressShellroomtideweed00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/4271dc3253ff9344",
    "mesh": "ARGWfDressClams03",
    "type": "STAT",
    "slot": null,
@@ -586,7 +601,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/da5dbda1bc067aa1",
+   "id": "show-woven-floating/a3ae03bd671e69b9",
    "mesh": "ARGWfDressClams07",
    "type": "STAT",
    "slot": null,
@@ -601,7 +616,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f86dcd5f7e739c82",
+   "id": "show-woven-floating/2c27612190cd1a74",
    "mesh": "ARGWfDressShells09",
    "type": "STAT",
    "slot": null,
@@ -616,7 +631,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/268aa9ea87103ec4",
+   "id": "show-woven-floating/f88701538510e492",
    "mesh": "ARGWfDressShells28",
    "type": "STAT",
    "slot": null,
@@ -631,7 +646,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/53fa36de9afd3269",
+   "id": "show-woven-floating/7a70cbadc3a60e1c",
    "mesh": "ARGWfDressShellroompegs033",
    "type": "STAT",
    "slot": null,
@@ -646,7 +661,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/3a47495026694c49",
+   "id": "show-woven-floating/f81f39564a626c39",
    "mesh": "ARGWfDressShellroompegs104",
    "type": "STAT",
    "slot": null,
@@ -661,7 +676,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/44368708aabc54c5",
+   "id": "show-woven-floating/4782d92df7f7c9f4",
    "mesh": "ARGWfDressShellroompegs228",
    "type": "STAT",
    "slot": null,
@@ -676,7 +691,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/7e81dc29561cb076",
+   "id": "show-woven-floating/3b27697f0e6ee82d",
    "mesh": "ARGWfDressShellroomcatch07",
    "type": "STAT",
    "slot": null,
@@ -691,7 +706,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/7170181ffbf4e0fc",
+   "id": "show-woven-floating/eddfbfcbd39e07f3",
    "mesh": "ARGWfDressBaskets12",
    "type": "STAT",
    "slot": null,
@@ -706,7 +721,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/6eb73c5b21ed37d9",
+   "id": "show-woven-floating/d7da374140c79ad0",
    "mesh": "ARGWfDressBaskets33",
    "type": "STAT",
    "slot": null,
@@ -721,7 +736,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/5375bec2657c1445",
+   "id": "show-woven-floating/63310079fb0980b3",
    "mesh": "ARGWfDressNetting01",
    "type": "STAT",
    "slot": null,
@@ -736,7 +751,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/a6109ab6a1dda145",
+   "id": "show-woven-floating/6a0040a63a3869fd",
    "mesh": "ARGWfDressCoils08",
    "type": "STAT",
    "slot": null,
@@ -751,7 +766,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/1bc5b45fd00c897e",
+   "id": "show-woven-floating/bbcc691396bc2935",
    "mesh": "ARGWfDressWetShell00",
    "type": "STAT",
    "slot": null,
@@ -766,7 +781,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/ae3809cf1d0fb0c7",
+   "id": "show-woven-floating/ccf9857ba38a0856",
    "mesh": "ARGWfDressWetShell11",
    "type": "STAT",
    "slot": null,
@@ -781,7 +796,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/59987f45e6b0ad62",
+   "id": "show-woven-floating/ff6c0a532e79c199",
    "mesh": "ARGWfDressShellroombedbed01",
    "type": "STAT",
    "slot": null,
@@ -796,7 +811,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/9655a633137930b7",
+   "id": "show-woven-floating/f67a88df841fffd0",
    "mesh": "ARGWfDressShellroomstraw00",
    "type": "STAT",
    "slot": null,
@@ -812,9 +827,9 @@
   }
  ],
  "cost": {
-  "triangles": 42458,
+  "triangles": 39261,
   "draws": 6,
-  "placed": 22,
+  "placed": 23,
   "models": 2,
   "solids": 70
  }

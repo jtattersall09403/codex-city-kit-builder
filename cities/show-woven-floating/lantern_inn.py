@@ -40,7 +40,7 @@ def build():
     look = -TAU/4
     sc.put("RaftGreat", A.raft(P, 14.4, 14.4, round=True, floor="boards", seed=3, depth=2), (0, 0, 0), 0., "the great round raft", big=True)
     sc.put("Lantern", lantern(P), (0, 0, RAFT), look, "one lantern of oiled hide as large as a barn, lit from within", big=True)
-    at = W.door_at(L["r"], L["h"], "lantern", 0.)[0]
+    at = W.door_at(L["r"], L["h"], "lantern", 0., skin="lit")[0]
     dark = mesh.Mesh()                                      # the dark behind the leaf, so that no light shows round it
     V_ = [np.array([0, a*1.22, b*1.05+.01]) for a, b in W.arch(W.DOOR_W+.10, W.DOOR_H, 13)]
     V_ = V_ if np.cross(V_[1]-V_[0], V_[6]-V_[1])[0] > 0 else V_[::-1]

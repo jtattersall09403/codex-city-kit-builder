@@ -243,11 +243,10 @@ def leaf(P, w=DOOR_W, h=DOOR_H, seed=0, kind=None):
             x = (i+.5)/n*(w-.09)-(w-.09)/2
             top = min(np.interp(abs(e), [abs(q[0]) for q in L[:7]][::-1], [q[1] for q in L[:7]][::-1]) for e in (x-.05, x+.05))
             craft.member(m, V(x, 0, .035), V(x, 0, max(.5, top-.005)), (w-.09)/n-.007, .046, P.wood, f"board{i % 4}", up=(0, 1, 0), arris=.006, seed=seed+i, col=(.72, .56, .66, .50, .70, .60)[i])
-        # A recessed timber lining closes the wedges over the board ends.
+        # A recessed woven lining closes the wedges over the board ends.
         for side in (-1,1):
-            points = ring if side==1 else ring[::-1]
-            m.poly(P.wood.mat,[p+V(0,side*.009,0) for p in points],
-                   [(p[2]/2,P.wood.v("board0",.5+p[0]/(w+.04))) for p in points],.36)
+            cover.skin(m, X, P.fibre, "mat", (0,side,0), wide=.3, high=.13,
+                       col=P.age(.45)*.48, seed=seed, off=.009)
         S_ = craft.Stock(P.metal.mat, P.metal.rows, P.metal.metres, "iron", whole=getattr(P.metal, "whole", None))
         row = "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows))
         for z in (.34, 1.44):
@@ -829,6 +828,11 @@ def _end_inside(m, P, path, u, kind, look, sec, age, seed, skin="thatch"):
 
 
 # ------------------------------------------------------------------------------------------------ round houses
+def _hood_clearance(skin):
+    """Projection of the outer courses beyond the structural wall."""
+    return {"thatch": .46, "shell": .22}.get(skin, 0.)
+
+
 def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lean=0., way=0., top=True, windows=(), bays=None, hoops=2, fine=False, porch=None, cut=1., under=False, planes=None):
     """A round house, outside. doors: the angle each looks along. windows: ((angle, height), ...). cut: how far up the skin goes (1 is closed). porch: how far
     its hood stands out, or as far as the skin leans in. bays: ribs round it. Its foot is z = 0."""
@@ -855,8 +859,8 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     for i, a in enumerate(doors):
         reach = r-T.radius(min(DOOR_H+.36, h*.94))
         d = porch or max(.62, reach+.42)
-        s = spin(a)*(r+(.36 if reach < .5 else .25)+(.46 if skin == "thatch" else .22 if skin == "shell" else 0))
-        hood = mouth(P, d+.3+(.46 if skin == "thatch" else .22 if skin == "shell" else 0), skin=skin, age=age, seed=seed+40+i)
+        s = spin(a)*(r+(.36 if reach < .5 else .25)+_hood_clearance(skin))
+        hood = mouth(P, d+.3+_hood_clearance(skin), skin=skin, age=age, seed=seed+40+i)
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .39 if skin == "thatch" else .32 if skin=="shell" else .09)
@@ -884,11 +888,11 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     return m
 
 
-def door_at(r, h, kind, a, porch=None, skin=None):
-    """Where a round house's leaf stands: (x, y, 0), and the way it looks."""
+def door_at(r, h, kind, a, porch=None, skin="thatch"):
+    """Pass the same skin as round_. Where a round house's leaf stands: (x, y, 0), and the way it looks."""
     T = Turn(r, h, kind)
     reach = r-T.radius(min(DOOR_H+.36, h*.94))
-    return spin(a)*(r+(.36 if reach < .5 else .25)-SET+(.46 if skin == "thatch" else .22 if skin == "shell" else 0)), a
+    return spin(a)*(r+(.36 if reach < .5 else .25)-SET+_hood_clearance(skin)), a
 
 
 def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, windows=(), bays=None, ribs=None, floor="mat", hoops=3, wall=.24, hole=False, cut=1., lean=0., way=0., flood=0.):

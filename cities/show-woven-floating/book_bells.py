@@ -49,7 +49,7 @@ def build():
         A_ = np.linspace(.42, TAU-.42, 28) if z_ < 2.5 else np.linspace(0, TAU, 31)
         cover.bundle(torn, [T_.at(a_, T_.height(z_+.04*math.sin(a_*4)), .075) for a_ in A_], .030, P.fibre, tie=.5, sides=6, seed=int(z_*3), row="reed", col=P.age(.3)*.95, rope=.009)
     sc.put("TowerPatch", torn, t+[0, 0, RAFT], look, "pale hides tied over the tower's tears", big=True)
-    at, _ = W.door_at(TOWER["r"], TOWER["h"], "quill", 0.)
+    at, _ = W.door_at(TOWER["r"], TOWER["h"], "quill", 0., skin="painted")
     sc.door("read-tower", type("q", (), dict(id="TowerRoom")), spin(look) @ at+t+[0, 0, RAFT], look, "LeafPaint", "TowerRead", "the reader's door")
     sc.put("BellRead", B.bell(P, **BELL, seed=1), t+[.3, .3, -1.9], 0., "a clay bell full of air, hung under the raft", big=True)
     sc.put("Tethers", B.tether(P, (0, 0, .2), (.3, .3, -2.1), .4, 5), t, 0., "the ropes a bell hangs by")

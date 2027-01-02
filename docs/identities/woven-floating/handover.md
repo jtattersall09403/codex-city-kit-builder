@@ -2,7 +2,7 @@
 
 2 January 2027. Nine of seventeen passed including HullStore and HuntersHutRoom.
 
-In hand, The per-storey placement change in place.py cleared the overlap. ShellRoom exceeded 40000 triangles, so its weed now hangs as a fitting and distant bed uses fewer divisions. The inn now has pinned hinges, a narrower screen, seated studs and tighter rope. Next verify costs then export LanternRoom and redraw the changed work.
+In hand, The local cache test covers old, truncated and stale files. ShellRoom is down to 39261 triangles. The board lining was rejected by solved.py so the new lining uses the common woven mat. That check now passes. Next compare cache sizes and repeated build outputs, export the room and draw the revisions.
 
 ## For the lead
 

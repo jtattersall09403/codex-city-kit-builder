@@ -46,7 +46,7 @@ def build():
     lb = 2.05
     sc.put("BasketHall", W.round_(P, **BASKET, skin="wicker", doors=(0.,), windows=((2.0, 1.6), (-2.0, 1.6), (3.14, 3.4)), age=.30, seed=6, bays=10), b+[0, 0, zb], lb, "a hall in the shape of an upturned creel, woven in two tones", big=True)
     sc.put("BasketFloor", platform(P, 3.75), b+[0, 0, zb], 0., "the hall's floor on its legs", big=True)
-    sc.door("basket-hall", type("q", (), dict(id="BasketRoom")), b+[0, 0, zb]+spin(lb) @ W.door_at(BASKET["r"], BASKET["h"], "basket", 0.)[0], lb, "LeafMat", "BasketHall", "the hall's door")
+    sc.door("basket-hall", type("q", (), dict(id="BasketRoom")), b+[0, 0, zb]+spin(lb) @ W.door_at(BASKET["r"], BASKET["h"], "basket", 0., skin="wicker")[0], lb, "LeafMat", "BasketHall", "the hall's door")
     e = b+spin(lb) @ np.array([4.2, 0, 0])
     gear = mesh.Mesh()                                      # what a trapper hangs under the edge of his floor, in the cool: a net to mend, creels, a coil
     for i, (q0, q1) in enumerate(((-2.05, -1.72), (-1.10, -.74))):

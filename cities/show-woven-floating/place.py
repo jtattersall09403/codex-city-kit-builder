@@ -12,6 +12,9 @@ import importlib
 import json
 import math
 import pickle
+import tempfile
+from pathlib import Path
+import zlib
 
 import numpy as np
 
@@ -396,15 +399,35 @@ def wear(m, climate, **where):
                 lot[i] = (p, uv, np.clip(c*k.reshape(np.shape(p)), 0, None), n)
 
 
+def cached_scene(path, signature):
+    """Read only a matching local cache. An interrupted write or legacy file is a miss."""
+    try:
+        with path.open("rb") as src:
+            if src.read(len(signature)) != signature:
+                return None
+            return pickle.loads(zlib.decompress(src.read()))
+    except (FileNotFoundError, zlib.error, EOFError, pickle.UnpicklingError):
+        return None
+
+
+def save_scene(path, signature, scene):
+    """Publish one complete file per scene. Never expose a partial pickle to another build."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as staging:
+        target = Path(staging)/path.name
+        with target.open("wb") as tmp:
+            tmp.write(signature)
+            tmp.write(zlib.compress(pickle.dumps(scene, protocol=5), level=1))
+        target.replace(path)
+
+
 def made(id):
     """A scene with its shade on, built again only when its code changed."""
     f = MAPS/f"{id}.scene.pkl"
     src = [HERE/f"{SCENES[id]}.py", HERE/"stock.py", HERE/"place.py", *(HERE.parents[1]/"kits"/"woven-reed").glob("*.py"), *(HERE.parents[1]/"kits"/"floating").glob("*.py")]
     sig = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(src))).hexdigest()
-    if f.exists():
-        old, sc = pickle.loads(f.read_bytes())
-        if old == sig:
-            return sc
+    sc = cached_scene(f, sig.encode())
+    if sc is not None:
+        return sc
     from lite import shade
     sc = importlib.import_module(SCENES[id]).build()
     import lived
@@ -428,7 +451,7 @@ def made(id):
             wear(m, OUT_OF_DOORS)
     for r in sc.rooms:
         wear(r.mesh, LIVED_IN, indoors=True, fires=[(*q["at"], 1.5) for q in r.fires if q["kind"] in ("cook", "hearth")])
-    f.write_bytes(pickle.dumps((sig, sc)))
+    save_scene(f, sig.encode(), sc)
     return sc
 
 
